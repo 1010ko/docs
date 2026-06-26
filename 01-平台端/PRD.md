@@ -41,15 +41,15 @@
 | 10 | 结算管理   | 4   | settlements.html, settlement-rules.html, settlement-audit.html, operator-settlements.html                                                                                                                                          |
 | 11 | 支付管理   | 7   | payment-channels.html, payment-channel-detail.html, payment-methods.html, payment-promotions.html, payment-risk.html, payment-routing.html, routing-monitor.html                                                                   |
 | 12 | 熔断管理   | 1   | circuit-breaker.html                                                                                                                                                                                                               |
-| 13 | 商城管理   | 7   | mall-orders.html, mall-order-detail.html, mall-products.html, mall-promotion.html, mall-home-config.html, mall-decoration.html, mall-list.html                                                                                     |
+| 13 | 商城管理   | 6   | mall-orders.html, mall-order-detail.html, mall-products.html, mall-promotion.html, mall-decoration.html, mall-list.html                                                                                                           |
 | 14 | 商户管理   | 4   | merchant-management.html, merchant-orders.html, merchant-order-detail.html, merchant-product-auth.html                                                                                                                             |
 | 15 | 会员管理   | 2   | member-list.html, member-levels.html                                                                                                                                                                                               |
 | 16 | 用户权限   | 4   | user-management.html, roles.html, permissions.html, operators.html                                                                                                                                                                 |
-| 17 | 其他（通用） | 9   | financial-reports.html, inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, health-score-rules.html, customer-management.html, recharge-management.html, refund-management.html, tag-library.html, website-overview.html, digital-report.html |
+| 17 | 其他（通用） | 12  | inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, health-score-rules.html, recharge-management.html, refund-management.html, tag-library.html, website-overview.html |
 | 18 | 数字报表   | 1   | digital-report.html                                                                                                                                                                                                               |
 | 19 | 广告投放管理 | 6   | ads-overview-new.html, ads-channels-new.html, ads-domains.html, ads-tracking-links-new.html, ads-templates.html, ads-template-create.html                                                                                          |
 
-> 注：其他模块含10个页面，包含对账、财务、库存、履约监控、系统参数、全球化配置、健康评分等系统级功能。
+> 注：其他模块含12个页面，包含对账、库存、履约监控、系统参数、全球化配置、健康评分等系统级功能。
 
 ### 1.3 页面布局统一规范
 
@@ -215,7 +215,7 @@
 
 #### 2.2.3 供应商表单 (supplier-form.html)
 
-> **原型版本**: prototype-v2026.06.08/admin/supplier-form.html
+> **原型版本**: prototype-v2026.06.25/admin/supplier-form.html
 
 **表单字段**：
 
@@ -561,7 +561,7 @@
 **筛选条件**：
 
 - 订单号 / 商品名称（文本搜索）
-- 订单来源：全部 / 经营方(分销商) / 商城用户 / 经营方(区域代理)
+- 订单来源：全部 / 经营方(分销商) / 商城用户
 - 分配状态：全部 / 已分配 / 未分配
 - 订单状态：全部 / 未分配 / 已分配 / 已发货 / 待完成 / 已完成
 - 日期范围：开始日期 \~ 结束日期
@@ -572,7 +572,6 @@
 
 - 经营方（分销商）
 - 商城用户
-- 经营方（区域代理）
 
 **需求**：
 
@@ -600,20 +599,24 @@
 - \[WHEN 管理员查看订单详情] 系统 SHALL 在弹窗中分区展示订单完整信息。
 - \[WHEN 订单有履约记录] 系统 SHALL 展示履约供应商、交付内容和时间。
 
-#### 2.5.3 订单监控 (order-monitor.html)
+#### 2.5.3 交易订单管理 (order-monitor.html)
 
-**功能**：实时监控订单处理状态、异常订单告警、履约超时预警。
+**功能**：全平台订单管理，关联供应商/分销商，追踪分配与分销状态。
 
-**核心面板**：
+**统计卡片**：今日订单 / 待处理 / 履约中 / 已完成
 
-- 实时订单流水
-- 异常订单列表（超时未分配、履约失败、退款争议）
-- 履约时效监控图表
+**筛选条件**：订单号搜索、订单状态（待支付/已支付/已分配/履约中/已完成/已取消/退款中）、关联供应商、关联分销商、分配状态（已分配/未分配/部分分配）、支付方式、日期范围
+
+**表格列**：订单号 / 商品信息 / 金额 / 支付方式 / 关联供应商 / 关联分销商 / 分配状态 / 订单状态 / 下单时间 / 操作
+
+**操作**：详情（查看订单完整信息）、分配链路（追踪订单→分配引擎→分销商→供应商链路）、分销链路（查看平台→分销商→终端用户的分销层级与佣金计算）
 
 **需求**：
 
-- \[WHEN 订单出现异常] 系统 SHALL 在监控面板中高亮显示，并支持告警通知。
-- \[WHEN 管理员查看监控面板] 系统 SHALL 实时展示订单流水和异常订单。
+- \[WHEN 管理员进入订单管理页] 系统 SHALL 展示统计卡片、筛选栏与订单列表。
+- \[WHEN 管理员点击"详情"] 系统 SHALL 在弹窗中分区展示订单完整信息。
+- \[WHEN 管理员点击"分配链路"] 系统 SHALL 展示订单→分配引擎→分销商→供应商的分配链路。
+- \[WHEN 管理员点击"分销链路"] 系统 SHALL 展示平台→分销商→终端用户的二级分销层级及佣金计算明细。
 
 ***
 
@@ -815,9 +818,9 @@
 
 #### 2.10.4 \[61] 经营方结算管理 (operator-settlements.html)
 
-**功能概述**：\[61] 管理区域代理与分销商的佣金结算——结算单审核、付款跟踪、状态流转。与供应商结算（2.10.1）并行，共同构成 J6 结算系统的核心模块。
+**功能概述**：\[61] 管理分销商的佣金结算——结算单审核、付款跟踪、状态流转。与供应商结算（2.10.1）并行，共同构成 J6 结算系统的核心模块。
 
-**页面副标题**："区域代理、分销商佣金结算管理 · 审核流程 · 付款跟踪"
+**页面副标题**："分销商佣金结算管理 · 审核流程 · 付款跟踪"
 
 **统计卡片（6列）**：
 
@@ -834,14 +837,13 @@
 
 | Tab  | data-tab    | 数量  | 说明                   |
 | ---- | ----------- | --- | -------------------- |
-| 全部   | all         | 184 | 展示所有类型结算单（默认视图）      |
-| 区域代理 | agent       | 42  | 仅展示区域代理的月度佣金/季度奖金结算单 |
+| 全部   | all         | 142 | 展示所有类型结算单（默认视图）      |
 | 分销商  | distributor | 142 | 仅展示分销商的销售佣金/推广奖励结算单  |
 
 **筛选栏（5维度）**：
 
 - 搜索框：支持模糊搜索结算单号(OP-STL-xxxxx)或经营方名称
-- 经营方下拉：分组展示 — 区域代理组(4家) / 分销商组(5家常用+更多)
+- 经营方下拉：展示分销商列表（5家常用+更多）
 - 状态下拉：待审核 / 审核中 / 待付款 / 已到账 / 已驳回（5种状态）
 - 日期范围：开始日期 \~ 结束日期（双 date input）
 - 操作按钮：重置 / 查询
@@ -858,13 +860,12 @@
 
 **业务规则**：
 
-- **区域代理佣金**：按代理区域订单流水阶梯计算（月流水<¥50万→10% / ¥50-200万→15% />¥200万→20%）
 - **分销商佣金**：按采购订单金额 × 商品佣金比例计算
 - **结算周期**：默认 T+7（**每周一 00:00 UTC+8 汇总上周结算单**），可配置为 T+0/T+15/T+30。所有结算周期均以 **UTC+8（北京时间）** 为统一基准时区，不按区域本地时间分别结算
 - **结算汇率快照**：结算触发时刻锁定 Bloomberg BFIX 定盘价作为本周期统一结算汇率，T+7 冻结期内汇率波动由平台承担
 - **最低结算金额**：¥500.00（未达到则累计至下一周期，外币金额按结算快照汇率折算）
 
-> ⚠️ **重要业务规则（2026-06-01 确认）**：佣金结算采用统一时区机制。全球 8+ 国家区域代理商、分销商的佣金均以同一 UTC+8 基准时刻的汇率为准，确保跨区域结算公平性。
+> ⚠️ **重要业务规则（2026-06-01 确认）**：佣金结算采用统一时区机制。全球 8+ 国家分销商的佣金均以同一 UTC+8 基准时刻的汇率为准，确保跨区域结算公平性。
 
 **权限控制**：
 
@@ -880,7 +881,7 @@
 - \[WHEN 财务人员审核通过] 系统 SHALL 支持将状态变更为"待付款"。
 - \[WHEN 财务人员驳回] 系统 SHALL 要求填写驳回原因，状态变更为"已驳回"。
 - \[WHEN 结算单进入待付款状态] 系统 SHALL 支持发起付款操作，完成后状态变更为"已到账"。
-- \[WHEN 管理员按类型筛选] 系统 SHALL 支持 Tab 切换（全部/区域代理/分销商）快速过滤。
+- \[WHEN 管理员按类型筛选] 系统 SHALL 支持 Tab 切换（全部/分销商）快速过滤。
 
 ***
 
@@ -993,9 +994,9 @@
 
 ### 2.13 商城管理
 
-**页面**：`mall-orders.html`, `mall-order-detail.html`, `mall-products.html`, `mall-promotion.html`, `mall-home-config.html`, `mall-decoration.html`, `mall-list.html`
+**页面**：`mall-orders.html`, `mall-order-detail.html`, `mall-products.html`, `mall-promotion.html`, `mall-decoration.html`, `mall-list.html`
 
-**功能概述**：管理自营商城——订单处理、商品管理、优惠券管理、首页配置、商城装修、装修方案管理。
+**功能概述**：管理自营商城——订单处理、商品管理、优惠券管理、商城装修、装修方案管理。
 
 #### 2.13.1 商城订单 (mall-orders.html)
 
@@ -1037,15 +1038,11 @@
 
 **功能**：管理商城优惠券——优惠券创建、发放、核销与过期管理。
 
-#### 2.13.5 商城首页配置 (mall-home-config.html)
-
-**功能**：配置商城首页布局——Banner、推荐商品、分类导航、专题活动。
-
-#### 2.13.6 商城装修 (mall-decoration.html)
+#### 2.13.5 商城装修 (mall-decoration.html)
 
 **功能**：商城装修编辑器——页面模板选择、组件拖拽布局、样式配置、商城预览模式。
 
-#### 2.13.7 装修方案管理 (mall-list.html)
+#### 2.13.6 装修方案管理 (mall-list.html)
 
 **功能**：管理商城装修方案列表——方案创建、编辑、删除、发布、版本管理。
 
@@ -1224,19 +1221,6 @@
 #### 2.17.2 网站概况 (website-overview.html)
 
 **功能**：官网数据概览——访问量、转化率、渠道来源、SEO指标。
-
-#### 2.17.3 合同管理 (contract-management.html)
-
-**核心字段**：合同编号、签约方、合同类型、签订日期、生效日期、到期日期、合同金额、状态(生效中/即将到期/已到期/已终止)
-
-**需求**：
-
-- \[WHEN 管理员管理合同] 系统 SHALL 以多Tab分类管理不同签约方的合同。
-- \[WHEN 合同即将到期] 系统 SHALL 在列表中高亮标记（如"30天内到期"）。
-
-#### 2.17.2 财务报表 (financial-reports.html)
-
-**功能**：财务报表生成与查看——收入报表、成本报表、利润报表、佣金报表。
 
 #### 2.17.3 库存管理 (inventory-management.html)
 
@@ -2117,9 +2101,9 @@ var pg = new FuloMax.pagination(container, table, pageSize);
 
 > **文档版本**: v4.0
 > **生成日期**: 2026-06-25
-> **原型版本**: prototype-v2026.06.08
-> **页面总数**: 81
-> **模块数量**: 18
+> **原型版本**: prototype-v2026.06.25
+> **页面总数**: 88
+> **模块数量**: 19
 >
 > **v3.6 更新内容（2026-06-03）**：供应商表单新增实体运营条件显示逻辑（个人→身份证姓名/号，企业→统一社会信用代码/营业执照/税号），原型同步至 v2026.06.02；合作类型选项对齐原型（自主操作/平台运营操作）
 >

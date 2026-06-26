@@ -65,19 +65,19 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 序号 | 角色门户 | 目录路径 | 页面数 | 模块数 | 核心职责 |
 |------|---------|---------|--------|--------|---------|
 | 1 | **平台管理员** | `admin/` | 88 | 19 | 全局运营管控、供应商管理、产品中心、订单分配、结算审核、广告投放管理、数字报表 |
-| 2 | **供应商** | `supplier/` | 21 | 9 | 商品供应、库存管理、履约交付、结算对账、产品渠道熔断 |
-| 3 | **分销商** | `distributor/` | 33 | 6 (M0-M5) | 采购商品、建立分销网络、营销活动、客户运营 |
-| 4 | **消费者** | `consumer/` | 14 | 4 条用户旅程 | 商品浏览、下单购买、全球支付、售后服务 |
+| 2 | **供应商** | `supplier/` | 22 | 9 | 商品供应、库存管理、履约交付、结算对账、产品渠道熔断 |
+| 3 | **分销商** | `distributor/` | 34 | 6 (M0-M5) | 采购商品、建立分销网络、营销活动、客户运营 |
+| 4 | **消费者** | `consumer/` | 13 | 4 条用户旅程 | 商品浏览、下单购买、全球支付、售后服务 |
 | 5 | **商户** | `merchant/` | 10 | 8 | API 商品采购、商品授权管理、订单处理、账户资金管理、对账结算、团队权限管理 |
 | 6 | **登录** | `login/` | 5 | — | 各角色统一登录认证入口 |
-| | **总计** | | **~161** | | |
+| | **总计** | | **~172** | | |
 
 ### 2.2 平台管理员 (admin/)
 
 | 属性 | 说明 |
 |------|------|
-| **页面总数** | 81 页 |
-| **模块数量** | 18 个功能模块 |
+| **页面总数** | 88 页 |
+| **模块数量** | 19 个功能模块 |
 | **核心框架** | common.js（2902行）、sidebar.js、transition.js |
 | **CSS 架构** | base.css + shared-components.css + admin-common.css |
 | **设计语言** | 浅色主题、左侧边栏导航、BEM 风格命名 |
@@ -98,11 +98,11 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 10 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">10</span> 结算管理 | 4 | 供应商结算单生成、审核流、付款跟踪、经营方结算 |
 | 11 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">11</span> 支付管理 | 7 | 支付渠道管理、支付方式、支付路由、风控、促销 |
 | 12 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">12</span> 熔断管理 | 1 | 全局熔断规则配置、熔断记录、恢复记录 |
-| 13 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">13</span> 商城管理 | 6 | 自营商城订单、商品、促销、首页配置、趋势分析 |
+| 13 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">13</span> 商城管理 | 6 | 自营商城订单、商品、促销、装修方案、趋势分析 |
 | 14 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">14</span> 商户管理 | 4 | 商户信息、API 接入、产品授权、订单管理 |
 | 15 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">15</span> 会员管理 | 2 | 会员信息查询、等级积分管理 |
 | 16 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">16</span> 用户权限 | 4 | RBAC 权限体系、用户/角色/权限/操作员管理 |
-| 17 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">17</span> 其他（通用） | 9 | 财务报表、库存管理、履约监控、通知中心、操作日志、系统参数、对账管理、全球化配置、健康评分规则、客户管理、充值管理、退款管理、标签库、网站概况 |
+| 17 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">17</span> 其他（通用） | 9 | 库存管理、履约监控、通知中心、操作日志、系统参数、对账管理、全球化配置、健康评分规则、客户管理、充值管理、退款管理、标签库、网站概况 |
 | 18 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">18</span> 数字报表 | 1 | 11 维度数据可视化分析中心 |
 | 19 | <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-right:4px;">19</span> 广告投放管理 | 6 | 投放概览、渠道管理、域名配置、追踪链接、模板管理、模板创建 |
 
@@ -110,7 +110,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 
 | 属性 | 说明 |
 |------|------|
-| **页面总数** | 21 页 |
+| **页面总数** | 22 页 |
 | **模块数量** | 9 个功能模块 |
 | **核心职责** | 商品供应、商品管理、订单履约、库存管理、售后处理、财务结算、产品渠道熔断 |
 
@@ -132,7 +132,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 
 | 属性 | 说明 |
 |------|------|
-| **页面总数** | 33 页 |
+| **页面总数** | 34 页 |
 | **模块数量** | 6 个模块 (M0-M5) |
 | **核心框架** | common.js（1334行）、FY 命名空间、FormValidator 验证模块 |
 | **CSS** | dist-sup-common.css 公用样式 |
@@ -143,7 +143,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 |------|---------|--------|---------|
 | **M0** | 工作台 | 1 | KPI 卡片（销售额/订单量/客户数/利润率）、销售趋势图、商品销量 TOP10、待办提醒、快速操作入口 |
 | **M1** | 商品资源库 | 6 | 采购中心、我的商品、发放平台、权益管理、客户管理、邮件分发 |
-| **M2** | 分销资源库 | 15 | 授权商品、分销平台、活动管理、秒杀/大转盘/九宫格/砸金蛋/盲盒/H5模板、权益包/优惠券/余额卡 |
+| **M2** | 分销资源库 | 16 | 授权商品、分销平台、活动管理、秒杀/大转盘/九宫格/砸金蛋/盲盒/H5模板、权益包/优惠券/余额卡、邮件兑换H5 |
 | **M3** | 财务与结算 | 3 | 我的钱包（账户总览/收支明细/提现管理）、佣金明细、钱包充值 |
 | **M4** | 通知管理 | 1 | 系统通知/订单通知/营销通知、已读/未读状态、一键已读 |
 | **M5** | 账户管理 | 2 | 企业信息（双列网格、营业执照、资质认证）、登录 |
@@ -181,7 +181,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 8 | payment-result-new.html | 支付结果 | 结果反馈 |
 | 9 | orders.html | 我的订单 | 订单管理 |
 | 10 | order-detail.html | 订单详情 | 详情查看 |
-| 11 | profile.html | 个人中心 | 账户管理 |
+| 11 | profile-new.html | 个人中心(新版) | 账户管理 |
 | 12 | coupons.html | 优惠券 | 营销工具 |
 | 13 | customer-service.html | 在线客服 | 客户服务 |
 
@@ -477,11 +477,11 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | **A10** | 结算管理 | Admin | 4 | settlements.html, settlement-rules.html, settlement-audit.html, operator-settlements.html |
 | **A11** | 支付管理 | Admin | 7 | payment-channels.html, payment-channel-detail.html, payment-methods.html, payment-promotions.html, payment-risk.html, payment-routing.html, routing-monitor.html |
 | **A12** | 熔断管理 | Admin | 1 | circuit-breaker.html |
-| **A13** | 商城管理 | Admin | 6 | mall-orders.html, mall-order-detail.html, mall-products.html, mall-promotion.html, mall-home-config.html, mall-trend-overview.html |
+| **A13** | 商城管理 | Admin | 6 | mall-orders.html, mall-order-detail.html, mall-products.html, mall-promotion.html, mall-decoration.html, mall-trend-overview.html |
 | **A14** | 商户管理 | Admin | 4 | merchant-management.html, merchant-orders.html, merchant-order-detail.html, merchant-product-auth.html |
 | **A15** | 会员管理 | Admin | 2 | member-list.html, member-levels.html |
 | **A16** | 用户权限 | Admin | 4 | user-management.html, roles.html, permissions.html, operators.html |
-| **A17** | 其他（通用） | Admin | 11 | financial-reports.html, inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, health-score-rules.html, customer-management.html, recharge-management.html |
+| **A17** | 其他（通用） | Admin | 10 | inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, health-score-rules.html, customer-management.html, recharge-management.html |
 | **A18** | 数字报表 | Admin | 1 | digital-report.html |
 | **S01** | 工作台 | Supplier | 1 | dashboard.html |
 | **S02** | 商品管理 | Supplier | ~3 | products.html, product-form.html, product-detail.html |
@@ -494,7 +494,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | **S09** | 产品渠道熔断 | Supplier | 1 | circuit-breaker.html |
 | **D-M0** | 工作台 | Distributor | 1 | dashboard.html |
 | **D-M1** | 商品资源库 | Distributor | 6 | purchase-center.html, products.html, benefit-distribution.html, benefit-management.html, customers.html, email-distribution.html |
-| **D-M2** | 分销资源库 | Distributor | 15 | authorized-products.html, distribution-platform.html, distribution-users.html, activity-management.html, flash-sale.html, lottery-wheel.html, lottery-grid.html, lottery-egg.html, lottery-blindbox.html, lottery-h5-template.html, marketing-h5-template.html, benefit-pack.html, coupon-single.html, coupon-pack.html, balance-gift.html |
+| **D-M2** | 分销资源库 | Distributor | 16 | authorized-products.html, distribution-platform.html, distribution-users.html, activity-management.html, flash-sale.html, lottery-wheel.html, lottery-grid.html, lottery-egg.html, lottery-blindbox.html, lottery-h5-template.html, marketing-h5-template.html, benefit-pack.html, coupon-single.html, coupon-pack.html, balance-gift.html, h5-templates/email-redemption.html |
 | **D-M3** | 财务与结算 | Distributor | 3 | settlements.html, commission-details.html, wallet-recharge.html |
 | **D-M4** | 通知管理 | Distributor | 1 | notification.html |
 | **D-M5** | 账户管理 | Distributor | 2 | profile.html |
@@ -510,7 +510,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | **C08** | 支付结果 | Consumer | 1 | payment-result-new.html |
 | **C09** | 我的订单 | Consumer | 1 | orders.html |
 | **C10** | 订单详情 | Consumer | 1 | order-detail.html |
-| **C11** | 个人中心 | Consumer | 1 | profile.html |
+| **C11** | 个人中心 | Consumer | 1 | profile-new.html |
 | **C12** | 优惠券 | Consumer | 1 | coupons.html |
 | **C13** | 在线客服 | Consumer | 1 | customer-service.html |
 | **M01** | 登录与安全 | Merchant | 1 | login.html |
@@ -532,14 +532,16 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 
 | 角色 | 模块数 | 页面数 | 占比 |
 |------|--------|--------|------|
-| 平台管理员 (Admin) | 18 | 81 | 47.9% |
-| 供应商 (Supplier) | 9 | 21 | 12.4% |
-| 分销商 (Distributor) | 6 | 33 | 19.5% |
+| 平台管理员 (Admin) | 19 | 88 | 51.2% |
+| 供应商 (Supplier) | 9 | 22 | 12.8% |
+| 分销商 (Distributor) | 6 | 34 | 19.8% |
 | ~~代理商 (Agent)~~ | ~~已删除~~ | ~~0~~ | ~~已从原型移除~~ |
-| 消费者 (Consumer) | — | 13 | 7.7% |
-| 商户 (Merchant) | 8 | 10 | 5.9% |
-| 登录 (Login) | — | 6 | 3.6% |
-| **总计** | **41** | **~169** | **100%** |
+| 消费者 (Consumer) | — | 13 | 7.6% |
+| 商户 (Merchant) | 8 | 10 | 5.8% |
+| 登录 (Login) | — | 5 | 2.9% |
+| **总计** | **42** | **~172** | **100%** |
+
+
 
 ---
 
@@ -875,15 +877,15 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 |---------|---------|---------|---------|
 | 00 | PRD 总览 | `00-PRD总览.md` | 全平台总览（本文档） |
 | 01 | 平台端 PRD | `01-平台端/PRD.md` | 平台管理员 (Admin) — 88 页 / 19 模块 |
-| 02 | 分销商端 PRD | `02-分销商端/PRD.md` | 分销商 (Distributor) — 33 页 |
-| 04 | 供应商端 PRD | `04-供应商端/PRD.md` | 供应商 (Supplier) — 21 页 / 9 模块 |
+| 02 | 分销商端 PRD | `02-分销商端/PRD.md` | 分销商 (Distributor) — 34 页 |
+| 04 | 供应商端 PRD | `04-供应商端/PRD.md` | 供应商 (Supplier) — 22 页 / 9 模块 |
 | 05 | 商户端 PRD | `05-商户端/PRD.md` | 商户 (Merchant) — 10 页 / 8 模块 |
-| 06 | 消费端 PRD | `06-消费端/PRD.md` | 消费者 (Consumer) — 14 页 / 4 条用户旅程 |
+| 06 | 消费端 PRD | `06-消费端/PRD.md` | 消费者 (Consumer) — 13 页 / 4 条用户旅程 |
 
 ---
 
 > **文档版本**: v4.0
 > **生成日期**: 2026-06-25
 > **原型版本**: prototype-v2026.06.25
-> **全平台页面总数**: ~161 页
+> **全平台页面总数**: ~172 页
 > **全平台模块总数**: 41 个
