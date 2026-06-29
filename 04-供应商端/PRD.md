@@ -105,32 +105,50 @@ FuloMax 平台
         └── 接收平台通知与消息
 ```
 
-### 1.6 供应商端 22 页面总览
+### 1.6 供应商端 23 页面总览
 
 | 序号 | 文件名 | 所属模块 | 页面描述 |
 |------|--------|----------|----------|
-| 1 | dashboard.html | M1 工作台 | 核心指标看板、健康评分、待办事项 |
-| 2 | products.html | M2 商品管理 | 商品列表、筛选、统计 |
-| 3 | product-detail.html | M2 商品管理 | 商品详情、SKU管理、多语言配置、审核记录 |
-| 4 | product-form.html | M2 商品管理 | 三步向导：基本信息→SKU配置→多语言配置 |
-| 5 | orders.html | M3 订单管理 | 订单总览、筛选、指标卡片 |
-| 6 | processing-orders.html | M3 订单管理 | 处理中订单卡片视图、履约时间线 |
-| 7 | completed-orders.html | M3 订单管理 | 已完成订单表格、导出 |
-| 8 | order-detail.html | M3 订单管理 | 订单详情、卡密交付、操作记录时间线 |
-| 9 | fulfillment.html | M4 履约中心 | Tab 切换履约状态、统计卡片 |
-| 10 | auto-fulfillment-rules.html | M4 履约中心 | 自动履约规则配置(P1-P4)、流程图 |
-| 11 | api-callback-config.html | M4 履约中心 | API回调端点管理、连接测试、日志 |
-| 12 | inventory.html | M5 库存管理 | 库存总览、卡密管理、API码管理 |
-| 13 | after-sales.html | M6 售后管理 | 售后申请处理、争议解决 |
-| 14 | dispute-list.html | M6 售后管理 | 争议处理中心、责任认定、扣款记录 |
-| 15 | refund-management.html | M6 售后管理 | 退款确认/拒绝、申诉 |
-| 16 | wallet.html | M7 财务结算 | 钱包余额、收支明细、提现 |
-| 17 | settlements.html | M7 财务结算 | 结算记录、结算期管理 |
-| 18 | performance-evaluation.html | M8 账户与通知 | 绩效评分、排名、趋势图 |
-| 19 | notification.html | M8 账户与通知 | 消息通知中心 |
-| 20 | profile-settings.html | M8 账户与通知 | 公司信息、银行账户、营业执照 |
-| 21 | circuit-breaker.html | M9 产品渠道熔断 | 产品级渠道熔断规则配置、熔断记录与恢复 |
-| 22 | operation-log.html | M8 账户与通知 | 操作日志记录、操作人、类型、内容、IP、时间 |
+| 1 | login.html | M0 登录入口 | 供应商后台登录、验证码、记住我、忘记密码 |
+| 2 | dashboard.html | M1 工作台 | 核心指标看板、健康评分、待办事项 |
+| 3 | products.html | M2 商品管理 | 商品列表、筛选、统计 |
+| 4 | product-detail.html | M2 商品管理 | 商品详情、SKU管理、多语言配置、审核记录 |
+| 5 | product-form.html | M2 商品管理 | 三步向导：基本信息→SKU配置→多语言配置 |
+| 6 | orders.html | M3 订单管理 | 订单总览、筛选、指标卡片 |
+| 7 | processing-orders.html | M3 订单管理 | 处理中订单卡片视图、履约时间线 |
+| 8 | completed-orders.html | M3 订单管理 | 已完成订单表格、导出 |
+| 9 | order-detail.html | M3 订单管理 | 订单详情、卡密交付、操作记录时间线 |
+| 10 | fulfillment.html | M4 履约中心 | Tab 切换履约状态、统计卡片 |
+| 11 | auto-fulfillment-rules.html | M4 履约中心 | 自动履约规则配置(P1-P4)、流程图 |
+| 12 | api-callback-config.html | M4 履约中心 | API回调端点管理、连接测试、日志 |
+| 13 | inventory.html | M5 库存管理 | 库存总览、卡密管理、API码管理 |
+| 14 | after-sales.html | M6 售后管理 | 售后申请处理、争议解决 |
+| 15 | dispute-list.html | M6 售后管理 | 争议处理中心、责任认定、扣款记录 |
+| 16 | refund-management.html | M6 售后管理 | 退款确认/拒绝、申诉 |
+| 17 | wallet.html | M7 财务结算 | 钱包余额、收支明细、提现 |
+| 18 | settlements.html | M7 财务结算 | 结算记录、结算期管理 |
+| 19 | performance-evaluation.html | M8 账户与通知 | 绩效评分、排名、趋势图 |
+| 20 | notification.html | M8 账户与通知 | 消息通知中心 |
+| 21 | profile-settings.html | M8 账户与通知 | 公司信息、银行账户、营业执照 |
+| 22 | circuit-breaker.html | M9 产品渠道熔断 | 产品级渠道熔断规则配置、熔断记录与恢复 |
+| 23 | operation-log.html | M8 账户与通知 | 操作日志记录、操作人、类型、内容、IP、时间 |
+
+### 1.7 登录页（login.html）补充说明
+
+供应商后台登录页为独立入口页面，不归属业务模块，其核心功能如下：
+
+| 区域 | 内容 |
+|------|------|
+| 页面标题 | "供应商后台登录" + 副标题"请输入您的账号和密码" |
+| 用户名输入 | 用户名（≥3字符，仅字母/数字/下划线） |
+| 密码输入 | 密码（≥6位），含显示/隐藏切换按钮 |
+| 验证码 | 4位Canvas动态验证码（点击刷新），支持大小写忽略 |
+| 记住我 | 复选框，保持登录状态 |
+| 忘记密码 | 提示"密码重置功能开发中" |
+| 登录按钮 | 表单校验通过后显示loading，1.5秒后跳转 dashboard.html |
+| 返回首页 | 链接到 ../website/index.html |
+| 会话存储 | localStorage key: `fy:session:supplier:v1`，含 role:supplier |
+| 视觉风格 | 角色主题色 #fcb69f（橙粉渐变），data-role="supplier" |
 
 ---
 
