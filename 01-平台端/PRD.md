@@ -6,10 +6,10 @@
 
 | 属性         | 内容                    |
 | ---------- | --------------------- |
-| **文档版本**   | v4.0                  |
+| **文档版本**   | v4.1                  |
 | **创建日期**   | 2026-05-18            |
-| **最后更新**   | 2026-06-25            |
-| **基准原型版本** | prototype-v2026.06.25 |
+| **最后更新**   | 2026-07-01            |
+| **基准原型版本** | prototype-v2026.07.01 |
 | **适用范围**   | FuloMax 平台端 (Admin)   |
 | **文档类型**   | 产品需求文档 (PRD)          |
 
@@ -21,7 +21,7 @@
 
 | 指标         | 数值                |
 | ---------- | ----------------- |
-| 页面总数       | 88                |
+| 页面总数       | 81                |
 | 功能模块数      | 19                |
 | 核心 JS 框架文件 | common.js (2902行) |
 
@@ -30,7 +30,7 @@
 | 序号 | 模块名称   | 页面数 | 核心页面                                                                                                                                                                                                                               |
 | -- | ------ | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1  | 仪表盘    | 1   | dashboard.html                                                                                                                                                                                                                     |
-| 2  | 供应商管理  | 7   | suppliers.html, supplier-detail.html, supplier-form.html, supplier-circuit-breaker.html, supplier-linkage.html, supplier-performance.html, supplier-rating-config.html                                                             |
+| 2  | 供应商管理  | 5   | suppliers.html, supplier-detail.html, supplier-form.html, supplier-circuit-breaker.html, supplier-rating-config.html                                                             |
 | 3  | 产品中心   | 10  | product-list.html, product-detail.html, product-form.html, product-audit.html, product-category.html, product-api.html, product-sales.html, product-supplier-link.html, product-auth-overview\.html, attribute-dictionary.html     |
 | 4  | API产品  | 2   | api-product-detail.html, api-product-edit.html                                                                                                                                                                                     |
 | 5  | 订单管理   | 3   | order-management.html, order-detail.html, order-monitor.html                                                                                                                                                                       |
@@ -45,11 +45,11 @@
 | 14 | 商户管理   | 4   | merchant-management.html, merchant-orders.html, merchant-order-detail.html, merchant-product-auth.html                                                                                                                             |
 | 15 | 会员管理   | 2   | member-list.html, member-levels.html                                                                                                                                                                                               |
 | 16 | 用户权限   | 4   | user-management.html, roles.html, permissions.html, operators.html                                                                                                                                                                 |
-| 17 | 其他（通用） | 12  | inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, health-score-rules.html, recharge-management.html, refund-management.html, tag-library.html, website-overview.html |
+| 17 | 其他（通用） | 11  | inventory-management.html, fulfillment-monitor.html, notification.html, operation-log.html, params.html, reconciliation.html, globalization-config.html, recharge-management.html, refund-management.html, tag-library.html, website-overview.html |
 | 18 | 数字报表   | 1   | digital-report.html                                                                                                                                                                                                               |
-| 19 | 广告投放管理 | 6   | ads-overview-new.html, ads-channels-new.html, ads-domains.html, ads-tracking-links-new.html, ads-templates.html, ads-template-create.html                                                                                          |
+| 19 | 广告投放管理 | 4   | ads-overview-new.html, ads-channels-new.html, ads-domains.html, ads-tracking-links-new.html                                                                                                                                     |
 
-> 注：其他模块含12个页面，包含对账、库存、履约监控、系统参数、全球化配置、健康评分等系统级功能。
+> 注：其他模块含11个页面，包含对账、库存、履约监控、系统参数、全球化配置等系统级功能。
 
 ### 1.3 页面布局统一规范
 
@@ -128,7 +128,7 @@
 
 ### 2.2 供应商管理
 
-**页面**：`suppliers.html`, `supplier-detail.html`, `supplier-form.html`, `supplier-circuit-breaker.html`, `supplier-linkage.html`, `supplier-performance.html`, `supplier-rating-config.html`
+**页面**：`suppliers.html`, `supplier-detail.html`, `supplier-form.html`, `supplier-circuit-breaker.html`, `supplier-rating-config.html`
 
 **功能概述**：管理供应商全生命周期——准入、评级、健康度监控、熔断、绩效评估。
 
@@ -301,40 +301,10 @@
 - \[WHEN 供应商触发熔断条件] 系统 SHALL 自动将该供应商标记为"熔断"状态，停止新订单分配。
 - \[WHEN 管理员手动操作] 系统 SHALL 支持手动开启/关闭熔断，并提供半开状态探测功能。
 
-#### 2.2.5 供应商联动管理 (supplier-linkage.html)
 
-**功能**：管理供应商之间的联动关系（主选/备选/替代关系）。
 
-**核心数据字段**：
 
-- 主供应商 / 备选供应商
-- 联动触发条件
-- 切换优先级
-- 状态（启用/停用）
-
-**需求**：
-
-- \[WHEN 主供应商不可用] 系统 SHALL 根据联动规则自动切换到备选供应商。
-- \[WHEN 管理员配置联动规则] 系统 SHALL 支持设置触发条件（熔断/库存不足/超时）和切换优先级。
-
-#### 2.2.6 供应商绩效管理 (supplier-performance.html)
-
-**核心指标**：
-
-- 履约率趋势（日/周/月）
-- 响应时间趋势
-- 质量评分（成功率）
-- 投诉/退货率
-- 综合绩效评分
-
-**图表**：折线图（履约率趋势）、柱状图（各供应商对比）
-
-**需求**：
-
-- \[WHEN 管理员查看供应商绩效] 系统 SHALL 以可视化图表展示各供应商的多维度绩效指标。
-- \[WHEN 管理员选择时间范围] 系统 SHALL 支持按日/周/月切换数据粒度。
-
-#### 2.2.7 供应商评级配置 (supplier-rating-config.html)
+#### 2.2.6 供应商评级配置 (supplier-rating-config.html)
 
 **核心配置项**：
 
@@ -356,7 +326,9 @@
 
 **功能概述**：管理SPU/SKU产品全生命周期——创建、审核、上架/下架、分类管理、API接入、销售数据、供应商关联。
 
-#### 2.3.1 产品列表 (product-list.html) <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-left:4px;">20</span>
+#### 2.3.1 产品列表 (product-list.html)
+
+> **详细文档**：参见 [商品列表_功能概述.md](./商品列表_功能概述.md)
 
 **Tab结构**：
 
@@ -529,7 +501,7 @@
 
 ***
 
-### 2.4 API产品 <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-left:4px;">21</span>
+### 2.4 API产品
 
 **页面**：`product-api.html`, `api-product-detail.html`, `api-product-edit.html`
 
@@ -686,15 +658,7 @@
 
 **功能**：创建和管理UTM追踪参数，生成带完整参数的投放长链与短链，支持批量创建。
 
-#### 2.7.5 投放模板管理 (ads-templates.html)
 
-**功能**：管理多渠道广告投放模板，支持网站/APP双产品形态模板的创建、编辑、复用与删除。
-
-#### 2.7.6 创建投放模板 (ads-template-create.html)
-
-**功能**：可视化创建广告投放模板，支持多渠道配置与参数预设，提供预览与保存功能。
-
-***
 
 ### 2.8 佣金管理
 
@@ -1267,13 +1231,7 @@
 >
 > 支持币种：CNY / USD / IDR / MYR / SGD / THB / PHP / BRL / KRW / JPY / VND
 
-#### 2.17.10 健康评分规则 (health-score-rules.html) <span style="display:inline-block;background:rgb(255,173,20);color:#fff;font-size:10px;font-weight:700;line-height:14px;padding:0 4px;border-radius:2px;vertical-align:middle;margin-left:4px;">18</span>
 
-**功能**：供应商健康评分模型配置——评分维度、权重、阈值、自动降级规则。
-
-> **页面位置**：同时存在于 `suppliers.html` 的「健康评分规则」Tab（角标\[18]）和独立页面 `health-score-rules.html`（归属通用功能模块\[17]）。Tab 版本聚焦供应商维度评分规则，独立页面为全局通用评分规则配置。
-
-***
 
 ## 3. common.js 核心API说明
 
@@ -2099,11 +2057,13 @@ var pg = new FuloMax.pagination(container, table, pageSize);
 
 ***
 
-> **文档版本**: v4.0
-> **生成日期**: 2026-06-25
-> **原型版本**: prototype-v2026.06.25
-> **页面总数**: 88
+> **文档版本**: v4.1
+> **生成日期**: 2026-07-01
+> **原型版本**: prototype-v2026.07.01
+> **页面总数**: 81
 > **模块数量**: 19
+>
+> **v4.1 更新内容（2026-07-01）**：页面数核对修正，原型实际81个HTML文件；新增供应商详情_功能概述.md
 >
 > **v3.6 更新内容（2026-06-03）**：供应商表单新增实体运营条件显示逻辑（个人→身份证姓名/号，企业→统一社会信用代码/营业执照/税号），原型同步至 v2026.06.02；合作类型选项对齐原型（自主操作/平台运营操作）
 >
