@@ -23,6 +23,7 @@
 | 6 | 商品中心 | 商品列表 | `/supplier/products` | `商品中心_功能概述.md` | `supplier/products.html` | 含新建/编辑/详情弹窗，**约268个弹窗，P0重构** |
 | 7 | 商品新建/编辑 | 商品表单 | `/supplier/product-form` | `商品中心_功能概述.md` | `supplier/product-form.html` | 独立页面 |
 | 8 | 商品详情 | 商品详情 | `/supplier/product-detail` | `商品中心_功能概述.md` | `supplier/product-detail.html` | 独立页面 |
+| 9 | 库存管理 | 库存列表 | `/supplier/inventory` | `库存管理_功能概述.md` | `supplier/inventory.html` | 含卡密管理/API码管理/批量导入等弹窗 |
 
 ---
 
@@ -30,12 +31,12 @@
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 9 | 订单管理 | 订单列表 | `/supplier/orders` | `订单管理_功能概述.md` | `supplier/orders.html` | 含详情弹窗 |
-| 10 | 订单详情 | 订单详情 | `/supplier/order-detail` | `订单管理_功能概述.md` | `supplier/order-detail.html` | 独立页面 |
-| 11 | 履约管理 | 待履约订单 | `/supplier/fulfillment` | `履约管理_功能概述.md` | `supplier/fulfillment.html` | 含履约操作弹窗 |
-| 12 | 自动履约规则 | 自动规则 | `/supplier/auto-fulfillment-rules` | `自动履约规则_功能概述.md` | `supplier/auto-fulfillment-rules.html` | 含新建/编辑弹窗 |
-| 13 | 待处理订单 | 处理中订单 | `/supplier/processing-orders` | `履约管理_功能概述.md` | `supplier/processing-orders.html` | 独立页面 |
-| 14 | 已完成订单 | 已完成 | `/supplier/completed-orders` | `履约管理_功能概述.md` | `supplier/completed-orders.html` | 独立页面 |
+| 10 | 订单管理 | 订单列表 | `/supplier/orders` | `订单管理_功能概述.md` | `supplier/orders.html` | 含详情弹窗 |
+| 11 | 订单详情 | 订单详情 | `/supplier/order-detail` | `订单管理_功能概述.md` | `supplier/order-detail.html` | 独立页面 |
+| 12 | 履约管理 | 待履约订单 | `/supplier/fulfillment` | `履约管理_功能概述.md` | `supplier/fulfillment.html` | 含履约操作弹窗 |
+| 13 | 自动履约规则 | 自动规则 | `/supplier/auto-fulfillment-rules` | `自动履约规则_功能概述.md` | `supplier/auto-fulfillment-rules.html` | 含新建/编辑弹窗 |
+| 14 | 待处理订单 | 处理中订单 | `/supplier/processing-orders` | `履约管理_功能概述.md` | `supplier/processing-orders.html` | 独立页面 |
+| 15 | 已完成订单 | 已完成 | `/supplier/completed-orders` | `履约管理_功能概述.md` | `supplier/completed-orders.html` | 独立页面 |
 
 ---
 
@@ -43,9 +44,9 @@
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 15 | 售后申请 | 售后列表 | `/supplier/after-sales` | `售后申请_功能概述.md` | `supplier/after-sales.html` | 含处理弹窗 |
-| 16 | 退款处理 | 退款列表 | `/supplier/refund-management` | `退款处理_功能概述.md` | `supplier/refund-management.html` | 含审核弹窗 |
-| 17 | 纠纷单 | 纠纷管理 | `/supplier/dispute-list` | `退款处理_功能概述.md` | `supplier/dispute-list.html` | 争议订单处理 |
+| 16 | 售后申请 | 售后列表 | `/supplier/after-sales` | `售后申请_功能概述.md` | `supplier/after-sales.html` | 含处理弹窗 |
+| 17 | 退款处理 | 退款列表 | `/supplier/refund-management` | `退款处理_功能概述.md` | `supplier/refund-management.html` | 含审核弹窗 |
+| 18 | 纠纷单 | 纠纷管理 | `/supplier/dispute-list` | `退款处理_功能概述.md` | `supplier/dispute-list.html` | 争议订单处理 |
 
 ---
 
@@ -53,8 +54,8 @@
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 18 | 结算管理 | 结算记录 | `/supplier/settlements` | `结算管理_功能概述.md` | `supplier/settlements.html` | 含详情弹窗 |
-| 19 | 我的钱包 | 钱包首页 | `/supplier/wallet` | `我的钱包_功能概述.md` | `supplier/wallet.html` | 余额/提现 |
+| 19 | 结算管理 | 结算记录 | `/supplier/settlements` | `结算管理_功能概述.md` | `supplier/settlements.html` | 含详情弹窗 |
+| 20 | 我的钱包 | 钱包首页 | `/supplier/wallet` | `我的钱包_功能概述.md` | `supplier/wallet.html` | 余额/提现 |
 
 ---
 
@@ -62,9 +63,9 @@
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 20 | API回调配置 | 回调配置 | `/supplier/api-callback-config` | `API回调配置_功能概述.md` | `supplier/api-callback-config.html` | 含新建/编辑弹窗 |
-| 21 | 熔断机制 | 熔断规则 | `/supplier/circuit-breaker` | `熔断机制_功能概述.md` | `supplier/circuit-breaker.html` | 含规则编辑弹窗 |
-| 22 | 绩效评估 | 绩效看板 | `/supplier/performance-evaluation` | `绩效评估_功能概述.md` | `supplier/performance-evaluation.html` | 数据报表 |
+| 21 | API回调配置 | 回调配置 | `/supplier/api-callback-config` | `API回调配置_功能概述.md` | `supplier/api-callback-config.html` | 含新建/编辑弹窗 |
+| 22 | 熔断机制 | 熔断规则 | `/supplier/circuit-breaker` | `熔断机制_功能概述.md` | `supplier/circuit-breaker.html` | 含规则编辑弹窗 |
+| 23 | 绩效评估 | 绩效看板 | `/supplier/performance-evaluation` | `绩效评估_功能概述.md` | `supplier/performance-evaluation.html` | 数据报表 |
 
 ---
 
@@ -73,9 +74,9 @@
 | 统计项 | 数量 |
 |:---|:---:|
 | 功能模块数 | 6 |
-| 页面总数 | 22 |
-| 独立页面 | 约 10 |
-| 含弹窗页面 | 约 10 |
+| 页面总数 | 23 |
+| 独立页面 | 约 11 |
+| 含弹窗页面 | 约 11 |
 | 高弹窗风险页面 | 1（products.html 约268个弹窗，全系统最高） |
 | 待废弃页面 | 0 |
 
