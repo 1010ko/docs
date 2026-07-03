@@ -1,51 +1,59 @@
 # 商户端 PRD 页面路由
 
 > 本文档汇总商户端（merchant）所有功能模块的页面路由映射关系，包含 PRD 文档路径、原型文件路径及对应的路由地址。
+> 分组结构与原型侧边栏菜单保持一致。
 
 ---
 
-## 一、系统基础
+## 一、工作台
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
 | 1 | 登录 | 商户登录 | `/merchant/login` | `登录_功能概述.md` | `merchant/login.html` | 账号密码登录 |
 | 2 | 工作台 | 首页工作台 | `/merchant/dashboard` | `工作台_功能概述.md` | `merchant/dashboard.html` | 登录后默认页 |
-| 3 | 操作日志 | 操作日志 | `/merchant/operation-log` | `操作日志_功能概述.md` | `merchant/operations-log.html` | 操作审计 |
 
 ---
 
-## 二、账户与权限
+## 二、商品管理
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 4 | 账户总览 | 账户概览 | `/merchant/account` | `账户总览_功能概述.md` | `merchant/account.html` | 账户信息/余额 |
-| 5 | 角色管理 | 角色列表 | `/merchant/roles` | `角色管理_功能概述.md` | `merchant/roles.html` | 含新建/编辑弹窗 |
-| 6 | 权限配置 | 权限配置 | `/merchant/permissions` | `权限配置_功能概述.md` | `merchant/permissions.html` | 菜单/按钮级权限 |
-| 7 | 操作员列表 | 操作员管理 | `/merchant/operators` | `操作员列表_功能概述.md` | `merchant/operators.html` | 含新建/编辑弹窗 |
+| 3 | 商品列表 | 商品列表 | `/merchant/products` | `商品列表_功能概述.md` | `merchant/products.html` | 含新建/编辑/详情弹窗 |
 
 ---
 
-## 三、商品管理
+## 三、订单管理
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 8 | 商品列表 | 商户商品 | `/merchant/products` | `商品列表_功能概述.md` | `merchant/products.html` | 含新建/编辑/详情弹窗 |
+| 4 | 订单列表 | 订单列表 | `/merchant/orders` | `订单列表_功能概述.md` | `merchant/orders.html` | 含详情弹窗 |
 
 ---
 
-## 四、订单管理
+## 四、账号管理
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 9 | 订单列表 | 商户订单 | `/merchant/orders` | `订单列表_功能概述.md` | `merchant/orders.html` | 含详情弹窗 |
+| 5 | 账户总览 | 账户总览 | `/merchant/account` | `账户总览_功能概述.md` | `merchant/account.html` | 账户信息/余额 |
 
 ---
 
-## 五、财务对账
+## 五、财务管理
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 10 | 对账单 | 对账中心 | `/merchant/reconciliation` | `对账单_功能概述.md` | `merchant/reconciliation.html` | 含详情弹窗 |
+| 6 | 对账单 | 对账中心 | `/merchant/reconciliation` | `对账单_功能概述.md` | `merchant/reconciliation.html` | 含详情弹窗 |
+
+---
+
+## 六、权限管理
+
+| 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
+|:---:|:---|:---|:---|:---|:---|:---|
+| 7 | 角色管理 | 角色列表 | `/merchant/roles` | `角色管理_功能概述.md` | `merchant/roles.html` | 含新建/编辑弹窗 |
+| 8 | 操作员列表 | 操作员管理 | `/merchant/operators` | `操作员列表_功能概述.md` | `merchant/operators.html` | 含新建/编辑弹窗 |
+| 9 | 操作日志 | 操作日志 | `/merchant/operations-log` | `操作日志_功能概述.md` | `merchant/operations-log.html` | 操作审计 |
+| 10 | 权限配置 | 权限配置 | `/merchant/permissions` | `权限配置_功能概述.md` | `merchant/permissions.html` | 菜单/按钮级权限 |
 
 ---
 
@@ -53,8 +61,9 @@
 
 | 统计项 | 数量 |
 |:---|:---:|
-| 功能模块数 | 5 |
+| 菜单分组数 | 6 |
 | 页面总数 | 10 |
+| 侧边栏菜单项 | 约 8 |
 | 独立页面 | 约 4 |
 | 含弹窗页面 | 约 6 |
 | 高弹窗风险页面 | 0 |
@@ -63,5 +72,6 @@
 
 > 说明：
 > 1. 路由路径以 `/merchant` 为前缀，代表商户端；
-> 2. 商户端功能精简，聚焦商品、订单、对账三大核心模块；
-> 3. 所有弹窗操作数量可控，暂无 P0 重构项。
+> 2. 分组结构与原型侧边栏菜单完全对应，便于对照查阅；
+> 3. 商户端功能精简，聚焦商品、订单、对账三大核心模块；
+> 4. 所有弹窗操作数量可控，暂无 P0 重构项。
