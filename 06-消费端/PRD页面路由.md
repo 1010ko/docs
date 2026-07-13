@@ -12,8 +12,8 @@
 | 1 | 首页 | 商城首页 | `/consumer/index` | `首页_功能概述.md` | `consumer/index.html` | C端默认入口 |
 | 2 | 登录 | 消费者登录 | `/consumer/login` | `登录_功能概述.md` | `consumer/login.html` | 手机/微信快捷登录 |
 | 3 | 登录 | 消费者注册 | `/consumer/register` | `登录_功能概述.md` | `consumer/register.html` | 注册账号 |
-| 4 | 用户协议 | 用户协议 | `/consumer/user-agreement` | - | - | 用户服务协议 |
-| 5 | 隐私政策 | 隐私政策 | `/consumer/privacy-policy` | - | - | 隐私政策说明 |
+| 4 | 用户协议 | 用户协议 | `/consumer/agreement` | - | `consumer/agreement.html` | 用户服务协议 |
+| 5 | 隐私政策 | 隐私政策 | `/consumer/privacy` | - | `consumer/privacy.html` | 隐私政策说明 |
 | 6 | 客服中心 | 在线客服 | `/consumer/customer-service` | `客服中心_功能概述.md` | `consumer/customer-service.html` | 客服聊天页 |
 
 ---
@@ -43,8 +43,9 @@
 
 | 序号 | 功能模块 | 页面名称 | 路由路径 | PRD 文档 | 原型文件 | 备注 |
 |:---:|:---|:---|:---|:---|:---|:---|
-| 14 | 个人中心 | 个人中心 | `/consumer/profile` | `个人中心新版_功能概述.md` | `consumer/profile-new.html` | **约140个弹窗，P0重构** |
-| 15 | 优惠券 | 我的优惠券 | `/consumer/coupons` | `优惠券_功能概述.md` | `consumer/coupons.html` | 可用/已用/已过期 |
+| 14 | 个人中心 | 个人中心 | `/consumer/profile` | `个人中心新版_功能概述.md` | `consumer/profile.html` | **约140个弹窗，P0重构** |
+| 15 | 我的余额 | 我的余额 | `/consumer/balance` | - | `consumer/balance.html` | 余额展示、充值、明细 |
+| 16 | 优惠券 | 我的优惠券 | `/consumer/coupons` | `优惠券_功能概述.md` | `consumer/coupons.html` | 可用/已用/已过期 |
 
 ---
 
@@ -53,10 +54,10 @@
 | 统计项 | 数量 |
 |:---|:---:|
 | 功能模块数 | 4 |
-| 页面总数 | 15 |
+| 页面总数 | 16 |
 | 底部导航项 | 3（首页、订单、我的） |
 | 核心交易链路 | 首页 → 商品详情 → 订单确认 → 支付 → 支付结果 → 订单列表 |
-| 高弹窗风险页面 | 1（profile-new.html 约140个弹窗） |
+| 高弹窗风险页面 | 1（profile.html 约140个弹窗） |
 | 待废弃页面 | 0 |
 
 ---
@@ -66,5 +67,6 @@
 > 2. 消费端为移动端 H5，无侧边栏，采用底部导航 + 页面跳转模式；底部导航共3项：首页、订单、我的；
 > 3. 核心交易链路：首页 → 商品详情 → 订单确认 → 支付 → 支付结果 → 订单列表，已完整覆盖浏览 → 下单 → 支付 → 履约全链路；
 > 4. 已移除购物车功能，交易链路简化为商品详情直接下单购买；
-> 5. `profile-new.html` 弹窗数量约 140 个，为 P0 优先级重构项；
-> 6. 个人中心已按项目约束移除冗余功能（积分、待评价、售后、收藏、交易记录、邀请好友、购物车等）。
+> 5. `profile.html` 弹窗数量约 140 个，为 P0 优先级重构项；
+> 6. 个人中心已按项目约束移除冗余功能（积分、待评价、售后、收藏、交易记录、邀请好友、购物车等）；
+> 7. 新增「我的余额」页面（balance.html），支持余额展示、充值和收支明细查看。

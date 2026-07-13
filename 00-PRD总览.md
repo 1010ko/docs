@@ -6,9 +6,9 @@
 
 | 属性         | 内容                                                                    |
 | ---------- | --------------------------------------------------------------------- |
-| **文档版本**   | v4.4                                                                  |
+| **文档版本**   | v4.5                                                                  |
 | **创建日期**   | 2026-05-18                                                            |
-| **最后更新**   | 2026-07-09                                                            |
+| **最后更新**   | 2026-07-13                                                            |
 | **基准原型版本** | prototype-v2026.07.01                                                 |
 | **适用范围**   | FuloMax 全平台 (Platform / Supplier / Enterprise / Consumer / Merchant) |
 | **文档类型**   | 产品需求文档总览 (PRD Overview)                                               |
@@ -67,10 +67,10 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 1      | **平台管理员** | `admin/`       | 79        | 19        | 全局运营管控、供应商管理、产品中心、订单分配、结算审核、广告投放管理、数字报表 |
 | 2      | **供应商**   | `supplier/`    | 23        | 9         | 商品供应、库存管理、履约交付、结算对账、产品渠道熔断              |
 | 3      | **企业用户**   | `enterprise/`  | 13        | 4 (M0-M3) | 采购商品、客户运营、福利发放                                         |
-| 4      | **消费者**   | `consumer/`    | 13        | 4 条用户旅程   | 商品浏览、下单购买、全球支付、售后服务                     |
+| 4      | **消费者**   | `consumer/`    | 16        | 4 条用户旅程   | 商品浏览、下单购买、全球支付、售后服务                     |
 | 5      | **商户**    | `merchant/`    | 10        | 8         | API 商品采购、商品授权管理、订单处理、账户资金管理、对账结算、团队权限管理 |
 | 6      | **官网**    | `website/`     | 1         | —         | 品牌展示、合作介绍、各角色登录入口                       |
-| <br /> | **总计**    | <br />         | **139**   | <br />    | <br />                                  |
+| <br /> | **总计**    | <br />         | **142**   | <br />    | <br />                                  |
 
 ### 2.2 平台管理员 (admin/)
 
@@ -145,36 +145,39 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 
 | 属性       | 说明                                       |
 | -------- | ---------------------------------------- |
-| **页面总数** | 13 页                                     |
+| **页面总数** | 16 页                                     |
 | **设计基调** | 深色主题 (#0a0a0f) + 金色品牌色 (#ffd700) + 毛玻璃卡片 |
-| **核心框架** | common.js、FY 命名空间、购物车系统 (localStorage)   |
+| **核心框架** | common.js、FY 命名空间   |
 
 **4 条用户旅程：**
 
 | 旅程        | 涉及页面                                                                                           | 核心路径                   |
 | --------- | ---------------------------------------------------------------------------------------------- | ---------------------- |
-| **新用户首购** | index → products → product-detail → cart → order-confirm → payment-processing → payment-result | 发现 → 决策 → 下单 → 支付 → 结果 |
+| **新用户首购** | index → products → product-detail → order-confirm → payment-processing → payment-result | 发现 → 决策 → 下单 → 支付 → 结果 |
 | **老用户复购** | orders → product-detail → order-confirm → payment-processing → payment-result                  | 快速复购 → 下单 → 支付 → 完成    |
 | **售后问题**  | order-detail → customer-service                                                                | 发现问题 → 客服沟通 → 等待处理     |
 | **权益使用**  | profile → coupons → products                                                                   | 发现权益 → 选择使用 → 优惠购买     |
 
-**13 个页面清单：**
+**16 个页面清单：**
 
 | 序号 | 文件                       | 名称       | 类型   |
 | -- | ------------------------ | -------- | ---- |
 | 1  | index.html               | 商城首页     | 营销展示 |
 | 2  | login.html               | 用户登录     | 账户认证 |
-| 3  | products.html            | 商品列表     | 商品浏览 |
-| 4  | product-detail.html      | 商品详情     | 商品购买 |
-| 5  | cart.html                | 购物车      | 购物流程 |
+| 3  | register.html            | 用户注册     | 账户认证 |
+| 4  | products.html            | 商品列表     | 商品浏览 |
+| 5  | product-detail.html      | 商品详情     | 商品购买 |
 | 6  | order-confirm.html       | 确认订单     | 交易下单 |
 | 7  | payment-processing.html  | 安全支付     | 支付处理 |
 | 8  | payment-result-new\.html | 支付结果     | 结果反馈 |
 | 9  | orders.html              | 我的订单     | 订单管理 |
 | 10 | order-detail.html        | 订单详情     | 详情查看 |
-| 11 | profile-new\.html        | 个人中心(新版) | 账户管理 |
-| 12 | coupons.html             | 优惠券      | 营销工具 |
-| 13 | customer-service.html    | 在线客服     | 客户服务 |
+| 11 | profile.html             | 个人中心     | 账户管理 |
+| 12 | balance.html             | 我的余额     | 资金管理 |
+| 13 | coupons.html             | 优惠券      | 营销工具 |
+| 14 | customer-service.html    | 在线客服     | 客户服务 |
+| 15 | agreement.html           | 用户协议     | 法律文档 |
+| 16 | privacy.html             | 隐私政策     | 法律文档 |
 
 ### 2.6 登录 (login/)
 
@@ -480,17 +483,20 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | **D-LOG** | 登录        | Enterprise  | 1       | login.html                                                                                                                                                                                                                                                                                                                                                                     |
 | **C01**   | 商城首页      | Consumer    | 1       | index.html                                                                                                                                                                                                                                                                                                                                                                     |
 | **C02**   | 用户登录      | Consumer    | 1       | login.html                                                                                                                                                                                                                                                                                                                                                                     |
-| **C03**   | 商品列表      | Consumer    | 1       | products.html                                                                                                                                                                                                                                                                                                                                                                  |
-| **C04**   | 商品详情      | Consumer    | 1       | product-detail.html                                                                                                                                                                                                                                                                                                                                                            |
-| **C05**   | 购物车       | Consumer    | 1       | cart.html                                                                                                                                                                                                                                                                                                                                                                      |
+| **C03**   | 用户注册      | Consumer    | 1       | register.html                                                                                                                                                                                                                                                                                                                                                                  |
+| **C04**   | 商品列表      | Consumer    | 1       | products.html                                                                                                                                                                                                                                                                                                                                                                  |
+| **C05**   | 商品详情      | Consumer    | 1       | product-detail.html                                                                                                                                                                                                                                                                                                                                                            |
 | **C06**   | 确认订单      | Consumer    | 1       | order-confirm.html                                                                                                                                                                                                                                                                                                                                                             |
 | **C07**   | 安全支付      | Consumer    | 1       | payment-processing.html                                                                                                                                                                                                                                                                                                                                                        |
 | **C08**   | 支付结果      | Consumer    | 1       | payment-result-new\.html                                                                                                                                                                                                                                                                                                                                                       |
 | **C09**   | 我的订单      | Consumer    | 1       | orders.html                                                                                                                                                                                                                                                                                                                                                                    |
 | **C10**   | 订单详情      | Consumer    | 1       | order-detail.html                                                                                                                                                                                                                                                                                                                                                              |
-| **C11**   | 个人中心      | Consumer    | 1       | profile-new\.html                                                                                                                                                                                                                                                                                                                                                              |
-| **C12**   | 优惠券       | Consumer    | 1       | coupons.html                                                                                                                                                                                                                                                                                                                                                                   |
-| **C13**   | 在线客服      | Consumer    | 1       | customer-service.html                                                                                                                                                                                                                                                                                                                                                          |
+| **C11**   | 个人中心      | Consumer    | 1       | profile.html                                                                                                                                                                                                                                                                                                                                                                   |
+| **C12**   | 我的余额      | Consumer    | 1       | balance.html                                                                                                                                                                                                                                                                                                                                                                   |
+| **C13**   | 优惠券       | Consumer    | 1       | coupons.html                                                                                                                                                                                                                                                                                                                                                                   |
+| **C14**   | 在线客服      | Consumer    | 1       | customer-service.html                                                                                                                                                                                                                                                                                                                                                          |
+| **C15**   | 用户协议      | Consumer    | 1       | agreement.html                                                                                                                                                                                                                                                                                                                                                                 |
+| **C16**   | 隐私政策      | Consumer    | 1       | privacy.html                                                                                                                                                                                                                                                                                                                                                                   |
 | **M01**   | 登录与安全     | Merchant    | 1       | login.html                                                                                                                                                                                                                                                                                                                                                                     |
 | **M02**   | 工作台       | Merchant    | 1       | dashboard.html                                                                                                                                                                                                                                                                                                                                                                 |
 | **M03**   | 商品管理      | Merchant    | 1       | products.html                                                                                                                                                                                                                                                                                                                                                                  |
@@ -512,11 +518,11 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | ----------------- | ------- | --------- | ---------- |
 | 平台管理员 (Admin)     | 18      | 79        | 47.0%      |
 | 供应商 (Supplier)    | 7       | 23        | 13.7%      |
-| 企业用户 (Enterprise) | 4       | 13        | 9.4%       |
-| 消费者 (Consumer)    | —       | 13        | 7.7%       |
-| 商户 (Merchant)     | 8       | 10        | 6.0%       |
+| 企业用户 (Enterprise) | 4       | 13        | 7.7%       |
+| 消费者 (Consumer)    | —       | 16        | 9.5%       |
+| 商户 (Merchant)     | 8       | 10        | 5.9%       |
 | 官网 (Website)      | —       | 1         | 0.6%       |
-| **总计**            | **37**  | **139**   | **100%**   |
+| **总计**            | **37**  | **142**   | **100%**   |
 
 > **注**：平台管理员页面数以原型为准，经重新盘查确认：删除 health-score-rules.html、supplier-linkage.html、supplier-performance.html、supplier-rating-config.html、financial-reports.html、mall-home-config.html 等原型不存在的页面；实际 admin 目录共 79 个 HTML 文件。
 
@@ -555,7 +561,6 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | **FilterBar 筛选栏**      | 全平台                 | 搜索框 + 下拉筛选 + 重置/查询按钮                                    |
 | **FormValidator 表单验证** | Enterprise          | 必填校验、实时验证(300ms防抖)、shake 抖动动画、字段级错误提示                   |
 | **Data-Action 事件委托**   | Admin               | 通过 data-action 属性声明式绑定交互行为                              |
-| **购物车系统**              | Consumer            | localStorage 持久化，addToCart/removeFromCart/clearCart API |
 | **Skeleton 骨架屏**       | Consumer            | 加载占位，渐入动画过渡                                             |
 
 ### 7.4 国际化 (i18n)
@@ -831,6 +836,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 
 | 版本   | 日期         | 变更说明                                                                                                                                                                                                                                   | <br />       |
 | ---- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------- |
+| v4.5 | 2026-07-13 | **消费端页面数更新 + 购物车移除 + 路由对齐**：1. 消费端页面数从 13→16（新增 register.html、balance.html、agreement.html、privacy.html）；2. 移除购物车功能（cart.html 已删除，用户旅程简化为商品详情直购）；3. 消费端个人中心从 profile-new.html 更正为 profile.html；4. 全平台页面总数从 139→142；5. 移除共享组件库中「购物车系统」条目 | <br />       |
 | v4.2 | 2026-07-02 | **页面数重算 + 代理商清理 + 新增价格体系**：1. 重新统计各角色页面数（admin 79、supplier 23、distributor 42、consumer 13、merchant 10、website 1，总计 168）；2. 删除所有代理商相关表格行、ASCII 图、文字引用；3. 新增 10.12 价格体系字典（价格层级定义、价格类型、定价规则、佣金费率、精度规范）；4. 修正 admin 模块数 19→18（移除代理商模块）；5. 修正章节编号（修复重复的 9.） | <br />       |
 | v4.1 | 2026-07-01 | **新增文档同步**：1. 新增供应商详情_功能概述.md（供应商详情页完整需求文档）；2. 平台端功能概述文档现有67个；3. 页面数核对修正（原型实际79个HTML文件）；4. 全平台页面总数从\~172调整为\~166；5. 同步更新文档版本信息与基准原型版本                                                   | <br />       |
 | v4.0 | 2026-06-25 | **原型全面同步更新**：1. 删除区域代理端（原型中无对应页面）；2. 新增广告投放管理模块（6页）；3. 分销商管理从5页→8页；4. 佣金管理从5页→1页（子功能合并为Tab）；5. 商城管理从5页→7页（新增装修和装修方案管理）；6. 删除冗余文档：经营方商品授权、整体趋势、分销商订单管理、分销商端采购订单、商品中心、结算查询；7. 分销端发放管理→权益管理重命名；8. 适用范围从5端→4端（移除Agent）                     | <br />       |
@@ -855,7 +861,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 02   | 企业端 PRD  | `02-企业端/PRD.md`  | 企业用户 (Enterprise) — 13 页 / 4 模块 |
 | 04   | 供应商端 PRD | `03-供应商端/PRD.md` | 供应商 (Supplier) — 23 页 / 9 模块    |
 | 05   | 商户端 PRD  | `05-商户端/PRD.md`  | 商户 (Merchant) — 10 页 / 8 模块     |
-| 06   | 消费端 PRD  | `06-消费端/PRD.md`  | 消费者 (Consumer) — 13 页 / 4 条用户旅程 |
+| 06   | 消费端 PRD  | `06-消费端/PRD.md`  | 消费者 (Consumer) — 16 页 / 4 条用户旅程 |
 
 ***
 
