@@ -107,18 +107,18 @@ rules:
 
   - id: R08
     rule_type: enum
-    description: 交易类型三值枚举——销售(收入)/扣费(支出)/提现(支出)
-    formal_spec: {key: supplier_wallet.transaction.type.enum, allowed: [销售, 扣费, 提现]}
-    expected_value: "销售|扣费|提现"
-    verifiable_pattern: '销售（收入）.{0,10}扣费（支出）.{0,10}提现（支出）'
+    description: 交易类型统一五类字典（2026-07-16 裁决，权威=我的钱包#R11，销售并入收入）——收入/结算入账/提现/手续费/扣费
+    formal_spec: {key: supplier.transaction.type.enum, allowed: [收入, 结算入账, 提现, 手续费, 扣费]}
+    expected_value: "收入/结算入账/提现/手续费/扣费"
+    verifiable_pattern: '收入.*结算入账.*提现.*手续费.*扣费'
     priority: critical
     status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "交易类型 | 销售（收入）、扣费（支出）、提现（支出）"}
     extracted_by: ai
     confidence: 0.88
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交易流水, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "03-供应商端/05-财务管理/我的钱包_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交易流水, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：五类裁决未落本侧收口，key统一supplier.transaction.type.enum"}
 
   - id: R09
     rule_type: condition
@@ -197,10 +197,10 @@ rules:
 
   - id: R14
     rule_type: enum
-    description: 交易类型筛选下拉——全部类型/销售/扣费/提现，精确匹配
-    formal_spec: {key: supplier_wallet.transaction_filter.type.enum, allowed: [全部类型, 销售, 扣费, 提现]}
-    expected_value: "全部类型|销售|扣费|提现"
-    verifiable_pattern: '全部类型/销售/扣费/提现'
+    description: 交易类型筛选下拉——全部类型+统一五类字典（收入/结算入账/提现/手续费/扣费），精确匹配
+    formal_spec: {key: supplier.transaction_filter.type.enum, allowed: [全部类型, 收入, 结算入账, 提现, 手续费, 扣费]}
+    expected_value: "全部类型+五类"
+    verifiable_pattern: '全部类型.*收入.*扣费'
     priority: normal
     status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.2 筛选查询区, quote: "交易类型 | 下拉选择 | 全部类型/销售/扣费/提现 | 精确匹配"}
@@ -208,7 +208,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: R08, conflict_with: [], preset_violation: null, quality_issue: "与R08交易类型枚举同源，本条为筛选下拉多出\"全部类型\"选项", cluster: 交易流水, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：筛选枚举随五类裁决收口"}
 
   - id: R15
     rule_type: condition
