@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 充值流程步数在文档内不一致——1.2/7.9/9.2首段/验收标准等处描述为"五步式"（含独立的支付验证步骤），而EARS需求(7.x)、8节业务流程图、9.2节部分交互描述为"四步式"（选择金额→选择地区→选择支付→完成，未包含支付验证步骤）
+    description: 充值流程为五步式（v1.6权威）——选择金额→选择地区→选择支付方式→支付验证→支付完成；原四步式表述系版本升级编辑残留，全文已统一
     formal_spec: {key: consumer_profile.recharge.flow_step_count, conflicting_values: [4, 5]}
     expected_value: "文档内5步与4步两种表述冲突"
     verifiable_pattern: '五步式流程.*四步式充值流程'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 1.2 功能清单 / 7.x 需求（EARS格式）/ 8. 业务流程图, quote: "充值弹窗 | 五步式流程 | 弹窗内五步式流程：选择金额 → 选择国家/地区 → 选择支付方式 → 支付验证 → 支付完成\n[WHEN 用户在我的余额页面点击充值按钮] 系统 SHALL 打开充值弹窗并默认进入步骤1（选择金额），弹窗内完成四步式充值流程。\n### 充值四步流程\n│  步骤1      │────▶│  步骤2      │────▶│  步骤3      │────▶│  步骤4      │\n│  选择金额    │     │  选择地区    │     │  选择支付    │     │  支付完成    │"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "版本记录v1.6注明'充值流程由四步式升级为五步式'，但EARS需求段、8节流程图、9.2节交互描述均未同步更新，仍保留升级前的四步式表述（缺失'支付验证'步骤），属版本升级的编辑残留，需人工确认并统一改为五步式全文一致", cluster: 消费端充值流程, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按v1.6版本记录统一为五步式（5处残留已改，版本记录历史行保留原文）"}
 
   - id: R07
     rule_type: condition
