@@ -58,7 +58,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心购物车, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫标注：与全站去购物车裁决(H)边界明确——本条属企业端B2B采购车(批量选购结算工具)，非消费端个人购物车，不受H裁决影响，逻辑保留"}
 
   - id: R05
     rule_type: threshold
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：9地区9币种目录下总额公式无币种约束即跨币种混加——补同币种约束；企业余额(CNY)跨币种支付模型待裁决(金额批)"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：9地区9币种目录下总额公式无币种约束即跨币种混加——补同币种约束；企业余额(CNY)跨币种支付模型待裁决(金额批)；2026-07-16 C复扫标注：与全站去购物车裁决(H)边界明确——本条属企业端B2B采购车(批量选购结算工具)，非消费端个人购物车，不受H裁决影响，逻辑保留"}
 
   - id: R09
     rule_type: threshold

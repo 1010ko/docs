@@ -122,8 +122,8 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 对公转账结算状态为平台端结算单八值的企业视角子集映射——reviewing→financial_review、rejected→驳回退回待提交申请（非独立终态）；voided/disputed/payment_failed 企业视角合并展示或不可见
-    formal_spec: {key: settlement.status.enterprise_view, authority: "01-平台端/10-财务管理/供应商结算_功能概述.rules.yaml#(结算单八值)", mapping: {reviewing: financial_review, rejected: 驳回退回pending_submit}}
+    description: 对公转账（人工确认充值）六态细分流程——待提交/已接收/财务审核中/待支付/已支付/审核驳回；为平台端企业用户充值管理#R01『待审核→处理中→已到账/失败可重提』4态的细粒度展开（非供应商结算8值的企业视角映射，此前authority指向错误）
+    formal_spec: {key: enterprise_recharge.bank_transfer.status.enum, authority: "01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#R01", granularity: fine_grained_expansion, coarse_mapping: {待审核: [pending_submit, received, reviewing], 处理中: [pending_payment], 已到账: [paid], 失败可重提: [rejected]}}
     expected_value: "pending_submit/received/reviewing/pending_payment/paid/rejected"
     verifiable_pattern: '待提交.*`pending_submit`.*已接收.*`received`.*财务审核中.*`reviewing`.*待支付.*`pending_payment`.*已支付.*`paid`.*审核驳回.*`rejected`'
     priority: critical
@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/10-财务管理/供应商结算_功能概述.rules.yaml#(finance.settlement.status.enum)"], preset_violation: null, quality_issue: null, cluster: 对公转账结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：平台端八值权威，六值降为子集映射"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：平台端八值权威，六值降为子集映射；2026-07-16 C复扫修复：原authority误指供应商结算8值(voided/disputed/payment_failed在企业场景无对应语义)；实为企业用户充值管理4态审核流的细粒度展开，权威改正+补粗细粒度映射表"}
 
   - id: R10
     rule_type: condition

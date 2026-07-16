@@ -138,9 +138,9 @@ rules:
   - id: R10
     rule_type: condition
     description: 确认发送后不可撤回，需二次确认弹窗
-    formal_spec: {key: email_gift.confirm.irreversible, operator: "=", value: true}
+    formal_spec: {key: email_gift.confirm.irreversible, operator: "=", value: true, i18n: {key: enterprise.email_gift.confirm_irreversible, default_zh: "确认向{X}个邮箱发送邮件？发送后不可撤回"}}
     expected_value: "true"
-    verifiable_pattern: '发送后不可撤回'
+    verifiable_pattern: 'enterprise\\.email_gift\\.confirm_irreversible'
     priority: critical
     status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 10.2 特殊交互, quote: "二次确认：确认发送时弹出确认框「确认向{X}个邮箱发送邮件？发送后不可撤回」，防止误操作。"}
@@ -148,7 +148,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-确认发送, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造补遗：确认框文案属企业端(外部受众,R15)可见文本，纳入i18n{key,default_zh}"}
   - id: R11
     rule_type: condition
     description: 邮箱发放邮件模板（主题/正文/发件人名称）按语言库逐语言配置——默认语言必填缺失降级，按收件人语言偏好发送；变量占位不受语言影响（铁律②实例化，邮件直达C端）
