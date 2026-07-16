@@ -168,9 +168,9 @@ rules:
   - id: R12
     rule_type: condition
     description: TOTP验证服务不可用时，已绑定用户暂时无法登录，提示"二次验证服务暂不可用，请稍后重试"
-    formal_spec: {key: merchant.login.totp_service_down.behavior, value: "block_login_with_message"}
+    formal_spec: {key: merchant.login.totp_service_down.behavior, value: "block_login_with_message", i18n: {key: merchant.login.totp_unavailable, default_zh: "二次验证服务暂不可用，请稍后重试"}}
     expected_value: "阻塞登录并提示"
-    verifiable_pattern: 'TOTP验证服务 \| 服务不可用 \| 提示"二次验证服务暂不可用，请稍后重试" \| 已绑定用户暂时无法登录'
+    verifiable_pattern: 'merchant\\.login\\.totp_unavailable'
     priority: critical
     status: active
     source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.5 故障降级, quote: "TOTP验证服务 | 服务不可用 | 提示\"二次验证服务暂不可用，请稍后重试\" | 已绑定用户暂时无法登录"}
@@ -178,7 +178,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "TOTP服务故障时无绕过降级方案（与验证码不同），已绑定用户完全无法登录，无应急通道，建议评估是否需要人工应急通道", cluster: 二次验证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "认证服务降级路径属安全相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "认证服务降级路径属安全相关critical，按硬原则4强制test_pass；2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R13
     rule_type: condition

@@ -93,9 +93,9 @@ rules:
   - id: R07
     rule_type: condition
     description: 保存配置时概率总和校验不通过则阻止保存，展示Toast错误提示
-    formal_spec: {key: lottery.save.blocked_when_probability_invalid, operator: "=", value: true}
+    formal_spec: {key: lottery.save.blocked_when_probability_invalid, operator: "=", value: true, i18n: {key: enterprise.lottery.probability_sum_invalid, default_zh: "概率总和必须等于100%，当前为{X}%"}}
     expected_value: "true"
-    verifiable_pattern: '校验失败.{0,10}Toast提示.概率总和必须等于100%'
+    verifiable_pattern: 'enterprise\\.lottery\\.probability_sum_invalid'
     priority: critical
     status: active
     source: {file: 02-企业端/03-发放工具/砸金蛋抽奖_功能概述.md, section: 7.3 操作按钮（保存配置）, quote: "校验失败：Toast提示「概率总和必须等于100%，当前为{X}%」"}
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-概率校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R08
     rule_type: threshold

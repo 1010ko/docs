@@ -33,9 +33,9 @@ rules:
   - id: R03
     rule_type: condition
     description: 角色有关联操作员时禁止删除，需先移除关联，提示"请先移除关联操作员"
-    formal_spec: {key: enterprise_role.delete.constraint, operator: "=", value: "linked_operator_count == 0"}
+    formal_spec: {key: enterprise_role.delete.constraint, operator: "=", value: "linked_operator_count == 0", i18n: {key: enterprise.role.remove_linked_first, default_zh: "请先移除关联操作员"}}
     expected_value: "无关联操作员方可删除"
-    verifiable_pattern: '有关联操作员时禁止删除.{0,10}请先移除关联操作员'
+    verifiable_pattern: 'enterprise\\.role\\.remove_linked_first'
     priority: critical
     status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户管理员点击\"删除\"] 系统 SHALL 校验关联操作员数，有关联时禁止删除并提示\"请先移除关联操作员\"。"}
@@ -43,7 +43,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业角色删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R04
     rule_type: condition

@@ -228,9 +228,9 @@ rules:
   - id: R16
     rule_type: condition
     description: 导出选中参数时未勾选任何参数需提示"请先选择要导出的参数"
-    formal_spec: {key: system_param.export_selected.requires_selection, operator: "=", value: true}
+    formal_spec: {key: system_param.export_selected.requires_selection, operator: "=", value: true, i18n: {key: admin.system_param.export_select_first, default_zh: "请先选择要导出的参数"}}
     expected_value: "true"
-    verifiable_pattern: '未勾选时提示.请先选择要导出的参数.'
+    verifiable_pattern: 'admin\\.system_param\\.export_select_first'
     priority: normal
     status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 7.2 筛选查询区, quote: "导出选中 | 勾选参数后点击，导出选中参数数据；未勾选时提示\"请先选择要导出的参数\""}
@@ -238,7 +238,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R17
     rule_type: condition

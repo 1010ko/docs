@@ -3,7 +3,7 @@ rules:
   - id: R01
     rule_type: threshold
     description: 账户余额预警三级——正常(余额>¥10,000无提示)/低余额(≤¥10,000黄色预警)/极低(≤¥1,000红色紧急提示)
-    formal_spec: {key: merchant_dashboard.balance_alert.tiers, tiers: [{level: normal, min_exclusive: 10000}, {level: low, max: 10000, color: yellow}, {level: critical, max: 1000, color: red}]}
+    formal_spec: {mechanism: per_currency_config, key: merchant_dashboard.balance_alert.tiers, tiers: [{level: normal, min_exclusive: 10000}, {level: low, max: 10000, color: yellow}, {level: critical, max: 1000, color: red}]}
     expected_value: ">10000正常，≤10000黄色，≤1000红色"
     verifiable_pattern: '正常 \| 余额 > ¥10,000.{0,20}低余额 \| 余额 ≤ ¥10,000.{0,20}极低 \| 余额 ≤ ¥1,000'
     priority: critical
@@ -13,7 +13,7 @@ rules:
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "余额预警阈值属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "余额预警阈值属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额批A补遗)：余额预警阈值按币种分别配置（原¥10,000/¥1,000为CNY档初始值）"}
 
   - id: R02
     rule_type: enum

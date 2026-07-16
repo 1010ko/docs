@@ -63,9 +63,9 @@ rules:
   - id: R05
     rule_type: condition
     description: 未选中任何行时点击"导出选中"，系统弹出warning级Toast提示"请先选择要导出的项"
-    formal_spec: {key: order.allocation_log.export_selected.requires_selection, value: true}
+    formal_spec: {key: order.allocation_log.export_selected.requires_selection, value: true, i18n: {key: admin.allocation_log.export_select_first, default_zh: "请先选择要导出的项"}}
     expected_value: "至少选中1条"
-    verifiable_pattern: '若未选中任何记录，系统 SHALL 弹出警告提示'
+    verifiable_pattern: 'admin\\.allocation_log\\.export_select_first'
     priority: normal
     status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员勾选日志记录后点击导出选中] 系统 SHALL 导出已选中的分配日志数据；若未选中任何记录，系统 SHALL 弹出警告提示。"}
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R06
     rule_type: timing

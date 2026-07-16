@@ -78,9 +78,9 @@ rules:
   - id: R06
     rule_type: condition
     description: 导出选中——未勾选任何记录时禁止导出，Toast提示"请先选择需要导出的订单"
-    formal_spec: {key: enterprise_recharge.export_selected.requires_selection, operator: "=", value: true}
+    formal_spec: {key: enterprise_recharge.export_selected.requires_selection, operator: "=", value: true, i18n: {key: enterprise.recharge.export_select_first, default_zh: "请先选择需要导出的订单"}}
     expected_value: "未勾选禁止导出"
-    verifiable_pattern: '未勾选任何记录时.*请先选择需要导出的订单'
+    verifiable_pattern: 'enterprise\\.recharge\\.export_select_first'
     priority: normal
     status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.2 操作栏（表格上方）, quote: "未勾选任何记录时，Toast提示\"请先选择需要导出的订单\""}
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 充值订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R07
     rule_type: api_contract

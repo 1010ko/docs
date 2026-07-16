@@ -63,9 +63,9 @@ rules:
   - id: R05
     rule_type: condition
     description: 支付时账户余额不足需提示差额并阻止支付
-    formal_spec: {key: enterprise_purchase_order.pay.insufficient_balance_block, operator: "=", value: true}
+    formal_spec: {key: enterprise_purchase_order.pay.insufficient_balance_block, operator: "=", value: true, i18n: {key: enterprise.purchase_order.insufficient_balance, default_zh: "余额不足（提示差额）"}}
     expected_value: "true"
-    verifiable_pattern: '余额不足.*提示差额.*阻止支付'
+    verifiable_pattern: 'enterprise\\.purchase_order\\.insufficient_balance'
     priority: critical
     status: active
     source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.1 核心业务链路, quote: "余额不足 → 提示差额，阻止支付"}
@@ -73,7 +73,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单支付, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R06
     rule_type: condition

@@ -63,9 +63,9 @@ rules:
   - id: R05
     rule_type: condition
     description: 分类下有商品时删除需二次确认并提示影响的商品数量
-    formal_spec: {key: product.category.delete.confirm_when_has_products, value: true}
+    formal_spec: {key: product.category.delete.confirm_when_has_products, value: true, i18n: {key: admin.category.delete_confirm_has_products, default_zh: "该分类下有N个商品，删除后这些商品将变为未分类"}}
     expected_value: "该分类下有N个商品，删除后这些商品将变为未分类"
-    verifiable_pattern: '该分类下有.{0,5}个商品.{0,10}未分类'
+    verifiable_pattern: 'admin\\.category\\.delete_confirm_has_products'
     priority: normal
     status: active
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 3.4 删除约束, quote: "分类下有商品 | 弹出确认框，提示\"该分类下有N个商品，删除后这些商品将变为未分类\""}
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R06
     rule_type: condition

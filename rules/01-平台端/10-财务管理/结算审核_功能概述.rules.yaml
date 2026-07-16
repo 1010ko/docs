@@ -35,7 +35,7 @@ rules:
     description: 审核意见——审核通过时可选填，驳回时必填；驳回且未填写审核意见时阻止操作并提示
     formal_spec: {key: settlement_audit.opinion.required_on_reject, approve: optional, reject: required}
     expected_value: "通过=可选填；驳回=必填"
-    verifiable_pattern: '通过时审核意见可选填，驳回时审核意见必填'
+    verifiable_pattern: '审核意见.*驳回.*必填|required_on_reject'
     priority: critical
     status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "审核意见输入框：通过时可选填，驳回时必填（失去焦点或点击驳回时校验）"}
@@ -43,14 +43,14 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(轻)：vp去中文描述句改行为断言（本条契约=行为，无具体文案文本）"}
 
   - id: R04
     rule_type: condition
     description: 未勾选记录时点击批量通过/批量驳回，阻止操作并Toast提示"请先选择记录"
-    formal_spec: {key: settlement_audit.batch_action.requires_selection, action: block}
+    formal_spec: {key: settlement_audit.batch_action.requires_selection, action: block, i18n: {key: admin.settlement_audit.select_first, default_zh: "请先选择记录"}}
     expected_value: "未选择记录时阻止批量操作"
-    verifiable_pattern: '管理员未勾选记录即点击批量操作按钮.*系统 SHALL 阻止操作并 Toast 提示"请先选择记录"'
+    verifiable_pattern: 'admin\\.settlement_audit\\.select_first'
     priority: normal
     status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员未勾选记录即点击批量操作按钮] 系统 SHALL 阻止操作并 Toast 提示\"请先选择记录\"。"}
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R05
     rule_type: condition

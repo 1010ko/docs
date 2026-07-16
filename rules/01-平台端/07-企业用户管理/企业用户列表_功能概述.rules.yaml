@@ -93,9 +93,9 @@ rules:
   - id: R07
     rule_type: threshold
     description: 批量启用/禁用需至少勾选1条记录，否则提示"请先选择记录"
-    formal_spec: {key: enterprise_user.batch_operation.min_selection, operator: ">=", value: 1}
+    formal_spec: {key: enterprise_user.batch_operation.min_selection, operator: ">=", value: 1, i18n: {key: admin.enterprise_user.select_first, default_zh: "请先选择记录"}}
     expected_value: ">=1"
-    verifiable_pattern: '请先选择记录'
+    verifiable_pattern: 'admin\\.enterprise_user\\.select_first'
     priority: normal
     status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.2.2 批量操作交互, quote: "批量启用/禁用按钮需校验至少选中1条记录，否则提示\"请先选择记录\"。"}
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R08
     rule_type: threshold

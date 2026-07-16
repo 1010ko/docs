@@ -33,9 +33,9 @@ rules:
   - id: R03
     rule_type: condition
     description: 表单校验——企业用户名称必填，为空时提示"请填写企业用户名称"
-    formal_spec: {key: enterprise_user.form.name.required, operator: "=", value: true}
+    formal_spec: {key: enterprise_user.form.name.required, operator: "=", value: true, i18n: {key: admin.enterprise_user.name_required, default_zh: "请填写企业用户名称"}}
     expected_value: "必填"
-    verifiable_pattern: '企业用户名称.*必填|请填写企业用户名称'
+    verifiable_pattern: 'admin\\.enterprise_user\\.name_required'
     priority: normal
     status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 企业用户名称为空时] 系统 SHALL 显示错误提示\"请填写企业用户名称\"。"}
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R04
     rule_type: condition

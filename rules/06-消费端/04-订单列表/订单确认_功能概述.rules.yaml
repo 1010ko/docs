@@ -18,9 +18,9 @@ rules:
   - id: R02
     rule_type: condition
     description: 选择余额支付且余额不足时，禁用该支付选项并提示"余额不足，请选择其他支付方式或充值"
-    formal_spec: {key: order_confirm.balance_payment.insufficient_block, operator: "=", value: true}
+    formal_spec: {key: order_confirm.balance_payment.insufficient_block, operator: "=", value: true, i18n: {key: consumer.order_confirm.insufficient_balance, default_zh: "余额不足，请选择其他支付方式或充值"}}
     expected_value: "禁用+提示"
-    verifiable_pattern: '余额不足.*请选择其他支付方式或充值'
+    verifiable_pattern: 'consumer\\.order_confirm\\.insufficient_balance'
     priority: critical
     status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.4 支付方式区, quote: '若选择余额支付且余额不足，禁用并提示"余额不足，请选择其他支付方式或充值"'}
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 订单确认-余额支付, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：消费端支持余额支付（订单确认为准），与支付结果文档的旧决策冲突消解"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：消费端支持余额支付（订单确认为准），与支付结果文档的旧决策冲突消解；2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R03
     rule_type: condition
@@ -63,9 +63,9 @@ rules:
   - id: R05
     rule_type: condition
     description: 提交订单前必须校验已选地区、已选支付方式，未选则阻断提交并提示
-    formal_spec: {key: order_confirm.submit.required_fields, fields: [region, payment_method]}
+    formal_spec: {key: order_confirm.submit.required_fields, fields: [region, payment_method], i18n: {key: consumer.order_confirm.field_required, default_zh: "请选择地区 / 请选择支付方式"}}
     expected_value: "地区+支付方式必选"
-    verifiable_pattern: '请选择地区|请选择支付方式'
+    verifiable_pattern: 'consumer\\.order_confirm\\.field_required'
     priority: normal
     status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 9. 业务流程图, quote: '校验：是否选择地区？└── 否 → 提示"请选择地区" 校验：是否选择支付方式？└── 否 → 提示"请选择支付方式"'}
@@ -73,7 +73,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
 
   - id: R06
     rule_type: threshold

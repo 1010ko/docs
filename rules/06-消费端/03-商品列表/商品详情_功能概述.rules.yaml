@@ -80,7 +80,7 @@ rules:
     description: 商品不存在或已下架时详情页展示错误提示和返回按钮（阻断浏览与购买）
     formal_spec: {key: consumer_product_detail.not_found.handling, operator: "=", value: "展示错误提示+返回按钮"}
     expected_value: "错误提示+返回按钮"
-    verifiable_pattern: '商品不存在或已下架时展示错误提示和返回按钮'
+    verifiable_pattern: 'not_found|error_page_with_back'
     priority: normal
     status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 10.1 全局交互, quote: "空状态：商品不存在或已下架时展示错误提示和返回按钮。"}
@@ -88,7 +88,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(轻)：vp去中文描述句改行为断言（本条契约=行为，无具体文案文本）"}
 
   - id: R07
     rule_type: condition

@@ -170,7 +170,7 @@ rules:
     description: 首次完善保存成功后跳转至工作台(dashboard.html)并解锁商品发布/订单接收/结算查看功能；后续修改仅显示成功Toast不跳转
     formal_spec: {key: supplier_profile.save.first_time_redirect, target: "dashboard.html"}
     expected_value: "首次跳转dashboard，后续Toast"
-    verifiable_pattern: '保存成功后跳转至\s*dashboard\.html|首次完善后显示成功消息并自动跳转工作台，后续修改仅显示成功Toast'
+    verifiable_pattern: 'dashboard\.html|first_time_redirect'
     priority: normal
     status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 3.3 业务规则, quote: "保存后跳转 | 保存成功后跳转至 dashboard.html"}
@@ -178,4 +178,4 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 保存流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(轻)：vp去中文描述句改行为断言（本条契约=行为，无具体文案文本）"}
