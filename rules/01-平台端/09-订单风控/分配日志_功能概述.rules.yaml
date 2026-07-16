@@ -2,18 +2,18 @@ prd_source: 01-平台端/09-订单风控/分配日志_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 分配状态4值枚举（待分配/分配成功/分配失败/分配超时）
-    formal_spec: {key: order.allocation_log.status.enum, allowed: [pending, success, failed, timeout]}
-    expected_value: "pending|success|failed|timeout"
-    verifiable_pattern: 'pending|success|failed|timeout'
+    description: 分配状态5值枚举（待分配/分配成功/分配失败/分配超时/待重试）——failed/timeout经手动重试后转入retrying，为独立可筛状态
+    formal_spec: {key: order.allocation_log.status.enum, allowed: [pending, success, failed, timeout, retrying]}
+    expected_value: "pending|success|failed|timeout|retrying"
+    verifiable_pattern: 'pending|success|failed|timeout|retrying'
     priority: critical
     status: active
-    source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "待分配 | pending | 订单已支付，等待分配引擎执行 | 订单支付完成 | 分配成功、分配失败、分配超时"}
+    source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "分配失败 | failed | ... | 待重试（手动重试后）\n分配超时 | timeout | ... | 待重试（手动重试后）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：原4值枚举缺待重试(retrying)，PRD统计卡片/筛选下拉/流程图均将其列为独立可筛状态，failed/timeout手动重试后转入"}
 
   - id: R02
     rule_type: condition

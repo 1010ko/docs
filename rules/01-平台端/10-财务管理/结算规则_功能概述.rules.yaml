@@ -63,7 +63,7 @@ rules:
   - id: R05
     rule_type: threshold
     description: 最低结算额为逐规则可配置项，默认 1,000 元——低于该金额不生成结算单，自动累积至下一周期合并
-    formal_spec: {key: settlement.rule.min_amount, default: 1000, configurable_per_rule: true, below_behavior: 累积至下一周期}
+    formal_spec: {mechanism: per_currency_config, key: settlement.rule.min_amount, default: 1000, configurable_per_rule: true, below_behavior: 累积至下一周期}
     expected_value: "1000元（3.7.4）；同时7.3.1声明为逐规则自定义字段"
     verifiable_pattern: '最低结算额为1,000元'
     priority: critical
@@ -73,7 +73,7 @@ rules:
     confidence: 0.55
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.7.4节称"最低结算额为1,000元"（暗示全局固定值），但3.2节与7.3.1弹窗字段均将"最低结算额"定义为每条规则可自定义的数字输入项（无默认值说明），两处对该字段是全局常量还是逐规则可配置项表述矛盾，需人工裁决, cluster: 结算规则配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：可配置+默认1000（3.7.4固定值即默认值），两处表述矛盾消解"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：可配置+默认1000（3.7.4固定值即默认值），两处表述矛盾消解；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原1000元为CNY档初始值），与供应商结算对账CNY/外币分设容差口径一致"}
 
   - id: R06
     rule_type: condition

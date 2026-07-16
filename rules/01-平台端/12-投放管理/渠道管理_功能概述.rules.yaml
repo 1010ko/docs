@@ -137,15 +137,15 @@ rules:
 
   - id: R10
     rule_type: condition
-    description: 渠道列表总消耗(¥)列以¥符号前缀展示，金额保留两位小数
-    formal_spec: {key: campaign_channel.cost_display.format, prefix: "¥", decimal_places: 2}
-    expected_value: "¥前缀，2位小数"
-    verifiable_pattern: '总消耗\(¥\)列以¥符号前缀展示，金额保留两位小数'
+    description: 渠道列表总消耗按币种分组展示（禁跨币种直接加总，铁律③），单一币种下以其符号为前缀，金额保留两位小数
+    formal_spec: {key: campaign_channel.cost_display.format, currency_policy: group_by_currency, decimal_places: 2}
+    expected_value: "按币种分组，2位小数"
+    verifiable_pattern: '按币种分组展示.*禁跨币种'
     priority: low
     status: active
-    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 渠道消耗金额展示] 系统 SHALL 在列表总消耗列中以¥符号前缀展示金额，保留两位小数。"}
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 按币种分组展示总消耗金额（禁跨币种直接加总，铁律③），保留两位小数；单一币种下以其符号（如¥/$）为前缀展示"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复(铁律③)：硬编码¥前缀抵触统计禁跨币种铁律，改按币种分组展示，PRD同步"}
