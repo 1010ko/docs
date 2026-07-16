@@ -97,13 +97,13 @@ rules:
     expected_value: "满分≥98%，零分<90%"
     verifiable_pattern: '98%.{0,20}90%'
     priority: normal
-    status: active
+    status: stale
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "履约成功率 | 40% | ≥98% | <90%"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式为全平台权威（履约×40+响应×30+SLA×30），本文档原四因子/五因子废弃——若本条载体为旧公式则以权威公式为准"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-16 扫描：引句(≥98%/<90%锚点行)已随四因子表删除，引文悬空标stale；同时暴露缺口——三因子权威公式缺子指标归一化锚点(响应时间为绝对量必须折算)，锚点口径待裁决"}
 
   - id: R08
     rule_type: enum
