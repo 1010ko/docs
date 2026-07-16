@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 售罄逻辑——所有SKU库存stock=0时商品卡片显示"已售罄"遮罩且加购按钮置灰不可点击；任一SKU stock>0则正常展示可加购
+    description: 售罄逻辑——所有SKU库存stock=0时商品卡片显示"已售罄"遮罩且"立即购买"按钮置灰不可点击；任一SKU stock>0则正常展示可购买
     formal_spec: {key: consumer_product_list.sold_out.rule, operator: "=", value: "all_sku_stock_zero"}
     expected_value: "全部SKU stock=0才售罄"
-    verifiable_pattern: '所有SKU stock = 0 → 商品卡片显示.已售罄.遮罩.*任一SKU stock > 0 → 正常展示，可加购'
+    verifiable_pattern: '所有SKU stock = 0 → 商品卡片显示.已售罄.遮罩.*任一SKU stock > 0 → 正常展示，可购买'
     priority: critical
     status: active
-    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.4 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩\n  └── \"加入购物车\"按钮置灰不可点击\n任一SKU stock > 0 → 正常展示，可加购"}
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.4 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩\n  └── \"加入购物车\"按钮置灰不可点击\n任一SKU stock > 0 → 正常展示，可购买"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "全SKU库存汇总判定需人工核验代码侧实现"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "全SKU库存汇总判定需人工核验代码侧实现；2026-07-16 全站去购物车(H)补遗：加购措辞改立即购买"}
 
   - id: R05
     rule_type: condition
