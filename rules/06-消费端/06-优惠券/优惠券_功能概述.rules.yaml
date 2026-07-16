@@ -22,28 +22,28 @@ rules:
     expected_value: "1（不可叠加）"
     verifiable_pattern: '每张订单仅可使用一张优惠券.*不可叠加'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "每张订单仅可使用一张优惠券，不可叠加使用"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "与平台侧规则'同一订单最多使用1张平台券+1张企业用户券'（即最多可叠加2张）在数值上冲突——本文档要求订单内优惠券总数≤1且不可叠加，平台侧允许平台券+企业用户券各1张共存，需人工裁决哪侧为准", cluster: 优惠券-叠加规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 优惠券-叠加规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：严格仅一张为全平台权威（平台端1+1收紧对齐）"}
 
   - id: R03
     rule_type: condition
-    description: 订单退款时已使用的优惠券不予返还
-    formal_spec: {key: coupon.refund.unexpired_coupon_policy, operator: "=", value: no_return}
-    expected_value: "不予返还"
-    verifiable_pattern: '退款时已使用的优惠券不予返还'
+    description: 订单退款时已使用优惠券——未过期的退回消费者账户可继续使用至有效期，已过期的不予返还（与平台端统一，原"一律不予返还"改写）
+    formal_spec: {key: consumer.coupon.refund_policy, not_expired: 退回可继续使用, expired: 不予返还}
+    expected_value: "未过期退回可用，过期不返还"
+    verifiable_pattern: '未过期的退回账户可继续使用'
     priority: critical
-    status: pending
-    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "退款时已使用的优惠券不予返还"}
+    status: active
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "退款时已使用的优惠券：未过期的退回账户可继续使用，已过期的不予返还"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R14"], preset_violation: null, quality_issue: "与平台侧规则'若优惠券未过期：退回至消费者账户，可继续使用至有效期结束'直接冲突——平台侧明确对未过期券做退回处理，本文档称已使用券一律不予返还，两者对'未过期已使用券退款是否返还'结论相反，需人工裁决", cluster: 优惠券-退款处理, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R14"], preset_violation: null, quality_issue: null, cluster: 优惠券-退款处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：未过期退还（平台端为准）"}
 
   - id: R04
     rule_type: data_flow

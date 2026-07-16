@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 叠加优惠超过50%上限时，系统按优惠券使用顺序自动调整优惠金额至上限内
-    formal_spec: {key: coupon.stacking.overflow_adjustment, operator: "=", value: auto_adjust_by_usage_order}
+    description: 订单严格仅可使用1张优惠券（券间不可叠加，原1平台券+1企业券收紧）；券与活动折扣等其他优惠并用时总优惠≤订单金额50%，超限按面额大的先抵、压缩后序小额优惠
+    formal_spec: {key: coupon.stack_policy, max_coupons_per_order: 1, total_discount_cap: 0.5, over_cap_adjustment: 面额降序保留}
     expected_value: "按使用顺序自动调整至上限内"
     verifiable_pattern: '超过50%上限.*自动调整'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.1 叠加规则, quote: "超过50%上限时，系统按优惠券使用顺序自动调整优惠金额至上限内"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'按优惠券使用顺序'未定义具体排序规则（领取顺序/面额大小/类型优先级），核验时无法判定具体调整算法", cluster: 优惠券叠加, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券叠加, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "'使用顺序'排序规则未在PRD中定义，需人工补充具体算法后才可核验"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：仅一张（消费端为准）+面额大的先抵，原『使用顺序』歧义消解"}
 
   - id: R07
     rule_type: condition
