@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：本条=分配引擎容错行为，与熔断文档已废弃3.1三重保护(触发体系)撞名不同义；订单管理#R07为本条流程化表述"}
 
   - id: R10
     rule_type: condition

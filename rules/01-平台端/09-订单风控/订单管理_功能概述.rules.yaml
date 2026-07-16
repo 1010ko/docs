@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 分配引擎三重保护检查顺序——降级→熔断→切换
-    formal_spec: {key: order.allocation.protection_order, value: ["降级", "熔断", "切换"]}
-    expected_value: "降级→熔断→切换"
-    verifiable_pattern: '三重保护检查（降级→熔断→切换）'
+    description: 分配引擎三层容错检查顺序——分配降级→熔断跳过→渠道切换（权威定义：分配规则管理#R09）
+    formal_spec: {key: order.allocation.protection_order, value: ["分配降级", "熔断跳过", "渠道切换"]}
+    expected_value: "分配降级→熔断跳过→渠道切换"
+    verifiable_pattern: '三层容错检查（分配降级→熔断跳过→渠道切换'
     priority: critical
     status: active
-    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三重保护检查（降级→熔断→切换）→ 最终选择 → 生成供应商订单"}
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三层容错检查（分配降级→熔断跳过→渠道切换，权威定义见分配规则管理 3.8.5）→ 最终选择 → 生成供应商订单"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：旧词汇源自熔断3.1已废弃三重保护；对齐分配规则管理#R09三层容错权威，PRD 3.4流程行同步改写"}
 
   - id: R08
     rule_type: condition
