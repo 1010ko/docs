@@ -1,0 +1,121 @@
+prd_source: 02-企业端/06-账号管理/企业信息_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 企业资质合同状态四态——正常(normal)/预警(warning)/已过期(expired)/待续约(pending_renewal)
+    formal_spec: {key: enterprise_profile.contract_status.enum, allowed: [normal, warning, expired, pending_renewal]}
+    expected_value: "normal/warning/expired/pending_renewal"
+    verifiable_pattern: '正常.*`normal`.*预警.*`warning`.*已过期.*`expired`.*待续约.*`pending_renewal`'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "正常 | `normal` | 合同有效期内，企业权限正常 | 合同有效期内 | 预警\n预警 | `warning` | 合同即将到期（≤30天） | 到期前30天 | 正常（续约后）、已过期\n已过期 | `expired` | 合同已过期，企业权限受限 | 超过合同到期日 | 待续约\n待续约 | `pending_renewal` | 已提交续约申请，等待平台审核 | 提交续约申请 | 正常（审核通过）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业资质合同状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 合同状态流转——正常→预警(到期前30天)；预警→正常(续约后)/已过期(超过到期日)；已过期→待续约(提交续约申请)；待续约→正常(审核通过)
+    formal_spec: {key: enterprise_profile.contract_status.transitions, edges: [{from: normal, to: warning, trigger: 到期前30天}, {from: warning, to: normal, trigger: 续约完成}, {from: warning, to: expired, trigger: 超过合同到期日}, {from: expired, to: pending_renewal, trigger: 提交续约申请}, {from: pending_renewal, to: normal, trigger: 审核通过}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 9. 状态机定义, quote: "[正常 normal] ├── 合同到期前30天 ──▶ [预警 warning] └── 合同到期 ──▶ [已过期 expired] ──▶ [待续约 pending_renewal] └── 续约完成 ──▶ [正常 normal]"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业资质合同状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: timing
+    description: 合同到期前30天触发黄色预警提示
+    formal_spec: {key: enterprise_profile.contract_expiry_warning.days_before, operator: "=", value: 30, unit: day}
+    expected_value: "30天"
+    verifiable_pattern: '合同到期前30天|合同到期日距今≤30天'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 合同到期日距今≤30天] 系统 SHALL 在资质信息区块显示黄色预警提示\"您的合同将于N天后到期\"。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业资质合同状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 企业用户修改密码需长度≥8位（与登录密码最小长度6位不一致）
+    formal_spec: {key: enterprise_user.password_change.min_length, operator: ">=", value: 8}
+    expected_value: "8"
+    verifiable_pattern: '校验长度≥8位'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户修改密码] 系统 SHALL 实时评估密码强度（4段进度条），校验长度≥8位、含字母+数字、新旧不同、两次一致。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-企业端/00-登陆/登录_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: 登录文档定义登录密码最小长度为6位（enterprise_user.login_password.min_length），本文档修改密码要求≥8位，同一账号的密码规则两处不一致，需人工裁决统一, cluster: 企业账号密码规则, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 修改密码需同时满足：含字母+数字、新密码与旧密码不同、两次输入一致
+    formal_spec: {key: enterprise_user.password_change.validation_rules, rules: ["含字母+数字", "新旧不同", "两次一致"]}
+    expected_value: "含字母+数字/新旧不同/两次一致"
+    verifiable_pattern: '含字母\+数字.{0,5}新旧不同.{0,5}两次一致'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "校验长度≥8位、含字母+数字、新旧不同、两次一致。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业账号密码规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 多条件组合校验，grep 只能证字符串存在不能证逻辑正确，需测试验证}
+
+  - id: R06
+    rule_type: condition
+    description: 统一社会信用代码、营业执照、法人姓名/身份证号、登录账号为不可编辑字段
+    formal_spec: {key: enterprise_profile.readonly_fields, fields: ["统一社会信用代码", "营业执照", "法人姓名", "法人身份证号", "登录账号"]}
+    expected_value: "5个字段只读"
+    verifiable_pattern: '统一社会信用代码.{0,20}不可修改|营业执照.{0,20}不可编辑|登录账号.{0,10}不可编辑'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 3.2 字段可编辑性矩阵, quote: "统一社会信用代码 | 不可修改，需联系平台客服变更 | 否\n营业执照 | 仅可预览，变更需联系平台 | 否\n法人姓名/身份证号 | 脱敏展示，不可编辑 | 否\n登录账号 | 创建后不可修改 | 否"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业信息字段可编辑性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 收货邮箱、收货手机号为必填字段（用于虚拟产品交付与通知）
+    formal_spec: {key: enterprise_profile.delivery_contact.required_fields, fields: ["收货邮箱", "收货手机号"]}
+    expected_value: "两字段均必填"
+    verifiable_pattern: '收货邮箱（必填|收货手机号（必填'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 3.1 核心业务链路, quote: "收货邮箱（必填，用于接收虚拟产品）\n收货手机号（必填，用于接收虚拟产品通知）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业信息字段可编辑性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 操作日志折叠面板展示最近20条操作记录
+    formal_spec: {key: enterprise_profile.operation_log.display_count, operator: "=", value: 20}
+    expected_value: "20"
+    verifiable_pattern: '最近20条操作记录|内嵌折叠面板展示最近20条'
+    priority: low
+    status: pending
+    source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 1.2 功能清单, quote: "操作日志 | 最近记录 | 内嵌折叠面板展示最近20条操作记录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业信息操作日志, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

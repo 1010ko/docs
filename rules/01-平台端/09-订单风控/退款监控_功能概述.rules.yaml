@@ -1,0 +1,256 @@
+prd_source: 01-平台端/09-订单风控/退款监控_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 退款状态7值枚举（待审核/审核中/已批准/已拒绝/退款中/已完成/已取消）
+    formal_spec: {key: order.refund.status.enum, allowed: [pending, reviewing, approved, rejected, refunding, completed, cancelled]}
+    expected_value: "pending|reviewing|approved|rejected|refunding|completed|cancelled"
+    verifiable_pattern: 'pending|reviewing|approved|rejected|refunding|completed|cancelled'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 8. 状态机定义, quote: "待审核 | pending | 橙色 | 退款申请已提交，等待审核 | 用户发起退款 | 审核中、已取消"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 退款状态机跃迁——待审核→审核中/已取消；审核中→已批准/已拒绝；已批准→退款中→已完成
+    formal_spec: {key: order.refund.status.transitions, from_to: [["pending","reviewing"],["pending","cancelled"],["reviewing","approved"],["reviewing","rejected"],["approved","refunding"],["refunding","completed"]]}
+    expected_value: "pending->reviewing->{approved|rejected}; approved->refunding->completed"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.1 退款状态流转, quote: "已批准 | approved | 绿色 | 审核通过，等待退款执行 | 审核人员批准 | 退款中"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 日退款率预警阈值——>5%标黄，>10%标红
+    formal_spec: {key: order.refund.rate_alert.daily_count_rate, warn: 0.05, danger: 0.10}
+    expected_value: ">5%标黄，>10%标红"
+    verifiable_pattern: '>5%.*标黄预警.*>10%.*标红预警'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.2 退款率计算规则, quote: "日退款率 | 今日退款笔数 / 今日订单总数 × 100% | >5% 标黄预警，>10% 标红预警"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 日退款率计算公式——今日退款笔数 / 今日订单总数 × 100%
+    formal_spec: {key: order.refund.rate.daily_count.formula, formula: "today_refund_count / today_order_count * 100"}
+    expected_value: "今日退款笔数/今日订单总数×100%"
+    verifiable_pattern: '今日退款笔数 / 今日订单总数 × 100%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.2 退款率计算规则, quote: "日退款率 | 今日退款笔数 / 今日订单总数 × 100%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 日退款金额率预警阈值——>8%标黄，>15%标红
+    formal_spec: {key: order.refund.rate_alert.daily_amount_rate, warn: 0.08, danger: 0.15}
+    expected_value: ">8%标黄，>15%标红"
+    verifiable_pattern: '>8%.*标黄预警.*>15%.*标红预警'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.2 退款率计算规则, quote: "日退款金额率 | 今日退款金额 / 今日交易额 × 100% | >8% 标黄预警，>15% 标红预警"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 商品退款率预警阈值——某商品退款笔数/该商品订单总数 >15% 标红预警
+    formal_spec: {key: order.refund.rate_alert.product_rate, danger: 0.15}
+    expected_value: ">15%标红"
+    verifiable_pattern: '某商品退款笔数 / 某商品订单总数 × 100% \| >15% 标红预警'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.2 退款率计算规则, quote: "商品退款率 | 某商品退款笔数 / 某商品订单总数 × 100% | >15% 标红预警"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 异常退款识别规则——同一用户10分钟内发起≥3笔退款判定高风险
+    formal_spec: {key: order.refund.anomaly.rapid_refund, window_minutes: 10, threshold: 3, risk_level: "high"}
+    expected_value: "10分钟内≥3笔→高风险"
+    verifiable_pattern: '同一用户10分钟内发起≥3笔退款.*高风险'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.3 异常退款识别规则, quote: "短时间集中退款 | 同一用户10分钟内发起≥3笔退款 | 高风险"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 异常退款识别, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 异常退款识别规则——某商品24小时内退款率>20% 判定高风险
+    formal_spec: {key: order.refund.anomaly.high_freq_product, window_hours: 24, threshold: 0.20, risk_level: "high"}
+    expected_value: "24小时内>20%→高风险"
+    verifiable_pattern: '某商品24小时内退款率>20%.*高风险'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.3 异常退款识别规则, quote: "高频退款商品 | 某商品24小时内退款率>20% | 高风险"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 异常退款识别, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 大额退款识别阈值——单笔退款金额>¥5,000 判定中风险
+    formal_spec: {key: order.refund.anomaly.large_amount, operator: ">", value: 5000, currency: "CNY", risk_level: "medium"}
+    expected_value: ">¥5,000→中风险"
+    verifiable_pattern: '单笔退款金额>¥5,000.*中风险'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.3 异常退款识别规则, quote: "大额退款 | 单笔退款金额>¥5,000 | 中风险"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 异常退款识别, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 供应商退款率偏高识别——某供应商关联订单退款率>15% 判定高风险
+    formal_spec: {key: order.refund.anomaly.supplier_rate, threshold: 0.15, risk_level: "high"}
+    expected_value: ">15%→高风险"
+    verifiable_pattern: '某供应商关联订单退款率>15%.*高风险'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.3 异常退款识别规则, quote: "供应商退款率偏高 | 某供应商关联订单退款率>15% | 高风险"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 异常退款识别, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: timing
+    description: SLA超时规则——待审核标准处理2小时，>2h标黄，>4h标红
+    formal_spec: {key: order.refund.sla.pending_review, standard_hours: 2, warn_hours: 2, danger_hours: 4}
+    expected_value: "标准2h，>2h黄，>4h红"
+    verifiable_pattern: '待审核 \| 2小时 \| >2h 标黄，>4h 标红'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.4 SLA超时规则, quote: "待审核 | 2小时 | >2h 标黄，>4h 标红"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: timing
+    description: SLA超时规则——审核中标准处理4小时，>4h标黄，>8h标红
+    formal_spec: {key: order.refund.sla.reviewing, standard_hours: 4, warn_hours: 4, danger_hours: 8}
+    expected_value: "标准4h，>4h黄，>8h红"
+    verifiable_pattern: '审核中 \| 4小时 \| >4h 标黄，>8h 标红'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.4 SLA超时规则, quote: "审核中 | 4小时 | >4h 标黄，>8h 标红"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: timing
+    description: SLA超时规则——退款中标准处理24小时，>24h标黄，>48h标红
+    formal_spec: {key: order.refund.sla.refunding, standard_hours: 24, warn_hours: 24, danger_hours: 48}
+    expected_value: "标准24h，>24h黄，>48h红"
+    verifiable_pattern: '退款中 \| 24小时 \| >24h 标黄，>48h 标红'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 3.4 SLA超时规则, quote: "退款中 | 24小时 | >24h 标黄，>48h 标红"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: threshold
+    description: 待处理退款数预警——>10标黄，>20标红
+    formal_spec: {key: order.refund.pending_count_alert, warn: 10, danger: 20}
+    expected_value: ">10黄，>20红"
+    verifiable_pattern: '>10 标黄，>20 标红'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 7.1 统计卡片, quote: "待处理退款 | 了解积压情况 | 状态为\"待审核\"+\"审核中\"的退款数 | >10 标黄，>20 标红"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款统计预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: timing
+    description: 同一笔退款2小时内不可重复催单
+    formal_spec: {key: order.refund.urge.cooldown_hours, value: 2}
+    expected_value: "2小时冷却"
+    verifiable_pattern: '同一笔退款2小时内不可重复催单'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 10.2.4 催单交互, quote: "同一笔退款2小时内不可重复催单"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 催单交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: timing
+    description: 退款列表数据每30秒自动轮询刷新
+    formal_spec: {key: order.refund.list.auto_refresh_seconds, value: 30}
+    expected_value: "30秒"
+    verifiable_pattern: '每30秒自动刷新|数据每30秒自动轮询刷新'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 展示5张统计卡片和退款记录列表，数据每30秒自动刷新。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款统计预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: condition
+    description: 风险标记弹窗字段——风险等级单选（中风险/高风险）必填，风险原因文本域必填限制10-200字符
+    formal_spec: {key: order.refund.risk_mark_form.required_fields, level: {required: true, allowed: ["medium","high"]}, reason: {required: true, min_length: 10, max_length: 200}}
+    expected_value: "风险等级必填、原因10-200字符必填"
+    verifiable_pattern: '标记原因，限制10-200字符'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/退款监控_功能概述.md, section: 7.4.2 风险标记弹窗, quote: "风险原因 | 文本域 | 是 | 标记原因，限制10-200字符"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风险标记表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

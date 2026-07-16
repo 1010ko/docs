@@ -1,0 +1,151 @@
+prd_source: 05-商户端/06-权限管理/操作日志_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 操作类型九分类——登录/登出、新增、修改、删除、导出、充值、权限变更、定时任务、异常登录
+    formal_spec: {key: merchant_operation_log.type.enum, allowed: [登录登出, 新增, 修改, 删除, 导出, 充值, 权限变更, 定时任务, 异常登录]}
+    expected_value: "9类"
+    verifiable_pattern: '登录/登出.*新增.*修改.*删除.*导出.*充值.*权限变更.*定时任务.*异常登录'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.1 操作类型分类, quote: "登录/登出 | 登录图标 | 蓝色 #0EA5E9 | ...\n新增 | 加号图标 | 绿色 #10B981 | ...\n修改 | 编辑图标 | 黄色 #F59E0B | ...\n删除 | 删除图标 | 红色 #EF4444 | ...\n导出 | 下载图标 | 紫色 #8B5CF6 | ...\n充值 | 钱包图标 | 深绿色 #059669 | ...\n权限变更 | 盾牌图标 | 蓝色 #3B82F6 | ...\n定时任务 | 齿轮图标 | 灰色 #6B7280 | ...\n异常登录 | 感叹号图标 | 红色 #DC2626 | ..."}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志分类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 日志状态二态——成功(success)/失败(failed)，均为终态
+    formal_spec: {key: merchant_operation_log.status.enum, allowed: [success, failed]}
+    expected_value: "success/failed"
+    verifiable_pattern: 'success.*failed'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "成功 | success | 操作成功完成 | 操作执行成功 | 无（终态）\n失败 | failed | 操作执行失败 | 操作执行失败 | 无（终态）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 日志保留周期最近90天，超期自动归档/删除
+    formal_spec: {key: merchant_operation_log.retention.days, operator: "=", value: 90}
+    expected_value: "90天"
+    verifiable_pattern: '保留周期\s*\|\s*最近90天'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.3 日志保留策略, quote: "保留周期 | 最近90天\n超期处理 | 自动归档/删除"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志留存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 异常行为自动检测规则四项——连续密码错误(5次以上)、境外IP登录、非常规时间登录、高风险操作（如批量删除、权限变更）
+    formal_spec: {key: merchant_operation_log.anomaly.detection_rules, allowed: [连续密码错误5次以上, 境外IP登录, 非常规时间登录, 高风险操作]}
+    expected_value: "4类"
+    verifiable_pattern: '连续密码错误（5次以上）.*境外IP登录.*非常规时间登录.*高风险操作'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.4 异常行为检测, quote: "系统自动检测以下异常行为：\n- 连续密码错误（5次以上）\n- 境外IP登录\n- 非常规时间登录\n- 高风险操作（如批量删除、权限变更）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: "'连续密码错误5次以上'阈值与01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R08定义的全局密码重试上限参数(auth.password.retry.limit=5)数值相同，疑似复用同一系统参数，建议核验是否应引用同一配置项而非独立写死", cluster: 商户操作日志异常检测, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "异常行为检测逻辑需人工核验代码侧规则引擎实现"}
+
+  - id: R05
+    rule_type: condition
+    description: '"修改"类型操作日志详情必须包含变更前后对比——操作对象/修改字段/原始值/新值/变动幅度'
+    formal_spec: {key: merchant_operation_log.modify_type.diff_fields, allowed: [操作对象, 修改字段, 原始值, 新值, 变动幅度]}
+    expected_value: "5个字段"
+    verifiable_pattern: '修改.*类型的操作日志.*必须包含变更前后对比'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.5 日志详情变更前后对比规则, quote: "对于\"修改\"类型的操作日志，详情弹窗中的\"详细信息\"区块必须包含变更前后对比：\n- **操作对象**：被修改的数据对象标识（如商品ID、订单号）\n- **修改字段**：具体被修改的字段名称\n- **原始值**：修改前的字段值\n- **新值**：修改后的字段值\n- **变动幅度**：如适用，展示变动百分比或差值"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志详情, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧修改类日志的diff字段落库完整性"}
+
+  - id: R06
+    rule_type: condition
+    description: '"充值"类型操作日志详情必须包含充值金额、充值前余额、充值后余额'
+    formal_spec: {key: merchant_operation_log.recharge_type.required_fields, allowed: [充值金额, 充值前余额, 充值后余额]}
+    expected_value: "3个字段"
+    verifiable_pattern: '对于.充值.类型的操作日志，详情弹窗必须包含.*充值金额.*充值前余额.*充值后余额'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.5 日志详情变更前后对比规则, quote: "对于\"充值\"类型的操作日志，详情弹窗必须包含：\n- **充值金额**\n- **充值前余额**\n- **充值后余额**"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志详情, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧充值类日志字段落库完整性"}
+
+  - id: R07
+    rule_type: threshold
+    description: 操作日志列表默认每页显示10条，可切换10/20/50条
+    formal_spec: {key: merchant_operation_log.list.page_size_default, operator: "=", value: 10, options: [10, 20, 50]}
+    expected_value: "10"
+    verifiable_pattern: '每页默认显示：10条'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 日志筛选开始日期不得晚于结束日期，结束日期不得早于开始日期
+    formal_spec: {key: merchant_operation_log.filter.date_range_validation, operator: "<=", expression: "start_date <= end_date"}
+    expected_value: "start<=end"
+    verifiable_pattern: '开始日期不得晚于结束日期.*结束日期不得早于开始日期'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 7.2 筛选查询区 / 10.2 特殊交互, quote: "开始日期 | 日期选择器 | 自由选择，不得晚于结束日期 | 范围匹配\n结束日期 | 日期选择器 | 自由选择，不得早于开始日期 | 范围匹配"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 权限点划分——查看（日志列表/详情/统计卡片，本商户数据）、导出（导出日志Excel，本商户数据），无编辑权限点（日志不可编辑）
+    formal_spec: {key: merchant_operation_log.permission.points, allowed: [查看, 导出]}
+    expected_value: "查看/导出，数据范围均为本商户数据"
+    verifiable_pattern: '查看.*本商户数据.*导出.*导出日志数据为Excel.*本商户数据'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看日志列表、查看日志详情、查看统计卡片 | 本商户数据\n导出 | 导出日志数据为Excel | 本商户数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离及日志不可编辑性需人工核验代码侧实现"}
+
+  - id: R10
+    rule_type: condition
+    description: 导出日志文件格式为Excel（.xlsx）
+    formal_spec: {key: merchant_operation_log.export.format, operator: "=", value: xlsx}
+    expected_value: "xlsx"
+    verifiable_pattern: '导出为Excel.*\.xlsx'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.3 日志保留策略, quote: "导出支持 | 支持导出为Excel（.xlsx格式）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

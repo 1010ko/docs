@@ -1,0 +1,136 @@
+prd_source: 01-平台端/14-系统管理/属性字典_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 字典编码在系统范围内必须唯一
+    formal_spec: {key: attr_dict.code.uniqueness, scope: global}
+    expected_value: "全局唯一"
+    verifiable_pattern: '字典编码在系统范围内必须唯一，不可重复'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.5 编码唯一性规则, quote: "字典编码在系统范围内必须唯一，不可重复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典完整性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 字典项值在同一字典内必须唯一，不同字典间可重复
+    formal_spec: {key: attr_dict.item_value.uniqueness_scope, scope: "within_dict"}
+    expected_value: "同字典内唯一，跨字典可重复"
+    verifiable_pattern: '同一字典内的字典项值必须唯一，不同字典间可重复'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.5 编码唯一性规则, quote: "同一字典内的字典项值必须唯一，不同字典间可重复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典完整性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 字典状态二值枚举——启用(active)/停用(inactive)
+    formal_spec: {key: attr_dict.status.enum, allowed: [active, inactive]}
+    expected_value: "active|inactive"
+    verifiable_pattern: '启用 \| `active`.*停用 \| `inactive`'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 8.1 字典状态机, quote: "启用 | `active` | 字典正常可用，可新增字典项 | 新建默认/手动启用 | 停用（手动停用）\n停用 | `inactive` | 字典暂停使用，不允许新增字典项 | 手动停用 | 启用（手动启用）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 已停用的字典不允许新增字典项，但现有字典项仍可查看和操作
+    formal_spec: {key: attr_dict.disabled.new_item_restriction, action: "block_new_item_only"}
+    expected_value: "停用字典禁止新增项，现有项可继续操作"
+    verifiable_pattern: '已停用的字典不允许新增字典项，但现有字典项仍可查看和操作'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 8.1 字典状态机, quote: "业务规则：已停用的字典不允许新增字典项，但现有字典项仍可查看和操作。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 字典项状态二值枚举——启用(active)/禁用(disabled)，禁用后业务不可使用但数据保留（非物理删除）
+    formal_spec: {key: attr_dict.item.status.enum, allowed: [active, disabled]}
+    expected_value: "active|disabled"
+    verifiable_pattern: '启用 \| `active` \| 字典项生效，可在业务中使用.*禁用 \| `disabled` \| 字典项失效，业务中不可使用但保留数据'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.4 字典项状态说明, quote: "启用 | `active` | 字典项生效，可在业务中使用\n禁用 | `disabled` | 字典项失效，业务中不可使用但保留数据"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 新增字典项排序序号默认值为1，须为正整数
+    formal_spec: {key: attr_dict.item.sort.default, value: 1, type: positive_integer}
+    expected_value: "默认1，正整数"
+    verifiable_pattern: '排序 \| 数字输入 \| 否 \| 排序序号，默认1'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 7.3.6 新增/编辑字典项弹窗, quote: "排序 | 数字输入 | 否 | 排序序号，默认1"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 供应商类型字典（supplier_type）中"企业用户"与"经销商"两个字典项的项值均为DISTRIBUTOR，存在重复，PRD原文自述为已知缺陷并建议后续调整"经销商"项值为DEALER
+    formal_spec: {key: attr_dict.supplier_type.duplicate_value_bug, dup_value: "DISTRIBUTOR", affected_items: ["企业用户", "经销商"]}
+    expected_value: "企业用户与经销商项值同为DISTRIBUTOR（已知缺陷，未修复）"
+    verifiable_pattern: '原型中"企业用户"与"经销商"项值均为 `DISTRIBUTOR`，存在重复'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.4 供应商类型（supplier_type）, quote: "注：原型中\"企业用户\"与\"经销商\"项值均为 `DISTRIBUTOR`，存在重复，建议后续将\"经销商\"项值调整为 `DEALER`。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "PRD原文已自行标注该缺陷但截至本文档版本（v3.0）尚未修复，属遗留已知问题，建议裁决是否代改PRD将\"经销商\"项值改为DEALER并同步原型dictData", cluster: 属性字典数据完整性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 属性字典中的订单状态字典（order_status，8值：PENDING_PAY/PENDING_SHIP/SHIPPED/COMPLETED/CANCELED/REFUNDING/REFUNDED/PENDING_REVIEW）与订单风控域订单管理模块定义的订单履约状态枚举（order.fulfillment_status.enum，13值：wait_pay/unassigned/pending_confirmation/assigned/shipped/pending_complete/completed/reallocate_pending/fulfill_failed/completed_abnormal/cancelled/refunding/refunded）命名风格与值集合均不一致，疑似两套并行的订单状态定义未同步
+    formal_spec: {key: attr_dict.order_status.enum, allowed: [PENDING_PAY, PENDING_SHIP, SHIPPED, COMPLETED, CANCELED, REFUNDING, REFUNDED, PENDING_REVIEW]}
+    expected_value: "8值大写下划线枚举，与订单管理模块13值蛇形枚举不一致"
+    verifiable_pattern: 'PENDING_PAY.*PENDING_SHIP.*SHIPPED.*COMPLETED.*CANCELED.*REFUNDING.*REFUNDED.*PENDING_REVIEW'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.2 订单状态（order_status）, quote: "1 | 待支付 | `PENDING_PAY` | 启用 | 订单已创建等待支付\n...\n8 | 待评价 | `PENDING_REVIEW` | 禁用 | 交易完成等待评价"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: 与订单风控域../09-订单风控/订单管理_功能概述.md所定义的order.fulfillment_status.enum（13值，snake_case如wait_pay/unassigned/shipped等）在命名风格、值数量、覆盖状态上均不一致，两套"订单状态"定义并存，需人工裁决属性字典是否为过时/示意性字典（不作为实际枚举来源）还是需要同步修订, cluster: 属性字典数据完整性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 字典设置弹窗与新增字典弹窗字段结构相同，字典编码修改时需重新校验唯一性
+    formal_spec: {key: attr_dict.setting.code_change_revalidate, revalidate: true}
+    expected_value: "编码修改时重新校验唯一性"
+    verifiable_pattern: '字典编码修改时需校验唯一性'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 9.2.4 弹窗交互, quote: "字典设置弹窗：\n预填充当前字典的名称、编码、描述和状态\n字典编码修改时需校验唯一性"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

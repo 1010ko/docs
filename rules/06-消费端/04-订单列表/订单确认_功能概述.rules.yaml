@@ -1,0 +1,136 @@
+prd_source: 06-消费端/04-订单列表/订单确认_功能概述.md
+rules:
+  - id: R01
+    rule_type: timing
+    description: 订单确认页15分钟结算会话倒计时，归零自动取消并跳转回商品详情页/首页
+    formal_spec: {key: order_confirm.session_timeout.minutes, operator: "=", value: 15, unit: minute}
+    expected_value: "15"
+    verifiable_pattern: '15\s*分钟倒计时'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.5 15分钟倒计时逻辑, quote: '启动15分钟倒计时……倒计时归零 ├── 自动取消订单 ├── 提示"订单已超时取消" └── 跳转回商品详情页或首页'}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与系统参数 order.timeout.minutes=30分钟（01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R03）为相近概念但阶段不同（本倒计时发生在订单提交前的结算会话，非已生成订单的未支付超时），建议模式C核对是否需要口径统一说明", cluster: 订单确认-倒计时, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 选择余额支付且余额不足时，禁用该支付选项并提示"余额不足，请选择其他支付方式或充值"
+    formal_spec: {key: order_confirm.balance_payment.insufficient_block, operator: "=", value: true}
+    expected_value: "禁用+提示"
+    verifiable_pattern: '余额不足.*请选择其他支付方式或充值'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.4 支付方式区, quote: '若选择余额支付且余额不足，禁用并提示"余额不足，请选择其他支付方式或充值"'}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "支付结果新版文档7.6节明确记录产品决策——原PRD含balance余额支付项与'消费端不支持余额支付'决策冲突已移除；本文档（v1.3，更新晚于支付结果新版）仍完整保留余额支付功能描述，两文档对'消费端是否支持余额支付'存在正面冲突，需人工裁决哪侧为准", cluster: 订单确认-余额支付, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+
+  - id: R03
+    rule_type: condition
+    description: 订单备注最多200字符
+    formal_spec: {key: order_confirm.remark.max_length, operator: "<=", value: 200}
+    expected_value: "200"
+    verifiable_pattern: '备注.*最多\s*200\s*字符'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.6 订单备注, quote: "文本域输入订单备注，最多200字符，实时显示剩余字数。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 地区选择器支持21个国家/地区，按6大区域分组展示
+    formal_spec: {key: order_confirm.region.count, country_count: 21, group_count: 6}
+    expected_value: "21国家/6分组"
+    verifiable_pattern: '21\s*个国家.*6\s*大区域分组'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.3 地区与支付方式映射, quote: "订单确认页支持 **21个国家/地区**，按 **6大区域分组** 展示"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-地区, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 提交订单前必须校验已选地区、已选支付方式，未选则阻断提交并提示
+    formal_spec: {key: order_confirm.submit.required_fields, fields: [region, payment_method]}
+    expected_value: "地区+支付方式必选"
+    verifiable_pattern: '请选择地区|请选择支付方式'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 9. 业务流程图, quote: '校验：是否选择地区？└── 否 → 提示"请选择地区" 校验：是否选择支付方式？└── 否 → 提示"请选择支付方式"'}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 倒计时剩余≤5分钟（300秒）切换橙色警告样式
+    formal_spec: {key: order_confirm.countdown.warning_threshold_seconds, operator: "<=", value: 300}
+    expected_value: "300"
+    verifiable_pattern: '剩余.*[≤<=]\s*5\s*分钟.*警告'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 8.1 订单倒计时状态机, quote: "警告计时 | warning | 剩余时间≤5分钟，橙色警告 | 倒计时≤300秒 | 危险计时"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-倒计时, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 倒计时剩余≤1分钟（60秒）切换红色危险样式并闪烁
+    formal_spec: {key: order_confirm.countdown.danger_threshold_seconds, operator: "<=", value: 60}
+    expected_value: "60"
+    verifiable_pattern: '剩余.*[≤<=]\s*1\s*分钟.*危险'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 8.1 订单倒计时状态机, quote: "危险计时 | danger | 剩余时间≤1分钟，红色闪烁 | 倒计时≤60秒 | 已超时"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-倒计时, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 账号余额支付（fuyou_balance）为全球通用支付方式，在balance分组中置顶展示
+    formal_spec: {key: order_confirm.balance_payment.global_scope_pinned, operator: "=", value: true}
+    expected_value: "全球通用+置顶"
+    verifiable_pattern: 'fuyou_balance.*全球通用.*置顶'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.4 支付方式区, quote: "账号余额支付（fuyou_balance）为全球通用方式，在 balance 分组中置顶展示"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "同R02——与支付结果新版文档'消费端不支持余额支付'的产品决策冲突，需人工裁决", cluster: 订单确认-余额支付, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+
+  - id: R09
+    rule_type: formula
+    description: 优惠券折扣计算——固定折扣直接减去面额；百分比折扣按subtotal×折扣率计算
+    formal_spec: {key: order_confirm.coupon_discount.formula, fixed: "value", percentage: "subtotal * rate"}
+    expected_value: "固定：面额；百分比：subtotal×折扣率"
+    verifiable_pattern: 'subtotal\s*[×x*]\s*折扣率'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.4 优惠券计算逻辑, quote: "固定折扣：直接减去面额\n└── 百分比折扣：subtotal × 折扣率"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本文档3.3节勘误已说明原型Mock数据实际仅有固定金额抵扣，无百分比折扣案例；百分比分支为设计态描述，暂无原型实现可核验", cluster: 订单确认-价格计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "百分比折扣分支原型未实现，暂缺可核验实现"}

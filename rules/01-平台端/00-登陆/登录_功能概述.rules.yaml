@@ -1,0 +1,151 @@
+prd_source: 01-平台端/00-登陆/登录_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 用户名长度需在3-50字符之间
+    formal_spec: {key: login.username.length, operator: "between", min: 3, max: 50}
+    expected_value: "3-50"
+    verifiable_pattern: 'length.{0,10}(3|50)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明 / 8.2 边界条件, quote: "长度3-50，仅字母/数字/下划线"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 用户名仅允许字母、数字、下划线
+    formal_spec: {key: login.username.pattern, value: "^[A-Za-z0-9_]+$"}
+    expected_value: "仅字母/数字/下划线"
+    verifiable_pattern: '[A-Za-z0-9_]\+'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "用户名非空且 ≥ 3 位，仅字母/数字/下划线"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 密码长度至少6位
+    formal_spec: {key: login.password.min_length, operator: ">=", value: 6}
+    expected_value: "6"
+    verifiable_pattern: 'password.{0,15}(>=|min).{0,5}6'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "长度至少6位"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 图形验证码固定4位字符
+    formal_spec: {key: login.captcha.length, operator: "==", value: 4}
+    expected_value: "4"
+    verifiable_pattern: 'captcha.{0,15}4'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "4位字符，不区分大小写"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录验证码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 验证码校验不区分大小写
+    formal_spec: {key: login.captcha.case_sensitive, value: false}
+    expected_value: "false"
+    verifiable_pattern: 'toLowerCase|toUpperCase|case.?insensitive'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "验证码非空且匹配（不区分大小写）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录验证码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 验证码服务生成失败时降级使用固定验证码"1234"
+    formal_spec: {key: login.captcha.fallback_value, value: "1234"}
+    expected_value: "1234"
+    verifiable_pattern: '["\x27]1234["\x27]'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 8.4 故障降级, quote: "生成失败 | 使用默认固定验证码 \"1234\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "安全风险：验证码服务降级为固定值\"1234\"，攻击者可利用固定验证码绕过防暴力破解机制，建议评估是否应改为临时禁用登录或告警而非可预测的固定值", cluster: 登录安全降级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical项禁用grep充数，需业务/安全测试用例验证降级路径"}
+
+  - id: R07
+    rule_type: enum
+    description: 登录会话状态机三态：未登录(UNAUTH)、Loading中(LOADING)、已登录(AUTHED)
+    formal_spec: {key: login.session.states, allowed: ["UNAUTH", "LOADING", "AUTHED"]}
+    expected_value: "UNAUTH|LOADING|AUTHED"
+    verifiable_pattern: 'UNAUTH|LOADING|AUTHED'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 9. 状态机定义, quote: "未登录 | UNAUTH | 未通过身份验证 | 访问登录页 | Loading"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R08
+    rule_type: data_flow
+    description: 登录成功后session缓存标识为固定键名 fy:session:admin:v1
+    formal_spec: {key: login.session.storage_key, value: "fy:session:admin:v1"}
+    expected_value: "fy:session:admin:v1"
+    verifiable_pattern: 'fy:session:admin:v1'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 13.2 特殊交互, quote: "登录成功跳转：成功后缓存session（fy:session:admin:v1），跳转至工作台。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: data_flow
+    description: 勾选"记住我"后仅本地存储用户名，密码不存储
+    formal_spec: {key: login.remember_me.stored_field, value: "username_only"}
+    expected_value: "仅存储用户名"
+    verifiable_pattern: 'remember.{0,20}username'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "勾选后本地存储用户名"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录辅助功能, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 登录失败后系统自动刷新图形验证码
+    formal_spec: {key: login.on_failure.refresh_captcha, value: true}
+    expected_value: "true"
+    verifiable_pattern: 'refreshCaptcha|刷新验证码'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.3 操作按钮, quote: "登录失败：显示失败提示，刷新验证码"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

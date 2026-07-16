@@ -1,0 +1,151 @@
+prd_source: 01-平台端/05-商城运营/首页配置_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 首页轮播图数量上限≤10张
+    formal_spec: {key: homepage.banner.count_max, operator: "<=", value: 10}
+    expected_value: "10"
+    verifiable_pattern: 'banner.*max.*10|轮播图.*10张'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.2 轮播图配置规则, quote: "数量限制 | 首页轮播图数量 ≤ 10张"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 轮播图图片URL必填，必须以http://或https://开头
+    formal_spec: {key: homepage.banner.image_url.format, operator: regex, value: '^https?://'}
+    expected_value: "http(s)://开头"
+    verifiable_pattern: '\^https\?://|图片URL.*http'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 7.3 轮播图编辑弹窗, quote: "图片URL | 文本输入 | 是 | 必须以http://或https://开头 | 轮播图图片地址，支持JPG/PNG/WebP"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 轮播图展示时间（自动切换间隔）取值范围3~10秒，默认5秒
+    formal_spec: {key: homepage.banner.display_time_seconds, operator: between, min: 3, max: 10, default: 5}
+    expected_value: "3~10秒，默认5秒"
+    verifiable_pattern: 'displayTime.*default.*5|展示时间.*5秒'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.2 轮播图配置规则, quote: "展示时间 | 轮播图自动切换间隔，默认5秒，范围3~10秒"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 首页推荐商品数量上限≤20个
+    formal_spec: {key: homepage.recommend.count_max, operator: "<=", value: 20}
+    expected_value: "20"
+    verifiable_pattern: '推荐商品.*20个|recommend.*max.*20'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "数量限制 | 推荐商品数量 ≤ 20个"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 推荐商品仅可从商城已上架（on-sale）商品中选取
+    formal_spec: {key: homepage.recommend.source_condition, operator: "=", value: "mall_product.status == on-sale"}
+    expected_value: "仅已上架商品"
+    verifiable_pattern: 'recommend.*on-sale|推荐商品.*已上架'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "商品来源 | 仅可从商城已上架（on-sale）商品中选取"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: data_flow
+    description: 推荐商品在商城下架后自动从推荐位移除，并提示运营
+    formal_spec: {key: homepage.recommend.auto_remove_on_offshelf, trigger: "mall_product.status -> off-shelf", action: "remove_from_recommend"}
+    expected_value: "自动移除"
+    verifiable_pattern: 'autoRemove.*offShelf|下架.*自动.*移除'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "自动下架 | 推荐商品在商城下架后，自动从推荐位移除"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 首页板块数量上限≤10个
+    formal_spec: {key: homepage.section.count_max, operator: "<=", value: 10}
+    expected_value: "10"
+    verifiable_pattern: '板块.*10个|section.*max.*10'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "数量限制 | 首页板块数量 ≤ 10个"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 单个板块关联商品数量上限≤50个
+    formal_spec: {key: homepage.section.product_count_max, operator: "<=", value: 50}
+    expected_value: "50"
+    verifiable_pattern: '板块.*50个|section.*product.*50'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "商品数量限制 | 单个板块关联商品数量 ≤ 50个"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 板块名称必填，1~20字符
+    formal_spec: {key: homepage.section.name.length_range, operator: between, min: 1, max: 20}
+    expected_value: "1~20字符"
+    verifiable_pattern: 'sectionName.*maxLength.*20|板块名称.*20字符'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "板块名称 | 必填，1~20字符"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 配置版本状态机3态（草稿draft/已发布published/历史版本archived）
+    formal_spec: {key: homepage.config_version.status.enum, allowed: [draft, published, archived]}
+    expected_value: "draft/published/archived"
+    verifiable_pattern: "draft|published|archived"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 8.3 配置版本状态机, quote: "草稿 | `draft` | 配置编辑中，未发布 | 编辑配置 | 已发布\n已发布 | `published` | 配置已发布到消费端 | 发布操作 | 已发布（新版本）\n历史版本 | `archived` | 被新版本替代的旧版本 | 新版本发布 | 已发布（回滚）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,166 @@
+prd_source: 01-平台端/09-订单风控/订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 订单履约状态13值枚举，覆盖从待支付到已退款的完整链路
+    formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_confirmation, assigned, shipped, pending_complete, completed, reallocate_pending, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    expected_value: "13种状态"
+    verifiable_pattern: 'wait_pay.*unassigned.*pending_confirmation.*assigned.*shipped.*pending_complete.*completed'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "订单履约状态共 13 种，覆盖从待支付到已退款的完整链路"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 订单待确认状态30分钟超时未确认，自动流转为待重新分配
+    formal_spec: {key: order.pending_confirmation.timeout_minutes, event: "pending_confirmation", within: 30, unit: "min", on_timeout: "reallocate_pending"}
+    expected_value: "30分钟超时→待重新分配"
+    verifiable_pattern: '30min超时未确认.*待重新分配'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "待确认 --30min超时未确认--> 待重新分配(reallocate_pending)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 状态流转表——待确认状态供应商需30分钟内确认接单，超时系统自动流转
+    formal_spec: {key: order.pending_confirmation.supplier_confirm_window, minutes: 30, actor: "system_auto"}
+    expected_value: "30分钟内确认"
+    verifiable_pattern: '供应商在30分钟内确认'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.2 状态流转表, quote: "待确认 | 供应商确认接单 | 已分配 | 供应商 | 供应商在30分钟内确认"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: order.pending_confirmation.timeout_minutes, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 订单终态3值——已完成、已取消、已退款为终态，不可再流转
+    formal_spec: {key: order.fulfillment_status.terminal_states, allowed: [completed, cancelled, refunded]}
+    expected_value: "completed|cancelled|refunded"
+    verifiable_pattern: '已完成.*是（正常终态）|已取消.*是（终态）|已退款.*是（终态）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.3 状态终态说明, quote: "已完成 | completed | 是（正常终态） | 订单正常履约完成，进入结算流程"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 订单三种类型与来源定义——商城订单/企业用户订单/采购订单/商户订单，各自付款方与履约对象不同
+    formal_spec: {key: order.type.enum, allowed: [normal, enterprise, api, merchant]}
+    expected_value: "普通|采购|API|商户"
+    verifiable_pattern: '商城订单.*企业用户订单.*采购订单.*商户订单'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.2 三种订单类型与来源, quote: "商城订单 | 普通 | 消费者在商城直接购买 | 消费者个人支付 | 消费者本人"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 标题为"三种订单类型"但表格实际列出4种（含商户订单），措辞与实际数量不一致, cluster: 订单类型, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 分配引擎8条匹配规则——商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态
+    formal_spec: {key: order.allocation.match_rules, value: ["商品分类匹配", "供应商健康度", "库存充足度", "历史履约率", "价格竞争力", "地域偏好", "响应时效", "熔断状态"]}
+    expected_value: "8条规则"
+    verifiable_pattern: '商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "分配引擎8条匹配规则：商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 分配引擎三重保护检查顺序——降级→熔断→切换
+    formal_spec: {key: order.allocation.protection_order, value: ["降级", "熔断", "切换"]}
+    expected_value: "降级→熔断→切换"
+    verifiable_pattern: '三重保护检查（降级→熔断→切换）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三重保护检查（降级→熔断→切换）→ 最终选择 → 生成供应商订单"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 分配订单批量操作仅可选中未分配状态订单；取消分配仅可选中已分配状态订单
+    formal_spec: {key: order.batch_action.selection_scope, allocate_scope: "unassigned_only", cancel_allocate_scope: "assigned_only"}
+    expected_value: "分配限未分配，取消分配限已分配"
+    verifiable_pattern: '仅可选中.未分配.状态的订单.*仅可选中.已分配.状态的订单'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "\"分配订单\"仅可选中\"未分配\"状态的订单，其他状态订单复选框置灰不可选。\"取消分配\"仅可选中\"已分配\"状态的订单，其他状态订单复选框置灰不可选。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 单次导出数据量上限50000条，超出提示缩小筛选范围
+    formal_spec: {key: order.export.max_count, operator: "<=", value: 50000}
+    expected_value: "≤50000条"
+    verifiable_pattern: '单次导出数据量 ≤ 50000 条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.3 导出限制, quote: "单次导出数据量 ≤ 50000 条；超出上限时提示\"导出数据量过大，请缩小筛选范围后重试\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: timing
+    description: 导出文件保留24小时，超时自动删除
+    formal_spec: {key: order.export.file_retention_hours, value: 24}
+    expected_value: "24小时"
+    verifiable_pattern: '导出文件保留 24 小时，超时自动删除'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.4 文件保留, quote: "导出文件保留 24 小时，超时自动删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 搜索防抖延迟300ms
+    formal_spec: {key: order.search.debounce_ms, value: 300}
+    expected_value: "300ms"
+    verifiable_pattern: '300ms 防抖延迟'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "搜索输入框采用 300ms 防抖延迟触发筛选，避免频繁请求。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单UI交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

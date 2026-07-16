@@ -1,0 +1,106 @@
+prd_source: 01-平台端/02-供应商管理/供应商关联_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商品-供应商关联状态三态：待配置→生效→已取消
+    formal_spec: {key: supplier.link.status, allowed: ["待配置", "生效", "已取消"]}
+    expected_value: "待配置|生效|已取消"
+    verifiable_pattern: '待配置|生效|已取消'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.1 关联状态, quote: "待配置 | 商品尚未关联任何供应商"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R02
+    rule_type: enum
+    description: 供应商合作状态二态：合作中↔已暂停
+    formal_spec: {key: supplier.link.partner_status, allowed: ["合作中", "已暂停"]}
+    expected_value: "合作中|已暂停"
+    verifiable_pattern: '合作中|已暂停'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "合作中 | 供应商正常合作，可关联"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R03
+    rule_type: condition
+    description: 供应商合作状态为已暂停时不可被关联
+    formal_spec: {key: supplier.link.paused_supplier.selectable, value: false}
+    expected_value: "false"
+    verifiable_pattern: '已暂停.{0,10}不可关联'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "已暂停 | 供应商暂停合作，不可关联"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "门禁规则影响关联正确性，按硬原则4强制test_pass"}
+
+  - id: R04
+    rule_type: condition
+    description: 批量关联/批量取消关联前置条件为至少选择1个商品
+    formal_spec: {key: supplier.link.batch.min_selection, operator: ">=", value: 1}
+    expected_value: "1"
+    verifiable_pattern: '至少选择1个商品|selectedRows.length.{0,5}(>|>=).{0,3}0'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 4.1 批量操作, quote: "批量关联 | 操作区 | 为多个商品关联供应商 | 至少选择1个商品"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 移除已关联供应商前需二次确认提示
+    formal_spec: {key: supplier.link.remove.confirm_required, value: true}
+    expected_value: "true"
+    verifiable_pattern: '弹出确认提示|confirm'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.6 移除供应商, quote: "管理员点击已关联供应商行的\"取消\"按钮，THEN 系统 SHALL 弹出确认提示"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联编辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 编辑关联弹窗中搜索添加供应商时需排除已关联的供应商
+    formal_spec: {key: supplier.link.add_supplier_search.exclude_linked, value: true}
+    expected_value: "true"
+    verifiable_pattern: '排除已关联'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.5 编辑功能, quote: "管理员搜索添加供应商，THEN 系统 SHALL 显示匹配的可用供应商列表（排除已关联）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联编辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 编辑关联弹窗未做任何修改直接保存时提示"未做任何修改"
+    formal_spec: {key: supplier.link.edit.no_change_prompt, value: "未做任何修改"}
+    expected_value: "未做任何修改"
+    verifiable_pattern: '未做任何修改'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.5 编辑功能, quote: "管理员未做任何修改直接保存，THEN 系统 SHALL 显示\"未做任何修改\"提示"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联编辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

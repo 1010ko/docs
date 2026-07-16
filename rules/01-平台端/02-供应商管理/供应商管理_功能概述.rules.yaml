@@ -1,0 +1,136 @@
+prd_source: 01-平台端/02-供应商管理/供应商管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 供应商评级S级：健康分≥90分，分配权重40%
+    formal_spec: {key: supplier.rating.S, min_score: 90, weight: "40%"}
+    expected_value: "≥90分，权重40%"
+    verifiable_pattern: '90.{0,10}40%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "S级 | ≥ 90分 | 40% | 金色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+
+  - id: R02
+    rule_type: threshold
+    description: 供应商评级A级：健康分≥75分，分配权重30%
+    formal_spec: {key: supplier.rating.A, min_score: 75, weight: "30%"}
+    expected_value: "≥75分，权重30%"
+    verifiable_pattern: '75.{0,10}30%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "A级 | ≥ 75分 | 30% | 银灰色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+
+  - id: R03
+    rule_type: threshold
+    description: 供应商评级B级：健康分≥60分，分配权重20%
+    formal_spec: {key: supplier.rating.B, min_score: 60, weight: "20%"}
+    expected_value: "≥60分，权重20%"
+    verifiable_pattern: '60.{0,10}20%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "B级 | ≥ 60分 | 20% | 铜色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+
+  - id: R04
+    rule_type: threshold
+    description: 供应商评级C级：健康分≥45分，分配权重8%
+    formal_spec: {key: supplier.rating.C, min_score: 45, weight: "8%"}
+    expected_value: "≥45分，权重8%"
+    verifiable_pattern: '45.{0,10}8%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "C级 | ≥ 45分 | 8% | 灰色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+
+  - id: R05
+    rule_type: threshold
+    description: 供应商评级D级：健康分<45分，分配权重2%
+    formal_spec: {key: supplier.rating.D, max_score_exclusive: 45, weight: "2%"}
+    expected_value: "<45分，权重2%"
+    verifiable_pattern: '45.{0,10}2%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "D级 | < 45分 | 2% | 红色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+
+  - id: R06
+    rule_type: formula
+    description: "健康评分计算公式：总分 = 履约率得分×40% + 响应时间得分×30% + 库存充足率得分×20% + 投诉率得分×10%"
+    formal_spec: {key: supplier.health_score.formula, formula: "履约率得分×40%+响应时间得分×30%+库存充足率得分×20%+投诉率得分×10%"}
+    expected_value: "40/30/20/10 加权求和"
+    verifiable_pattern: '40%.{0,20}30%.{0,20}20%.{0,20}10%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "总分 = 履约率得分 × 40% + 响应时间得分 × 30% + 库存充足率得分 × 20% + 投诉率得分 × 10%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R09"], preset_violation: null, quality_issue: "同文档10.业务流程图脚注给出另一套评级维度权重（履约率30%+质量评分25%+响应速度20%+投诉率15%+价格竞争力10%），维度数量与权重均与本公式不一致，需人工裁定二者关系（是否为同一概念的两版本，还是刻意区分\"健康评分\"与\"综合评级\"两套体系）", cluster: 供应商健康评分公式冲突, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "公式类计算需单测覆盖，且与R09冲突待裁定后才可核验"}
+
+  - id: R07
+    rule_type: threshold
+    description: 履约成功率满分条件≥98%，零分条件<90%（健康评分子指标）
+    formal_spec: {key: supplier.health_score.fulfillment_rate.range, full_score_threshold: ">=98%", zero_score_threshold: "<90%"}
+    expected_value: "满分≥98%，零分<90%"
+    verifiable_pattern: '98%.{0,20}90%'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "履约成功率 | 40% | ≥98% | <90%"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 供应商运营状态机六态：待审核(pending)/正常(active)/预警(warning)/熔断(breaker)/暂停(inactive)/已终止(terminated)
+    formal_spec: {key: supplier.status, allowed: ["pending", "active", "warning", "breaker", "inactive", "terminated"]}
+    expected_value: "pending|active|warning|breaker|inactive|terminated"
+    verifiable_pattern: 'pending|active|warning|breaker|inactive|terminated'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 9. 状态机定义, quote: "预警 | warning | 健康度低于阈值 | 履约率下降/投诉增多 | 正常、熔断、暂停"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商详情_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "供应商详情_功能概述.md 中定义的运营状态机为四态（正常运营/暂停合作/终止合作/审核中），未包含\"预警\"\"熔断\"概念，两文档对同一实体（供应商运营状态）的状态枚举不一致，疑似同名异义或详情页文档未同步更新，需人工裁定", cluster: 供应商状态机跨文档冲突, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass，且与供应商详情文档冲突待裁定"}
+
+  - id: R09
+    rule_type: formula
+    description: "供应商评级维度权重（业务流程图脚注版本）：履约率30% + 质量评分25% + 响应速度20% + 投诉率15% + 价格竞争力10%"
+    formal_spec: {key: supplier.rating_dimension_weights, formula: "履约率×30%+质量评分×25%+响应速度×20%+投诉率×15%+价格竞争力×10%"}
+    expected_value: "30/25/20/15/10 五维加权"
+    verifiable_pattern: '30%.{0,20}25%.{0,20}20%.{0,20}15%.{0,20}10%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 10. 业务流程图, quote: "评级维度：履约率(30%) + 质量评分(25%) + 响应速度(20%) + 投诉率(15%) + 价格竞争力(10%)"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: "与本文档3.4节\"健康评分计算公式\"（履约率40%+响应时间30%+库存充足率20%+投诉率10%，仅4维）权重体系不一致，维度数量、维度组成、权重占比均不同，属同文档内部数值冲突", cluster: 供应商健康评分公式冲突, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "与R06冲突待裁定后才可核验"}

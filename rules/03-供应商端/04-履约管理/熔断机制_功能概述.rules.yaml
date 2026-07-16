@@ -1,0 +1,136 @@
+prd_source: 03-供应商端/04-履约管理/熔断机制_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商熔断状态机六值——正常(normal)/警告(warning)/熔断中(breaking)/即将恢复(recovering)/申诉中(appealing)/已恢复(recovered)
+    formal_spec: {key: supplier.fuse.status.enum, allowed: [normal, warning, breaking, recovering, appealing, recovered]}
+    expected_value: "normal/warning/breaking/recovering/appealing/recovered"
+    verifiable_pattern: '正常 \| normal.*警告 \| warning.*熔断中 \| breaking.*即将恢复 \| recovering.*申诉中 \| appealing.*已恢复 \| recovered'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "正常 | normal | 商品渠道正常接收订单分配 | 健康评分≥80且未触发任何阈值 | 警告\n警告 | warning | 分配权重降低50% | 健康评分50-79或第1/2次失败 | 正常、熔断中\n熔断中 | breaking | 暂停订单分配，进入冷却期 | 健康评分<50或连续失败≥3次 | 即将恢复、申诉中\n即将恢复 | recovering | 冷却期结束，系统尝试自动恢复 | 冷却期结束且触发条件消除 | 已恢复、熔断中\n申诉中 | appealing | 供应商提交申诉，等待平台审核 | 供应商点击申诉恢复并提交 | 已恢复、熔断中\n已恢复 | recovered | 商品渠道恢复正常分配 | 自动恢复测试成功或申诉审核通过 | 正常"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.*)"], preset_violation: null, quality_issue: 平台端定义为三级熔断等级体系（level.warning/level.1/level.2/level.3，按失败率/响应时间百分比阈值判定），本文档为六态显式状态机（含申诉appealing独立态），两套模型描述同一"供应商渠道熔断"概念但结构完全不同，需人工裁决统一模型, cluster: 供应商熔断状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 熔断状态流转——正常→警告(触发警告阈值)→熔断中(触发熔断阈值)→即将恢复(冷却期结束)/申诉中(供应商提交申诉)→已恢复(测试成功/申诉通过)→正常；申诉驳回或测试失败→熔断中
+    formal_spec: {key: supplier.fuse.status.transitions, edges: [{from: normal, to: warning, trigger: 触发阈值_警告}, {from: warning, to: breaking, trigger: 触发阈值_熔断}, {from: breaking, to: recovering, trigger: 冷却期结束}, {from: breaking, to: appealing, trigger: 供应商提交申诉}, {from: recovering, to: recovered, trigger: 自动恢复测试成功}, {from: recovering, to: breaking, trigger: 自动恢复测试失败}, {from: appealing, to: recovered, trigger: 申诉审核通过}, {from: appealing, to: breaking, trigger: 申诉驳回}, {from: recovered, to: normal, trigger: null}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 8. 状态机定义, quote: "触发熔断 ──▶ 熔断中 ── (即将恢复 / 申诉中) ──▶ 已恢复；申诉驳回 ──▶ 熔断中"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 熔断触发条件四项——连续失败率>30%(5分钟内)/响应超时率>50%(10分钟内)/单日退款率>15%(当日)/供应商投诉率>5%(24小时内)，与平台端三级熔断阈值（level.1失败率≥10%/level.2≥20%/level.3≥30%）体系完全不同
+    formal_spec: {key: supplier.fuse.trigger_conditions, conditions: [{metric: consecutive_failure_rate, operator: ">", value: 0.3, window_minutes: 5}, {metric: timeout_rate, operator: ">", value: 0.5, window_minutes: 10}, {metric: daily_refund_rate, operator: ">", value: 0.15, window: "当日"}, {metric: complaint_rate, operator: ">", value: 0.05, window_hours: 24}]}
+    expected_value: "见conditions"
+    verifiable_pattern: '连续失败率.*>30%.*5分钟内.*响应超时率.*>50%.*10分钟内.*单日退款率.*>15%.*供应商投诉率.*>5%.*24小时内'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.1 熔断触发条件与降级策略, quote: "连续失败率 | >30% | 5分钟内 | 5分钟内履约失败率超过30%\n响应超时率 | >50% | 10分钟内 | 10分钟内响应超时率超过50%\n单日退款率 | >15% | 当日 | 当日退款率超过15%\n供应商投诉率 | >5% | 24小时内 | 24小时内投诉率超过5%"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.1)", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.2)", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.3)"], preset_violation: null, quality_issue: 与平台端三级熔断阈值体系（失败率10%/20%/30%三档+响应时间秒数）维度和数值均不同（本文档新增退款率、投诉率维度，无三级递进），需人工裁决唯一权威熔断触发规则, cluster: 供应商熔断触发条件, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 多套阈值体系冲突未裁决前不可核验}
+
+  - id: R04
+    rule_type: threshold
+    description: 失败次数递进降级策略——第1次失败仅记录日志；第2次失败权重降低50%；第3次失败触发熔断30分钟，与平台端tier1(响应时间>3s降权)/tier2(连续失败≥5次暂停24h)阈值不同
+    formal_spec: {key: supplier.fuse.failure_count_stages, stages: [{count: 1, action: "记录日志"}, {count: 2, action: "降低权重50%"}, {count: 3, action: "触发熔断30分钟"}]}
+    expected_value: "1次日志/2次降权50%/3次熔断30分钟"
+    verifiable_pattern: '第1次失败 \| 1 \| 记录日志.*第2次失败 \| 2 \| 降低权重50%.*第3次失败 \| 3 \| 触发熔断30分钟'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.1 熔断触发条件与降级策略, quote: "第1次失败 | 1 | 记录日志 | 无直接影响\n第2次失败 | 2 | 降低权重50% | 分配订单量减少\n第3次失败 | 3 | 触发熔断30分钟 | 暂停分配，自动切换备选"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.tier2.breaker)"], preset_violation: null, quality_issue: 平台端tier2熔断阈值为"连续失败≥5次暂停24小时"，本文档为"第3次失败即熔断30分钟"，失败次数阈值（5次vs3次）与暂停时长（24h vs 30min）均不同，需人工裁决, cluster: 供应商熔断触发条件, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 多套阈值体系冲突未裁决前不可核验}
+
+  - id: R05
+    rule_type: formula
+    description: 健康评分公式——履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30，与order.allocation.supplier_health_score.formula一致，但与同域supplier.health_score.formula（40%履约率+30%响应时间+20%库存充足率+10%投诉率）不一致
+    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}
+    expected_value: "fulfillment_rate*40 + response_time*30 + sla_rate*30"
+    verifiable_pattern: '履约成功率\(近30天\)×40.{0,10}平均响应时间\(近100次\)×30.{0,10}SLA达标率×30'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.2 健康评分与熔断关系, quote: "健康评分公式：履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.allocation.supplier_health_score.formula)", conflict_with: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#(supplier.health_score.formula)"], preset_violation: null, quality_issue: 库存充足率/投诉率因子在本公式中消失，SLA达标率替代——供应商健康评分存在两套并存公式（40/30/20/10四因子 vs 40/30/30三因子），本文档确认三因子版本，需人工裁决唯一权威公式, cluster: 供应商健康评分, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: timing
+    description: 冷却期30分钟结束后系统自动尝试恢复，与平台端半开探测间隔默认30分钟一致
+    formal_spec: {key: supplier.fuse.half_open.interval, default: "30min", min: "5min"}
+    expected_value: "默认30分钟"
+    verifiable_pattern: '冷却期（30分钟）结束后系统自动尝试恢复'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.3 恢复方式, quote: "自动恢复 | 冷却期（30分钟）结束后系统自动尝试恢复 | 触发条件已消除 | 无需操作，等待自动恢复"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.half_open.interval)", conflict_with: [], preset_violation: null, quality_issue: 与平台端默认值一致，无冲突，属跨端交叉验证, cluster: 供应商熔断恢复, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: "即将恢复数"统计口径——恢复方式为自动恢复且冷却期剩余时间≤1小时的渠道数
+    formal_spec: {key: supplier_fuse.dashboard.upcoming_recovery_threshold_hours, operator: "<=", value: 1}
+    expected_value: "1小时"
+    verifiable_pattern: '恢复方式为.{0,5}自动恢复.{0,5}且冷却期剩余时间≤1小时的渠道数'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 7.1 统计卡片, quote: "即将恢复数 | 反映即将自动恢复的渠道数量 | 统计恢复方式为"自动恢复"且冷却期剩余时间≤1小时的渠道数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 申诉原因必填，长度限制10-500字符
+    formal_spec: {key: supplier_fuse.appeal.reason_length, operator: "between", min: 10, max: 500}
+    expected_value: "10-500字符"
+    verifiable_pattern: '申诉原因必填且长度在10-500字符之间|申诉原因文本域必填，限制10-500字符'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 7.4 EARS需求, quote: "WHEN 供应商提交申诉时，系统 SHALL 校验申诉原因必填且长度在10-500字符之间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断申诉, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 申诉附件支持JPG/PNG/PDF格式，单文件不超过10MB
+    formal_spec: {key: supplier_fuse.appeal.attachment_constraint, formats: ["JPG", "PNG", "PDF"], max_size_mb: 10}
+    expected_value: "JPG/PNG/PDF，≤10MB"
+    verifiable_pattern: '支持上传附件凭证（JPG/PNG/PDF），单文件不超过10MB'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 10.2 特殊交互, quote: "支持上传附件凭证（JPG/PNG/PDF），单文件不超过10MB。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断申诉, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,166 @@
+prd_source: 01-平台端/03-商品管理/商品库存管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 可用库存低于安全库存阈值时触发预警
+    formal_spec: {key: inventory.warning.trigger_condition, operator: "<", left: available_stock, right: safety_stock_threshold}
+    expected_value: "available_stock < safety_stock_threshold"
+    verifiable_pattern: 'available.*<.*safetyStock|stockStatus.*warning'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "预警触发条件 | 可用库存 < 安全库存阈值"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 库存状态4态及判定条件（充足/偏低/预警/为零）
+    formal_spec: {key: inventory.status.enum, allowed: [sufficient, low, warning, empty], conditions: {sufficient: "available_stock >= safety_stock_threshold * 2", low: "safety_stock_threshold <= available_stock < safety_stock_threshold * 2", warning: "0 < available_stock < safety_stock_threshold", empty: "available_stock = 0"}}
+    expected_value: "sufficient/low/warning/empty"
+    verifiable_pattern: "sufficient|low|warning|empty"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.5 库存状态定义, quote: "充足 | `sufficient` | 可用库存 ≥ 安全库存阈值 × 2 | 绿色\n偏低 | `low` | 安全库存阈值 ≤ 可用库存 < 安全库存阈值 × 2 | 黄色\n预警 | `warning` | 0 < 可用库存 < 安全库存阈值 | 橙色\n为零 | `empty` | 可用库存 = 0 | 红色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 预警状态2态（正常/预警中），补货恢复自动解除预警
+    formal_spec: {key: inventory.alert_status.enum, allowed: [normal, warning], transition: {warning_to_normal: "补货后可用库存 >= 安全库存阈值"}}
+    expected_value: "normal/warning"
+    verifiable_pattern: "alertStatus.*normal|alertStatus.*warning"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.3 预警状态机, quote: "预警中 | `warning` | 库存 < 安全库存阈值 | 库存消耗至阈值以下 | 正常（补货恢复）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 安全库存阈值默认0（不预警），必须为非负整数
+    formal_spec: {key: inventory.safety_stock.default, operator: "=", value: 0}
+    expected_value: "0"
+    verifiable_pattern: 'safetyStock.*default.*0'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "安全库存阈值 | 由运营为每个SKU设置，必须为非负整数，默认0（不预警）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 新安全库存阈值取值范围0~9,999,999的整数
+    formal_spec: {key: inventory.safety_stock.range, operator: between, min: 0, max: 9999999}
+    expected_value: "0~9999999"
+    verifiable_pattern: '9,?999,?999'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.5 安全库存设置弹窗, quote: "新安全库存阈值 | 数字输入 | 是 | 0~9,999,999的整数 | 0表示不预警"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 单条卡密长度限制1~500字符
+    formal_spec: {key: inventory.card.length_range, operator: between, min: 1, max: 500}
+    expected_value: "1~500"
+    verifiable_pattern: 'card.*length.*500|1.*500.*card'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密格式 | 文本字符串，单条卡密长度1~500字符"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 同一SKU下卡密不可重复，重复导入时自动跳过并提示
+    formal_spec: {key: inventory.card.uniqueness_scope, operator: unique_within, scope: sku}
+    expected_value: "unique per SKU"
+    verifiable_pattern: 'duplicate.*card|card.*unique'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密唯一性 | 同一SKU下卡密不可重复，重复导入时跳过并提示"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 单次补货文件大小限制≤10MB
+    formal_spec: {key: inventory.replenish.file_size_max_mb, operator: "<=", value: 10}
+    expected_value: "10MB"
+    verifiable_pattern: '10\s*\*?\s*1024\s*\*?\s*1024|10MB'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "文件大小 | 单次上传文件 ≤ 10MB，卡密条数 ≤ 50000条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 单次补货卡密条数上限50000条，超出提示分批补货
+    formal_spec: {key: inventory.replenish.card_count_max, operator: "<=", value: 50000}
+    expected_value: "50000"
+    verifiable_pattern: '50000|50,000'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.4.3 文件上传补货, quote: "卡密条数 ≤ 50000条，超出时提示\"单次补货不可超过50000条，请分批补货\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: threshold
+    description: 库存盘点实际库存录入范围0~9,999,999的整数
+    formal_spec: {key: inventory.stocktake.actual_range, operator: between, min: 0, max: 9999999}
+    expected_value: "0~9999999"
+    verifiable_pattern: '9,?999,?999'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.6 库存盘点弹窗, quote: "实际库存 | 数字输入 | 是 | 0~9,999,999的整数 | 盘点录入的实际库存数量"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存盘点, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: enum
+    description: 补货记录状态4态（处理中/成功/部分成功/失败）
+    formal_spec: {key: inventory.replenish.status.enum, allowed: [processing, success, partial, failed]}
+    expected_value: "processing/success/partial/failed"
+    verifiable_pattern: "processing|success|partial|failed"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.2 补货记录状态机, quote: "处理中 | `processing` | 卡密正在解析入库\n成功 | `success` | 所有卡密成功入库\n部分成功 | `partial` | 部分卡密成功入库，部分重复跳过\n失败 | `failed` | 补货失败，无卡密入库"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货记录, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

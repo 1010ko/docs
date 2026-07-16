@@ -1,0 +1,121 @@
+prd_source: 01-平台端/11-统计/数字报表_功能概述.md
+rules:
+  - id: R01
+    rule_type: formula
+    description: 净利润计算公式——净利润=总收入-总支出
+    formal_spec: {key: digital_report.kpi.net_profit.formula, formula: "总收入 - 总支出"}
+    expected_value: "总收入-总支出"
+    verifiable_pattern: '净利润 \| 总收入 - 总支出 \| 自动计算'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 3.2 数据汇总规则, quote: "净利润 | 总收入 - 总支出 | 自动计算"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 财务报表导出字段——实付金额=结算金额-手续费
+    formal_spec: {key: digital_report.export_field.finance.actual_amount.formula, formula: "结算金额 - 手续费"}
+    expected_value: "结算金额-手续费"
+    verifiable_pattern: '实付金额 \| 数字 \| 实付金额 = 结算金额 - 手续费'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.3 财务报表字段, quote: "实付金额 | 数字 | 实付金额 = 结算金额 - 手续费"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 销售报表导出字段——净销售额=销售总额-退款金额
+    formal_spec: {key: digital_report.export_field.sales.net_sales.formula, formula: "销售总额 - 退款金额"}
+    expected_value: "销售总额-退款金额"
+    verifiable_pattern: '净销售额 \| 数字 \| 净销售额 = 销售总额 - 退款金额'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.2 销售报表字段, quote: "净销售额 | 数字 | 净销售额 = 销售总额 - 退款金额"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 用户报表导出字段——客单价=销售总额/订单用户数
+    formal_spec: {key: digital_report.export_field.user.avg_order_value.formula, formula: "销售总额 / 订单用户数"}
+    expected_value: "销售总额/订单用户数"
+    verifiable_pattern: '客单价 \| 数字 \| 客单价 = 销售总额 / 订单用户数'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.4 用户报表字段, quote: "客单价 | 数字 | 客单价 = 销售总额 / 订单用户数"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 单次导出数据量上限100000条，超出提示缩小日期范围
+    formal_spec: {key: digital_report.export.max_records, value: 100000}
+    expected_value: "≤100000条"
+    verifiable_pattern: '单次导出数据量 ≤ 100000 条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.6 导出限制, quote: "单次导出数据量 ≤ 100000 条\n超出上限时提示\"导出数据量过大，请缩小日期范围后重试\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 定时报表支持按日/周/月自动生成，发送至指定邮箱，支持多个邮箱（逗号分隔）
+    formal_spec: {key: digital_report.scheduled_report.frequency.enum, allowed: [daily, weekly, monthly]}
+    expected_value: "日|周|月"
+    verifiable_pattern: '支持按日 / 周 / 月自动生成报表'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.5 定时报表, quote: "支持按日 / 周 / 月自动生成报表\n自动生成的报表发送至指定邮箱\n邮箱地址可在报表设置中配置，支持多个邮箱（逗号分隔）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: timing
+    description: 页面加载完成后自动加载近30天的经营数据
+    formal_spec: {key: digital_report.default_load_range_days, value: 30}
+    expected_value: "近30天"
+    verifiable_pattern: '系统 SHALL 自动加载近 30 天的经营数据'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.6 需求（EARS格式）, quote: "[WHEN 页面加载完成] 系统 SHALL 自动加载近 30 天的经营数据。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: timing
+    description: 收入支出趋势图展示近6个月数据
+    formal_spec: {key: digital_report.trend_chart.income_expense.range_months, value: 6}
+    expected_value: "近6个月"
+    verifiable_pattern: 'X 轴 \| 近 6 个月'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.2.1 收入与支出趋势图, quote: "X 轴 | 近 6 个月（11月/12月/1月/2月/3月/4月）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

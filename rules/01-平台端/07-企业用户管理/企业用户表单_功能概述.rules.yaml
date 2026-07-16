@@ -1,0 +1,106 @@
+prd_source: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 企业用户状态二态——已启用(active)/已禁用(inactive)
+    formal_spec: {key: enterprise_user.status.enum, allowed: [active, inactive]}
+    expected_value: "active/inactive"
+    verifiable_pattern: 'active.*inactive'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "已启用 | active | 企业用户账号正常使用 | 创建默认/启用开关 | 已禁用（禁用）\n已禁用 | inactive | 企业用户账号被禁用 | 禁用开关 | 已启用（启用）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 企业用户状态双向流转——已启用↔已禁用（开关切换互逆）
+    formal_spec: {key: enterprise_user.status.transitions, edges: [{from: active, to: inactive, trigger: 禁用开关}, {from: inactive, to: active, trigger: 启用开关}]}
+    expected_value: "active<->inactive"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 8. 状态机定义, quote: "已启用 ──禁用（开关OFF）──► 已禁用 ──启用（开关ON）──► 已启用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 表单校验——企业用户名称必填，为空时提示"请填写企业用户名称"
+    formal_spec: {key: enterprise_user.form.name.required, operator: "=", value: true}
+    expected_value: "必填"
+    verifiable_pattern: '企业用户名称.*必填|请填写企业用户名称'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 企业用户名称为空时] 系统 SHALL 显示错误提示\"请填写企业用户名称\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 表单校验——联系电话需为11位手机号格式
+    formal_spec: {key: enterprise_user.form.contact_phone.format, pattern: "^\\d{11}$"}
+    expected_value: "11位手机号格式"
+    verifiable_pattern: '联系电话.*11位手机号格式'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.3 表单校验交互, quote: "联系电话需为11位手机号格式。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 资质文件（营业执照）上传——支持JPG/PNG/PDF格式，单个文件不超过10MB
+    formal_spec: {key: enterprise_user.form.business_license.file_constraint, allowed_ext: [jpg, png, pdf], max_size_mb: 10}
+    expected_value: "JPG/PNG/PDF，≤10MB"
+    verifiable_pattern: 'JPG.*PNG.*PDF.*10MB'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.4 资质文件上传交互, quote: "支持 JPG/PNG/PDF 格式，单个文件不超过 10MB。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户资质上传, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 新增模式下企业用户状态默认为"已启用"
+    formal_spec: {key: enterprise_user.new.status_default, operator: "=", value: active}
+    expected_value: "active"
+    verifiable_pattern: '新增模式下状态默认为.已启用'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.2 状态开关交互, quote: "新增模式下状态默认为\"已启用\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: timing
+    description: 保存成功后显示Toast提示，1秒后自动跳转至企业用户管理列表页
+    formal_spec: {key: enterprise_user.save.redirect_delay_seconds, operator: "=", value: 1}
+    expected_value: "1秒"
+    verifiable_pattern: '1秒后自动跳转'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 保存成功后] 系统 SHALL 在1秒后自动跳转至企业用户管理列表页。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

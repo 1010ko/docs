@@ -1,0 +1,106 @@
+prd_source: 06-消费端/04-订单列表/支付结果新版_功能概述.md
+rules:
+  - id: R01
+    rule_type: timing
+    description: 支付结果页每3秒轮询一次localStorage支付结果，最多10次（共30秒），超时按失败处理
+    formal_spec: {key: payment_result.polling.params, interval_seconds: 3, max_attempts: 10}
+    expected_value: "3秒/10次"
+    verifiable_pattern: 'setInterval\(3000|maxPollingAttempts\s*=\s*10'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 3.3 轮询机制, quote: "每3秒检查 localStorage `fulomax_payment_result`……最多10次轮询（共30秒）……10次轮询后仍无结果 └── 切换至失败状态（超时）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-轮询, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 金额格式化——VND/IDR/KRW/JPY使用0位小数（取整+千分位），其余币种保留2位小数
+    formal_spec: {key: payment_result.currency_format.zero_decimal_currencies, allowed: [VND, IDR, KRW, JPY]}
+    expected_value: "VND/IDR/KRW/JPY 0位小数，其余2位小数"
+    verifiable_pattern: 'VND.*IDR.*KRW.*无小数位|toFixed\(2\)'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.5 货币配置数据, quote: "formatAmount 逻辑：VND/IDR/KRW/JPY 使用 `Math.round().toLocaleString()` 无小数位；其他使用 `toFixed(2)`；country 未命中时 fallback 至 CN。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-金额格式化, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 支付结果失败原因错误码枚举——TIMEOUT/PASSWORD_ERROR/INSUFFICIENT_BALANCE/NETWORK_ERROR/GATEWAY_ERROR/USER_CANCELLED
+    formal_spec: {key: payment_result.error_code.enum, allowed: [TIMEOUT, PASSWORD_ERROR, INSUFFICIENT_BALANCE, NETWORK_ERROR, GATEWAY_ERROR, USER_CANCELLED]}
+    expected_value: "6种错误码"
+    verifiable_pattern: 'TIMEOUT.*PASSWORD_ERROR.*INSUFFICIENT_BALANCE.*NETWORK_ERROR.*GATEWAY_ERROR.*USER_CANCELLED'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 3.4 失败原因与错误码, quote: "TIMEOUT | 支付超时……PASSWORD_ERROR | 支付密码错误……INSUFFICIENT_BALANCE | 余额不足……NETWORK_ERROR | 网络连接异常……GATEWAY_ERROR | 支付网关异常……USER_CANCELLED | 已取消支付"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与支付处理文档的错误码枚举（含PAYMENT_PENDING、不含PASSWORD_ERROR）高度重叠但不完全一致，见 06-消费端/04-订单列表/支付处理_功能概述.rules.yaml#R06，需模式C统一枚举来源", cluster: 支付结果-错误码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 产品决策——消费端不支持余额支付，支付方式名称映射表中已移除balance项
+    formal_spec: {key: payment_result.balance_payment.supported, operator: "=", value: false}
+    expected_value: "false"
+    verifiable_pattern: "消费端不支持余额支付"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.6 支付方式名称映射, quote: '产品决策：原 PRD 含 `balance 余额支付` 项，与"消费端不支持余额支付"决策冲突，已移除。'}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R02", "06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: "本文档明文记录的产品决策与同批订单确认文档（v1.3，更新时间晚于本文档）大篇幅保留的余额支付功能描述直接冲突，两文档孰为准需人工裁决——若余额支付应保留则本条需改写，若应移除则订单确认文档需大幅删改", cluster: 支付结果-余额支付决策, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+
+  - id: R05
+    rule_type: condition
+    description: 取消订单需二次确认对话框，确认后清理fulomax_payment_result/fulomax_pending_order/fulomax_order_id三个本地存储键并跳转首页
+    formal_spec: {key: payment_result.cancel_order.confirm_required, operator: "=", value: true}
+    expected_value: "二次确认+清理3个键"
+    verifiable_pattern: "cancelOrder.*confirm.*fulomax_payment_result.*fulomax_pending_order.*fulomax_order_id"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.7 JavaScript函数清单, quote: "`cancelOrder()` | confirm 确认后清理 `fulomax_payment_result`/`fulomax_pending_order`/`fulomax_order_id`，跳转 index.html"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-取消订单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 货币配置字典支持19个国家/地区（原PRD原记10国/18国均已按原型勘误更正为19国）
+    formal_spec: {key: payment_result.currency_config.country_count, operator: "=", value: 19}
+    expected_value: "19"
+    verifiable_pattern: "19\\s*个国家|currencyConfig.*19"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.5 货币配置数据, quote: '原型 `currencyConfig` 字典支持 19 个国家/地区……原型勘误：原 PRD 仅列 10 国且标记"18 个国家/地区"。原型实际支持 19 国。已按原型对齐。'}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-货币配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 页面从bfcache恢复（event.persisted）时自动reload，防止展示过时支付状态
+    formal_spec: {key: payment_result.page_refresh.bfcache_reload, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: "onpageshow.*event\\.persisted.*reload"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.7 JavaScript函数清单, quote: "`window.onpageshow` | event.persisted 时 location.reload() 防止缓存"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-防缓存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

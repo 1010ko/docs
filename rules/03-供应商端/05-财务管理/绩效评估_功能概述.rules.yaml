@@ -1,0 +1,226 @@
+prd_source: 03-供应商端/05-财务管理/绩效评估_功能概述.md
+rules:
+  - id: R01
+    rule_type: formula
+    description: 综合健康评分公式——履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30
+    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}
+    expected_value: "履约成功率×40+平均响应时间×30+SLA达标率×30"
+    verifiable_pattern: '履约成功率.{0,5}×.{0,5}40.{0,10}响应时间.{0,5}×.{0,5}30.{0,10}SLA达标率.{0,5}×.{0,5}30'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.1 健康评分公式, quote: "健康评分 = 履约成功率(近30天) × 40 + 平均响应时间(近100次) × 30 + SLA达标率 × 30"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [supplier.health_score.formula], preset_violation: null, quality_issue: "本文档权重系数与分配规则管理文档R05完全一致（40/30/30），但与01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R06的健康评分公式（履约率×40%+响应时间×30%+库存充足率×20%+投诉率×10%，四维度）在维度构成上冲突，需人工裁决权威公式", cluster: 供应商评分公式, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "健康评分公式跨文档冲突且属资金/分配相关critical，按硬原则4强制test_pass，需先裁决权威公式"}
+
+  - id: R02
+    rule_type: formula
+    description: 供应商评价加权分配模型——库存充足度×40% + 履约成功率×35% + 价格优势×15% + 地域就近×10%
+    formal_spec: {key: supplier_perf.allocation_weight_model.formula, formula: "库存充足度×40%+履约成功率×35%+价格优势×15%+地域就近×10%"}
+    expected_value: "40/35/15/10 四维加权"
+    verifiable_pattern: '库存充足度.{0,5}×.{0,5}40%.{0,10}履约成功率.{0,5}×.{0,5}35%.{0,10}价格优势.{0,5}×.{0,5}15%.{0,10}地域就近.{0,5}×.{0,5}10%'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.2 供应商评价加权模型, quote: "分配权重 = 库存充足度 × 40% + 履约成功率 × 35% + 价格优势 × 15% + 地域就近 × 10%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [order.allocation.weight.formula], preset_violation: null, quality_issue: "同为\"分配权重\"公式，与01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R07（健康度评分×0.4+履约率×0.3+响应速度×0.3）变量构成完全不同（本条含库存充足度/价格优势/地域就近，对方不含），疑为三套并存的分配权重口径之一，需人工裁决唯一权威版本", cluster: 分配权重公式, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重公式跨文档冲突且属资金/分配相关critical，按硬原则4强制test_pass，需先裁决权威公式"}
+
+  - id: R03
+    rule_type: enum
+    description: 供应商绩效状态机五值枚举——未评估(unrated)/正常(normal)/警告(warning)/熔断(break)/恢复中(recovering)
+    formal_spec: {key: supplier_perf.status.enum, allowed: [unrated, normal, warning, break, recovering]}
+    expected_value: "unrated|normal|warning|break|recovering"
+    verifiable_pattern: 'unrated.*normal.*warning.*break.*recovering'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "未评估 | unrated ... 正常 | normal ... 警告 | warning ... 熔断 | break ... 恢复中 | recovering"}
+    extracted_by: ai
+    confidence: 0.88
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 绩效状态转换路径——未评估→正常(入驻完成)；正常→警告(评分<80)；警告→正常(评分回升≥80或申诉通过)；警告→熔断(评分持续<50或连续失败≥3次)；熔断→恢复中(冷却期结束或申诉通过)；恢复中→正常(测试分配成功)
+    formal_spec: {key: supplier_perf.status.transitions, transitions: [{from: unrated, to: [normal]}, {from: normal, to: [warning]}, {from: warning, to: [normal, break]}, {from: break, to: [recovering]}, {from: recovering, to: [normal]}]}
+    expected_value: "见转换表"
+    verifiable_pattern: '评分持续<50.{0,10}连续失败≥3次.{0,20}冷却期结束或申诉通过'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "熔断 | break | 健康评分<50或连续失败≥3次，暂停分配 | 健康评分<50或连续失败≥3次 | 恢复中"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: "熔断触发条件\"连续失败≥3次\"与01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R08二级熔断\"连续失败≥5次\"、#R09三级熔断口径不一致，且暂停时长30分钟与fuse机制的2h/4h/人工恢复也不一致，疑为两套独立的供应商熔断体系", cluster: 绩效状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁且与熔断机制文档冲突，按硬原则4强制test_pass，需先裁决"}
+
+  - id: R05
+    rule_type: threshold
+    description: 健康评分≥80为正常状态，分配权重100%
+    formal_spec: {key: supplier_perf.status.normal.min_score, operator: ">=", value: 80, weight: "100%"}
+    expected_value: "≥80分，权重100%"
+    verifiable_pattern: '≥80.{0,10}正常.{0,10}100%'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "≥80 | 正常 | 100% | 正常分配订单"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: "本文档\"健康评分≥80→权重100%\"与01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01-R05的S/A/B/C/D五级分数-权重体系（如A级≥75分权重仅30%）在同一\"健康分决定分配权重\"命题上给出不同数值，需人工裁决", cluster: 绩效状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+
+  - id: R06
+    rule_type: threshold
+    description: 健康评分50-79为警告状态，降低分配权重至50%
+    formal_spec: {key: supplier_perf.status.warning.range, min: 50, max: 79, weight: "50%"}
+    expected_value: "50-79分，权重50%"
+    verifiable_pattern: '50-79.{0,10}警告.{0,10}50%'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "50-79 | 警告 | 50% | 降低分配权重"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: "同R05，与平台端S/A/B/C/D五级体系口径不一致", cluster: 绩效状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+
+  - id: R07
+    rule_type: threshold
+    description: 健康评分<50或连续失败≥3次为熔断状态，分配权重0%，暂停分配30分钟
+    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 3, weight: "0%", pause_minutes: 30}
+    expected_value: "<50或连续失败≥3次，权重0%，暂停30分钟"
+    verifiable_pattern: '<50 或 连续失败≥3次.{0,10}熔断.{0,10}0%.{0,10}暂停分配30分钟'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "<50 或 连续失败≥3次 | 熔断 | 0% | 暂停分配30分钟"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: "同R04，熔断触发条件与暂停时长与供应商熔断机制文档口径不一致", cluster: 绩效状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断触发跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+
+  - id: R08
+    rule_type: enum
+    description: 供应商评级五档枚举——A+/A/B/C/D，各档对分配影响不同（A+优先加成，D大幅降权可能熔断）
+    formal_spec: {key: supplier_perf.grade.enum, allowed: ["A+", "A", "B", "C", "D"]}
+    expected_value: "A+|A|B|C|D"
+    verifiable_pattern: 'A\+.*[^S]A.*B.*C.*D'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.5 评级体系, quote: "A+ | 优秀供应商，各项指标领先 | 优先分配，权重加成 ... D | 较差供应商，存在严重问题 | 大幅降低权重，可能熔断"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A, supplier.rating.B, supplier.rating.C, supplier.rating.D], preset_violation: null, quality_issue: "本文档评级枚举为A+/A/B/C/D（无S档，多A+档），与平台端供应商管理文档的S/A/B/C/D五档枚举不一致，疑为同一\"供应商评级\"概念的两套并存口径，需人工裁决", cluster: 供应商评级枚举, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "评级枚举跨文档冲突，需人工裁决权威枚举后再核验"}
+
+  - id: R09
+    rule_type: threshold
+    description: 绩效目标值——履约及时率目标≥95%
+    formal_spec: {key: supplier_perf.target.fulfillment_timeliness_rate, operator: ">=", value: 0.95}
+    expected_value: "≥95%"
+    verifiable_pattern: '履约及时率.{0,20}≥95%'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约及时率 | 96% | ≥95% | 在规定时间内完成履约的比例"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: threshold
+    description: 绩效目标值——履约成功率目标≥99%
+    formal_spec: {key: supplier_perf.target.fulfillment_success_rate, operator: ">=", value: 0.99}
+    expected_value: "≥99%"
+    verifiable_pattern: '履约成功率.{0,20}≥99%'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约成功率 | 99.2% | ≥99% | 成功履约占总分配的比率"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 绩效目标值——平均响应时间目标≤5分钟
+    formal_spec: {key: supplier_perf.target.avg_response_time_minutes, operator: "<=", value: 5}
+    expected_value: "≤5min"
+    verifiable_pattern: '平均响应时间.{0,20}≤5min'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "平均响应时间 | 2.3min | ≤5min | 从分配到确认的平均时间"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: threshold
+    description: 绩效目标值——质量评级目标A及以上
+    formal_spec: {key: supplier_perf.target.quality_grade_min, value: "A"}
+    expected_value: "A及以上"
+    verifiable_pattern: '质量评级.{0,20}A及以上'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "质量评级 | A+ | A及以上 | 商品质量综合评级"}
+    extracted_by: ai
+    confidence: 0.78
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: enum
+    description: 同类供应商排名列表分页——默认10条，可切换10/20/50条
+    formal_spec: {key: supplier_perf.ranking_list.page_size_default, value: 10, allowed: [10, 20, 50]}
+    expected_value: "默认10，可选10/20/50"
+    verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 同类排名列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: enum
+    description: 订单趋势图时间范围可选7天/30天/90天
+    formal_spec: {key: dashboard.order_trend.range_options, allowed: [7, 30, 90], unit: days}
+    expected_value: "7/30/90"
+    verifiable_pattern: '7天.{0,5}30天.{0,5}90天'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.3 近30天订单趋势, quote: "支持按时间范围筛选（7天/30天/90天）"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/01-工作台/工作台_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: "与平台端工作台订单趋势图range_options同值同概念，本文档未标注默认值（平台端默认30天），可视为同一UI组件在不同端复用", cluster: 订单趋势图, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 同类供应商排名默认按排名升序排列，当前供应商行高亮标识
+    formal_spec: {key: supplier_perf.ranking_list.default_sort, value: "排名升序"}
+    expected_value: "排名升序，当前行高亮"
+    verifiable_pattern: '默认按排名升序排列'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-交互说明, quote: "排序：默认按排名升序排列 ... 高亮：当前供应商行以高亮背景色标识"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 同类排名列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

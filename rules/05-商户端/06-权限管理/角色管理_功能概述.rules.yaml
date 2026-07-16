@@ -1,0 +1,211 @@
+prd_source: 05-商户端/06-权限管理/角色管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户角色状态二态——启用(active)/停用(inactive)
+    formal_spec: {key: merchant_role.status.enum, allowed: [active, inactive]}
+    expected_value: "2态"
+    verifiable_pattern: 'active.*inactive'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | active | 角色生效，可分配给操作员 | 创建角色/停用后启用 | 停用\n停用 | inactive | 角色失效，已分配的操作员保留权限但新分配不可用 | 启用后停用 | 启用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R02定义的平台角色状态机为三态(active/inactive/deleted)，本文档商户角色状态机仅二态（无deleted），两域各自独立RBAC体系，非直接冲突但供后续人工确认是否应统一状态模型", cluster: 商户角色状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 商户角色状态转换——active↔inactive
+    formal_spec: {key: merchant_role.status.transitions, edges: [{from: active, to: inactive, trigger: 停用}, {from: inactive, to: active, trigger: 启用}]}
+    expected_value: "active↔inactive"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "启用(active) ◀───停用/启用───▶ 停用(inactive)"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 角色停用后，已分配操作员保留原权限，但该角色不可再被新分配给其他操作员
+    formal_spec: {key: merchant_role.disabled.effect, operator: "=", value: "已分配操作员保留权限，禁止新分配"}
+    expected_value: "保留已分配权限，禁止新分配"
+    verifiable_pattern: '角色失效，已分配的操作员保留权限但新分配不可用'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "停用 | inactive | 角色失效，已分配的操作员保留权限但新分配不可用 | 启用后停用 | 启用"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧停用角色的权限保留/新分配拦截逻辑"}
+
+  - id: R04
+    rule_type: enum
+    description: 商户预设角色四项——超级管理员(super-admin)/运营人员(ops)/财务人员(finance)/只读用户(readonly)
+    formal_spec: {key: merchant_role.preset.enum, allowed: [super-admin, ops, finance, readonly]}
+    expected_value: "4项"
+    verifiable_pattern: 'super-admin.*ops.*finance.*readonly'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.2 预设角色, quote: "超级管理员 | `super-admin` | 金色 #F59E0B | 拥有全部权限\n运营人员 | `ops` | 蓝色 #1677FF | 商品和订单管理权限\n财务人员 | `finance` | 绿色 #10B981 | 账户和对账权限\n只读用户 | `readonly` | 紫色 #8B5CF6 | 仅查看权限"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户预设角色, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 预设角色（超级管理员/运营人员/财务人员/只读用户）不可删除
+    formal_spec: {key: merchant_role.preset.delete_protection, operator: "=", value: true}
+    expected_value: "预设角色不可删除"
+    verifiable_pattern: '预设角色（超级管理员/运营人员/财务人员/只读用户）不可删除'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 10.2 特殊交互, quote: "预设角色保护：预设角色（超级管理员/运营人员/财务人员/只读用户）不可删除。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户预设角色, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "预设角色删除拦截需人工核验代码侧校验逻辑"}
+
+  - id: R06
+    rule_type: condition
+    description: 自定义角色删除前必须校验——①非预设角色 ②该角色下无关联操作员；有关联操作员则禁止删除并提示"该角色下存在N名操作员，请先移除后再删除"
+    formal_spec: {key: merchant_role.delete.validation, checks: [非预设角色, 无关联操作员]}
+    expected_value: "非预设角色且无关联操作员"
+    verifiable_pattern: '校验该角色是否为预设角色，预设角色不可删除.*校验该角色下是否有关联的操作员'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.4 角色删除校验逻辑, quote: "删除自定义角色前，系统必须执行以下校验：\n1. 校验该角色是否为预设角色，预设角色不可删除\n2. 校验该角色下是否有关联的操作员，如有成员关联则禁止删除并提示\"该角色下存在N名操作员，请先移除后再删除\"\n3. 校验通过后，方可执行删除操作"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["05-商户端/06-权限管理/操作员列表_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "05-商户端/06-权限管理/操作员列表_功能概述.rules.yaml#R05声称'超级管理员角色不可删除，至少保留一个超级管理员'，暗示存在'系统至少保留1名超级管理员操作员'的数量约束；但本文档§3.4完整删除校验逻辑仅含'非预设角色'和'无关联操作员'两项，未包含任何'至少保留1个超级管理员操作员'的显式校验，两文档对该约束的落地方式不一致，需人工裁决该约束是否真实存在及由哪个校验点实现", cluster: 商户角色删除校验, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 功能权限矩阵七种操作权限——仅看盘/查看/编辑/添加/删除/分配权限/分配用户
+    formal_spec: {key: merchant_role.permission_matrix.actions.enum, allowed: [仅看盘, 查看, 编辑, 添加, 删除, 分配权限, 分配用户]}
+    expected_value: "7种"
+    verifiable_pattern: '仅看盘.*查看.*编辑.*添加.*删除.*分配权限.*分配用户'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 功能权限Tab-权限矩阵, quote: "仅看盘 | 只能查看，不能操作 | 与其他操作权限互斥\n查看 | 查看页面和数据 | —\n编辑 | 编辑已有数据 | —\n添加 | 新增数据 | —\n删除 | 删除数据 | —\n分配权限 | 分配权限给其他角色 | —\n分配用户 | 分配用户给角色 | —"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: "7种操作权限标签文案与01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R04定义的平台角色权限矩阵完全相同（仅看盘/查看/编辑/添加/删除/分配权限/分配用户），但本文档未附带该文档R04所暴露的编码重复问题（本文档未定义编码字母），两域各自独立维护，非直接冲突", cluster: 商户角色权限矩阵, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: '"仅看盘"权限与其他操作权限互斥——勾选"仅看盘"自动取消其他操作权限；勾选其他操作权限自动取消"仅看盘"'
+    formal_spec: {key: merchant_role.permission_matrix.dashboard_only_exclusive, mutual_exclusive: true}
+    expected_value: "互斥"
+    verifiable_pattern: '勾选.仅看盘.\s*→\s*自动取消其他操作权限.*勾选其他操作权限\s*→\s*自动取消.仅看盘.'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.3 "仅看盘"互斥逻辑, quote: "\"仅看盘\"权限与其他操作权限互斥：\n- 勾选\"仅看盘\" → 自动取消其他操作权限\n- 勾选其他操作权限 → 自动取消\"仅看盘\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色权限矩阵, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 字段权限三值枚举——可见/不可见/仅录入人可见，适用4个敏感字段（账户余额、充值金额与消耗明细、对账单明细、客户联系方式）
+    formal_spec: {key: merchant_role.field_permission.enum, allowed: [可见, 不可见, 仅录入人可见], sensitive_fields: ["账户余额", "充值金额、消耗明细", "对账单明细", "客户联系方式"]}
+    expected_value: "3值×4字段"
+    verifiable_pattern: '账户余额.*充值金额、消耗明细.*对账单明细.*客户联系方式'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 字段权限Tab, quote: "账户余额 | ✅ | ○ | ○\n充值金额、消耗明细 | ✅ | ○ | ○\n对账单明细 | ✅ | ○ | ○\n客户联系方式 | ✅ | ○ | ○\n提示信息：红色提示\"商户端敏感字段权限控制\"——账户余额、充值/消耗明细、对账单明细、客户联系方式"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "三值枚举（可见/不可见/仅录入人可见）与01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R06一致，但敏感字段清单不同（本文档为商户端专属字段），属各域独立配置，非冲突", cluster: 商户角色字段权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 角色名称必填，长度1-50字符
+    formal_spec: {key: merchant_role.name.max_length, operator: "<=", value: 50}
+    expected_value: "1-50字符"
+    verifiable_pattern: '不能为空，长度1-50字符'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.4.1 表单字段说明, quote: "角色名称 | 文本输入 | 是 | 无 | 不能为空，长度1-50字符 | 角色显示名称"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 角色编码必填，仅允许英文、数字、下划线，创建后不可修改（编辑时只读）
+    formal_spec: {key: merchant_role.code.format_and_immutable, pattern: "^[A-Za-z0-9_]+$", immutable_after_create: true}
+    expected_value: "英文/数字/下划线，编辑只读"
+    verifiable_pattern: '只允许英文、数字、下划线.*编辑时该字段只读'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 字段详细说明-角色编码, quote: "规则2：只允许英文、数字、下划线\n规则3：编辑时该字段只读"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 角色描述非必填，长度0-200字符
+    formal_spec: {key: merchant_role.description.max_length, operator: "<=", value: 200}
+    expected_value: "0-200字符"
+    verifiable_pattern: '角色描述.*长度0-200字符'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.4.1 表单字段说明, quote: "角色描述 | 文本域 | 否 | 无 | 长度0-200字符 | 描述角色职责范围"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 权限点划分——查看（角色列表/详情/权限配置，本商户数据）、编辑（角色信息/功能字段数据权限配置/分配操作员，本商户数据）、添加（新增角色，本商户数据）、删除（仅自定义角色，本商户数据）
+    formal_spec: {key: merchant_role.permission.points, allowed: [查看, 编辑, 添加, 删除]}
+    expected_value: "查看/编辑/添加/删除，数据范围均为本商户数据"
+    verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*添加.*本商户数据.*删除.*仅自定义角色.*本商户数据'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看角色列表、查看角色详情、查看权限配置 | 本商户数据\n编辑 | 编辑角色信息、配置功能/字段/数据权限、分配操作员 | 本商户数据\n添加 | 新增角色 | 本商户数据\n删除 | 删除角色（仅自定义角色，预设角色不可删除） | 本商户数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}
+
+  - id: R14
+    rule_type: condition
+    description: 角色列表面板不做分页，默认展示全部角色
+    formal_spec: {key: merchant_role.list.pagination, operator: "=", value: false}
+    expected_value: "不分页"
+    verifiable_pattern: '每页默认显示：全部角色（角色数量一般较少，不做分页）'
+    priority: low
+    status: pending
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.3 数据列表（左侧角色列表分页规则）, quote: "每页默认显示：全部角色（角色数量一般较少，不做分页）\n分页控件位置：无"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,241 @@
+prd_source: 01-平台端/10-财务管理/结算规则_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 结算方式二值枚举——线上支付(online)/线下公对公打款(offline)，线上自动执行，线下需人工上传凭证
+    formal_spec: {key: settlement_rule.method.enum, allowed: [online, offline]}
+    expected_value: "online|offline"
+    verifiable_pattern: '线上支付（online）.*线下公对公打款（offline）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.2 结算周期规则维度, quote: "结算方式 | 线上支付（online）/ 线下公对公打款（offline） | 线上支付通过银行转账自动执行；线下公对公打款需人工操作并上传凭证"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 结算类型四值枚举——月结(monthly)/周结(weekly)/实时结算(realtime)/人工结算(manual)，决定结算单生成频率
+    formal_spec: {key: settlement_rule.type.enum, allowed: [monthly, weekly, realtime, manual]}
+    expected_value: "monthly|weekly|realtime|manual"
+    verifiable_pattern: '月结（monthly）.*周结（weekly）.*实时结算（realtime）.*人工结算（manual）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.2 结算周期规则维度, quote: "结算类型 | 月结（monthly）/ 周结（weekly）/ 实时结算（realtime）/ 人工结算（manual） | 定义结算单生成频率"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [R11], preset_violation: null, quality_issue: 本文档3.7.1节"结算周期"表定义了另一套周期编码（日结T+1/周结weekly/月结monthly），缺少3.2节的"实时结算/人工结算"两种类型，且新增3.2未提及的"日结"类型，两处对结算周期的类型集合不一致, cluster: 结算规则配置, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 结算规则优先级三档——P1(最高)/P2/P3(最低)，多规则冲突时高优先级优先执行
+    formal_spec: {key: settlement_rule.priority.enum, allowed: [P1, P2, P3]}
+    expected_value: "P1>P2>P3"
+    verifiable_pattern: 'P1\(最高\).*P2.*P3\(最低\)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.2 结算周期规则维度, quote: "优先级 | P1 / P2 / P3 | 多条规则冲突时按优先级执行，P1 最高"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 规则冲突解决顺序——先比优先级(P1>P2>P3)，优先级相同比创建时间(新规则优先)，仍冲突则标记"规则冲突"人工介入
+    formal_spec: {key: settlement_rule.conflict_resolution.order, steps: ["priority", "created_time_desc", "manual_intervention"]}
+    expected_value: "优先级>创建时间(新优先)>人工介入"
+    verifiable_pattern: '优先比较优先级.*优先级相同则比较规则创建时间，新规则优先.*仍冲突则标记为"规则冲突"'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.5 规则冲突解决, quote: "1. 优先比较优先级（P1 > P2 > P3）\n2. 优先级相同则比较规则创建时间，新规则优先\n3. 仍冲突则标记为「规则冲突」，需人工介入处理"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 最低结算额——低于该金额不生成结算单，3.7.4节给出具体值1000元；但7.3.1弹窗字段将其定义为逐条规则可自定义配置的数字输入项，两处对"是否可配置"表述不一致
+    formal_spec: {key: settlement_rule.min_settlement_amount.default, value: 1000, unit: CNY}
+    expected_value: "1000元（3.7.4）；同时7.3.1声明为逐规则自定义字段"
+    verifiable_pattern: '最低结算额为1,000元'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.4 最低结算额, quote: "最低结算额为1,000元，当期结算金额低于此值时不生成结算单"}
+    extracted_by: ai
+    confidence: 0.55
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.7.4节称"最低结算额为1,000元"（暗示全局固定值），但3.2节与7.3.1弹窗字段均将"最低结算额"定义为每条规则可自定义的数字输入项（无默认值说明），两处对该字段是全局常量还是逐规则可配置项表述矛盾，需人工裁决, cluster: 结算规则配置, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 低于最低结算额的金额自动累积至下一结算周期，合并计算
+    formal_spec: {key: settlement_rule.min_settlement_amount.rollover, action: accumulate_to_next_period}
+    expected_value: "累积至下一周期合并计算"
+    verifiable_pattern: '低于最低结算额的金额自动累积至下一结算周期，合并计算'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.4 最低结算额, quote: "低于最低结算额的金额自动累积至下一结算周期，合并计算"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: formula
+    description: 结算金额计算公式——结算金额=订单完成金额×(1-平台费率)-手续费
+    formal_spec: {key: settlement_rule.calc.formula, formula: "订单完成金额 * (1 - 平台费率) - 手续费"}
+    expected_value: "订单完成金额×(1-平台费率)-手续费"
+    verifiable_pattern: '结算金额 = 订单完成金额 × \(1 - 平台费率\) - 手续费'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.2 结算金额计算公式, quote: "结算金额 = 订单完成金额 × (1 - 平台费率) - 手续费"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: "固定费率默认值3%（3.7.3节费率类型说明表，列头虽标注为\"示例\"但正文明确写\"默认3%\"）"
+    formal_spec: {key: settlement_rule.fixed_rate.default, value: 0.03}
+    expected_value: "3%"
+    verifiable_pattern: '固定费率 \| 按品类统一比例 \| 默认3%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.3 平台费率配置, quote: "固定费率 | 按品类统一比例 | 默认3%"}
+    extracted_by: ai
+    confidence: 0.5
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 该值位于表格"示例"列下（表头：费率类型|说明|示例），按抽取准则示例列数据不应抽取；但单元格正文用词是"默认3%"而非"如3%"等示例措辞，与3.4节明确标注"示例"的费率（话费充值5%）写法不同，是否为真实默认值需人工裁决, cluster: 结算计算, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 结算单生成时排除当期已执行退款的订单，退款订单金额不参与结算
+    formal_spec: {key: settlement_rule.calc.exclude_refunded_orders, action: exclude}
+    expected_value: "已执行退款订单不参与结算"
+    verifiable_pattern: '扣除当期内的退款订单金额（已执行退款的订单不参与结算）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.6 结算单生成逻辑, quote: "扣除当期内的退款订单金额（已执行退款的订单不参与结算）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 冲抵逻辑——当期结算金额不足以扣除退款金额时，差额挂账至下一结算周期，下一期作为负数项优先扣除直至冲抵完毕
+    formal_spec: {key: settlement_rule.offset.rollover_negative, action: carry_forward_as_negative_priority}
+    expected_value: "差额挂账下一期，作为负数项优先扣除"
+    verifiable_pattern: '当期结算金额不足以扣除退款金额时，差额挂账至下一结算周期'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.7 冲抵逻辑, quote: "当期结算金额不足以扣除退款金额时，差额挂账至下一结算周期；挂账金额在下一期结算单中作为负数项优先扣除，直至冲抵完毕"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: enum
+    description: 结算周期三档编码（3.7.1节）——日结(T+1,次日执行)/周结(weekly,每周一)/月结(monthly,每月1日)，与3.2节结算类型枚举（月结/周结/实时/人工）不完全一致
+    formal_spec: {key: settlement_rule.cycle.enum, allowed: [{code: "T+1", name: "日结", exec: "次日执行"}, {code: weekly, name: "周结", exec: "每周一"}, {code: monthly, name: "月结", exec: "每月1日"}]}
+    expected_value: "T+1(日结,次日) / weekly(周结,每周一) / monthly(月结,每月1日)"
+    verifiable_pattern: '日结 \| T\+1 \| 次日执行.*周结 \| weekly \| 每周一.*月结 \| monthly \| 每月1日'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.1 结算周期, quote: "日结 | T+1 | 次日执行 | 每日汇总前一日已完成订单，T+1日生成结算单\n周结 | weekly | 每周一 | 每周一汇总上周已完成订单，生成结算单\n月结 | monthly | 每月1日 | 每月1日汇总上月已完成订单，生成结算单"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [R02], preset_violation: null, quality_issue: 与R02（3.2节结算类型：月结/周结/实时结算/人工结算四值）不是同一套集合——本节缺"实时/人工"两值、多出"日结"一值，两处结算周期/类型定义需人工统一, cluster: 结算规则配置, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: enum
+    description: 结算周期规则状态机三态——待生效(pending)/已启用(active)/已停用(inactive)
+    formal_spec: {key: settlement_rule.status.enum, allowed: [pending, active, inactive]}
+    expected_value: "pending|active|inactive"
+    verifiable_pattern: '待生效 \| `pending`.*已启用 \| `active`.*已停用 \| `inactive`'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 8.1 结算周期规则状态机, quote: "待生效 | `pending` | 规则已保存但未生效，可继续编辑 | 保存草稿 | 已启用\n已启用 | `active` | 规则生效中，结算管理模块按此规则执行 | 保存并启用/从已停用启用 | 已停用\n已停用 | `inactive` | 规则已停用，不再影响结算执行 | 管理员手动停用 | 已启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 结算规则保存草稿->待生效不触发结算执行；保存并启用->已启用，结算管理模块立即按此规则执行
+    formal_spec: {key: settlement_rule.status.transitions, save_draft: pending, save_and_enable: active}
+    expected_value: "保存草稿→待生效(不生效)；保存并启用→已启用(立即生效)"
+    verifiable_pattern: '管理员保存草稿.*系统 SHALL 将规则状态设为"待生效".*管理员保存并启用.*系统 SHALL 将规则状态设为"已启用"'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员保存草稿] 系统 SHALL 将规则状态设为\"待生效\"，不触发结算执行。\n[WHEN 管理员保存并启用] 系统 SHALL 将规则状态设为\"已启用\"，结算管理模块按此规则执行。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 线下公对公打款字段（公司名称/开户银行/银行账号/到账天数）仅在结算方式为"线下公对公打款"时条件必填
+    formal_spec: {key: settlement_rule.offline_fields.conditional_required, when: "method=offline", fields: ["公司名称", "开户银行", "银行账号", "到账天数"]}
+    expected_value: "结算方式=线下公对公打款时以上4字段必填"
+    verifiable_pattern: '线下配置-公司名称 \| 文本输入 \| 条件必填 \| 线下公对公打款时必填'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 7.3.1 新增/编辑结算周期规则弹窗, quote: "线下配置-公司名称 | 文本输入 | 条件必填 | 线下公对公打款时必填\n线下配置-开户银行 | 文本输入 | 条件必填 | 线下公对公打款时必填\n线下配置-银行账号 | 文本输入 | 条件必填 | 线下公对公打款时必填\n线下配置-到账天数 | 数字输入 | 条件必填 | 线下公对公打款时必填"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: enum
+    description: 适用供应商范围四值枚举——全部供应商/A级供应商/指定供应商/按分类
+    formal_spec: {key: settlement_rule.applicable_supplier.enum, allowed: ["全部供应商", "A级供应商", "指定供应商", "按分类"]}
+    expected_value: "全部供应商|A级供应商|指定供应商|按分类"
+    verifiable_pattern: '全部供应商 / A级供应商 / 指定供应商 / 按分类'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.2 结算周期规则维度, quote: "适用供应商 | 全部供应商 / A级供应商 / 指定供应商 / 按分类 | 规则适用的供应商范围"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: condition
+    description: 阶梯费率档位表格自动校验区间连续性，要求无重叠、无断档
+    formal_spec: {key: settlement_rule.tier_rate.continuity_validation, rule: "no_overlap_no_gap"}
+    expected_value: "档位区间无重叠、无断档"
+    verifiable_pattern: '自动校验档位区间连续性（无重叠、无断档）'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 10.2 特殊交互, quote: "阶梯费率动态表格交互：支持添加、删除档位行，自动校验档位区间连续性（无重叠、无断档）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算规则表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

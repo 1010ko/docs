@@ -1,0 +1,106 @@
+prd_source: 06-消费端/04-订单列表/支付处理_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 支付密码为6位数字，输入完成后自动触发验证，验证通过方可进入支付执行
+    formal_spec: {key: payment_processing.password.length, operator: "=", value: 6}
+    expected_value: "6"
+    verifiable_pattern: '6\s*位.*支付密码'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.3 支付密码验证逻辑, quote: "6位支付密码输入（圆点UI）……6位输入完成后自动触发验证"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付处理-身份验证, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 支付处理页15分钟（900秒）支付倒计时，归零自动取消支付并跳转支付结果页
+    formal_spec: {key: payment_processing.timeout.minutes, operator: "=", value: 15, unit: minute}
+    expected_value: "15"
+    verifiable_pattern: '900\s*秒|15\s*分钟.*倒计时'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 7.2 15分钟支付倒计时, quote: "startPaymentCountdown() 启动900秒倒计时……归零时自动取消支付"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "与系统参数 order.timeout.minutes=30分钟（订单未支付自动取消时间）为同一业务事件（未支付订单超时取消）的两套数值（15 vs 30），需人工裁决二者关系（是否同一参数/是否分层覆盖）", cluster: 支付处理-倒计时, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+
+  - id: R03
+    rule_type: threshold
+    description: 支付执行Step2完成回调92%概率成功进入结果轮询，8%概率触发NETWORK_ERROR失败
+    formal_spec: {key: payment_processing.step2.success_rate, operator: "=", value: 0.92}
+    expected_value: "0.92"
+    verifiable_pattern: '92%概率成功|8%概率失败'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.4 支付执行逻辑, quote: "完成回调（4500ms）├── 92%概率成功 → switchStep(3) └── 8%概率失败 → handlePaymentFailure('NETWORK_ERROR')"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "原型为模拟网关响应分布，非真实网关SLA承诺；上生产对接真实网关后本比例应替换为真实错误率统计，需注意区分", cluster: 支付处理-支付执行, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "概率型行为难以用单次grep/test判定，建议以大样本统计核验"}
+
+  - id: R04
+    rule_type: threshold
+    description: 结果轮询终止后finalizePayment()以95%概率写入成功结果，5%概率写入PAYMENT_PENDING失败结果
+    formal_spec: {key: payment_processing.step3.success_rate, operator: "=", value: 0.95}
+    expected_value: "0.95"
+    verifiable_pattern: '95%.*成功率|Math\.random\(\)\s*<\s*0\.95'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.5 结果轮询逻辑, quote: "finalizePayment() ├── 成功率 95%（Math.random() < 0.95）├── 写入 `fulomax_payment_result` └── 失败时附加 reason='timeout', errorCode='PAYMENT_PENDING'"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "同R03，为原型模拟概率非真实SLA", cluster: 支付处理-结果轮询, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "概率型行为难以用单次grep/test判定，建议以大样本统计核验"}
+
+  - id: R05
+    rule_type: timing
+    description: 结果轮询间隔500ms，最多20次轮询，终止条件progress≥100或pollCount≥maxPolls
+    formal_spec: {key: payment_processing.polling.params, interval_ms: 500, max_polls: 20}
+    expected_value: "500ms/20次"
+    verifiable_pattern: 'setInterval.*500|maxPolls\s*=\s*20'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.5 结果轮询逻辑, quote: "setInterval 间隔 500ms……最大轮询次数 maxPolls = 20……终止条件：progress >= 100 或 pollCount >= maxPolls"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档已自述'原型勘误'——与原PRD记录的'每3秒检查localStorage、最多10次'不符，本条已按原型实际对齐，与支付结果新版页面自身独立的3秒/10次轮询（作用于不同页面）不构成冲突", cluster: 支付处理-结果轮询, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 支付处理错误码枚举——NETWORK_ERROR/TIMEOUT/GATEWAY_ERROR/INSUFFICIENT_BALANCE/USER_CANCELLED/PAYMENT_PENDING
+    formal_spec: {key: payment_processing.error_code.enum, allowed: [NETWORK_ERROR, TIMEOUT, GATEWAY_ERROR, INSUFFICIENT_BALANCE, USER_CANCELLED, PAYMENT_PENDING]}
+    expected_value: "6种错误码"
+    verifiable_pattern: 'NETWORK_ERROR.*TIMEOUT.*GATEWAY_ERROR.*INSUFFICIENT_BALANCE.*USER_CANCELLED.*PAYMENT_PENDING'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.7 错误码定义, quote: "NETWORK_ERROR | 网络连接异常……TIMEOUT | 支付超时……GATEWAY_ERROR | 支付网关繁忙……INSUFFICIENT_BALANCE | 账户余额不足……USER_CANCELLED | 用户主动取消……PAYMENT_PENDING | 支付结果确认中"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与支付结果新版文档的错误码枚举（含PASSWORD_ERROR、不含PAYMENT_PENDING）高度重叠但不完全一致，两文档错误码来源需统一，建议模式C核对", cluster: 支付处理-错误码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 支付进行中（Step1或Step2）尝试离开页面时弹出确认提示阻止误离开；Step3及已完成不拦截
+    formal_spec: {key: payment_processing.leave_protection.active_steps, steps: [1, 2]}
+    expected_value: "Step1/Step2拦截"
+    verifiable_pattern: 'beforeunload.*Step\s*1.*Step\s*2'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.8 页面离开保护, quote: 'Step 1 或 Step 2 进行中 └── 弹出确认提示"支付正在进行中，确定离开吗？" Step 3 或已完成 └── 允许离开'}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付处理-交互保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

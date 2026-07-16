@@ -1,0 +1,196 @@
+prd_source: 05-商户端/00-登陆/登录_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 用户名长度至少2个字符
+    formal_spec: {key: merchant.login_username.min_length, operator: ">=", value: 2}
+    expected_value: "≥2字符"
+    verifiable_pattern: '用户名≥2字符|用户名至少2个字符'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥2字符、密码≥4字符、验证码4位"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 用户名长度上限50字符（边界值允许提交）
+    formal_spec: {key: merchant.login_username.max_length, value: 50}
+    expected_value: "50"
+    verifiable_pattern: '用户名长度=50（最大值） \| 允许提交'
+    priority: low
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.2 边界条件, quote: "用户名长度=50（最大值） | 允许提交"}
+    extracted_by: ai
+    confidence: 0.78
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 密码长度至少4个字符
+    formal_spec: {key: merchant.login_password.min_length, operator: ">=", value: 4}
+    expected_value: "≥4字符"
+    verifiable_pattern: '密码≥4字符|密码至少4个字符'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥2字符、密码≥4字符、验证码4位"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户列表_功能概述.rules.yaml#R06"], preset_violation: null, quality_issue: "同名key merchant.login_password.min_length在平台端商户列表_功能概述.rules.yaml#R06中值为≥6位（平台创建商户账号时的密码要求），本文档商户端自身登录校验为≥4位，同一账号体系密码强度要求不一致，需人工裁决权威值", cluster: 登录安全, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "密码强度要求属安全相关critical，按硬原则4强制test_pass，需先裁决权威值"}
+
+  - id: R04
+    rule_type: threshold
+    description: 图形验证码固定4位字符
+    formal_spec: {key: login.captcha.length, operator: "==", value: 4}
+    expected_value: "4位"
+    verifiable_pattern: '4位随机字符验证码|验证码4位'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "图形验证码 | 4位随机字符验证码，防止暴力破解和机器登录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 登录失败锁定策略——连续输错密码5次后锁定账号30分钟
+    formal_spec: {key: merchant.login.lockout_policy, max_attempts: 5, lockout_minutes: 30}
+    expected_value: "5次失败锁定30分钟"
+    verifiable_pattern: '连续输错密码5次后锁定账号30分钟'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "登录失败锁定 | 连续输错密码5次后锁定账号30分钟"}
+    extracted_by: ai
+    confidence: 0.88
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "账号锁定策略属安全权限相关critical，按硬原则4强制test_pass"}
+
+  - id: R06
+    rule_type: timing
+    description: 勾选"记住我"后登录成功保持7天免密登录，未勾选则为浏览器会话级
+    formal_spec: {key: merchant.login.remember_me.days, value: 7}
+    expected_value: "7天"
+    verifiable_pattern: '保持7天免密登录|设置7天有效期的持久化会话'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "记住登录状态 | 勾选后保持7天免密登录，下次访问自动进入系统"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 首次登录且未绑定谷歌验证器时强制弹出绑定引导弹窗，取消则无法进入系统（不可跳过）
+    formal_spec: {key: merchant.login.totp.mandatory_first_login, value: true}
+    expected_value: "true"
+    verifiable_pattern: '强制弹出绑定引导弹窗，不可跳过|首次登录时取消则无法进入系统'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.1 异常场景, quote: "谷歌验证器未绑定 | 首次登录未完成绑定 | 强制弹出绑定引导弹窗，不可跳过 | 绑定弹窗引导"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 二次验证, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "强制二次验证门禁属权限安全相关critical，按硬原则4强制test_pass"}
+
+  - id: R08
+    rule_type: condition
+    description: TOTP动态验证码为6位数字，30秒周期刷新
+    formal_spec: {key: merchant.login.totp.code_format, length: 6, period_seconds: 30}
+    expected_value: "6位，30秒周期"
+    verifiable_pattern: '6位动态验证码|30秒周期'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "TOTP动态码验证 | 绑定后每次登录需输入6位动态验证码"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 二次验证, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "TOTP标准合规属对外契约安全critical，按硬原则4强制test_pass"}
+
+  - id: R09
+    rule_type: enum
+    description: 账号状态机二值枚举——正常(ACTIVE)/锁定(LOCKED)
+    formal_spec: {key: merchant.login.account_status.enum, allowed: [ACTIVE, LOCKED]}
+    expected_value: "ACTIVE|LOCKED"
+    verifiable_pattern: '正常 \| `ACTIVE`.*锁定 \| `LOCKED`'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 9 状态机定义-状态说明, quote: "正常 | ACTIVE | 账号可正常登录 | 创建账号、解锁后 | 锁定 ... 锁定 | LOCKED | 账号暂时禁止登录 | 连续5次登录失败、管理员手动锁定 | 正常"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 账号状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及账号访问权限，按硬原则4强制test_pass"}
+
+  - id: R10
+    rule_type: condition
+    description: 账号状态转换——正常→锁定(连续5次登录失败/管理员手动锁定)；锁定→正常(30分钟后自动解锁/管理员解锁)
+    formal_spec: {key: merchant.login.account_status.transitions, transitions: [{from: ACTIVE, to: [LOCKED]}, {from: LOCKED, to: [ACTIVE]}]}
+    expected_value: "ACTIVE↔LOCKED"
+    verifiable_pattern: '30分钟后/管理员解锁'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 9 状态机定义, quote: "连续5次登录失败 ↓ 锁定 ────→ 30分钟后/管理员解锁 ────→ 正常"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 账号状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R11
+    rule_type: condition
+    description: 验证码服务生成失败时降级使用固定验证码"1234"，验证码校验逻辑不变
+    formal_spec: {key: merchant.login_captcha.fallback_value, value: "1234"}
+    expected_value: "1234"
+    verifiable_pattern: '使用默认固定验证码\s*"1234"'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.5 故障降级, quote: "验证码服务 | 生成失败 | 使用默认固定验证码 \"1234\" | 验证码校验逻辑不变"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R06;02-企业端/00-登陆/登录_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "与平台端/企业端登录文档同为硬编码固定验证码\"1234\"降级方案，三端一致但该硬编码本身是已知安全弱点（可预测验证码），建议统一评估是否改为更安全的降级策略", cluster: 验证码降级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical项禁用grep充数，需业务/安全测试用例验证降级路径"}
+
+  - id: R12
+    rule_type: condition
+    description: TOTP验证服务不可用时，已绑定用户暂时无法登录，提示"二次验证服务暂不可用，请稍后重试"
+    formal_spec: {key: merchant.login.totp_service_down.behavior, value: "block_login_with_message"}
+    expected_value: "阻塞登录并提示"
+    verifiable_pattern: 'TOTP验证服务 \| 服务不可用 \| 提示"二次验证服务暂不可用，请稍后重试" \| 已绑定用户暂时无法登录'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.5 故障降级, quote: "TOTP验证服务 | 服务不可用 | 提示\"二次验证服务暂不可用，请稍后重试\" | 已绑定用户暂时无法登录"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "TOTP服务故障时无绕过降级方案（与验证码不同），已绑定用户完全无法登录，无应急通道，建议评估是否需要人工应急通道", cluster: 二次验证, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "认证服务降级路径属安全相关critical，按硬原则4强制test_pass"}
+
+  - id: R13
+    rule_type: condition
+    description: 登录成功后创建会话，记录登录IP、时间、设备信息用于审计
+    formal_spec: {key: merchant.login.audit_log_fields, fields: [IP, 时间, 设备信息]}
+    expected_value: "IP+时间+设备信息"
+    verifiable_pattern: '记录登录IP、时间、设备信息'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 谷歌验证码校验通过] 系统 SHALL 创建会话，记录登录IP、时间、设备信息，并跳转至商户端工作台。"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录留痕, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

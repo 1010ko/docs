@@ -1,0 +1,121 @@
+prd_source: 01-平台端/08-支付管理/支付渠道_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 渠道健康状态4值枚举（健康/降级/异常/离线）
+    formal_spec: {key: payment.channel.health_status.enum, allowed: [healthy, degraded, abnormal, offline]}
+    expected_value: "healthy|degraded|abnormal|offline"
+    verifiable_pattern: 'healthy|degraded|abnormal|offline'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 3.2 渠道健康状态规则, quote: "健康 | `healthy` | HEALTHY 健康 | 渠道运行正常，成功率达标"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道健康状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 渠道健康状态机跃迁——健康→降级→异常→离线（依次恶化），可从任一级恢复到上一级
+    formal_spec: {key: payment.channel.health_status.transitions, from_to: [["healthy","degraded"],["degraded","healthy"],["degraded","abnormal"],["abnormal","degraded"],["abnormal","offline"],["offline","abnormal"]]}
+    expected_value: "healthy<->degraded<->abnormal<->offline（单向恶化，逐级恢复）"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 8.1 渠道健康状态机, quote: "异常 | abnormal | 渠道有明显异常，需关注 | 持续恶化/触发告警阈值 | 降级、离线"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道健康状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 渠道启用状态2值枚举（已启用/已停用），停用可由管理员手动或系统自动熔断触发
+    formal_spec: {key: payment.channel.enable_status.enum, allowed: [enabled, disabled]}
+    expected_value: "enabled|disabled"
+    verifiable_pattern: 'enabled|disabled'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 8.2 渠道启用状态机, quote: "已停用 | disabled | 渠道不再接收新支付请求 | 管理员停用/系统自动熔断 | 已启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道启用状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 渠道上线前需通过接入测试——验证API连通性、签名正确性、回调可达性，测试通过后才可加入路由矩阵
+    formal_spec: {key: payment.channel.onboarding.tests_required, value: ["api_connectivity", "signature_correctness", "callback_reachability"]}
+    expected_value: "API连通性/签名正确性/回调可达性"
+    verifiable_pattern: '验证API连通性、签名正确性、回调可达性'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 3.3 核心业务链路, quote: "渠道接入测试 —— 验证API连通性、签名正确性、回调可达性"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道上线流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 新增/编辑渠道表单必填字段——渠道名称、编码、合作费率
+    formal_spec: {key: payment.channel.form.required_fields, value: ["name", "code", "fee_rate"]}
+    expected_value: "渠道名称/编码/合作费率"
+    verifiable_pattern: '渠道名称.*编码.*合作费率'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（渠道名称、编码、合作费率），校验通过后保存并显示 Toast 提示。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 结算周期枚举5值（T+0/T+1/T+2/T+3/T+7）
+    formal_spec: {key: payment.channel.settlement_cycle.enum, allowed: ["T+0", "T+1", "T+2", "T+3", "T+7"]}
+    expected_value: "T+0|T+1|T+2|T+3|T+7"
+    verifiable_pattern: 'T\+0.*T\+1.*T\+2.*T\+3.*T\+7'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.3 数据列表, quote: "结算 | `col-settlement` | 结算周期标签（T+0/T+1/T+2/T+3/T+7）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: formula
+    description: 净收入计算公式——净收入 = 成功金额 - 手续费
+    formal_spec: {key: payment.channel.detail.net_income.formula, formula: "success_amount - fee"}
+    expected_value: "成功金额-手续费"
+    verifiable_pattern: '净收入.*成功金额\s*-\s*手续费'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.4 渠道详情页, quote: "净收入：成功金额 - 手续费"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道费率计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 启停开关操作需二次确认，确认后切换启用/停用状态并同步更新状态徽章
+    formal_spec: {key: payment.channel.toggle.requires_confirm, value: true}
+    expected_value: "true"
+    verifiable_pattern: '弹出二次确认框，确认后切换'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 弹出二次确认框，确认后切换渠道启用/停用状态并即时更新列表中的状态徽章。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道启用状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

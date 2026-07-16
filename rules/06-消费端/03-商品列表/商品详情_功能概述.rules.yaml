@@ -1,0 +1,106 @@
+prd_source: 06-消费端/03-商品列表/商品详情_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 立即购买(buyNow)流程——校验#accountInput非空(空则Toast警告并聚焦)，通过后构造checkout对象(id/qty/account/accountType/spec/price/productName/productImage/email)写入localStorage `fulomax_checkout`，并跳转 order-confirm.html
+    formal_spec: {key: consumer_product_detail.buy_now.flow, required_field: accountInput, storage_key: fulomax_checkout, next_page: order-confirm.html}
+    expected_value: "校验必填→写入fulomax_checkout→跳转order-confirm.html"
+    verifiable_pattern: '校验：#accountInput 必填.*写入 checkout 数据对象.*fulomax_checkout.*跳转 order-confirm.html'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.3 立即购买逻辑（buyNow）, quote: "点击\"立即购买\" → window.buyNow()\n校验：#accountInput 必填（空则 showToast('请先输入您的游戏账号', 'warning') + focus）\n通过 → 构造 checkout 数据对象写入 localStorage `fulomax_checkout`\n跳转 order-confirm.html"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本文档v1.2版本历史注明'去掉购物车相关内容，购买路径调整为立即购买直连订单确认'，商品详情页已无购物车入口；但同库06-消费端/03-商品列表/商品列表_功能概述.md仍保留'加入购物车'按钮并写入`fulomax_cart`，06-消费端/02-个人中心文档也保留购物车快捷菜单入口及退出登录清除`fulomax_cart`——购物车功能在部分消费端页面被移除、部分页面仍保留，是否为过渡态需人工确认", cluster: 消费端商品详情购买, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "checkout写入与跳转需人工核验代码侧前端实现"}
+
+  - id: R02
+    rule_type: condition
+    description: 数量选择器范围1-99，数量≤1时减少按钮disabled
+    formal_spec: {key: consumer_product_detail.quantity.range, min: 1, max: 99}
+    expected_value: "1-99"
+    verifiable_pattern: '数量选择器调整购买数量（1-99）|减少按钮在数量≤1时disabled，上限99'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 7.2 商品信息区 / 10.2 特殊交互, quote: "步骤3：使用数量选择器调整购买数量（1-99）\n数量调整：减少按钮在数量≤1时disabled，上限99。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 收藏逻辑——点击切换isFav状态，激活时push商品id到fulomax_favorites并Toast"已添加到收藏"，取消时splice移除并Toast"已取消收藏"
+    formal_spec: {key: consumer_product_detail.favorite.toggle, storage_key: fulomax_favorites}
+    expected_value: "push/splice fulomax_favorites"
+    verifiable_pattern: '激活 → push\(currentProduct.id\).*取消 → splice'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.4 收藏逻辑, quote: "点击 ♡ 收藏按钮 → toggleFav()\n切换 isFav 状态\n读取 `fulomax_favorites` 数组\n激活 → push(currentProduct.id)，toast \"已添加到收藏\"\n取消 → splice，toast \"已取消收藏\"\n写回 `fulomax_favorites`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情收藏, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "localStorage读写需人工核验代码侧前端实现"}
+
+  - id: R04
+    rule_type: condition
+    description: 权限点划分——查看（浏览商品信息/图片/价格/规格/关联推荐，公开数据）、购买（点击立即购买/收藏，个人数据）；未登录用户可浏览，购买时引导登录
+    formal_spec: {key: consumer_product_detail.permission.points, allowed: [查看, 购买]}
+    expected_value: "查看(公开)/购买(个人)"
+    verifiable_pattern: '查看 \| 浏览商品信息、图片、价格、规格、关联推荐 \| 公开数据.*购买 \| 点击立即购买、收藏 \| 个人数据'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 2.2 权限规划, quote: "查看 | 浏览商品信息、图片、价格、规格、关联推荐 | 公开数据\n购买 | 点击立即购买、收藏 | 个人数据\n商品详情为公开页面，未登录用户可浏览，购买时引导登录。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 收藏状态二态——未收藏(isFav=false)/已收藏(isFav=true)，互相可转换
+    formal_spec: {key: consumer_product_detail.favorite.status.enum, allowed: [false, true]}
+    expected_value: "isFav=false/true"
+    verifiable_pattern: 'isFav=false.*isFav=true'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 8. 状态机定义（收藏状态）, quote: "未收藏 | `isFav=false` | 按钮显示空心 | 点击收藏按钮 | 已收藏\n已收藏 | `isFav=true` | 按钮显示实心+active类 | 点击收藏按钮 | 未收藏"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情收藏, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 商品不存在或已下架时详情页展示错误提示和返回按钮（阻断浏览与购买）
+    formal_spec: {key: consumer_product_detail.not_found.handling, operator: "=", value: "展示错误提示+返回按钮"}
+    expected_value: "错误提示+返回按钮"
+    verifiable_pattern: '商品不存在或已下架时展示错误提示和返回按钮'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 10.1 全局交互, quote: "空状态：商品不存在或已下架时展示错误提示和返回按钮。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 立即购买时游戏账号(#accountInput)为必填字段；发送邮箱(#emailInput)为选填字段
+    formal_spec: {key: consumer_product_detail.spec_form.required_fields, account_input: true, email_input: false}
+    expected_value: "账号必填，邮箱选填"
+    verifiable_pattern: '输入框 #accountInput（必填.*输入框 #emailInput（选填'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.1 SKU选择逻辑, quote: "规格组3：游戏账号（文本输入，非选项组）\n输入框 #accountInput（必填，placeholder=\"请输入您的游戏账号\"）\n规格组4：发送方式（邮箱输入，非选项组）\n输入框 #emailInput（选填，type=\"email\"）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品详情, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,151 @@
+prd_source: 01-平台端/03-商品管理/商品表单_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: SKU价格关系必须满足 成本价 ≤ 渠道价(销售价) ≤ 市场价 ≤ 商城售价
+    formal_spec: {key: product.form.price_chain.order, sequence: ["平台成本价", "销售价(渠道)", "市场价(底价)", "商城售价"], operator: "<="}
+    expected_value: "成本价≤渠道价≤市场价≤商城售价"
+    verifiable_pattern: '成本.{0,10}渠道.{0,10}市场.{0,10}商城'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.6 价格校验规则, quote: "成本价 ≤ 渠道价 ≤ 市场价 ≤ 商城售价"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品定价校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格链校验属资金相关critical，按硬原则4强制test_pass"}
+
+  - id: R02
+    rule_type: threshold
+    description: SKU商城售价、平台成本价必须大于0
+    formal_spec: {key: product.form.sku.price.min_value, operator: ">", value: 0}
+    expected_value: ">0"
+    verifiable_pattern: '(价格|price).{0,10}(>|大于)\s*0'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（按市场）/ 5.4 SKU验证, quote: "SKU商城售价为空或小于等于0，THEN 系统 SHALL 显示\"SKU商城售价必须大于0\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品定价校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界校验属资金相关critical，按硬原则4强制test_pass"}
+
+  - id: R03
+    rule_type: threshold
+    description: 商品名称最大长度80字符
+    formal_spec: {key: product.form.name.max_length, operator: "<=", value: 80}
+    expected_value: "80"
+    verifiable_pattern: 'name.{0,15}max.{0,10}80'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.2 展示属性配置（多语言）, quote: "商品名称 | 商品展示名称 | 是（默认语言） | 字符串 | 最大80字符"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 副标题最大长度60字符
+    formal_spec: {key: product.form.subtitle.max_length, operator: "<=", value: 60}
+    expected_value: "60"
+    verifiable_pattern: 'subtitle.{0,15}max.{0,10}60'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.2 展示属性配置（多语言）, quote: "副标题 | 商品副标题 | 否 | 字符串 | 最大60字符"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 目标市场至少选择1个
+    formal_spec: {key: product.form.target_market.min_selection, operator: ">=", value: 1}
+    expected_value: "1"
+    verifiable_pattern: '目标市场.{0,10}至少选择1个'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.4 目标市场配置, quote: "目标市场 | 商品销售区域 | 是 | 多选 | 至少选择1个"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 上架设置二选一：立即上架/暂不上架
+    formal_spec: {key: product.form.publish_setting, allowed: ["立即上架", "暂不上架"]}
+    expected_value: "立即上架|暂不上架"
+    verifiable_pattern: '立即上架|暂不上架'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.7 上架设置, quote: "立即上架 | 审核通过后自动上架 | 暂不上架 | 仅保存到资源库，不上架销售"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 商品状态机五态：草稿→待审核→已上线/审核驳回，已上线可转已下架
+    formal_spec: {key: product.form.status, allowed: ["草稿", "待审核", "已上线", "审核驳回", "已下架"]}
+    expected_value: "草稿|待审核|已上线|审核驳回|已下架"
+    verifiable_pattern: '草稿|待审核|已上线|审核驳回|已下架'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | 商品信息已保存但未提交 | 待审核 | 已提交，等待审核 | 已上线 | 商品已发布，可销售"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R08
+    rule_type: condition
+    description: Step 1必填字段校验通过后才能进入Step 2（目标市场与SKU配置）
+    formal_spec: {key: product.form.step1_validation_required, value: true}
+    expected_value: "true"
+    verifiable_pattern: 'Step\s*1.{0,20}(验证|valid)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.1 步骤导航, quote: "Step 1验证通过，THEN 系统 SHALL 切换至Step 2并显示目标市场配置"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单步骤流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 默认语言（简体中文）的展示属性必填字段不可为空
+    formal_spec: {key: product.form.default_language.fields_required, language: "zh-CN", value: true}
+    expected_value: "true"
+    verifiable_pattern: 'zh-CN.{0,20}(required|必填)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.2 Step 1验证, quote: "验证默认语言（简体中文）必填字段为空，THEN 系统 SHALL 显示对应字段错误提示"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单多语言配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: api_contract
+    description: SKU编码由系统自动生成，格式为 SKU-{市场}-{序号}
+    formal_spec: {key: product.form.sku_code.format, pattern: "SKU-{market}-{seq}"}
+    expected_value: "SKU-{市场}-{序号}"
+    verifiable_pattern: 'SKU-\{?(市场|market)\}?-\{?(序号|seq)\}?'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（按市场）, quote: "SKU编码 | 系统自动生成 | 否 | 字符串 | 只读，格式：SKU-{市场}-{序号}"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单SKU编码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

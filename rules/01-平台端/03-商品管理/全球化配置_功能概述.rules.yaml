@@ -1,0 +1,151 @@
+prd_source: 01-平台端/03-商品管理/全球化配置_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 默认语言全平台唯一，设置新默认语言时自动取消原有默认语言的默认状态
+    formal_spec: {key: global.language.default_unique, value: true}
+    expected_value: "true"
+    verifiable_pattern: '自动取消.{0,10}默认语言'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认语言唯一 | 同一时间只能有一个默认语言，设置新默认时自动取消旧默认"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 默认语言不允许删除，需先设置其他语言为默认
+    formal_spec: {key: global.language.default_not_deletable, value: true}
+    expected_value: "默认语言不可删除，请先设置其他语言为默认"
+    verifiable_pattern: '默认语言不可删除'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认语言，THEN 系统 SHALL 阻止删除并提示\"默认语言不可删除，请先设置其他语言为默认\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 默认语言不允许禁用
+    formal_spec: {key: global.language.default_not_disableable, value: true}
+    expected_value: "默认语言不可禁用"
+    verifiable_pattern: '默认语言不可禁用'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认语言，THEN 系统 SHALL 阻止禁用并提示\"默认语言不可禁用\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 默认币种全平台唯一，设置新默认币种时自动取消原有默认币种的默认状态
+    formal_spec: {key: global.currency.default_unique, value: true}
+    expected_value: "true"
+    verifiable_pattern: '自动取消.{0,10}默认币种'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认币种唯一 | 同一时间只能有一个默认币种，设置新默认时自动取消旧默认"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "默认币种唯一性直接关系跨国结算金额换算，属资金相关critical，按硬原则4强制test_pass"}
+
+  - id: R05
+    rule_type: condition
+    description: 默认币种不允许删除，需先设置其他币种为默认
+    formal_spec: {key: global.currency.default_not_deletable, value: true}
+    expected_value: "默认币种不可删除，请先设置其他币种为默认"
+    verifiable_pattern: '默认币种不可删除'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认币种，THEN 系统 SHALL 阻止删除并提示\"默认币种不可删除，请先设置其他币种为默认\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "涉及资金结算基准币种，按硬原则4强制test_pass"}
+
+  - id: R06
+    rule_type: condition
+    description: 默认币种不允许禁用
+    formal_spec: {key: global.currency.default_not_disableable, value: true}
+    expected_value: "默认币种不可禁用"
+    verifiable_pattern: '默认币种不可禁用'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认币种，THEN 系统 SHALL 阻止禁用并提示\"默认币种不可禁用\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "涉及资金结算基准币种，按硬原则4强制test_pass"}
+
+  - id: R07
+    rule_type: threshold
+    description: 币种汇率支持0-4位小数精度，输入步长0.0001
+    formal_spec: {key: global.currency.exchange_rate.decimal_precision, min: 0, max: 4, step: 0.0001}
+    expected_value: "0-4位小数，步长0.0001"
+    verifiable_pattern: '0\.0001|0.{0,5}4.{0,5}位小数'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.3 币种与汇率 / 7.2.3 新增/编辑币种弹窗, quote: "所有币种汇率以人民币（CNY）为基准，支持 0-4 位小数精度 | 汇率（兑 CNY） | 数字输入 | 否 | 步长 0.0001"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "汇率精度直接影响跨国订单金额换算，属资金相关critical，按硬原则4强制test_pass"}
+
+  - id: R08
+    rule_type: enum
+    description: 区域配置状态三态：启用(active)/待审核(pending)/禁用(inactive)，待审核时业务未开放
+    formal_spec: {key: global.region.status, allowed: ["active", "pending", "inactive"]}
+    expected_value: "active|pending|inactive"
+    verifiable_pattern: 'active|pending|inactive'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 8.2 区域特殊状态, quote: "待审核 | pending | 区域配置待审核，业务未开放 | 新建区域/重新提交审核 | 启用/禁用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化区域状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R09
+    rule_type: condition
+    description: 区域配置弹窗中"默认语言"下拉仅展示语言管理中状态为启用的语言，"默认币种"下拉仅展示币种配置中状态为启用的币种
+    formal_spec: {key: global.region.default_options.source_filter, language: "语言管理.status=启用", currency: "币种配置.status=启用"}
+    expected_value: "仅展示启用项"
+    verifiable_pattern: '仅展示.{0,10}(启用|active)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "区域配置级联交互：区域配置中的默认语言下拉选项仅展示语言管理中状态为\"启用\"的语言；默认币种下拉选项仅展示币种配置中状态为\"启用\"的币种。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化区域级联, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "跨模块级联过滤逻辑建议专项测试覆盖"}
+
+  - id: R10
+    rule_type: condition
+    description: 批量启用/禁用/删除操作时，系统先过滤掉受保护项（默认语言/默认币种），仅对可操作项执行，并在结果中提示跳过数量
+    formal_spec: {key: global.batch_op.protected_items_skipped, value: true}
+    expected_value: "受保护项自动跳过并提示跳过数量"
+    verifiable_pattern: '跳过.{0,10}(受保护|默认)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "批量操作保护：批量删除/禁用时，系统先过滤掉受保护项（默认语言/币种），仅对可操作项执行，并在操作结果中提示跳过了多少项。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "批量操作跳过逻辑建议专项测试覆盖"}

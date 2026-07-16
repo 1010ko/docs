@@ -1,0 +1,136 @@
+prd_source: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 订单分配状态机五态：待分配(pending)/已分配待发货(allocated)/已发货(shipped)/已完成(completed)/分配失败(failed)
+    formal_spec: {key: supplier.allocation.order.status, allowed: ["pending", "allocated", "shipped", "completed", "failed"]}
+    expected_value: "pending|allocated|shipped|completed|failed"
+    verifiable_pattern: 'pending|allocated|shipped|completed|failed'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.2 订单状态流转 / 9. 状态机定义, quote: "待分配 | pending | 订单已支付，等待分配供应商"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R02
+    rule_type: formula
+    description: 履约成功率 = 近30天已完成订单数 /（已完成+分配失败）× 100%
+    formal_spec: {key: supplier.allocation.fulfillment_rate.formula, formula: "已完成订单数/(已完成+分配失败)×100%", window: "近30天"}
+    expected_value: "已完成/(已完成+分配失败)×100%"
+    verifiable_pattern: 'completed.{0,20}(failed|allocat).{0,10}100'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.1 统计卡片, quote: "履约成功率 | 反映整体履约质量 | 近30天已完成订单/（已完成+分配失败）×100%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配统计指标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "公式类计算需单测覆盖，grep不能证明计算逻辑正确"}
+
+  - id: R03
+    rule_type: threshold
+    description: 供应商库存状态分级：充足(>500)/紧张(100-500)/不足(<100)
+    formal_spec: {key: supplier.allocation.stock_level.thresholds, sufficient: ">500", tight: "100-500", insufficient: "<100"}
+    expected_value: ">500 / 100-500 / <100"
+    verifiable_pattern: '(>|>=)?\s*500|100.{0,3}500'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.3 供应商候选筛选逻辑, quote: "库存状态 | 供应商库存管理系统 | 充足（>500）/ 紧张（100-500）/ 不足（<100）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配库存门禁, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "库存分级门禁属critical，按硬原则4强制test_pass"}
+
+  - id: R04
+    rule_type: condition
+    description: 候选供应商库存不足时该选项置灰并禁用选择
+    formal_spec: {key: supplier.allocation.stock_insufficient.disable_selection, value: true}
+    expected_value: "true"
+    verifiable_pattern: 'disabled.{0,20}(库存不足|insufficient)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.6 需求（EARS格式）, quote: "候选供应商库存不足 系统 SHALL 将该供应商选项置灰并禁用选择，显示\"库存不足\"标识。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配库存门禁, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "影响订单分配正确性，按硬原则4强制test_pass"}
+
+  - id: R05
+    rule_type: threshold
+    description: 批量分配选择超过100条订单时提示分批操作
+    formal_spec: {key: supplier.allocation.batch_select.max, operator: "<=", value: 100}
+    expected_value: "100"
+    verifiable_pattern: 'batch.{0,20}100'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 8.2 边界条件, quote: "批量分配选择超过100条 | 提示分批操作"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 订单优先级分为高优先级(high)与普通(normal)两级
+    formal_spec: {key: supplier.allocation.order.priority, allowed: ["high", "normal"]}
+    expected_value: "high|normal"
+    verifiable_pattern: 'high|normal'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.4 优先级机制, quote: "高优先级 | high | 大客户订单/加急订单，优先分配处理"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配优先级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 订单列表默认每页10条，可切换10/20/50条
+    formal_spec: {key: supplier.allocation.list.page_size, default: 10, allowed: [10, 20, 50]}
+    expected_value: "默认10，可选10/20/50"
+    verifiable_pattern: 'pageSize.{0,10}(10|20|50)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.3 数据列表, quote: "每页默认显示：10条 | 可切换显示：10/20/50条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配列表分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 分配说明为选填字段，最大200字符，不填也可提交
+    formal_spec: {key: supplier.allocation.note.max_length, operator: "<=", value: 200, required: false}
+    expected_value: "选填，最大200字符"
+    verifiable_pattern: 'note.{0,15}max.{0,10}200'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.4 分配供应商弹窗, quote: "分配说明 | 文本域 | 否 | 空 | 最大200字符 | 分配备注信息（选填）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配弹窗字段, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 同一订单同一时间只能被一个管理员执行分配操作，分配提交时需校验订单当前状态
+    formal_spec: {key: supplier.allocation.concurrency.single_assigner, value: true}
+    expected_value: "true"
+    verifiable_pattern: '(乐观锁|version|状态校验).{0,20}分配'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 8.3 并发与幂等性, quote: "并发控制：同一订单同一时间只能被一个管理员执行分配操作，分配提交时校验订单当前状态。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配并发控制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "并发正确性属critical，按硬原则4强制test_pass；无对应测试时报缺测试"}

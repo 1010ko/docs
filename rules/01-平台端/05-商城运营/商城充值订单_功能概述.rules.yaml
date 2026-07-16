@@ -1,0 +1,61 @@
+prd_source: 01-平台端/05-商城运营/商城充值订单_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 充值订单不支持退款，不存在"已退款"状态；正式状态定义为3态（待支付/充值成功/充值失败）
+    formal_spec: {key: mall_recharge.status.enum, allowed: [pending, paid, failed]}
+    expected_value: "pending/paid/failed（无refunded）"
+    verifiable_pattern: "pending|paid|failed"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 1.1 背景 & 3.2 充值订单状态定义, quote: "重要说明：充值订单不支持退款，不存在\"已退款\"状态。\n\n待支付 | `pending` | ...\n充值成功 | `paid` | ...\n充值失败 | `failed` | ..."}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: "文档1.1节明确声明充值订单不存在已退款状态、3.2节状态表也只有3态，但第8节状态机定义(R02)却画出了completed/cancelled/refunded 4态且引入了退款分支，与R01矛盾，需人工裁决以哪个为准", cluster: 充值订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 第8节状态机图定义的充值订单状态4态（待支付/已完成/已取消/已退款），与1.1节及3.2节的"无退款状态"声明矛盾
+    formal_spec: {key: mall_recharge.status_machine_section8.enum, allowed: [pending, completed, cancelled, refunded]}
+    expected_value: "pending/completed/cancelled/refunded"
+    verifiable_pattern: "pending|completed|cancelled|refunded"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 8.1 充值订单状态机, quote: "待支付 | `pending` | ... | 已完成、已取消\n已完成 | `completed` | ... | 已退款\n已取消 | `cancelled` | ...\n已退款 | `refunded` | 充值订单已退款 | 退款流程完成"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: "与R01（1.1节\"不存在已退款状态\"声明及3.2节3态定义）直接矛盾，疑似历史版本残留未清理，需人工裁决保留哪套状态定义并删除另一套", cluster: 充值订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: api_contract
+    description: 充值单号格式为MRC-YYYYMMDD+6位序号，唯一
+    formal_spec: {key: mall_recharge.order_no.format, operator: regex, value: '^MRC-\d{8}\d{6}$'}
+    expected_value: "MRC-YYYYMMDD+6位序号"
+    verifiable_pattern: 'MRC-\d{8}'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 3.4 充值单号规则, quote: "格式：`MRC-YYYYMMDD` + 6位序号\n示例：`MRC-20260709000001`\n唯一性：每笔充值订单对应唯一充值单号"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 单号规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 备注文本域字符限制≤200字符
+    formal_spec: {key: mall_recharge.remark.max_length, operator: "<=", value: 200}
+    expected_value: "200"
+    verifiable_pattern: 'remark.*maxLength.*200|备注.*200字符'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 10.2 特殊交互, quote: "点击「添加备注」打开备注弹窗，包含文本域（≤200字符）"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 备注功能, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

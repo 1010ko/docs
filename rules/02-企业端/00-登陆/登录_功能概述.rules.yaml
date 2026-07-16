@@ -1,0 +1,136 @@
+prd_source: 02-企业端/00-登陆/登录_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 企业用户登录用户名长度需在3-50字符之间
+    formal_spec: {key: enterprise_user.login_username.length, operator: "between", min: 3, max: 50}
+    expected_value: "3-50"
+    verifiable_pattern: 'length.{0,10}(3|50)'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "长度 3-50，仅字母/数字/下划线"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与平台端登录用户名规则（login.username.length，同为3-50字符）数值完全相同，疑似跨端共享登录组件/校验规则，非本质重复但建议模式C核对是否应合并为通用登录规则族", cluster: 企业端登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 企业用户登录用户名仅允许字母、数字、下划线
+    formal_spec: {key: enterprise_user.login_username.pattern, value: "^[A-Za-z0-9_]+$"}
+    expected_value: "仅字母/数字/下划线"
+    verifiable_pattern: '[A-Za-z0-9_]\+'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "用户名非空且 ≥ 3 位，仅字母/数字/下划线"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 企业用户登录密码长度至少6位
+    formal_spec: {key: enterprise_user.login_password.min_length, operator: ">=", value: 6}
+    expected_value: "6"
+    verifiable_pattern: 'password.{0,15}(>=|min).{0,5}6'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "长度至少 6 位"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 企业用户登录图形验证码固定4位字符
+    formal_spec: {key: enterprise_user.login_captcha.length, operator: "==", value: 4}
+    expected_value: "4"
+    verifiable_pattern: 'captcha.{0,15}4'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "4 位字符，不区分大小写"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录验证码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 企业用户登录验证码校验不区分大小写
+    formal_spec: {key: enterprise_user.login_captcha.case_sensitive, value: false}
+    expected_value: "false"
+    verifiable_pattern: 'toLowerCase|toUpperCase|case.?insensitive'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "验证码非空且匹配（不区分大小写）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录验证码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 验证码服务生成失败时降级使用固定验证码"1234"
+    formal_spec: {key: enterprise_user.login_captcha.fallback_value, value: "1234"}
+    expected_value: "1234"
+    verifiable_pattern: '固定验证码.{0,5}1234'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 8.4 故障降级, quote: "验证码服务 | 生成失败 | 使用默认固定验证码 \"1234\" | 验证码校验逻辑不变"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录验证码, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 企业用户登录会话状态机三态——未登录(UNAUTH)、Loading中(LOADING)、已登录(AUTHED)
+    formal_spec: {key: enterprise_user.login_session.states, allowed: ["UNAUTH", "LOADING", "AUTHED"]}
+    expected_value: "UNAUTH/LOADING/AUTHED"
+    verifiable_pattern: 'UNAUTH.*LOADING.*AUTHED'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 9. 状态机定义, quote: "`未登录` | UNAUTH | 未通过身份验证 | 访问登录页 | Loading\n`Loading` | LOADING | 登录请求处理中 | 点击登录按钮且校验通过 | 已登录、未登录\n`已登录` | AUTHED | 已通过身份验证 | 登录接口返回成功 | —"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录会话, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 勾选"记住我"仅本地存储用户名（不存储密码）
+    formal_spec: {key: enterprise_user.remember_me.stored_field, value: username_only}
+    expected_value: "仅用户名"
+    verifiable_pattern: '记住我.*本地存储用户名'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "勾选后本地存储用户名"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录会话, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 未登录用户无法访问任何企业端后台页面，自动跳转登录页
+    formal_spec: {key: enterprise_user.login.unauth_redirect, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '未登录用户无法访问任何后台页面.*自动跳转登录页'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 11.2 安全需求, quote: "权限控制 | 未登录用户无法访问任何后台页面，自动跳转登录页"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业端登录会话, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

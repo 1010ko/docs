@@ -1,0 +1,166 @@
+prd_source: 01-平台端/03-商品管理/商品列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商品（SPU）状态机5态：草稿/待审核/审核驳回/在售/已下架
+    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf]}
+    expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
+    verifiable_pattern: "draft|pending_review|review_rejected|on_sale|off_shelf"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 9.1 商品上下架状态机, quote: "草稿 | draft | 商品创建后的初始状态 | 商品创建 | 待审核\n待审核 | pending_review | ...\n审核驳回 | review_rejected | ...\n在售 | on_sale | ...\n已下架 | off_shelf | ..."}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 目标市场为单选，一个商品仅归属一个目标市场
+    formal_spec: {key: product.target_market.cardinality, operator: "=", value: 1}
+    expected_value: "单选（1个）"
+    verifiable_pattern: 'targetMarket.*single|市场.*单选'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.8 商品编辑弹窗, quote: "目标市场仅支持单选（一个商品仅归属一个目标市场），提示\"仅可选择1个市场\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 目标市场, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 商品成本价仅平台端可见，企业端/消费端不可见
+    formal_spec: {key: product.cost_price.visibility, operator: "=", value: platform_only}
+    expected_value: "仅平台端可见"
+    verifiable_pattern: 'costPrice.*role.*admin|成本价.*平台'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 3.4 价格体系, quote: "成本价 | 供应商采购成本 | 仅平台端"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 价格权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 批量上架自动跳过已上架状态的商品
+    formal_spec: {key: product.batch_on_sale.skip_condition, operator: "=", value: "status == on_sale"}
+    expected_value: "跳过status=在售的商品"
+    verifiable_pattern: 'batchOnSale.*skip|已上架.*跳过'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.4 批量操作栏, quote: "批量上架：自动跳过状态=在售的商品，提示跳过数量"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 批量下架自动跳过已下架状态的商品
+    formal_spec: {key: product.batch_off_shelf.skip_condition, operator: "=", value: "status == off_shelf"}
+    expected_value: "跳过status=已下架的商品"
+    verifiable_pattern: 'batchOffShelf.*skip|已下架.*跳过'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.4 批量操作栏, quote: "批量下架：自动跳过状态=已下架的商品，提示跳过数量"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 导入商品类型限定4个枚举值
+    formal_spec: {key: product.import.product_type.enum, allowed: [virtual_card, virtual_direct, virtual_api, service]}
+    expected_value: "virtual_card/virtual_direct/virtual_api/service"
+    verifiable_pattern: "virtual_card|virtual_direct|virtual_api|service"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.2 字段定义, quote: "商品类型 | 枚举 | 是 | 可选值：virtual_card / virtual_direct / virtual_api / service"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 导入建议售价必须≥成本价
+    formal_spec: {key: product.import.suggested_price.min, operator: ">=", left: suggested_price, right: cost_price}
+    expected_value: "建议售价 >= 成本价"
+    verifiable_pattern: 'suggestedPrice.*>=.*costPrice|建议售价.*成本价'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "建议售价必须 ≥ 成本价，否则提示\"建议售价不能低于成本价\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入定价校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 导入成本价必须大于0
+    formal_spec: {key: product.import.cost_price.min, operator: ">", value: 0}
+    expected_value: "成本价 > 0"
+    verifiable_pattern: 'costPrice.*>\s*0'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "成本价必须 > 0，否则提示\"成本价必须大于 0\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入定价校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 单次商品导入数据量不可超过10000条
+    formal_spec: {key: product.import.batch_size_max, operator: "<=", value: 10000}
+    expected_value: "10000"
+    verifiable_pattern: '10000|10,000'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.4 导入限制, quote: "单次导入数据量 ≤ 10000 条，超出时提示\"单次导入不可超过 10000 条，请分批导入\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入限制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 商品分类必须为平台已存在的分类，否则提示分类不存在
+    formal_spec: {key: product.import.category.must_exist, operator: "in", value: existing_categories}
+    expected_value: "分类必须已存在"
+    verifiable_pattern: '分类不存在|category.*not.*exist'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "商品分类必须为平台已存在的分类，否则提示\"分类不存在\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 导入供应商必须为已审核（approved）状态
+    formal_spec: {key: product.import.supplier.status_required, operator: "=", value: approved}
+    expected_value: "approved"
+    verifiable_pattern: '供应商未审核|supplier.*approved'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "供应商必须为已审核（approved）状态，否则提示\"供应商未审核或不存在\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

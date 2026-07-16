@@ -1,0 +1,91 @@
+prd_source: 06-消费端/06-优惠券/优惠券_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 消费者已领取优惠券实例状态四态——可用(available)/已使用(used)/已过期(expired)/已领取(claimed)
+    formal_spec: {key: coupon.holder_status.enum, allowed: [available, used, expired, claimed]}
+    expected_value: "available/used/expired/claimed"
+    verifiable_pattern: 'available.*used.*expired.*claimed'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 8. 状态机定义, quote: "available（可用）→ used（已使用）/ expired（已过期）/ claimed（已领取）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与平台侧 coupon.status.enum（01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R01，取值not_started/active/paused/ended）为同名'coupon.status'概念但不同粒度——平台侧是优惠券活动/模板生命周期，本条是消费者个人已领取券实例状态，故取独立key避免同名异义，非重复", cluster: 优惠券-消费者实例状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 每张订单仅可使用一张优惠券，不可叠加使用
+    formal_spec: {key: coupon.stacking.max_coupons_per_order, operator: "<=", value: 1, stacking_allowed: false}
+    expected_value: "1（不可叠加）"
+    verifiable_pattern: '每张订单仅可使用一张优惠券.*不可叠加'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "每张订单仅可使用一张优惠券，不可叠加使用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "与平台侧规则'同一订单最多使用1张平台券+1张企业用户券'（即最多可叠加2张）在数值上冲突——本文档要求订单内优惠券总数≤1且不可叠加，平台侧允许平台券+企业用户券各1张共存，需人工裁决哪侧为准", cluster: 优惠券-叠加规则, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+
+  - id: R03
+    rule_type: condition
+    description: 订单退款时已使用的优惠券不予返还
+    formal_spec: {key: coupon.refund.unexpired_coupon_policy, operator: "=", value: no_return}
+    expected_value: "不予返还"
+    verifiable_pattern: '退款时已使用的优惠券不予返还'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "退款时已使用的优惠券不予返还"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R14"], preset_violation: null, quality_issue: "与平台侧规则'若优惠券未过期：退回至消费者账户，可继续使用至有效期结束'直接冲突——平台侧明确对未过期券做退回处理，本文档称已使用券一律不予返还，两者对'未过期已使用券退款是否返还'结论相反，需人工裁决", cluster: 优惠券-退款处理, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+
+  - id: R04
+    rule_type: data_flow
+    description: 点击"立即使用"将优惠券code写入localStorage键fulomax_selected_coupon，并跳转商品列表页读取
+    formal_spec: {key: coupon.consumer_view.use_action.storage_key, storage_key: fulomax_selected_coupon, target_page: products.html}
+    expected_value: "fulomax_selected_coupon"
+    verifiable_pattern: 'fulomax_selected_coupon'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.5 优惠券使用逻辑, quote: "localStorage.setItem('fulomax_selected_coupon', couponId)……跳转 window.location.href = 'products.html?coupon=' + couponId"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-使用流转, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 优惠券类型标签5类——全场通用券/大额神券/无门槛券/游戏专场券/生活服务券（非fixed/percentage枚举）
+    formal_spec: {key: coupon.consumer_view.type_label.enum, allowed: ["全场通用券", "大额神券", "无门槛券", "游戏专场券", "生活服务券"]}
+    expected_value: "5类标签文案"
+    verifiable_pattern: '全场通用券.*大额神券.*无门槛券.*游戏专场券.*生活服务券'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.3 优惠券类型, quote: "全场通用券 | 全品类商品通用……大额神券 | 高面额满减券……无门槛券 | 无最低消费要求……游戏专场券 | 限定游戏品类……生活服务券 | 限定生活服务品类"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "此5类为面向消费者的展示范围标签，与平台侧 coupon.type.enum（满减券/折扣券/无门槛券/新人券，按优惠方式分类）为不同维度的分类体系，仅'无门槛券'字面重合，语义是否对应同一后端类型字段不明，需人工确认两套枚举的映射关系或是否应合并", cluster: 优惠券-类型标签, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "两套分类维度关系未在PRD中明确，需人工核对"}
+
+  - id: R06
+    rule_type: condition
+    description: 领取中心防重复点击——领取按钮含'got'（已抢光/已领取）或'claiming'（领取中）类时点击直接return，不重复触发领取
+    formal_spec: {key: coupon.consumer_view.claim.duplicate_guard, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: "classList\\.contains\\('got'\\)|classList\\.contains\\('claiming'\\)"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.6 优惠券领取逻辑, quote: "校验 btn 状态 ├── btn 含 'got' 类 → 已领取/已抢光，return └── btn 含 'claiming' 类 → 领取中，return"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-领取, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

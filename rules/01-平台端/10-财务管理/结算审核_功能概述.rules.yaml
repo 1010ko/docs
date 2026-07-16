@@ -1,0 +1,121 @@
+prd_source: 01-平台端/10-财务管理/结算审核_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 结算审核通过——结算单状态更新为待付款(pending_payment)，复用finance.settlement.status.enum枚举值
+    formal_spec: {key: settlement_audit.approve.target, value: "pending_payment"}
+    expected_value: "审核通过→待付款"
+    verifiable_pattern: '审核通过.*→ 待付款.*\(pending_payment\)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 3.1 定义与定位, quote: "审核通过\n→ 待付款\n(pending_payment)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 结算审核驳回——结算单状态退回待提交申请(pending_submit)，与同域../供应商结算_功能概述.rules.yaml#R03所述"驳回后回到待提交申请"一致，但该规则本身因原文档内部三处矛盾表述被标记为待人工裁决（部分表述写"退回至已接收"）；本文档全篇（状态机图/EARS/交互设计）统一写"待提交申请"，未出现"已接收"表述，可作为裁决参考证据
+    formal_spec: {key: settlement_audit.reject.target, value: "pending_submit"}
+    expected_value: "审核驳回→待提交申请"
+    verifiable_pattern: '将结算单状态退回至待提交申请'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击\"驳回\"且已填写审核意见] 系统 SHALL 将结算单状态退回至待提交申请并 Toast 提示\"已驳回\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["../供应商结算_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: 同域已有规则../供应商结算_功能概述.rules.yaml#R03对"审核驳回目标状态"存在文档内部自相矛盾（部分表述为"待提交申请"，部分为"已接收"），本文档全篇一致写"待提交申请"，可作为该项人工裁决的佐证材料, cluster: 结算审核状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 审核意见——审核通过时可选填，驳回时必填；驳回且未填写审核意见时阻止操作并提示
+    formal_spec: {key: settlement_audit.opinion.required_on_reject, approve: optional, reject: required}
+    expected_value: "通过=可选填；驳回=必填"
+    verifiable_pattern: '通过时审核意见可选填，驳回时审核意见必填'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "审核意见输入框：通过时可选填，驳回时必填（失去焦点或点击驳回时校验）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 未勾选记录时点击批量通过/批量驳回，阻止操作并Toast提示"请先选择记录"
+    formal_spec: {key: settlement_audit.batch_action.requires_selection, action: block}
+    expected_value: "未选择记录时阻止批量操作"
+    verifiable_pattern: '管理员未勾选记录即点击批量操作按钮.*系统 SHALL 阻止操作并 Toast 提示"请先选择记录"'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员未勾选记录即点击批量操作按钮] 系统 SHALL 阻止操作并 Toast 提示\"请先选择记录\"。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 批量通过/批量驳回操作前须弹出二次确认框
+    formal_spec: {key: settlement_audit.batch_action.requires_confirm, confirm: true}
+    expected_value: "批量操作前二次确认"
+    verifiable_pattern: '批量通过/驳回前弹出确认框'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "批量通过/驳回前弹出确认框：\"确定要批量通过选中的 N 条结算单吗？\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 结算审核数据列表分页默认每页10条
+    formal_spec: {key: settlement_audit.list.page_size_default, value: 10}
+    expected_value: "10"
+    verifiable_pattern: '分页组件.*默认每页10条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.3 数据列表, quote: "分页组件：Pagination 组件，默认每页10条"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: data_flow
+    description: 审核数据导出文件命名格式——结算审核数据_YYYYMMDD_HHMMSS.xlsx
+    formal_spec: {key: settlement_audit.export.filename_format, pattern: "结算审核数据_YYYYMMDD_HHMMSS.xlsx"}
+    expected_value: "结算审核数据_YYYYMMDD_HHMMSS.xlsx"
+    verifiable_pattern: '结算审核数据_YYYYMMDD_HHMMSS\.xlsx'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "导出文件命名格式：`结算审核数据_YYYYMMDD_HHMMSS.xlsx`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 统计卡片（待审核/已通过/已驳回）点击后自动按对应状态筛选列表
+    formal_spec: {key: settlement_audit.stat_card.click_filter, action: "auto_filter_by_status"}
+    expected_value: "点击卡片自动按状态筛选"
+    verifiable_pattern: '点击「待审核」统计卡片，自动将状态筛选设为「待审核」并刷新列表'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "点击「待审核」统计卡片，自动将状态筛选设为「待审核」并刷新列表"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算审核列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

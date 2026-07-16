@@ -1,0 +1,151 @@
+prd_source: 03-供应商端/01-工作台/工作台_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 供应商货款结算周期为T+7工作日（从订单完成时刻开始计算）
+    formal_spec: {key: settlement.cycle.days, operator: "=", value: 7, unit: workday}
+    expected_value: "T+7工作日"
+    verifiable_pattern: '货款在 T\+7 工作日结算'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.4 业务规则, quote: "结算周期 | 货款在 T+7 工作日结算（从订单完成时刻开始计算）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#(settlement.cycle.days)", "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R11"], preset_violation: null, quality_issue: "复用key但口径三处不一致——系统参数默认结算周期为7天（未注明自然日/工作日），结算规则3.7.1节结算周期枚举仅有T+1/weekly/monthly三档（无T+7选项），本文档为T+7工作日，三处需人工裁决统一", cluster: 供应商结算周期, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 三处口径冲突未裁决前不可核验}
+
+  - id: R02
+    rule_type: formula
+    description: 今日订单量计算口径——当天created_at∈[00:00,23:59]的订单总数（含待处理、处理中、已完成）
+    formal_spec: {key: supplier_dashboard.today_orders.formula, expr: "count(orders WHERE created_at IN today AND status IN [待处理,处理中,已完成])"}
+    expected_value: "当天创建且状态属于待处理/处理中/已完成"
+    verifiable_pattern: '当天.{0,5}created_at.{0,20}的订单总数.{0,10}含待处理、处理中、已完成'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日订单量 | 当天 `created_at ∈ [00:00, 23:59]` 的订单总数（含待处理、处理中、已完成） | 显示较昨日环比变化"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 今日交易额计算口径——当天已完成订单的交易金额汇总
+    formal_spec: {key: supplier_dashboard.today_revenue.formula, expr: "sum(orders.amount WHERE status = 已完成 AND completed_at IN today)"}
+    expected_value: "当天已完成订单金额汇总"
+    verifiable_pattern: '今日交易额 \| 当天已完成订单的交易金额汇总'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日交易额 | 当天已完成订单的交易金额汇总 | 显示较昨日环比变化"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 待处理订单计算口径——3.2节定义为状态"待确认"或"待发货"，7.2节统计卡片说明为状态"待履约"，同文档内两处口径不一致
+    formal_spec: {key: supplier_dashboard.pending_orders.formula, expr: "count(orders WHERE status IN [待确认,待发货])"}
+    expected_value: "待确认或待发货（另一处写待履约）"
+    verifiable_pattern: '待处理订单 \| 状态为「待确认」或「待发货」的订单数'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "待处理订单 | 状态为「待确认」或「待发货」的订单数 | 橙色预警提示\"需及时处理\""}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: "同一文档3.2节（待确认/待发货二值）与7.2节统计卡片表（\"状态为'待履约'的订单数\"，单值）口径不一致，需人工裁决统一", cluster: 供应商工作台指标口径, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: formula
+    description: 可结算金额计算口径——已完成且达到结算周期的金额汇总
+    formal_spec: {key: supplier_dashboard.settleable_amount.formula, expr: "sum(orders.amount WHERE status = 已完成 AND settlement_cycle_reached = true)"}
+    expected_value: "已完成且达到结算周期"
+    verifiable_pattern: '可结算金额 \| 已完成且达到结算周期的金额汇总'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "可结算金额 | 已完成且达到结算周期的金额汇总 | 显示本周增长额"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 数据隔离——供应商仅可见自身数据，不可跨供应商查看
+    formal_spec: {key: supplier_dashboard.data_isolation, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '供应商仅可见自身数据，不可跨供应商查看'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.4 业务规则, quote: "数据隔离 | 供应商仅可见自身数据，不可跨供应商查看"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商数据隔离, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 数据隔离需接口层越权访问测试验证，grep不足以证明}
+
+  - id: R07
+    rule_type: timing
+    description: 结算数据联动刷新频率为T+1（非实时）
+    formal_spec: {key: supplier_dashboard.settlement_data.refresh_delay, value: "T+1"}
+    expected_value: "T+1"
+    verifiable_pattern: '结算 \| `settlement.balance` / `settlement.frozen` \| T\+1'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.3 数据联动规则, quote: "结算 | `settlement.balance` / `settlement.frozen` | T+1"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台数据刷新, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 待办事项列表展示数量5条，按紧急程度排序
+    formal_spec: {key: supplier_dashboard.todo_list.display_count, operator: "=", value: 5}
+    expected_value: "5"
+    verifiable_pattern: '展示数量 \| 5 条，按紧急程度排序'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.4.1 待办事项列表, quote: "展示数量 | 5 条，按紧急程度排序"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 商品销售TOP5排行榜展示数量5条
+    formal_spec: {key: supplier_dashboard.top_products.display_count, operator: "=", value: 5}
+    expected_value: "5"
+    verifiable_pattern: '商品销售 TOP5.{0,20}展示数量 \| 5 条'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.1 商品销售 TOP5, quote: "展示数量 | 5 条"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: threshold
+    description: 库存预警列表展示数量5条
+    formal_spec: {key: supplier_dashboard.inventory_warning.display_count, operator: "=", value: 5}
+    expected_value: "5"
+    verifiable_pattern: '库存预警.{0,20}展示数量 \| 5 条'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.2 库存预警, quote: "展示数量 | 5 条"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

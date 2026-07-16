@@ -1,0 +1,226 @@
+prd_source: 01-平台端/08-支付管理/支付活动_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 活动状态4值枚举（进行中/待开始/已结束/已暂停）
+    formal_spec: {key: payment.promotion.status.enum, allowed: [running, pending, ended, paused]}
+    expected_value: "running|pending|ended|paused"
+    verifiable_pattern: 'running|pending|ended|paused'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.2 活动状态规则, quote: "进行中 | `running` | 活动正在进行，用户可享受优惠 | 查看、编辑、暂停"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 活动状态机跃迁——待开始→进行中（到达开始时间/提前开始）、进行中⇄已暂停、进行中/已暂停→已结束（终态）
+    formal_spec: {key: payment.promotion.status.transitions, from_to: [["pending","running"],["running","paused"],["paused","running"],["running","ended"],["paused","ended"]], terminal: "ended"}
+    expected_value: "pending->running; running<->paused; ->ended(终态)"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 8.1 活动状态机, quote: "已结束 | ended | 活动已到期或手动结束 | 到期自动结束/管理员手动结束/从已暂停结束 | 无（终态）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 活动类型4值枚举及优惠计算方式（立减券/折扣/满减/免息分期）
+    formal_spec: {key: payment.promotion.type.enum, allowed: [instant_discount, discount, full_reduction, installment_free]}
+    expected_value: "instant_discount|discount|full_reduction|installment_free"
+    verifiable_pattern: 'instant_discount|discount|full_reduction|installment_free'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.3 活动类型定义, quote: "折扣 | `discount` | 支付时按比例折扣 | 优惠金额 = 订单金额 × (1-折扣率)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 折扣类活动优惠金额计算公式——订单金额 × (1-折扣率)
+    formal_spec: {key: payment.promotion.discount.formula, formula: "amount * (1 - discount_rate)"}
+    expected_value: "订单金额×(1-折扣率)"
+    verifiable_pattern: '订单金额\s*×\s*\(1-折扣率\)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.3 活动类型定义, quote: "优惠金额 = 订单金额 × (1-折扣率)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 支付方式选择默认值——活动未配置指定支付方式时，默认为"全部支付方式"，即不限制
+    formal_spec: {key: payment.promotion.method_scope.default, value: "all"}
+    expected_value: "未配置=全部支付方式"
+    verifiable_pattern: '未配置时默认为.全部支付方式.'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "默认值 | 未配置时默认为\"全部支付方式\"，即不限制支付方式"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动支付方式匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 同一订单命中多个支付活动时，仅匹配支付方式相符且优先级最高的活动生效，优惠不叠加
+    formal_spec: {key: payment.promotion.multi_match.rule, value: "highest_priority_only_no_stacking"}
+    expected_value: "取最高优先级活动，优惠不叠加"
+    verifiable_pattern: '优先级最高的活动生效，优惠不叠加'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "多活动叠加 | 同一订单命中多个支付活动时，仅匹配支付方式相符且优先级最高的活动生效，优惠不叠加"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动支付方式匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 编辑活动调整指定支付方式后对进行中活动即时生效；已享受优惠的订单不受影响
+    formal_spec: {key: payment.promotion.method_scope.edit_effect, value: "immediate_but_not_retroactive"}
+    expected_value: "即时生效，不影响已享受优惠订单"
+    verifiable_pattern: '对进行中的活动即时生效；已享受优惠的订单不受影响'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "变更影响 | 编辑活动调整指定支付方式后，对进行中的活动即时生效；已享受优惠的订单不受影响"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动支付方式匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 活动时区默认值——未配置时默认为平台默认时区（Asia/Shanghai）
+    formal_spec: {key: payment.promotion.timezone.default, value: "Asia/Shanghai"}
+    expected_value: "Asia/Shanghai"
+    verifiable_pattern: 'Asia/Shanghai'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.7 时区匹配规则, quote: "默认值 | 未配置时默认为平台默认时区（Asia/Shanghai）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动时区匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 用户支付时系统按用户所在时区与活动指定时区匹配，仅时区一致时活动生效
+    formal_spec: {key: payment.promotion.timezone.match_rule, value: "exact_match_required"}
+    expected_value: "仅时区一致时活动生效"
+    verifiable_pattern: '仅时区一致时活动生效'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.7 时区匹配规则, quote: "用户匹配 | 用户支付时，系统按用户所在时区与活动指定时区进行匹配；仅时区一致时活动生效"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动时区匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 支付时同时校验支付方式在活动范围内且用户时区与活动时区一致，两项均命中活动优惠才生效
+    formal_spec: {key: payment.promotion.eligibility.rule, value: "method_match AND timezone_match"}
+    expected_value: "两项均命中才生效"
+    verifiable_pattern: '两项均命中时活动优惠生效'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验当前支付方式是否在活动指定支付方式范围内，并同时校验用户所在时区与活动指定时区是否一致，两项均命中时活动优惠生效。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动支付方式匹配, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 新建/编辑活动表单必填字段——活动名称、预算、开始日期、结束日期；日期逻辑——开始日期<=结束日期
+    formal_spec: {key: payment.promotion.form.required_fields, value: ["name", "budget", "start_date", "end_date"], date_rule: "start_date <= end_date"}
+    expected_value: "活动名称/预算/开始/结束日期必填，开始<=结束"
+    verifiable_pattern: '开始日期.*<=.*结束日期'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.4 需求（EARS格式）, quote: "校验必填字段（活动名称、预算、开始日期、结束日期），校验日期逻辑（开始日期 <= 结束日期）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 活动名称字段校验——必填，2-50字符，不可重复
+    formal_spec: {key: payment.promotion.form.name.constraint, min_length: 2, max_length: 50, unique: true}
+    expected_value: "2-50字符，不可重复"
+    verifiable_pattern: '2-50字符.*不可重复'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 10.2 特殊交互, quote: "活动名称 | 必填，2-50字符，不可重复 | \"请输入活动名称\" / \"活动名称长度需在2-50字符之间\" / \"活动名称已存在\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 预算字段校验——必填，>0，最多2位小数
+    formal_spec: {key: payment.promotion.form.budget.constraint, operator: ">", value: 0, decimal_places: 2}
+    expected_value: ">0，2位小数"
+    verifiable_pattern: '预算.*>0.*2位小数'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 10.2 特殊交互, quote: "预算 | 必填，>0，最多2位小数 | \"请输入预算金额\" / \"预算金额必须大于0\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: threshold
+    description: 预算使用进度条着色规则——0%蓝色/1-50%红色/51-80%橙色/81-100%绿色
+    formal_spec: {key: payment.promotion.budget_progress.color_bands, bands: [[0,0,"blue"],[1,50,"red"],[51,80,"orange"],[81,100,"green"]]}
+    expected_value: "0%蓝/1-50%红/51-80%橙/81-100%绿"
+    verifiable_pattern: '0%.*1%-50%.*51%-80%.*81%-100%'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.3 预算使用进度条, quote: "1%-50% | `.progress-fill.low` 红色 | `var(--error-dark)`"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动UI展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 总参与人次统计口径——成功核销支付订单数，按订单号去重，退款/取消订单不计入
+    formal_spec: {key: payment.promotion.participation_count.rule, dedupe_by: "order_id", excludes: ["refunded", "cancelled"]}
+    expected_value: "按订单号去重，退款/取消不计入"
+    verifiable_pattern: '按订单号去重.*退款订单、取消订单不计入'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.1 总参与人次计算规则, quote: "去重规则：按订单号去重，同一用户多次参与分别计数；异常排除：退款订单、取消订单不计入"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 活动统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

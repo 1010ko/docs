@@ -1,0 +1,61 @@
+prd_source: 01-平台端/02-供应商管理/供应商详情_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商运营状态机四态：正常运营/暂停合作/终止合作/审核中
+    formal_spec: {key: supplier.detail.operation_status, allowed: ["正常运营", "暂停合作", "终止合作", "审核中"]}
+    expected_value: "正常运营|暂停合作|终止合作|审核中"
+    verifiable_pattern: '正常运营|暂停合作|终止合作|审核中'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.1 供应商运营状态, quote: "正常运营 | 供应商正常在平台开展业务 | 暂停合作、终止合作"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: "与供应商管理_功能概述.md定义的六态状态机（待审核/正常/预警/熔断/暂停/已终止）不一致——本文档缺失\"预警\"\"熔断\"两态，且状态标识命名也不同（如\"正常运营\"vs\"正常\"），疑似同一实体（供应商运营状态）两文档各自维护、未同步，需人工裁定以哪份为权威源", cluster: 供应商状态机跨文档冲突, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass，且与供应商管理文档冲突待裁定"}
+
+  - id: R02
+    rule_type: enum
+    description: 结算单状态三态：处理中/已到账/已驳回
+    formal_spec: {key: supplier.detail.settlement_status, allowed: ["处理中", "已到账", "已驳回"]}
+    expected_value: "处理中|已到账|已驳回"
+    verifiable_pattern: '处理中|已到账|已驳回'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.2 结算单状态, quote: "处理中 | 平台正在处理结算流程 | 已到账 | 供应商账户已收到结算款项 | 已驳回 | 结算申请被驳回，需重新提交"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结算状态机跃迁涉及资金，按硬原则4强制test_pass"}
+
+  - id: R03
+    rule_type: condition
+    description: 切换Tab时保留其他Tab的数据状态，不进行刷新
+    formal_spec: {key: supplier.detail.tab_switch.preserve_state, value: true}
+    expected_value: "true"
+    verifiable_pattern: '保留.{0,10}(数据状态|不.{0,5}刷新)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 5.2 Tab切换, quote: "管理员切换Tab时，THEN 系统 SHALL 保留其他Tab的数据状态，不进行刷新"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商详情交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态保留行为需交互测试验证"}
+
+  - id: R04
+    rule_type: data_flow
+    description: 点击"编辑信息"跳转至供应商表单页并携带当前供应商ID
+    formal_spec: {key: supplier.detail.edit_button.target, value: "supplier-form.html?id={supplierId}"}
+    expected_value: "supplier-form.html?id=..."
+    verifiable_pattern: 'supplier-form\.html.{0,10}id'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 4.1 页面级操作, quote: "编辑信息 | 进入供应商信息编辑页 | 跳转至supplier-form.html并携带供应商ID参数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商详情交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

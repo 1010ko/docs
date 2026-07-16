@@ -1,0 +1,121 @@
+prd_source: 06-消费端/03-商品列表/商品列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 商品列表展示筛选条件——文档原文写作"status = 'approved' 且 status = 'onshelf'"（同一字段status被赋两个不同值，逻辑上恒假），对照同库06-消费端/01-首页文档的正确写法"status = 'onshelf' 且 approved = true"应为两个不同字段（状态status+审核标记approved）
+    formal_spec: {key: consumer_product_list.filter.status, fields: {status: onshelf, approved: true}}
+    expected_value: "status=onshelf 且 approved=true（两个不同字段）"
+    verifiable_pattern: "status\\s*=\\s*'approved'.*status\\s*=\\s*'onshelf'"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.1 商品数据来源, quote: "筛选条件：status = 'approved' 且 status = 'onshelf'"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/01-首页/首页_功能概述.rules.yaml#R01", "01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "本条'status = ​'approved' 且 status = 'onshelf''字面上对同一字段status赋两个互斥值，逻辑恒假，应为笔误（对比06-消费端/01-首页文档同一筛选条件正确写作'status = ​'onshelf' 且 approved = true'两个不同字段）；另本文档商品状态值'onshelf'与01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01定义的mall_product.status.enum取值'on-sale'/'off-shelf'拼写体系不一致（onshelf vs on-sale），需人工裁决统一商品状态枚举口径", cluster: 消费端商品列表筛选, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 商品列表5种排序方式——综合排序(运营权重分降序,默认)/销量优先(salesCount降序)/价格升序(price升序)/价格降序(price降序)/最新上架(createdAt降序)
+    formal_spec: {key: consumer_product_list.sort.enum, allowed: [综合排序, 销量优先, 价格升序, 价格降序, 最新上架]}
+    expected_value: "5种"
+    verifiable_pattern: '综合排序.*销量优先.*价格升序.*价格降序.*最新上架'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.2 排序逻辑, quote: "综合排序 | 运营权重分 | 降序 | 默认排序，综合销量、上架时间、运营权重\n销量优先 | `salesCount` | 降序 | 按累计销量从高到低\n价格升序 | `price` | 升序 | 按价格从低到高\n价格降序 | `price` | 降序 | 按价格从高到低\n最新上架 | `createdAt` | 降序 | 按创建时间从新到旧"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表排序, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 商品标签触发规则——Hot标签(status=onshelf且为前2条商品)，New标签(status=approved)
+    formal_spec: {key: consumer_product_list.badge.trigger_rules, hot: "onshelf且前2条", new: "approved"}
+    expected_value: "见规则"
+    verifiable_pattern: 'Hot \| `status = .onshelf.` 且为前2条商品.*New \| `status = .approved.`'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.3 商品标签逻辑, quote: "Hot | `status = 'onshelf'` 且为前2条商品 | 红色渐变标签\nNew | `status = 'approved'` | 金色标签"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "Hot标签'为前2条商品'未说明基于何种排序取前2条（是当前列表排序结果的前2条，还是全局固定的前2条商品），存在歧义，需人工确认判定基准", cluster: 消费端商品列表标签, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 售罄逻辑——所有SKU库存stock=0时商品卡片显示"已售罄"遮罩且加购按钮置灰不可点击；任一SKU stock>0则正常展示可加购
+    formal_spec: {key: consumer_product_list.sold_out.rule, operator: "=", value: "all_sku_stock_zero"}
+    expected_value: "全部SKU stock=0才售罄"
+    verifiable_pattern: '所有SKU stock = 0 → 商品卡片显示.已售罄.遮罩.*任一SKU stock > 0 → 正常展示，可加购'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.4 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩\n  └── \"加入购物车\"按钮置灰不可点击\n任一SKU stock > 0 → 正常展示，可加购"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表库存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "全SKU库存汇总判定需人工核验代码侧实现"}
+
+  - id: R05
+    rule_type: condition
+    description: 优惠券Banner触发条件——URL含?coupon=C00X参数或localStorage.fulomax_selected_coupon存在；显示后移除该localStorage键；8秒后自动消失，支持手动关闭
+    formal_spec: {key: consumer_product_list.coupon_banner.rule, trigger: "URL参数或localStorage存在", auto_dismiss_seconds: 8, clears_storage_after_show: true}
+    expected_value: "见规则"
+    verifiable_pattern: '触发条件 \| URL `\?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在.*自动消失 \| 8秒后自动移除.*清理 \| 显示后移除 localStorage 选中优惠券'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.5 优惠券Banner逻辑, quote: "触发条件 | URL `?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在\n自动消失 | 8秒后自动移除\n清理 | 显示后移除 localStorage 选中优惠券"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表优惠券, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "Banner展示与localStorage清理时机需人工核验代码侧实现"}
+
+  - id: R06
+    rule_type: condition
+    description: 商品卡片价格展示取该商品全部SKU中的最低price；库存展示取全部SKU的stock总和
+    formal_spec: {key: consumer_product_list.price_stock_display, price: "min(sku.price)", stock: "sum(sku.stock)"}
+    expected_value: "价格取最低SKU价，库存取SKU总和"
+    verifiable_pattern: '价格展示：SKU 最低 price.*库存展示：SKU 总 stock'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.1 商品数据来源, quote: "价格展示：SKU 最低 price\n库存展示：SKU 总 stock"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 权限点划分——查看（浏览/搜索/筛选/排序，公开数据）、加购（点击加入购物车，个人数据）；商品列表为公开页面，未登录用户可浏览和加购
+    formal_spec: {key: consumer_product_list.permission.points, allowed: [查看, 加购]}
+    expected_value: "查看(公开)/加购(个人)"
+    verifiable_pattern: '查看 \| 浏览商品列表、搜索、筛选、排序 \| 公开数据.*加购 \| 点击商品卡片.加入购物车. \| 个人数据'
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 浏览商品列表、搜索、筛选、排序 | 公开数据\n加购 | 点击商品卡片\"加入购物车\" | 个人数据\n商品列表为公开页面，未登录用户可浏览和加购。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'未登录用户可浏览和加购'与2.2表格中'加购'权限点数据范围标注为'个人数据'存在张力——未登录用户无个人账号，加购写入的购物车归属需人工确认（是否用匿名/设备级购物车，登录后合并）", cluster: 消费端商品列表权限, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 商品网格响应式列数——≥1200px 4列，768-1200px 3列，≤900px 2列，≤480px隐藏排序按钮
+    formal_spec: {key: consumer_product_list.grid.responsive_columns, breakpoints: [{min: 1200, columns: 4}, {min: 768, max: 1200, columns: 3}, {max: 900, columns: 2}]}
+    expected_value: "4列/3列/2列"
+    verifiable_pattern: '≥1200px：4列网格.*768px-1200px：3列网格.*≤900px：商品网格变为2列'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 10.1 全局交互, quote: "≥1200px：4列网格\n768px-1200px：3列网格\n≤900px：商品网格变为2列\n≤480px：隐藏排序按钮"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "≥1200px与768px-1200px两档已覆盖>768px区间，又单独定义≤900px为2列，900-1200px区间与768-1200px(3列)存在数值重叠冲突（900px落在两条规则区间内，分别应为3列和2列），需人工确认断点边界", cluster: 消费端商品列表响应式, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

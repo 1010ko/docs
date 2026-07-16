@@ -1,0 +1,121 @@
+prd_source: 01-平台端/08-支付管理/支付方式_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 支付方式状态2值枚举（已启用/已停用）
+    formal_spec: {key: payment.method.status.enum, allowed: [enabled, disabled]}
+    expected_value: "enabled|disabled"
+    verifiable_pattern: 'enabled|disabled'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 3.2 支付方式状态规则, quote: "已启用 | `enabled` | 支付方式正常可用，用户可在收银台选择 | 编辑、停用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 支付方式状态机跃迁——已启用⇄已停用（管理员操作），已停用可删除
+    formal_spec: {key: payment.method.status.transitions, from_to: [["enabled","disabled"],["disabled","enabled"]], delete_allowed_from: "disabled"}
+    expected_value: "enabled<->disabled; delete only from disabled"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.1 支付方式状态机, quote: "已停用 | disabled | 管理员主动停用，用户不可见 | 管理员停用操作 | 已启用、已删除"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 支付类型7值枚举（电子钱包/银行卡信用卡/银行转账/本地支付/加密货币/分期付款/JSAPI-H5）
+    formal_spec: {key: payment.method.type.enum, allowed: [wallet, card, bank, local, crypto, installment, jsapi]}
+    expected_value: "wallet|card|bank|local|crypto|installment|jsapi"
+    verifiable_pattern: 'wallet.*card.*bank.*local.*crypto.*installment.*jsapi'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.2 支付类型标签映射, quote: "电子钱包 | wallet | 粉色背景"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 新增/编辑支付方式表单必填字段——方式名称、编码、国家/地区、手续费率
+    formal_spec: {key: payment.method.form.required_fields, value: ["name", "code", "country", "fee_rate"]}
+    expected_value: "方式名称/编码/国家地区/手续费率"
+    verifiable_pattern: '方式名称.*编码.*国家.*手续费率'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（方式名称、编码、国家/地区、手续费率），校验金额字段格式（最小金额 <= 最大金额）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 表单金额逻辑校验——单笔最小金额 <= 单笔最大金额
+    formal_spec: {key: payment.method.form.amount_range.rule, operator: "<=", value: "min_amount <= max_amount"}
+    expected_value: "最小金额<=最大金额"
+    verifiable_pattern: '最小金额.*<=.*最大金额'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "校验金额字段格式（最小金额 <= 最大金额）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 编辑支付方式弹窗中编码字段只读，不可修改
+    formal_spec: {key: payment.method.edit_form.code.readonly, value: true}
+    expected_value: "true"
+    verifiable_pattern: '编码.*只读'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 10.2 特殊交互, quote: "编辑支付方式弹窗（editMethodModal）：与新增弹窗字段一致，编码字段只读（灰色背景），所有其他字段可修改"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 批量启用仅对当前筛选结果中"停用"状态的记录生效；批量禁用仅对"启用"状态记录生效
+    formal_spec: {key: payment.method.batch_toggle.scope_rule, enable_scope: "disabled_only", disable_scope: "enabled_only"}
+    expected_value: "批量启用作用于停用项，批量禁用作用于启用项"
+    verifiable_pattern: 'data-status="inactive"|data-status="active"'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.3 批量操作逻辑, quote: "批量启用：对当前筛选结果中所有 data-status=\"inactive\" 的行执行启用操作"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 分页默认每页10条
+    formal_spec: {key: payment.method.list.page_size_default, operator: "==", value: 10}
+    expected_value: "10"
+    verifiable_pattern: '每页10条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 10.1 全局交互, quote: "分页交互：默认每页10条，支持页码切换。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

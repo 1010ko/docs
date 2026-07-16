@@ -1,0 +1,151 @@
+prd_source: 01-平台端/12-投放管理/渠道管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 投放渠道类型五值枚举——搜索引擎(search-engine)/信息流(feed)/社交媒体(social)/短视频(video)/其他(other)
+    formal_spec: {key: campaign_channel.type.enum, allowed: [search-engine, feed, social, video, other]}
+    expected_value: "search-engine|feed|social|video|other"
+    verifiable_pattern: 'search-engine.*feed.*social.*video.*other'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 3.2 渠道类型规则, quote: "搜索引擎 | search-engine | 搜索引擎SEM投放\n信息流 | feed | 信息流广告投放\n社交媒体 | social | 社交媒体广告投放\n短视频 | video | 短视频平台广告投放\n其他 | other | 其他投放渠道"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道基础配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 渠道启用状态二值枚举——已启用(enabled)/已停用(disabled)，双向可转换
+    formal_spec: {key: campaign_channel.status.enum, allowed: [enabled, disabled]}
+    expected_value: "enabled|disabled"
+    verifiable_pattern: '已启用 \| enabled.*已停用 \| disabled'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 8.1 渠道启用状态机, quote: "已启用 | enabled | 渠道正常可用，新建链接时可选择 | 新建默认/管理员启用 | 已停用\n已停用 | disabled | 渠道不可用，新建链接时不可选择，已有链接不受影响 | 管理员停用 | 已启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 渠道状态为已停用时，新建投放链接时从可选渠道列表中排除；已有链接不受影响
+    formal_spec: {key: campaign_channel.disabled.new_link_selection_excluded, action: exclude_from_selector}
+    expected_value: "已停用渠道从新建链接可选列表排除，不影响已有链接"
+    verifiable_pattern: '渠道状态为"已停用".*系统 SHALL 在新建投放链接时将该渠道从可选列表中排除'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 渠道状态为\"已停用\"] 系统 SHALL 在新建投放链接时将该渠道从可选列表中排除。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 渠道名称最多30字符
+    formal_spec: {key: campaign_channel.name.max_length, value: 30}
+    expected_value: "≤30字符"
+    verifiable_pattern: '渠道名称 \| 文本输入 \| 是 \| 渠道的显示名称，最多30字符'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道名称 | 文本输入 | 是 | 渠道的显示名称，最多30字符"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 渠道描述最多200字符
+    formal_spec: {key: campaign_channel.description.max_length, value: 200}
+    expected_value: "≤200字符"
+    verifiable_pattern: '渠道描述 \| 文本域 \| 否 \| 渠道补充说明，最多200字符'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道描述 | 文本域 | 否 | 渠道补充说明，最多200字符"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 渠道Logo文件约束——支持JPG/PNG，建议尺寸128×128，大小≤500KB
+    formal_spec: {key: campaign_channel.logo.file_constraint, formats: [jpg, png], max_size_kb: 500, suggested_size: "128x128"}
+    expected_value: "JPG/PNG，≤500KB，建议128×128"
+    verifiable_pattern: '支持JPG/PNG，建议尺寸128×128，大小≤500KB'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道Logo | 图片上传 | 否 | 渠道图标，支持JPG/PNG，建议尺寸128×128，大小≤500KB"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 渠道编码格式为大写字母+下划线，且系统范围内唯一（如BAIDU/TOUTIAO），实时校验唯一性
+    formal_spec: {key: campaign_channel.code.format, pattern: "^[A-Z_]+$", unique: true}
+    expected_value: "大写字母+下划线，唯一"
+    verifiable_pattern: '渠道唯一编码（如 BAIDU/TOUTIAO），大写字母+下划线'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道编码 | 文本输入 | 是 | 渠道唯一编码（如 BAIDU/TOUTIAO），大写字母+下划线"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 新建渠道状态字段默认值为"已启用"
+    formal_spec: {key: campaign_channel.new.default_status, value: enabled}
+    expected_value: "enabled"
+    verifiable_pattern: '状态 \| 单选 \| 是 \| 已启用/已停用，默认"已启用"'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "状态 | 单选 | 是 | 已启用/已停用，默认\"已启用\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 渠道列表分页默认每页10条
+    formal_spec: {key: campaign_channel.list.page_size_default, value: 10}
+    expected_value: "10"
+    verifiable_pattern: '默认每页10条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员进入渠道管理页面] 系统 SHALL 展示筛选栏、新建按钮和渠道数据列表，默认每页10条。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 渠道列表总消耗(¥)列以¥符号前缀展示，金额保留两位小数
+    formal_spec: {key: campaign_channel.cost_display.format, prefix: "¥", decimal_places: 2}
+    expected_value: "¥前缀，2位小数"
+    verifiable_pattern: '总消耗\(¥\)列以¥符号前缀展示，金额保留两位小数'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 渠道消耗金额展示] 系统 SHALL 在列表总消耗列中以¥符号前缀展示金额，保留两位小数。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,196 @@
+prd_source: 05-商户端/06-权限管理/操作员列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户操作员状态三态——启用(active)/停用(inactive)/已删除(deleted)
+    formal_spec: {key: merchant_operator.status.enum, allowed: [active, inactive, deleted]}
+    expected_value: "3态"
+    verifiable_pattern: 'active.*inactive.*deleted'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | active | 操作员可正常登录和使用系统 | 新增操作员/停用后启用 | 停用\n停用 | inactive | 操作员无法登录系统 | 启用状态点击停用 | 启用、已删除\n已删除 | deleted | 操作员数据已永久删除 | 停用状态点击删除 | 无（终态）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 商户操作员状态转换——active↔inactive；inactive→deleted（终态）
+    formal_spec: {key: merchant_operator.status.transitions, edges: [{from: active, to: inactive, trigger: 停用}, {from: inactive, to: active, trigger: 启用}, {from: inactive, to: deleted, trigger: 删除}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义, quote: "启用(active) ──停用──▶ 停用(inactive) ──启用──▶ 启用(active)；停用(inactive) ──删除──▶ 已删除(deleted)"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 仅停用状态操作员可删除，删除后永久不可恢复
+    formal_spec: {key: merchant_operator.delete.constraint, operator: "=", value: inactive}
+    expected_value: "仅inactive可删除"
+    verifiable_pattern: '仅停用状态的操作员可删除，删除后不可恢复'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 1.2 功能清单, quote: "删除操作员 | 删除 | 仅停用状态的操作员可删除，删除后不可恢复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 停用操作员后立即无法登录系统（Token失效），即时生效
+    formal_spec: {key: merchant_operator.disabled.effect, operator: "=", value: "登录态失效"}
+    expected_value: "Token失效，无法登录"
+    verifiable_pattern: '停用操作员后，该操作员立即无法登录系统（Token失效）'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "停用即时生效：停用操作员后，该操作员立即无法登录系统（Token失效）。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "Token即时失效需人工核验代码侧会话/Token吊销实现"}
+
+  - id: R05
+    rule_type: condition
+    description: 超级管理员角色不可删除，商户至少保留一个超级管理员
+    formal_spec: {key: merchant_operator.super_admin.delete_protection, operator: "=", value: true}
+    expected_value: "至少保留1个超级管理员"
+    verifiable_pattern: '超级管理员角色不可删除，至少保留一个超级管理员'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "超级管理员角色不可删除，至少保留一个超级管理员"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条文案位于'操作员与角色的关系'节，未明确该保护规则约束的是角色实体(超级管理员角色不可被删除)还是操作员账号数量(至少1个操作员持有超级管理员角色)，需人工确认落库校验对象，且需与角色管理_功能概述文档的同类规则对照一致性", cluster: 商户操作员超级管理员保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 操作员权限 = 所有已分配角色权限的并集；一个操作员可属于一个或多个角色
+    formal_spec: {key: merchant_operator.permission.union_of_roles, operator: "=", expression: "union(role.permissions for role in operator.roles)"}
+    expected_value: "并集"
+    verifiable_pattern: '操作员的权限\s*=\s*所有角色权限的并集'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "一个操作员可属于一个或多个角色\n操作员的权限 = 所有角色权限的并集"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员权限模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限并集计算需人工核验代码侧鉴权引擎实现"}
+
+  - id: R07
+    rule_type: condition
+    description: 操作员密码最小长度6位——新增时必填，编辑时选填（不填保留原密码），如填写长度需≥6位
+    formal_spec: {key: merchant_operator.password.min_length, operator: ">=", value: 6}
+    expected_value: "≥6位"
+    verifiable_pattern: '长度≥6位'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明 / 字段详细说明-密码, quote: "密码 | 密码输入 | 是（新增时） | 无 | 不能为空；长度≥6位 | 登录密码\n规则2：编辑时如填写则长度≥6位（不填保留原密码）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 手机号选填，填写时须为11位数字且以1开头
+    formal_spec: {key: merchant_operator.phone.format, pattern: "^1\\d{10}$"}
+    expected_value: "11位数字，1开头"
+    verifiable_pattern: '需为11位数字、以1开头'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明 / 字段详细说明-手机号, quote: "手机号 | 文本输入 | 否 | 无 | 选填；填写时需为11位数字、以1开头 | 联系手机号"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 账号字段新增时必填，编辑时只读不可修改
+    formal_spec: {key: merchant_operator.account.readonly_on_edit, operator: "=", value: true}
+    expected_value: "编辑时只读"
+    verifiable_pattern: '账号 \| 文本输入 \| 是（新增时） \| 无 \| 不能为空；编辑时只读'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明, quote: "账号 | 文本输入 | 是（新增时） | 无 | 不能为空；编辑时只读 | 登录账号"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 权限点划分——查看（列表/详情，本商户数据）、编辑（编辑信息/启停用/重置密码，本商户数据）、添加（新增操作员，本商户数据）、删除（仅停用状态，本商户数据）
+    formal_spec: {key: merchant_operator.permission.points, allowed: [查看, 编辑, 添加, 删除]}
+    expected_value: "查看/编辑/添加/删除，数据范围均为本商户数据"
+    verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*添加.*本商户数据.*删除.*本商户数据'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看操作员列表、查看操作员详情 | 本商户数据\n编辑 | 编辑操作员信息、启用/停用操作员、重置密码 | 本商户数据\n添加 | 新增操作员 | 本商户数据\n删除 | 删除操作员（仅停用状态） | 本商户数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}
+
+  - id: R11
+    rule_type: threshold
+    description: 操作员列表默认每页显示10条，可切换10/20/50条
+    formal_spec: {key: merchant_operator.list.page_size_default, operator: "=", value: 10, options: [10, 20, 50]}
+    expected_value: "10"
+    verifiable_pattern: '每页默认显示：10条'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 操作员表单校验按顺序执行——姓名→账号→密码→确认密码→角色→手机号，校验失败定位到第一个错误字段
+    formal_spec: {key: merchant_operator.form.validation_order, sequence: [姓名, 账号, 密码, 确认密码, 角色, 手机号]}
+    expected_value: "见顺序"
+    verifiable_pattern: '姓名→账号→密码→确认密码→角色→手机号，按顺序校验'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "表单校验顺序：姓名→账号→密码→确认密码→角色→手机号，按顺序校验并定位到第一个错误字段。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 确认密码字段必须与密码字段值一致
+    formal_spec: {key: merchant_operator.confirm_password.must_match, operator: "=", expression: "confirm_password == password"}
+    expected_value: "与密码一致"
+    verifiable_pattern: '与密码字段值一致'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 字段详细说明-确认密码, quote: "规则2：与密码字段值一致\n错误提示：\"确认密码不能为空\" / \"两次输入的密码不一致\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

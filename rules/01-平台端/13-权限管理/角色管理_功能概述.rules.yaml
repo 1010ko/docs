@@ -1,0 +1,121 @@
+prd_source: 01-平台端/13-权限管理/角色管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 平台角色7值枚举——超级管理员(super_admin)/商务管理员(business_admin)/商城运营管理员(mall_ops_admin)/供应商务管理员(supply_admin)/财务管理员(finance_admin)/风控管理员(risk_admin)/支付渠道管理员(payment_admin)，与操作员列表模块引用的"管理员/运营专员/查看者"3角色不一致
+    formal_spec: {key: role.definition.enum, allowed: [super_admin, business_admin, mall_ops_admin, supply_admin, finance_admin, risk_admin, payment_admin]}
+    expected_value: "super_admin|business_admin|mall_ops_admin|supply_admin|finance_admin|risk_admin|payment_admin"
+    verifiable_pattern: 'super_admin.*business_admin.*mall_ops_admin.*supply_admin.*finance_admin.*risk_admin.*payment_admin'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.2 平台角色定义, quote: "超级管理员 | `super_admin` | #EF4444 | crown | 拥有所有权限...\n商务管理员 | `business_admin` | ...\n商城运营管理员 | `mall_ops_admin` | ...\n供应商务管理员 | `supply_admin` | ...\n财务管理员 | `finance_admin` | ...\n风控管理员 | `risk_admin` | ...\n支付渠道管理员 | `payment_admin` | ..."}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["../13-权限管理/操作员列表_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: 与../操作员列表_功能概述.md 3.3节所述操作员角色（管理员/运营专员/查看者）名称、数量均不一致，需人工裁决统一, cluster: 角色定义, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 角色状态三值状态机——启用(active)/停用(inactive)/已删除(deleted，终态)
+    formal_spec: {key: role.status.enum, allowed: [active, inactive, deleted]}
+    expected_value: "active|inactive|deleted"
+    verifiable_pattern: '启用 \| `active`.*停用 \| `inactive`.*已删除 \| `deleted`'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 8. 状态机定义, quote: "启用 | `active` | 角色可用，可分配给操作员 | 新增/启用操作 | 停用（停用操作）、已删除（删除）\n停用 | `inactive` | 角色不可用，已有操作员保留 | 停用操作 | 启用（启用操作）\n已删除 | `deleted` | 角色已删除 | 删除操作（需无关联操作员） | 无"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 删除角色前需确认无关联操作员，否则不可删除
+    formal_spec: {key: role.delete.constraint, condition: "no_linked_operators"}
+    expected_value: "无关联操作员才能删除"
+    verifiable_pattern: '删除角色（需校验无关联操作员）'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 管理员点击删除角色] 系统 SHALL 弹出确认框，确认后删除角色（需校验无关联操作员）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 功能权限矩阵7种操作权限编码——仅看盘(C)/查看(R)/编辑(U)/添加(C)/删除(D)/分配权限(A)/分配用户(U)，其中"仅看盘"与"添加"同编码C、"编辑"与"分配用户"同编码U，编码存在内部重复冲突
+    formal_spec: {key: role.permission_matrix.actions.enum, allowed: ["仅看盘", "查看", "编辑", "添加", "删除", "分配权限", "分配用户"]}
+    expected_value: "仅看盘/查看/编辑/添加/删除/分配权限/分配用户（编码C、U各重复使用两次）"
+    verifiable_pattern: '仅看盘 \| C \(Dashboard\).*查看 \| R \(Read\).*编辑 \| U \(Update\).*添加 \| C \(Create\).*删除 \| D \(Delete\).*分配权限 \| A.*分配用户 \| U \(Assign User\)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.3 功能权限矩阵, quote: "仅看盘 | C (Dashboard) | 只能查看统计面板，不可操作\n查看 | R (Read) | 查看列表和详情\n编辑 | U (Update) | 编辑已有数据\n添加 | C (Create) | 新增数据\n删除 | D (Delete) | 删除数据\n分配权限 | A (Assign Permission) | 分配权限给其他角色\n分配用户 | U (Assign User) | 分配用户给角色"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../13-权限管理/权限配置_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "本表自身编码重复——\"仅看盘\"与\"添加\"均标注编码C，\"编辑\"与\"分配用户\"均标注编码U，同一枚举内编码不唯一；且该7操作类型集合与同域../权限配置_功能概述.md 3.3节定义的7操作编码集合（C/R/U/D/E/A/S，Create-List/Read/Update/Delete/Export/Audit/Status）完全不同，两文档对\"权限操作类型\"存在两套互不兼容的编码体系，需人工裁决统一", cluster: 角色权限矩阵, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 功能权限互斥规则——勾选"仅看盘"自动取消同行其他所有操作权限；勾选其他任一操作权限时自动取消"仅看盘"
+    formal_spec: {key: role.permission_matrix.dashboard_only_exclusive, mutual_exclusive: true}
+    expected_value: "仅看盘与其他操作权限互斥"
+    verifiable_pattern: '勾选「仅看盘」时，自动取消同行其他所有操作权限.*勾选「查看/编辑/添加/删除/分配权限/分配用户」任一权限时，自动取消「仅看盘」'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.3 字段联动逻辑, quote: "勾选「仅看盘」时，自动取消同行其他所有操作权限（查看/编辑/添加/删除/分配权限/分配用户）\n勾选「查看/编辑/添加/删除/分配权限/分配用户」任一权限时，自动取消「仅看盘」"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色权限矩阵, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 字段权限三值枚举——可见/不可见/仅录入人可见，适用于4个敏感字段（商户结算账户/商户手机号/用户手机号邮箱/交易流水明细），单选互斥
+    formal_spec: {key: role.field_permission.enum, allowed: ["可见", "不可见", "仅录入人可见"], sensitive_fields: ["商户结算账户", "商户手机号", "用户手机号、邮箱", "交易流水明细"]}
+    expected_value: "可见|不可见|仅录入人可见（4字段单选互斥）"
+    verifiable_pattern: '同一字段的三个权限选项（可见/不可见/仅录入人可见）为单选互斥'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.4 字段权限, quote: "商户结算账户 | 商户的银行账户信息 | 可见 / 不可见 / 仅录入人可见\n商户手机号 | 商户的手机号码 | 可见 / 不可见 / 仅录入人可见\n用户手机号、邮箱 | 用户的联系方式 | 可见 / 不可见 / 仅录入人可见\n交易流水明细 | 交易的详细流水信息 | 可见 / 不可见 / 仅录入人可见"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色字段权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 新增角色状态字段默认值为"启用"
+    formal_spec: {key: role.new.default_status, value: active}
+    expected_value: "启用"
+    verifiable_pattern: '状态 \| 开关 \| 否 \| 启用/禁用，默认启用'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.6 添加角色弹窗, quote: "状态 | 开关 | 否 | 启用/禁用，默认启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 新增角色时校验角色编码唯一性
+    formal_spec: {key: role.code.uniqueness, unique: true}
+    expected_value: "角色编码唯一"
+    verifiable_pattern: '校验必填字段和编码唯一性后保存'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 管理员点击添加角色] 系统 SHALL 打开新增角色弹窗，校验必填字段和编码唯一性后保存。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色表单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

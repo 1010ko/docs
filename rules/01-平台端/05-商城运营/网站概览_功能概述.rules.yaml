@@ -1,0 +1,76 @@
+prd_source: 01-平台端/05-商城运营/网站概览_功能概述.md
+rules:
+  - id: R01
+    rule_type: formula
+    description: 跳出率 = 单页访问数 ÷ 总访问数
+    formal_spec: {key: website_overview.metric.bounce_rate.formula, operator: "=", expression: "single_page_visits / total_visits"}
+    expected_value: "单页访问数 ÷ 总访问数"
+    verifiable_pattern: 'bounceRate|跳出率.*÷'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "跳出率 | `bounceRate` | 只浏览一个页面就离开的访问占比 | 质量 | 单页访问数 ÷ 总访问数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 网站概况指标公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 人均浏览页数 = PV ÷ UV
+    formal_spec: {key: website_overview.metric.pages_per_visit.formula, operator: "=", expression: "pv / uv"}
+    expected_value: "PV ÷ UV"
+    verifiable_pattern: 'pagesPerVisit'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "人均浏览页数 | `pagesPerVisit` | 平均每位访客浏览的页面数 | 质量 | PV ÷ UV"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 网站概况指标公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 平均访问时长 = 总停留时间 ÷ 访问次数
+    formal_spec: {key: website_overview.metric.avg_duration.formula, operator: "=", expression: "total_dwell_time / visits"}
+    expected_value: "总停留时间 ÷ 访问次数"
+    verifiable_pattern: 'avgDuration'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "平均访问时长 | `avgDuration` | 平均每次访问的停留时间 | 质量 | 总停留时间 ÷ 访问次数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 网站概况指标公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 自定义日期筛选时，结束日期不得早于起始日期，否则显示错误提示
+    formal_spec: {key: website_overview.date_range.validation, operator: ">=", expression: "end_date >= start_date"}
+    expected_value: "结束日期 >= 起始日期"
+    verifiable_pattern: 'endDate.*startDate|结束日期.*早于'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 8.2.2 日期范围筛选交互, quote: "日期校验：结束日期不得早于起始日期，否则显示错误提示。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 日期筛选校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 主趋势图X轴展示近30天日期数据
+    formal_spec: {key: website_overview.trend_chart.range_days, operator: "=", value: 30}
+    expected_value: "30"
+    verifiable_pattern: '近30天|range.*30'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 7.2.1 主趋势图, quote: "X轴：日期标签（MM-DD格式），近30天"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 网站概况指标公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

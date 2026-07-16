@@ -1,0 +1,151 @@
+prd_source: 01-平台端/02-供应商管理/供应商表单_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 供应商名称最大长度100字符
+    formal_spec: {key: supplier.form.name.max_length, operator: "<=", value: 100}
+    expected_value: "100"
+    verifiable_pattern: 'name.{0,15}max.{0,10}100'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.1 基本信息, quote: "供应商名称 | 供应商全称 | 是 | 字符串 | 最大100字符"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 公司地址最大长度200字符
+    formal_spec: {key: supplier.form.address.max_length, operator: "<=", value: 200}
+    expected_value: "200"
+    verifiable_pattern: 'address.{0,15}max.{0,10}200'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.1 基本信息, quote: "公司地址 | 详细注册地址 | 否 | 字符串 | 最大200字符"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 统一社会信用代码固定18位，企业实体运营时必填
+    formal_spec: {key: supplier.form.credit_code.length, operator: "==", value: 18}
+    expected_value: "18"
+    verifiable_pattern: 'creditCode.{0,15}(18|length)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.2 资质信息（企业）, quote: "统一社会信用代码 | 18位企业信用代码 | 是 | 字符串 | 企业必填"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 身份证号固定18位，个人实体运营时必填
+    formal_spec: {key: supplier.form.id_card.length, operator: "==", value: 18}
+    expected_value: "18"
+    verifiable_pattern: 'idCard.{0,15}(18|length)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.3 资质信息（个人）, quote: "身份证号 | 18位身份证号码 | 是 | 字符串 | 个人必填，格式校验"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 联系电话须为11位手机号格式
+    formal_spec: {key: supplier.form.phone.format, value: "11位手机号"}
+    expected_value: "11位手机号"
+    verifiable_pattern: '\\d\{11\}|11位手机号'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.3 表单验证, quote: "手机号格式不正确时，THEN 系统 SHALL 显示\"请输入正确的11位手机号\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 供应商密码创建模式必填，编辑模式留空表示不修改密码
+    formal_spec: {key: supplier.form.password.edit_optional, value: true}
+    expected_value: "创建必填/编辑选填留空不改"
+    verifiable_pattern: 'password.{0,20}(optional|skip).{0,20}edit'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.4 编辑模式密码规则, quote: "处于编辑模式且密码字段为空，THEN 系统 SHALL 不验证密码字段"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单账户规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 两次密码输入必须一致（创建必填，编辑仅当有值时校验）
+    formal_spec: {key: supplier.form.password.confirm_match_required, value: true}
+    expected_value: "true"
+    verifiable_pattern: '两次密码输入不一致|confirmPassword'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.3 表单验证, quote: "两次密码输入不一致时，THEN 系统 SHALL 显示\"两次密码输入不一致\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单账户规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 实体运营=企业时展示企业资质字段并隐藏个人证件字段，反之亦然
+    formal_spec: {key: supplier.form.entity_type.field_visibility, enterprise: ["统一社会信用代码", "营业执照号", "税号"], individual: ["证件姓名", "身份证号"]}
+    expected_value: "企业↔个人条件显示切换"
+    verifiable_pattern: 'entityType.{0,20}(企业|个人)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.2 实体运营切换, quote: "管理员切换\"实体运营\"为\"个人\"，THEN 系统 SHALL 隐藏企业资质字段，并展示个人证件字段"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单联动逻辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 切换实体运营类型时已填写数据保留不清空
+    formal_spec: {key: supplier.form.entity_type.switch_preserves_data, value: true}
+    expected_value: "true"
+    verifiable_pattern: '保留.{0,10}不清空'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.2 实体运营切换, quote: "切换实体运营类型时，THEN 系统 SHALL 保留已填写的数据不清空"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单联动逻辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "数据保留行为需交互测试验证，非简单字符串可grep"}
+
+  - id: R10
+    rule_type: timing
+    description: 保存成功后1.5秒自动跳转至供应商列表页
+    formal_spec: {key: supplier.form.save_success.redirect_delay, value: "1.5s"}
+    expected_value: "1.5秒"
+    verifiable_pattern: '1500|1\.5.{0,5}(s|秒)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.6 保存成功, quote: "保存成功后，THEN 系统 SHALL 在1.5秒后自动跳转至供应商列表页"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单提交反馈, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

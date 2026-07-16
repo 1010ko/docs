@@ -1,0 +1,76 @@
+prd_source: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 订单履约状态机五态：待履约(pending)/履约中(processing)/已完成(completed)/履约失败(failed)/超时未履约(timeout)
+    formal_spec: {key: fulfillment.order.status, allowed: ["pending", "processing", "completed", "failed", "timeout"]}
+    expected_value: "pending|processing|completed|failed|timeout"
+    verifiable_pattern: 'pending|processing|completed|failed|timeout'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 8.1 履约状态机, quote: "履约中 | processing | 供应商正在执行履约 | 供应商接单 | 已完成/履约失败/超时未履约"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+
+  - id: R02
+    rule_type: enum
+    description: API回调状态机四态：待回调(pending)/已回调(success)/回调失败(failed)/回调超时(timeout)，失败与超时可重试成功后转为已回调
+    formal_spec: {key: fulfillment.callback.status, allowed: ["pending", "success", "failed", "timeout"]}
+    expected_value: "pending|success|failed|timeout"
+    verifiable_pattern: 'pending|success|failed|timeout'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 8.2 API 回调状态机, quote: "回调失败 | failed | 回调失败，需重试 | 回调验证失败 | 已回调（重试成功）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁且涉及API外部契约，按硬原则4强制test_pass"}
+
+  - id: R03
+    rule_type: timing
+    description: 履约状态、进度、超时剩余时间每30秒自动刷新一次
+    formal_spec: {key: fulfillment.list.auto_refresh_interval, value: "30s"}
+    expected_value: "30秒"
+    verifiable_pattern: '30\s*(s|秒|000)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 10.2 特殊交互, quote: "实时刷新交互：履约状态、进度、超时剩余时间每 30 秒自动刷新，保持数据实时性。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约列表刷新策略, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 异常上报处理优先级三级：P0紧急/P1高优先级/P2普通
+    formal_spec: {key: fulfillment.exception.priority, allowed: ["P0", "P1", "P2"]}
+    expected_value: "P0|P1|P2"
+    verifiable_pattern: 'P0|P1|P2'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 7.4.2 上报异常弹窗, quote: "处理优先级 | 下拉选择 | 是 | P0 紧急 / P1 高优先级 / P2 普通"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约异常上报, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 异常类型枚举五项：供应商取消履约/商品库存不足/系统对接失败/供应商未响应/其他异常
+    formal_spec: {key: fulfillment.exception.type, allowed: ["供应商取消履约", "商品库存不足", "系统对接失败", "供应商未响应", "其他异常"]}
+    expected_value: "供应商取消履约|商品库存不足|系统对接失败|供应商未响应|其他异常"
+    verifiable_pattern: '供应商取消履约|商品库存不足|系统对接失败|供应商未响应'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 7.4.2 上报异常弹窗, quote: "异常类型 | 下拉选择 | 是 | 供应商取消履约/商品库存不足/系统对接失败/供应商未响应/其他异常"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约异常上报, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

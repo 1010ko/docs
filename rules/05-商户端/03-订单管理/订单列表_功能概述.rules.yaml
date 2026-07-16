@@ -1,0 +1,211 @@
+prd_source: 05-商户端/03-订单管理/订单列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户端订单状态6态——待处理(pending)/处理中(processing)/已完成(completed)/失败(failed)/已退款(refunded)/已取消(cancelled)
+    formal_spec: {key: merchant_order.merchant_view.status.enum, allowed: [pending, processing, completed, failed, refunded, cancelled]}
+    expected_value: "6态"
+    verifiable_pattern: 'pending.*processing.*completed.*failed.*refunded.*cancelled'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.4 状态标签样式, quote: "待支付 | `pending` | 待支付 | ...\n处理中 | `processing` | 处理中 | ...\n成功 | `completed` | 成功 | ...\n失败 | `failed` | 失败 | ...\n已退款 | `refunded` | 已退款 | ...\n已取消 | `cancelled` | 已取消 | ..."}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "本文档§9另给出'平台端统一13态状态机+商户端视角映射'，映射结果的展示状态集合与§3.4本6态定义部分对不上（如映射表无'退款中'单独展示态，13态映射产出的商户端展示仅7类文案）；且与01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01定义的商户订单8态(pending/paid/processing/completed/settled/cancelled/disputing/refunded)在状态码和数量上均不一致，两文档描述同一商户订单实体但状态机口径不同，需人工裁决何为落库真实状态集", cluster: 商户订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 商户端订单状态转换矩阵（原型TRANSITIONS）——pending→processing/cancelled；processing→completed/failed（仅系统触发）；failed→processing/cancelled；completed→refunded；refunded/cancelled为终态
+    formal_spec: {key: merchant_order.merchant_view.status.transitions, edges: [{from: pending, to: processing, trigger: 去支付}, {from: pending, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 系统自动(API调用成功)}, {from: processing, to: failed, trigger: 系统自动(API调用失败)}, {from: failed, to: processing, trigger: 重试}, {from: failed, to: cancelled, trigger: 取消}, {from: completed, to: refunded, trigger: 申请退款}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "严格对齐原型 `orders.html` 的 `TRANSITIONS` 定义。终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。\npending | processing | 去支付\npending | cancelled | 取消\nprocessing | completed | 系统自动（API调用成功）\nprocessing | failed | 系统自动（API调用失败）\nfailed | processing | 重试\nfailed | cancelled | 取消\ncompleted | refunded | 申请退款"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: "与01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02定义的8态流转边不一致，同一实体两套转移图，需人工裁决", cluster: 商户订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: processing状态订单不可由商户主动取消，仅可由系统流转至completed或failed
+    formal_spec: {key: merchant_order.merchant_view.processing.merchant_cancel_disallowed, operator: "=", value: true}
+    expected_value: "商户不可取消processing订单"
+    verifiable_pattern: 'processing.*不可由商户主动取消'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "**说明**：`processing` 状态在原型中不可由商户主动取消，仅可由系统流转至 `completed` 或 `failed`。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 状态转换矩阵终态定义——completed/refunded/cancelled为终态；pending/processing/failed为中间态
+    formal_spec: {key: merchant_order.merchant_view.status.terminal_states, allowed: [completed, refunded, cancelled]}
+    expected_value: "completed/refunded/cancelled"
+    verifiable_pattern: '终态（isTerminal=true）：`completed`、`refunded`、`cancelled`'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 点击去支付需校验账户余额，扣款后订单状态变更为processing并发起API调用
+    formal_spec: {key: merchant_order.merchant_view.pay.effect, operator: "=", value: {balance_checked: true, status: processing, action: API调用}}
+    expected_value: "校验余额→扣款→processing→API调用"
+    verifiable_pattern: '校验账户余额.*扣款后.*订单状态变更为processing并发起API调用'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击去支付] 系统 SHALL 校验账户余额，扣款后将订单状态变更为processing并发起API调用。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单资金操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 取消订单需校验状态为pending或failed，二次确认后订单变为cancelled并退回已支付金额至账户余额
+    formal_spec: {key: merchant_order.merchant_view.cancel.allowed_status, allowed: [pending, failed]}
+    expected_value: "pending/failed"
+    verifiable_pattern: '校验订单状态为pending或failed.*确认后将状态变更为cancelled并退回已支付金额'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击取消订单] 系统 SHALL 校验订单状态为pending或failed，弹出二次确认，确认后将状态变更为cancelled并退回已支付金额。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单资金操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 申请退款需校验订单状态为completed，提交后状态变更为refunded并退回金额至账户余额
+    formal_spec: {key: merchant_order.merchant_view.refund.allowed_status, operator: "=", value: completed}
+    expected_value: "completed"
+    verifiable_pattern: '校验订单状态为completed.*提交后将状态变更为refunded并退回金额'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击申请退款] 系统 SHALL 校验订单状态为completed，弹出退款申请弹窗，提交后将状态变更为refunded并退回金额。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单资金操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 退款申请弹窗退款原因下拉必填，枚举四项——用户申请/重复下单/库存不足/其他
+    formal_spec: {key: merchant_order.merchant_view.refund.reason.enum, allowed: [用户申请, 重复下单, 库存不足, 其他]}
+    expected_value: "4项"
+    verifiable_pattern: '用户申请.*重复下单.*库存不足.*其他'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.4.4 退款申请弹窗, quote: "退款原因 | 下拉选择 | 是 | 空 | 必须选择 | 用户申请/重复下单/库存不足/其他"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单退款, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 退款申请弹窗补充说明字段非必填，长度0-200
+    formal_spec: {key: merchant_order.merchant_view.refund.note.max_length, operator: "<=", value: 200}
+    expected_value: "0-200"
+    verifiable_pattern: '补充说明.*长度0-200'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.4.4 退款申请弹窗, quote: "补充说明 | 文本域 | 否 | 空 | 长度0-200 | 退款补充说明"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单退款, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 搜索字段自由输入订单编号/商品名称，长度1-50，模糊匹配
+    formal_spec: {key: merchant_order.merchant_view.search.max_length, operator: "<=", value: 50}
+    expected_value: "1-50"
+    verifiable_pattern: '搜索订单编号/商品名称，长度1-50'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.2 筛选查询区, quote: "搜索 | 文本输入 | 自由输入，搜索订单编号/商品名称，长度1-50 | 模糊匹配"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 订单列表默认每页显示10条，可切换10/20/50条
+    formal_spec: {key: merchant_order.merchant_view.list.page_size_default, operator: "=", value: 10, options: [10, 20, 50]}
+    expected_value: "10"
+    verifiable_pattern: '每页默认显示：10条'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: formula
+    description: 统计卡"待处理"指标 = 状态为pending或processing的订单数
+    formal_spec: {key: merchant_order.merchant_view.stat.pending_count.formula, operator: "=", expression: "count(status==pending) + count(status==processing)"}
+    expected_value: "pending + processing"
+    verifiable_pattern: '状态为pending或processing的订单数'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.1 统计卡片, quote: "待处理 | 反映待处理订单量 | 状态为pending或processing的订单数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单统计卡片, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: formula
+    description: 统计卡"异常/终态"指标 = 状态为failed+refunded+cancelled的订单数
+    formal_spec: {key: merchant_order.merchant_view.stat.abnormal_count.formula, operator: "=", expression: "count(status==failed) + count(status==refunded) + count(status==cancelled)"}
+    expected_value: "failed+refunded+cancelled"
+    verifiable_pattern: '状态为failed\+refunded\+cancelled的订单数'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.1 统计卡片, quote: "异常/终态 | 反映异常和终态订单量 | 状态为failed+refunded+cancelled的订单数"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单统计卡片, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 权限点划分——查看（订单列表/详情/统计卡片，本商户数据）、编辑（支付/重试/取消/申请退款，本商户数据）、导出（导出订单数据，本商户数据）
+    formal_spec: {key: merchant_order.merchant_view.permission.points, allowed: [查看, 编辑, 导出]}
+    expected_value: "查看/编辑/导出，数据范围均为本商户数据"
+    verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*导出.*本商户数据'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看订单列表、查看订单详情、查看统计卡片 | 本商户数据\n编辑 | 订单支付、重试、取消、申请退款 | 本商户数据\n导出 | 导出订单数据 | 本商户数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}

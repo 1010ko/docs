@@ -1,0 +1,106 @@
+prd_source: 01-平台端/06-商户管理/商品授权_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户商品授权状态三态——待审核(pending)/授权中(active)/已解除(inactive)
+    formal_spec: {key: merchant_product_auth.status.enum, allowed: [pending, active, inactive]}
+    expected_value: "pending/active/inactive"
+    verifiable_pattern: 'pending.*active.*inactive'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | `pending` | 授权申请已提交，等待平台审核 | 创建授权 | 授权中（通过）、待审核（驳回后重新提交）\n授权中 | `active` | 商品已授权给商户，商户可通过API下单 | 审核通过/重新授权 | 已解除（关闭/取消授权）\n已解除 | `inactive` | 授权已关闭，商户无法通过API下单 | 关闭操作/取消授权 | 授权中（重新授权/恢复授权）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 商品授权状态流转——待审核→授权中(通过)；待审核→待审核(驳回后重新提交)；授权中→已解除(关闭/取消授权)；已解除→授权中(重新授权/恢复授权)
+    formal_spec: {key: merchant_product_auth.status.transitions, edges: [{from: pending, to: active, trigger: 审核通过}, {from: pending, to: pending, trigger: 驳回后重新提交}, {from: active, to: inactive, trigger: 关闭/取消授权}, {from: inactive, to: active, trigger: 重新授权/恢复授权}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | ... | 授权中（通过）、待审核（驳回后重新提交）\n授权中 | ... | 已解除（关闭/取消授权）\n已解除 | ... | 授权中（重新授权/恢复授权）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["本文件#R06"], preset_violation: null, quality_issue: "状态说明表明确'驳回'后可转换状态仅为'待审核'（重新提交），但7.4 EARS需求'[WHEN 管理员点击驳回]'描述'状态保持待审核或变更为已解除'，多出'变更为已解除'分支，两处对驳回后终态描述不一致，见R06", cluster: 商品授权状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 授权目标市场四分类——中国大陆/东南亚/欧美/全球
+    formal_spec: {key: merchant_product_auth.target_market.enum, allowed: [中国大陆, 东南亚, 欧美, 全球]}
+    expected_value: "中国大陆/东南亚/欧美/全球"
+    verifiable_pattern: '中国大陆.*东南亚.*欧美.*全球'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 3.3 状态与目标市场枚举, quote: "中国大陆 | 面向中国大陆市场 | tag-info\n东南亚 | 面向东南亚市场 | tag-info\n欧美 | 面向欧美市场 | tag-info\n全球 | 面向全球市场 | tag-info"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权目标市场, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 批量授权/批量取消授权需勾选至少1个商品
+    formal_spec: {key: merchant_product_auth.batch_authorize.min_selection, operator: ">=", value: 1}
+    expected_value: ">=1"
+    verifiable_pattern: '勾选至少1个商品'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 数据列表（批量操作）, quote: "批量授权 | 勾选至少1个商品 | 打开选择商户弹窗，为选中商品批量授权\n批量取消授权 | 勾选至少1个商品 | 弹出确认框，取消选中商品的所有商户授权"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 批量授权选择商户弹窗——至少选择1个商户
+    formal_spec: {key: merchant_product_auth.batch_select_merchant.min_selection, operator: ">=", value: 1}
+    expected_value: ">=1"
+    verifiable_pattern: '至少选择1个商户'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 弹窗功能（批量授权选择商户弹窗）, quote: "选择商户 | 复选框网格 | 至少选择1个商户"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 驳回授权申请后，状态保持待审核或变更为已解除（EARS描述，分支条件未定义）
+    formal_spec: {key: merchant_product_auth.reject_effect, operator: "in", value: [pending, inactive]}
+    expected_value: "pending 或 inactive（条件未定义）"
+    verifiable_pattern: '驳回.*状态保持待审核或变更为已解除'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击驳回] 系统 SHALL 驳回授权申请，状态保持待审核或变更为已解除。"}
+    extracted_by: ai
+    confidence: 0.6
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: "驳回后落到'待审核'还是'已解除'的判定条件PRD未给出，且与8节状态说明表（驳回后固定回到待审核）矛盾，需人工裁决驳回的确定性结果", cluster: 商品授权状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "驳回后状态分支条件缺失，且与状态说明表矛盾，需人工裁决"}
+
+  - id: R07
+    rule_type: condition
+    description: 行级操作按钮按授权状态动态显示——授权中(查看/编辑)、待审核(查看/通过/驳回)、已解除(查看/重新授权)
+    formal_spec: {key: merchant_product_auth.list_action.by_status, active: [查看, 编辑], pending: [查看, 通过, 驳回], inactive: [查看, 重新授权]}
+    expected_value: "见分状态列表"
+    verifiable_pattern: '授权中.*查看.*编辑|待审核.*查看.*通过.*驳回|已解除.*查看.*重新授权'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 数据列表（行级操作按钮矩阵）, quote: "授权中（`active`） | 查看、编辑\n待审核（`pending`） | 查看、通过、驳回\n已解除（`inactive`） | 查看、重新授权"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

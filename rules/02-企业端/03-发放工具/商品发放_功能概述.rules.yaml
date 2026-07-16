@@ -1,0 +1,166 @@
+prd_source: 02-企业端/03-发放工具/商品发放_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商品发放任务状态机八态——编辑中(editing)/待确认(pending)/发放中(distributing)/发放失败(failed)/领取中(claiming)/部分领取(partial)/已完成(completed，终态)/已过期(expired，终态)
+    formal_spec: {key: product_gift.status.enum, allowed: [editing, pending, distributing, failed, claiming, partial, completed, expired]}
+    expected_value: "editing/pending/distributing/failed/claiming/partial/completed/expired"
+    verifiable_pattern: 'editing.*pending.*distributing.*completed'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 8. 状态机定义, quote: "编辑中 | `editing` | 企业用户正在配置发放信息 | 进入页面开始编辑 | 待确认\n发放中 | `distributing` | 系统正在执行发放 | 点击确认发放 | 已完成、发放失败"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 商品发放状态流转——编辑中→待确认→发放中→已完成/发放失败(失败可重试回发放中)；H5领取路径叠加领取中→部分领取→已完成/已过期
+    formal_spec: {key: product_gift.status.transitions, edges: [{from: editing, to: pending, trigger: 完成步骤3校验}, {from: pending, to: distributing, trigger: 点击确认发放}, {from: distributing, to: completed, trigger: 发放完成或全部领取}, {from: distributing, to: failed, trigger: 发放异常}, {from: failed, to: distributing, trigger: 重试}, {from: distributing, to: claiming, trigger: H5领取方式首个客户领取}, {from: claiming, to: partial, trigger: 部分客户领取}, {from: partial, to: expired, trigger: 到达有效期截止}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 8. 状态机定义, quote: "领取中 | `claiming` | 客户正在通过H5领取 | H5领取方式首个客户领取 | 部分领取、已完成\n部分领取 | `partial` | 部分客户已领取 | 部分客户领取 | 已完成、已过期"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 可发放商品仅能从已完成采购订单中的商品选择
+    formal_spec: {key: product_gift.source.constraint, allowed_status: [completed]}
+    expected_value: "已完成采购订单商品"
+    verifiable_pattern: '所选商品必须来自已完成采购订单|仅从已完成采购订单中的商品选择'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤1商品选择）, quote: "规则2：所选商品必须来自已完成采购订单"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-商品选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 商品发放数量不得超过商品可用库存（发放数量≤库存）
+    formal_spec: {key: product_gift.quantity.max_stock_constraint, operator: "<=", value: "available_stock"}
+    expected_value: "发放数量≤库存"
+    verifiable_pattern: '发放数量必须≥1且不超过库存|发放数量.*≤商品库存'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤1发放数量）, quote: "错误提示：「发放数量必须≥1且不超过库存{X}」"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-库存校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 发放售价必须≥0，保留2位小数
+    formal_spec: {key: product_gift.price.min, operator: ">=", value: 0, decimal_places: 2}
+    expected_value: ">=0，2位小数"
+    verifiable_pattern: '售价.*≥0.*保留2位小数'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤1）, quote: "售价 | 金额输入 | 是 | 采购价 | ≥0，保留2位小数 | 面向客户的兑换售价"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-商品选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 至少选择1个客户才能提交发放
+    formal_spec: {key: product_gift.customer_selection.min_required, operator: ">=", value: 1}
+    expected_value: ">=1"
+    verifiable_pattern: '至少选择1个客户|请至少选择1个客户'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 3.2 业务规则, quote: "客户选择 | 至少选择1个客户 | —"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-客户选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 发放方式二分类——H5领取（默认）/直接到账
+    formal_spec: {key: product_gift.method.enum, allowed: [h5_claim, direct_credit], default: h5_claim}
+    expected_value: "H5领取/直接到账"
+    verifiable_pattern: 'H5领取.*直接到账'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤3发放配置）, quote: "发放方式 | 单选 | 是 | H5领取 | H5领取/直接到账 | 权益发放方式"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-发放配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 权益领取有效期范围1~365天，默认30天
+    formal_spec: {key: product_gift.validity.range, operator: "between", min: 1, max: 365, default: 30, unit: day}
+    expected_value: "1-365，默认30"
+    verifiable_pattern: '有效期.*1~365.*整数|默认30天'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤3发放配置）, quote: "有效期 | 数字输入 | 是 | 30 | 1~365，整数 | 权益领取有效期（天）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-发放配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 直接到账发放方式下有效期字段可选填（无领取有效期概念）
+    formal_spec: {key: product_gift.direct_credit.validity_optional, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '有效期字段可选填（直接到账无领取有效期概念）'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.2 字段联动逻辑, quote: "发放方式 | 选择直接到账 | 有效期 | 有效期字段可选填（直接到账无领取有效期概念）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-发放配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 确认发放后不可撤回，需二次确认弹窗
+    formal_spec: {key: product_gift.confirm.irreversible, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '发放后不可撤回'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 10.2 特殊交互, quote: "二次确认：确认发放时弹出确认框「确认向{X}位客户发放{Y}项商品？发放后不可撤回」，防止误操作。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-确认发放, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 客户批量导入文件格式限定为CSV/Excel（.xlsx/.xls/.csv）
+    formal_spec: {key: product_gift.import_file.format, allowed: [".xlsx", ".xls", ".csv"]}
+    expected_value: ".xlsx/.xls/.csv"
+    verifiable_pattern: '\.xlsx.*\.xls.*\.csv'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/03-发放工具/商品发放_功能概述.md, section: 7.1 表单字段说明（步骤2选择客户）, quote: "客户文件 | 文件上传 | 条件必填 | — | .xlsx/.xls/.csv | 批量导入客户"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放-客户选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

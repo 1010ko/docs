@@ -1,0 +1,196 @@
+prd_source: 01-平台端/08-支付管理/路由总台_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 渠道降级触发条件——响应时间 > 3s 或失败率 > 5%
+    formal_spec: {key: payment.route_channel.degradation.trigger, condition: "response_time_ms > 3000 OR failure_rate > 0.05"}
+    expected_value: "响应时间>3s 或 失败率>5%"
+    verifiable_pattern: '3s.*5%|响应时间.*>.*3s'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级触发条件 | 响应时间 > 3s 或失败率 > 5% 触发降级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 降级链顺序——主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败
+    formal_spec: {key: payment.route_channel.degradation.chain_order, value: ["primary", "backup1", "backup2", "全链路失败"]}
+    expected_value: "主渠道→备用渠道1→备用渠道2→全链路失败"
+    verifiable_pattern: '主渠道.*备用渠道1.*备用渠道2'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级链顺序 | 主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 全链路失败——主渠道+备用1+备用2均异常时记录失败日志并通知管理员
+    formal_spec: {key: payment.route_channel.degradation.full_chain_failure_action, value: "log_and_notify_admin"}
+    expected_value: "记录失败日志并通知管理员"
+    verifiable_pattern: '记录.*失败日志.*通知管理员'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "全链路失败 | 所有渠道均异常时记录失败日志并通知管理员"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 渠道健康度评级——响应时间：优秀≤200ms/良好200-500ms/一般500ms-3s/异常>3s
+    formal_spec: {key: payment.route_channel.health.response_time_bands, bands: [["excellent", 0, 200], ["good", 200, 500], ["normal", 500, 3000], ["error", 3000, null]]}
+    expected_value: "≤200ms/200-500ms/500ms-3s/>3s"
+    verifiable_pattern: '200ms.*500ms.*3s'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标, quote: "响应时间 | 平均响应时间 | ≤ 200ms | 200-500ms | 500ms-3s | > 3s"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道健康度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 渠道健康度评级——成功率：优秀≥99.5%/良好99%-99.5%/一般95%-99%/异常<95%
+    formal_spec: {key: payment.route_channel.health.success_rate_bands, bands: [["excellent", 0.995, 1], ["good", 0.99, 0.995], ["normal", 0.95, 0.99], ["error", 0, 0.95]]}
+    expected_value: "≥99.5%/99%-99.5%/95%-99%/<95%"
+    verifiable_pattern: '99\.5%.*99%.*95%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标, quote: "成功率 | 支付成功率 | ≥ 99.5% | 99%-99.5% | 95%-99% | < 95%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 同文档8.1状态机以"响应时间>3s或失败率>5%"作为error判定，与本表95%-99.5%分档口径不完全一致，需人工核对是否为同一状态机, cluster: 渠道健康度, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 渠道状态机4值枚举（正常/异常/已停用/待配置）
+    formal_spec: {key: payment.route_channel.status.enum, allowed: [normal, error, disabled, unconfigured]}
+    expected_value: "normal|error|disabled|unconfigured"
+    verifiable_pattern: 'normal.*error.*disabled.*unconfigured'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "正常 | `normal` | 渠道运行正常，可正常路由 | 新增渠道完成配置 / 从异常或停用恢复 | 异常、已停用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 渠道状态机跃迁——正常→异常（响应超时/成功率下降）、异常→正常/已停用、已停用→正常
+    formal_spec: {key: payment.route_channel.status.transitions, from_to: [["normal","error"],["error","normal"],["error","disabled"],["disabled","normal"]]}
+    expected_value: "normal<->error; error->disabled; disabled->normal"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "异常 | `error` | 渠道响应超时或成功率下降 | 响应时间 > 3s 或失败率 > 5% | 正常、已停用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 停用渠道后该渠道不再参与路由匹配
+    formal_spec: {key: payment.route_channel.disabled.excluded_from_routing, value: true}
+    expected_value: "true"
+    verifiable_pattern: '该渠道不再参与路由匹配'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.7 需求（EARS格式）, quote: "确认后将渠道状态变更为\"已停用\"，该渠道不再参与路由匹配。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 新增支付方式弹窗必填字段——方式名称、编码、支付方式类型、国家/地区、手续费率
+    formal_spec: {key: payment.route_channel.method_form.required_fields, value: ["name", "code", "type", "country", "fee_rate"]}
+    expected_value: "方式名称/编码/支付方式类型/国家地区/手续费率"
+    verifiable_pattern: '方式名称.*编码.*支付方式类型.*国家'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 10.2.4 新增支付方式弹窗交互, quote: "方式名称、编码、支付方式类型、国家/地区、手续费率为必填项，未填写保存时提示错误。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: threshold
+    description: 手续费率数字输入范围0-100%，精度0.01%
+    formal_spec: {key: payment.route_channel.method_form.fee_rate.range, operator: "range", value: [0, 100], precision: 0.01}
+    expected_value: "0-100，精度0.01%"
+    verifiable_pattern: '0-100.*精度0\.01%'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "手续费率 | 数字输入 | ✅ | 百分比，0-100，精度0.01%，如：0.60"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 排序优先级数字输入范围1-99，默认1，数字越小越优先
+    formal_spec: {key: payment.route_channel.method_form.priority.range, operator: "range", value: [1, 99], default: 1}
+    expected_value: "1-99，默认1"
+    verifiable_pattern: '1-99.*默认1'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "排序优先级 | 数字输入 | ❌ | 1-99，数字越小越优先，默认1"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: threshold
+    description: 添加渠道弹窗支付优先权重范围1-10，数字越小越优先
+    formal_spec: {key: payment.route_channel.add_channel_form.weight.range, operator: "range", value: [1, 10]}
+    expected_value: "1-10"
+    verifiable_pattern: '1-10.*越小越优先'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.2 添加渠道弹窗, quote: "支付优先权重 | 数字输入 | ✅ | 1-10，数字越小越优先"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: threshold
+    description: 降级条件默认值——超时阈值默认3秒，失败率阈值默认5%，可手动修改
+    formal_spec: {key: payment.route_channel.degradation.default_thresholds, timeout_seconds: 3, failure_rate: 0.05}
+    expected_value: "超时3秒/失败率5%"
+    verifiable_pattern: '默认3秒.*默认5%'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 10.2.5 添加渠道弹窗交互, quote: "降级条件：超时阈值默认3秒，失败率阈值默认5%，可手动修改。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: payment.route_channel.degradation.trigger, conflict_with: [], preset_violation: null, quality_issue: 与R01同一数值组，此处标注为"默认值可改"而R01为固定判定条件，需确认二者是否为同一参数, cluster: 降级链, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

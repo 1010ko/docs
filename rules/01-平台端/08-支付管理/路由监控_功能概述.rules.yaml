@@ -1,0 +1,196 @@
+prd_source: 01-平台端/08-支付管理/路由监控_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 路由健康状态4级枚举，按成功率区间划分（优秀/良好/一般/异常）
+    formal_spec: {key: payment.route_monitor.health_status.enum, allowed: [excellent, good, normal, error]}
+    expected_value: "excellent|good|normal|error"
+    verifiable_pattern: 'excellent|good|normal|error'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "优秀 | `excellent` | 路由运行极佳 | ≥ 99% | 无需关注"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 路由健康状态"优秀"判定阈值——成功率 ≥ 99%
+    formal_spec: {key: payment.route_monitor.health_status.excellent_threshold, operator: ">=", value: 0.99}
+    expected_value: "99%"
+    verifiable_pattern: '99%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "优秀 | `excellent` | 路由运行极佳 | ≥ 99%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 路由健康状态"良好"判定区间——成功率 95%~99%
+    formal_spec: {key: payment.route_monitor.health_status.good_range, operator: "range", value: [0.95, 0.99]}
+    expected_value: "95%~99%"
+    verifiable_pattern: '95%.*99%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "良好 | `good` | 路由运行正常 | 95% ~ 99%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 路由健康状态"一般"判定区间——成功率 90%~95%
+    formal_spec: {key: payment.route_monitor.health_status.normal_range, operator: "range", value: [0.90, 0.95]}
+    expected_value: "90%~95%"
+    verifiable_pattern: '90%.*95%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "一般 | `normal` | 路由有轻微异常 | 90% ~ 95%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 路由健康状态"异常"判定阈值——成功率 < 90%
+    formal_spec: {key: payment.route_monitor.health_status.error_threshold, operator: "<", value: 0.90}
+    expected_value: "<90%"
+    verifiable_pattern: '<\s*90%'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "异常 | `error` | 路由严重异常 | < 90%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 路由运行状态3值枚举（活跃/已暂停/失败）
+    formal_spec: {key: payment.route_monitor.rule.status.enum, allowed: [active, paused, failed]}
+    expected_value: "active|paused|failed"
+    verifiable_pattern: 'active|paused|failed'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.3 路由运行状态规则, quote: "活跃 | `active` | 路由规则正常运行 | 可正常匹配和执行，绿色圆点标识"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由运行状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 路由运行状态机跃迁——活跃⇄已暂停（管理员关闭/启用），活跃→失败（执行异常），失败→活跃（管理员修复/启用）
+    formal_spec: {key: payment.route_monitor.rule.status.transitions, from_to: [["active","paused"],["paused","active"],["active","failed"],["failed","active"]]}
+    expected_value: "active<->paused; active->failed; failed->active"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 8.2 路由运行状态机, quote: "活跃 | active | 路由规则正常运行，可正常匹配和执行 | 创建默认/从已暂停启用/从失败修复 | 已暂停、失败"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由运行状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 风控拦截的交易不进入路由匹配流程
+    formal_spec: {key: payment.route_monitor.risk_blocked.excluded_from_routing, value: true}
+    expected_value: "true"
+    verifiable_pattern: '风控.*不进入路由'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 9.2 支付请求路由匹配与监控流程, quote: "风控检测 | 风控拦截的交易不进入路由匹配"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由风控协同, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 路由匹配按优先级逐一匹配路由规则，未匹配则报错无可用路由
+    formal_spec: {key: payment.route_monitor.match.order, value: "priority_ascending"}
+    expected_value: "按优先级逐一匹配"
+    verifiable_pattern: '按优先级逐一匹配'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 9.2 支付请求路由匹配与监控流程, quote: "路由匹配引擎 | 按优先级逐一匹配路由规则"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由匹配逻辑, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 新增路由规则表单必填字段——规则名称、规则编码、路由目标、匹配条件
+    formal_spec: {key: payment.route_monitor.rule.required_fields, value: ["name", "code", "target", "match_condition"]}
+    expected_value: "规则名称/规则编码/路由目标/匹配条件"
+    verifiable_pattern: '规则名称.*规则编码.*路由目标.*匹配条件'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（规则名称、规则编码、路由目标、匹配条件），校验通过后保存并显示 Toast 提示"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由规则表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: enum
+    description: 路由规则优先级5档枚举（P1-P5，数字越小越优先）
+    formal_spec: {key: payment.route_monitor.rule.priority.enum, allowed: ["P1", "P2", "P3", "P4", "P5"]}
+    expected_value: "P1~P5"
+    verifiable_pattern: 'P1.*P2.*P3.*P4.*P5'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.3 数据列表, quote: "优先级 | `col-priority` | P1/P2/P3/P4/P5，带颜色标签（P1=红色/P2=黄色/P3=蓝色/P4=灰色/P5=灰色）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由规则表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: timing
+    description: 失败路由修复操作——确认后1.5秒展示修复结果
+    formal_spec: {key: payment.route_monitor.repair.delay_seconds, event: "confirm_repair", within: 1.5, unit: "s"}
+    expected_value: "1.5秒"
+    verifiable_pattern: '1\.5秒'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.4 需求（EARS格式）, quote: "显示 Toast \"正在修复路由...\"（info），1.5秒后显示 Toast \"路由修复完成\"（success）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由修复交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: threshold
+    description: 分页默认每页10条
+    formal_spec: {key: payment.route_monitor.list.page_size_default, operator: "==", value: 10}
+    expected_value: "10"
+    verifiable_pattern: '每页10条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 10.1 全局交互, quote: "分页交互：默认每页10条，支持页码切换。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

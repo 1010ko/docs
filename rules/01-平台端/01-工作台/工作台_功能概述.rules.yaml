@@ -1,0 +1,136 @@
+prd_source: 01-平台端/01-工作台/工作台_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 待办事项列表默认展示5条，按紧急程度排序
+    formal_spec: {key: dashboard.todo.display_count, operator: "==", value: 5}
+    expected_value: "5"
+    verifiable_pattern: 'todo.{0,20}(slice|limit|top)\(?5\)?'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "展示数量 | 5条（按紧急程度排序）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 待办事项紧急程度分三级：紧急/一般/低
+    formal_spec: {key: dashboard.todo.priority_levels, allowed: ["紧急", "一般", "低"]}
+    expected_value: "紧急|一般|低"
+    verifiable_pattern: 'status-error|status-warning|status-success'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "紧急程度标签 | 紧急（status-error 红色）、一般（status-warning 橙色）、低（status-success 绿色）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 商品销售TOP10列表固定展示10条
+    formal_spec: {key: dashboard.top_products.display_count, operator: "==", value: 10}
+    expected_value: "10"
+    verifiable_pattern: 'top.{0,10}10|TOP10'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "展示数量 | 10条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 商品销售TOP10按月销量降序排序
+    formal_spec: {key: dashboard.top_products.sort_rule, value: "月销量降序"}
+    expected_value: "月销量降序"
+    verifiable_pattern: 'sort.{0,20}(desc|monthSales)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "排序规则 | 按月销量降序"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 系统公告固定展示4条
+    formal_spec: {key: dashboard.announcements.display_count, operator: "==", value: 4}
+    expected_value: "4"
+    verifiable_pattern: 'announcement.{0,20}(slice|limit|top)\(?4\)?'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "展示数量 | 4条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 系统公告标签分三类：紧急/系统/更新
+    formal_spec: {key: dashboard.announcements.types, allowed: ["紧急", "系统", "更新"]}
+    expected_value: "紧急|系统|更新"
+    verifiable_pattern: 'status-alert|status-system|status-update'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "标签类型 | 紧急（status-alert 橙色背景）、系统（status-system 蓝色背景）、更新（status-update 绿色背景）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 最近操作时间线固定展示5条
+    formal_spec: {key: dashboard.recent_actions.display_count, operator: "==", value: 5}
+    expected_value: "5"
+    verifiable_pattern: 'recentAction.{0,20}(slice|limit|top)\(?5\)?'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.4 最近操作, quote: "展示数量 | 5条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 订单趋势图时间范围可选7天/30天/90天，默认30天
+    formal_spec: {key: dashboard.order_trend.range_options, allowed: [7, 30, 90], default: 30, unit: days}
+    expected_value: "7/30/90，默认30"
+    verifiable_pattern: '(7|30|90).{0,10}(day|天)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.2.1 订单趋势图（按类型）, quote: "时间范围 | 支持7天/30天/90天切换，默认30天"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: timing
+    description: 商品销售TOP10数据来源每日更新
+    formal_spec: {key: dashboard.top_products.refresh_interval, value: "daily"}
+    expected_value: "每日更新"
+    verifiable_pattern: 'daily|每日更新'
+    priority: low
+    status: pending
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 3.2 数据流向, quote: "商品销售TOP10 | 商品销售模块 | 每日更新"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "刷新周期非精确可grep的字符串，需人工核实调度配置"}

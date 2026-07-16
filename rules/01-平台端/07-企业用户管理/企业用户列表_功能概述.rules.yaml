@@ -1,0 +1,136 @@
+prd_source: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 企业用户完整状态机五态——待审核(pending)/正常(active)/冻结(frozen)/已拒绝(rejected，终态)/已终止(terminated，终态)
+    formal_spec: {key: enterprise_user.status_full.enum, allowed: [pending, active, frozen, rejected, terminated]}
+    expected_value: "pending/active/frozen/rejected/terminated"
+    verifiable_pattern: 'pending.*active.*frozen.*rejected.*terminated'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | pending | 新企业用户准入审核中 | 企业用户注册提交 | 正常、已拒绝\n正常 | active | 正常合作状态 | 审核通过/解冻 | 冻结、已终止\n冻结 | frozen | 账号被冻结 | 管理员手动冻结 | 正常（解冻）\n已拒绝 | rejected | 审核未通过 | 审核拒绝 | —\n已终止 | terminated | 合作关系终止 | 管理员操作 | —"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["企业用户表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "企业用户表单_功能概述.md只定义了active/inactive二态开关（无pending/frozen/rejected/terminated），与本文档定义的5态完整状态机严重不一致；本文档自身'列表页状态简化展示'表也承认列表页只用已启用/已禁用二值展示，将frozen与terminated都折叠进'已禁用'，需人工裁决企业用户表单页的二态开关是否只是列表页简化视图、还是遗漏了完整状态机", cluster: 企业用户状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 企业用户状态流转——待审核→正常(审核通过)/已拒绝(审核拒绝)；正常→冻结(手动冻结)/已终止(终止操作)；冻结→正常(解冻)
+    formal_spec: {key: enterprise_user.status_full.transitions, edges: [{from: pending, to: active, trigger: 审核通过}, {from: pending, to: rejected, trigger: 审核拒绝}, {from: active, to: frozen, trigger: 管理员手动冻结}, {from: active, to: terminated, trigger: 管理员操作}, {from: frozen, to: active, trigger: 解冻}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义, quote: "待审核 ──审核通过──► 正常 ──冻结──► 冻结；待审核 ──审核拒绝──► 已拒绝；正常 ──终止合作──► 已终止；冻结 ──解冻──► 正常"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 列表页状态简化展示——展示"已启用"对应状态机"正常(active)"，展示"已禁用"同时对应"冻结(frozen)"和"已终止(terminated)"两个状态机值
+    formal_spec: {key: enterprise_user.list_status_display.mapping, active_display: 已启用, disabled_display_maps_to: [frozen, terminated]}
+    expected_value: "已启用=active；已禁用=frozen或terminated"
+    verifiable_pattern: '已启用.*正常.*active|已禁用.*冻结.*已终止'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义（列表页状态简化展示）, quote: "已启用 | 正常（active）| `status-active`\n已禁用 | 冻结/已终止 | `status-inactive`"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "列表页'已禁用'折叠了frozen和terminated两个语义不同（可解冻恢复 vs 终态不可逆）的状态，用户在列表页对已禁用企业用户执行'批量启用'时无法区分目标是从frozen恢复还是试图恢复已终止关系，需人工确认列表页批量启用操作对terminated状态企业用户的处理方式", cluster: 企业用户状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "已禁用展示折叠两态导致批量启用对terminated企业用户的行为未定义，需人工裁决"}
+
+  - id: R04
+    rule_type: condition
+    description: 新增/编辑表单校验——联系电话需符合1[3-9]开头11位手机号格式
+    formal_spec: {key: enterprise_user.form.phone.pattern, pattern: "^1[3-9]\\d{9}$"}
+    expected_value: "1[3-9]开头11位"
+    verifiable_pattern: '1\[3-9\].*11位'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 新增/编辑表单提交时] 系统 SHALL 校验必填字段、手机号格式（1[3-9]开头11位）、邮箱格式，校验失败则高亮错误字段并提示。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 编辑企业用户弹窗——企业用户编号、登录账号为只读不可修改
+    formal_spec: {key: enterprise_user.edit.readonly_fields, allowed: [企业用户编号, 登录账号]}
+    expected_value: "企业用户编号/登录账号只读"
+    verifiable_pattern: '企业用户编号不可修改|登录账号不可修改'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.4.2 编辑企业用户弹窗字段, quote: "企业用户编号 | 文本输入 | 否 | 企业用户编号不可修改\n登录账号 | 文本输入 | 否 | 登录账号不可修改"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 编辑弹窗"生成随机密码"按钮点击后自动生成8位随机密码并填充
+    formal_spec: {key: enterprise_user.reset_password.random_length, operator: "=", value: 8}
+    expected_value: "8位"
+    verifiable_pattern: '生成.*8位随机密码'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.2.3 弹窗交互, quote: "编辑弹窗中\"生成随机密码\"按钮点击后自动生成8位随机密码并填充。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 批量启用/禁用需至少勾选1条记录，否则提示"请先选择记录"
+    formal_spec: {key: enterprise_user.batch_operation.min_selection, operator: ">=", value: 1}
+    expected_value: ">=1"
+    verifiable_pattern: '请先选择记录'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.2.2 批量操作交互, quote: "批量启用/禁用按钮需校验至少选中1条记录，否则提示\"请先选择记录\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 企业用户列表默认每页10条
+    formal_spec: {key: enterprise_user.list.page_size_default, operator: "=", value: 10}
+    expected_value: "10"
+    verifiable_pattern: '默认每页10条'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.1 全局交互（分页组件）, quote: "分页组件：列表页默认每页10条，支持页码切换。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户列表交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 独立表单页营业执照上传——支持JPG/PNG/PDF格式，不超过10MB（与企业用户表单文档口径一致）
+    formal_spec: {key: enterprise_user.form.business_license.file_constraint, allowed_ext: [jpg, png, pdf], max_size_mb: 10}
+    expected_value: "JPG/PNG/PDF，≤10MB"
+    verifiable_pattern: 'JPG/PNG/PDF.*10MB'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.4.3 独立表单页字段, quote: "资质文件 | 营业执照 | 否 | 文件上传（JPG/PNG/PDF，≤10MB）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "企业用户表单_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: "与企业用户表单_功能概述.rules.yaml#R05为同一字段约束在两文档重复声明，数值一致无冲突，建议合并保留一处权威定义", cluster: 企业用户资质上传, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

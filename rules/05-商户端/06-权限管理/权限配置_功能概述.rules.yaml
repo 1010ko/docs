@@ -1,0 +1,106 @@
+prd_source: 05-商户端/06-权限管理/权限配置_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 权限配置页5个权限模块——商品管理/订单管理/财务管理/商品授权/账户设置，每模块含3项权限（共15项，每项含查看/操作两个checkbox）
+    formal_spec: {key: merchant_permission_config.module.enum, allowed: [商品管理, 订单管理, 财务管理, 商品授权, 账户设置]}
+    expected_value: "5模块×3项"
+    verifiable_pattern: '商品管理.*订单管理.*财务管理.*商品授权.*账户设置'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.1 权限模块卡片列表, quote: "1 | 商品管理 | ... | 3 | 查看商品列表、商品上架/下架、查看商品详情\n2 | 订单管理 | ... | 3 | 查看订单列表、查看订单详情、订单重试\n3 | 财务管理 | ... | 3 | 查看账户余额、账户充值、查看对账单\n4 | 商品授权 | ... | 3 | 查看授权商品列表、查看授权详情与价格、申请商品授权\n5 | 账户设置 | ... | 3 | 查看角色、编辑角色、管理操作员"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["05-商户端/06-权限管理/角色管理_功能概述.rules.yaml#R07"], preset_violation: null, quality_issue: "本页面'权限配置'与同目录'角色管理_功能概述.md'的功能权限Tab均为商户端权限配置入口，但两者权限粒度模型完全不兼容——本页面为5模块×3固定权限项×(查看/操作)二值checkbox的扁平模型且未见'选择角色'的前置步骤（配置对象不明，疑似全局单套配置而非按角色区分）；角色管理页面为7种操作权限(仅看盘/查看/编辑/添加/删除/分配权限/分配用户)×模块树的按角色矩阵模型。两页面权限体系是否为同一套数据存在结构性矛盾，需人工裁决二者关系（是否权限配置页为角色管理某角色的简化视图，还是两套独立权限系统）", cluster: 商户权限配置模型, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 关闭模块级Toggle时，该模块下所有权限项的查看/操作checkbox同步取消勾选并置为禁用状态
+    formal_spec: {key: merchant_permission_config.toggle.disable_effect, operator: "=", value: "取消勾选且禁用"}
+    expected_value: "取消勾选+禁用"
+    verifiable_pattern: '关闭模块级Toggle时，该模块下所有权限项的查看/操作checkbox同步取消勾选并置为禁用状态'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "1. **Toggle启用 → 禁用**：关闭模块级Toggle时，该模块下所有权限项的查看/操作checkbox同步取消勾选并置为禁用状态"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧Toggle与权限项联动的落库实现"}
+
+  - id: R03
+    rule_type: condition
+    description: 开启模块级Toggle时，该模块下权限项checkbox恢复为可勾选状态，但默认不自动勾选
+    formal_spec: {key: merchant_permission_config.toggle.enable_effect, operator: "=", value: "恢复可勾选，不自动勾选"}
+    expected_value: "可勾选，不自动勾选"
+    verifiable_pattern: '开启模块级Toggle时，该模块下所有权限项的查看/操作checkbox恢复为可勾选状态，默认不自动勾选'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "2. **Toggle禁用 → 启用**：开启模块级Toggle时，该模块下所有权限项的查看/操作checkbox恢复为可勾选状态，默认不自动勾选"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧Toggle重新启用后权限项默认态实现"}
+
+  - id: R04
+    rule_type: condition
+    description: 每项权限的"查看"与"操作"两个checkbox相互独立勾选，无互斥关系
+    formal_spec: {key: merchant_permission_config.item.view_action_independent, mutual_exclusive: false}
+    expected_value: "相互独立"
+    verifiable_pattern: '查看/操作独立：两项checkbox相互独立，无互斥关系'
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "3. **查看/操作独立**：两项checkbox相互独立，无互斥关系"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 所有权限变更需点击"保存配置"按钮后才生效
+    formal_spec: {key: merchant_permission_config.save.required_for_effect, operator: "=", value: true}
+    expected_value: "点击保存后生效"
+    verifiable_pattern: '保存生效：所有权限变更需点击.保存配置.按钮后生效'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "4. **保存生效**：所有权限变更需点击\"保存配置\"按钮后生效"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧未保存变更是否真正不生效"}
+
+  - id: R06
+    rule_type: condition
+    description: 权限点划分——查看（查看权限配置页面，本商户数据）、编辑（修改权限配置/保存配置，本商户数据）
+    formal_spec: {key: merchant_permission_config.permission.points, allowed: [查看, 编辑]}
+    expected_value: "查看/编辑，数据范围均为本商户数据"
+    verifiable_pattern: '查看.*查看权限配置页面.*本商户数据.*编辑.*修改权限配置、保存配置.*本商户数据'
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看权限配置页面 | 本商户数据\n编辑 | 修改权限配置、保存配置 | 本商户数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}
+
+  - id: R07
+    rule_type: condition
+    description: 首个模块卡片（商品管理）默认展开，其余4个模块默认折叠
+    formal_spec: {key: merchant_permission_config.card.default_expand, operator: "=", value: 商品管理}
+    expected_value: "商品管理默认展开"
+    verifiable_pattern: '第一个卡片（商品管理）默认展开，其余默认折叠'
+    priority: low
+    status: pending
+    source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.1 权限模块卡片列表, quote: "共5个权限模块卡片...第一个卡片（商品管理）默认展开，其余默认折叠。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户权限配置交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

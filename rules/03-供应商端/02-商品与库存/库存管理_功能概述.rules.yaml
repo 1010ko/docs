@@ -1,0 +1,226 @@
+prd_source: 03-供应商端/02-商品与库存/库存管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供货模式三值枚举——手动供货(manual)/库存手动减扣(deduction)/库存自动减扣(auto_deduction)
+    formal_spec: {key: supplier_inventory.supply_mode.enum, allowed: [manual, deduction, auto_deduction]}
+    expected_value: "manual/deduction/auto_deduction"
+    verifiable_pattern: '手动供货 \| `manual`.*库存手动减扣 \| `deduction`.*库存自动减扣 \| `auto_deduction`'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.2 供货模式与库存对应关系, quote: "手动供货 | `manual` | 直接输入卡密增加库存 | 50 件 | 履约时手动输入履约码\n库存手动减扣 | `deduction` | 导入卡密文件批量入库 | 无上限 | 履约时手动选择卡密删除\n库存自动减扣 | `auto_deduction` | 导入卡密文件批量入库 | 无上限 | 订单履约时系统自动删除卡密"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存供货模式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 手动供货模式库存上限50件，超出需更换供货模式
+    formal_spec: {key: supplier_inventory.manual_mode.stock_limit, operator: "<=", value: 50}
+    expected_value: "50"
+    verifiable_pattern: '手动供货模式库存上限为 50 件'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "手动供货上限 | 手动供货模式库存上限为 50 件，超出需更换供货模式"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存供货模式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 库存状态五值枚举——库存充足(sufficient,占比>=50%)/库存预警(warning,0-50%)/库存紧急(critical,<20%)/已售罄(outofstock,=0)/同步异常(abnormal)
+    formal_spec: {key: inventory.status.enum, allowed: [sufficient, warning, critical, outofstock, abnormal], conditions: {sufficient: "available_ratio >= 0.5", warning: "0 < available_ratio < 0.5", critical: "0 < available_ratio < 0.2", outofstock: "available_stock = 0", abnormal: "api_sync_failed"}}
+    expected_value: "sufficient/warning/critical/outofstock/abnormal"
+    verifiable_pattern: '库存充足 \| `sufficient`.*库存预警 \| `warning`.*库存紧急 \| `critical`.*已售罄 \| `outofstock`.*同步异常 \| `abnormal`'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.4 库存状态体系, quote: "库存充足 | `sufficient` | 可用库存占比 >= 50% | 绿色进度条\n库存预警 | `warning` | 0 < 可用库存占比 < 50% | 橙色进度条 + 行背景高亮\n库存紧急 | `critical` | 可用库存占比 < 20% 且 > 0 | 红色进度条\n已售罄 | `outofstock` | 可用库存 = 0 | 红色行背景高亮\n同步异常 | `abnormal` | API同步失败/同步异常 | 红色左边框 + 异常标签"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.status.enum)"], preset_violation: null, quality_issue: "复用key但判定模型完全不同——平台端为4态（sufficient/low/warning/empty，按安全库存阈值倍数判定）本文档为5态（按可用库存占比百分比判定，另含abnormal同步异常态），两套模型无法共存，需人工裁决统一库存状态判定标准", cluster: 供应商库存状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: data_flow
+    description: 库存状态流转——库存充足→库存预警(占比<50%，订单履约扣减)→已售罄(=0，订单履约扣减)；已售罄→库存预警(补充库存)→库存充足(占比>=50%，补充库存)
+    formal_spec: {key: inventory.status.transitions, edges: [{from: sufficient, to: warning, trigger: 订单履约扣减_占比小于50%}, {from: warning, to: outofstock, trigger: 订单履约扣减_库存为0}, {from: outofstock, to: warning, trigger: 导入或输入卡密}, {from: warning, to: sufficient, trigger: 导入或输入卡密_占比大于等于50%}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.1 库存状态机, quote: "库存充足 | 库存预警 | 库存占比 < 50% 且 > 0 | 订单履约扣减\n库存预警 | 已售罄 | 可用库存 = 0 | 订单履约扣减\n已售罄 | 库存预警 | 可用库存 > 0 且 < 50% | 导入/输入卡密\n库存预警 | 库存充足 | 库存占比 >= 50% | 导入/输入卡密"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 卡密状态三值枚举——可用(available)/已用(used)/已删(deleted)
+    formal_spec: {key: inventory.card.status.enum, allowed: [available, used, deleted]}
+    expected_value: "available/used/deleted"
+    verifiable_pattern: '可用 \| `available`.*已用 \| `used`.*已删 \| `deleted`'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.5 卡密状态体系, quote: "可用 | `available` | 卡密正常可用，可被分配履约\n已用 | `used` | 卡密已被使用，已完成履约\n已删 | `deleted` | 卡密被手动删除，不再可用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: data_flow
+    description: 卡密状态流转——(新建)→可用(导入/输入)；可用→已用(履约使用)；可用→已删(供应商主动删除)
+    formal_spec: {key: inventory.card.status.transitions, edges: [{from: null, to: available, trigger: 新卡密导入或输入}, {from: available, to: used, trigger: 卡密被用于履约}, {from: available, to: deleted, trigger: 供应商主动删除}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.2 卡密状态机, quote: "- | 可用 | 新卡密导入/输入 | 供应商操作\n可用 | 已用 | 卡密被用于履约 | 系统自动/手动操作\n可用 | 已删 | 供应商主动删除 | 供应商操作"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 同一商品下的卡密内容不可重复
+    formal_spec: {key: inventory.card.uniqueness_scope, operator: unique_within, scope: product}
+    expected_value: "同一商品内唯一"
+    verifiable_pattern: '同一商品下的卡密内容不可重复'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "卡密唯一性 | 同一商品下的卡密内容不可重复"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.card.uniqueness_scope)", conflict_with: [], preset_violation: null, quality_issue: 平台端scope为SKU维度，本文档为商品维度，粒度描述略有差异但业务语义基本一致，非强冲突, cluster: 供应商卡密规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 所有卡密必须设置失效时间，过期卡密自动标记为不可用
+    formal_spec: {key: inventory.card.expiry_required, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '所有卡密必须设置失效时间，过期卡密自动标记为不可用'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "失效时间 | 所有卡密必须设置失效时间，过期卡密自动标记为不可用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 卡密失效时间默认值为当前时间+30天
+    formal_spec: {key: inventory.card.expiry_default_days, operator: "=", value: 30, unit: day}
+    expected_value: "30天"
+    verifiable_pattern: '默认值：当前时间 \+ 30天|默认30天后失效'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.2.5 失效时间, quote: "默认值：当前时间 + 30天\n说明文字：默认30天后失效，过期卡密将无法使用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: OCR识别图片上传限制——支持JPG/PNG/WebP格式，单张不超过10MB
+    formal_spec: {key: supplier_inventory.ocr_upload.file_constraint, formats: ["JPG", "PNG", "WebP"], max_size_mb: 10}
+    expected_value: "JPG/PNG/WebP，≤10MB"
+    verifiable_pattern: '支持 JPG/PNG/WebP 格式，单张不超过10MB'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.2.3 OCR识别区（可选）, quote: "上传区域：点击上传图片，支持 JPG/PNG/WebP 格式，单张不超过10MB"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存文件上传, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 卡密导入文件限制——支持txt/csv/xlsx格式，单文件不超过20MB
+    formal_spec: {key: inventory.replenish.file_size_max_mb, operator: "<=", value: 20}
+    expected_value: "20MB"
+    verifiable_pattern: '支持格式：\.txt / \.csv / \.xlsx.{0,30}文件大小限制：单文件不超过20MB'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.3.2 文件上传区, quote: "支持格式：.txt / .csv / .xlsx\n文件大小限制：单文件不超过20MB"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.replenish.file_size_max_mb)"], preset_violation: null, quality_issue: 平台端定义单次补货文件大小限制为≤10MB，本文档为≤20MB，同一key不同数值，需人工裁决统一, cluster: 供应商库存文件上传, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: enum
+    description: 商品类型二值枚举——正常商品(normal)/API商品(api)
+    formal_spec: {key: supplier_inventory.product_type.enum, allowed: [normal, api]}
+    expected_value: "normal/api"
+    verifiable_pattern: '正常商品 \| `normal`.*API 商品 \| `api`'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.3 商品类型与库存体系, quote: "正常商品 | `normal` | 实际卡密数量，精确到张 | 手动同步/导入时更新\nAPI 商品 | `api` | API接口返回的可用数量/无限库存 | 实时同步/定时同步"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存商品类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: enum
+    description: 库存同步状态三值枚举——已同步(success)/同步中(warning)/同步失败(error)
+    formal_spec: {key: supplier_inventory.sync_status.enum, allowed: [success, warning, error]}
+    expected_value: "success/warning/error"
+    verifiable_pattern: '已同步.*同步中.*同步失败'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.3 同步状态机, quote: "已同步 success ──▶ 同步中 warning ──同步成功──▶ 已同步 success；同步中 warning ──同步失败──▶ 同步失败 error"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存同步状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: enum
+    description: API商品同步频率可选项——5分钟/15分钟/30分钟/1小时
+    formal_spec: {key: supplier_inventory.api_sync.frequency_options, allowed: ["5分钟", "15分钟", "30分钟", "1小时"]}
+    expected_value: "5分钟/15分钟/30分钟/1小时"
+    verifiable_pattern: '5分钟 / 15分钟 / 30分钟 / 1小时'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.6.2 配置表单, quote: "同步频率 | 下拉选择 | 是 | 5分钟 / 15分钟 / 30分钟 / 1小时"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存API配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: threshold
+    description: 库存列表分页每页10条
+    formal_spec: {key: supplier_inventory.list.page_size_default, operator: "=", value: 10}
+    expected_value: "10"
+    verifiable_pattern: '每页 10 条数据'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.1.4 分页, quote: "每页 10 条数据"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

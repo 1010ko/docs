@@ -1,0 +1,196 @@
+prd_source: 02-企业端/01-采购管理/采购订单_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 企业用户视角采购订单可见状态三态——待付款(pending)/已支付(paid)/已完成(completed)，为平台端完整状态机的子集视图（履约失败态对企业用户不可见）
+    formal_spec: {key: enterprise_purchase_order.consumer_view.status.enum, allowed: [pending, paid, completed]}
+    expected_value: "pending/paid/completed"
+    verifiable_pattern: "status\\s*===\\s*'pending'.*status\\s*===\\s*'paid'.*status\\s*===\\s*'completed'"
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 9. 状态机定义, quote: "注：平台端的\"履约失败\"状态对企业用户不可见，企业用户仅看到\"已支付\"等待履约完成。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本状态集为01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md中enterprise_purchase_order.status.enum（5态，含failed/cancelled）的企业用户可见子集，文档已自述为受限视图非独立状态机，非冲突", cluster: 采购订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 企业用户视角订单状态流转——待付款→已支付(支付成功/余额扣款)；已支付→已完成(供应商履约完成，卡密入库)
+    formal_spec: {key: enterprise_purchase_order.consumer_view.status.transitions, edges: [{from: pending, to: paid, trigger: 支付成功（余额扣款）}, {from: paid, to: completed, trigger: 供应商履约完成，卡密入库}]}
+    expected_value: "见edges"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 8. 状态机定义, quote: "已支付 | `paid` | 支付已完成，等待平台分配供应商履约 | 企业用户支付（余额扣款） | 已完成"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 采购订单仅支持余额支付（从企业用户销售账户扣款）
+    formal_spec: {key: enterprise_purchase_order.payment.method, allowed: [balance]}
+    expected_value: "仅余额支付"
+    verifiable_pattern: '仅支持余额支付'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.3 业务规则, quote: "支付方式 | 仅支持余额支付（从销售账户扣款）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单支付, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 仅"待付款"状态订单可执行支付操作（单笔或批量）
+    formal_spec: {key: enterprise_purchase_order.pay.eligible_status, allowed: [pending]}
+    expected_value: "pending"
+    verifiable_pattern: '仅.待付款.状态订单可支付|批量支付仅对.待付款.状态订单生效'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.3 业务规则, quote: "支付前提 | 仅\"待付款\"状态订单可支付\n批量操作 | 批量支付仅对\"待付款\"状态订单生效"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单支付, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 支付时账户余额不足需提示差额并阻止支付
+    formal_spec: {key: enterprise_purchase_order.pay.insufficient_balance_block, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '余额不足.*提示差额.*阻止支付'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.1 核心业务链路, quote: "余额不足 → 提示差额，阻止支付"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单支付, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 仅"已完成"订单支持发放操作，点击后跳转至发放工具页面
+    formal_spec: {key: enterprise_purchase_order.grant.eligible_status, allowed: [completed]}
+    expected_value: "completed"
+    verifiable_pattern: '仅.已完成.订单支持发放'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.3 业务规则, quote: "发放操作 | 仅\"已完成\"订单支持发放，点击\"发放\"跳转至发放工具页面"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单发放, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 仅"已完成"订单展示卡密信息区域
+    formal_spec: {key: enterprise_purchase_order.card_display.eligible_status, allowed: [completed]}
+    expected_value: "completed"
+    verifiable_pattern: '仅.已完成.订单展示卡密信息区域'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.3 业务规则, quote: "卡密展示 | 仅\"已完成\"订单展示卡密信息区域"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单卡密安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 卡密展示三级安全策略两档——L0脱敏（默认，中间部分用****替代）/L1完整（需确认，记录操作日志）
+    formal_spec: {key: enterprise_purchase_order.card_masking.level.enum, allowed: [L0, L1], default: L0}
+    expected_value: "L0/L1"
+    verifiable_pattern: 'L0.*脱敏.*L1.*完整'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.2 卡密安全展示规则（三级策略）, quote: "L0 | 脱敏 | 卡密中间部分用 `****` 替代，如 `TXVIP-2A9F****C4E1-YEAR` | 默认展示级别 | 无\nL1 | 完整 | 显示卡密完整明文内容 | 企业用户主动切换，需确认 | 记录操作日志"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单卡密安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: formula
+    description: 卡密脱敏算法——取卡密字符串35%~65%区间替换为****
+    formal_spec: {key: enterprise_purchase_order.card_masking.mask_range, operator: "between", min_pct: 0.35, max_pct: 0.65}
+    expected_value: "35%-65%"
+    verifiable_pattern: '35%.{0,5}65%'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.2 卡密安全展示规则（三级策略）, quote: "**脱敏算法**：取卡密字符串的 35%~65% 区间替换为 `****`。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单卡密安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 单卡密查看L1完整内容需弹出安全确认弹窗，且切换至L1需记录操作日志
+    formal_spec: {key: enterprise_purchase_order.card_masking.l1_view_requires_confirm, operator: "=", value: true}
+    expected_value: "true"
+    verifiable_pattern: '单卡密查看需弹出安全确认弹窗|切换至.*L1.*完整查看时记录操作日志'
+    priority: critical
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 10.2 特殊交互, quote: "单卡密查看确认：点击\"查看\"按钮弹出安全确认弹窗（提示请勿截图/录屏/记录日志）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单卡密安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 采购订单导出格式为CSV，UTF-8 BOM编码（兼容Excel中文）
+    formal_spec: {key: enterprise_purchase_order.export.format, encoding: "UTF-8 BOM", format: csv}
+    expected_value: "CSV, UTF-8 BOM"
+    verifiable_pattern: 'CSV.*UTF-8\s*BOM'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 3.3 业务规则, quote: "导出格式 | CSV 格式，UTF-8 BOM 编码（兼容 Excel 中文）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: threshold
+    description: 采购订单搜索框300ms防抖实时搜索
+    formal_spec: {key: enterprise_purchase_order.search.debounce_ms, operator: "=", value: 300}
+    expected_value: "300"
+    verifiable_pattern: '300ms\s*防抖'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 7.2 筛选查询区, quote: "搜索框 | 文本输入 | 搜索订单号或商品名称，300ms 防抖实时搜索"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单筛选, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 操作按钮按订单状态动态渲染——待付款(详情/支付)、已支付(详情)、已完成(详情/发放)
+    formal_spec: {key: enterprise_purchase_order.consumer_view.list_action.by_status, pending: [detail, pay], paid: [detail], completed: [detail, grant]}
+    expected_value: "见分状态列表"
+    verifiable_pattern: '待付款.*详情.*支付|已完成.*详情.*发放'
+    priority: normal
+    status: pending
+    source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 7.3 数据列表（操作按钮矩阵）, quote: "待付款 | 详情（蓝色）、支付（绿色）\n已支付 | 详情（蓝色）\n已完成 | 详情（蓝色）、发放（绿色）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

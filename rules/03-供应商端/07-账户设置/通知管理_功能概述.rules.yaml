@@ -1,0 +1,91 @@
+prd_source: 03-供应商端/07-账户设置/通知管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商端通知类型五值枚举——订单(order)/库存(inventory)/结算(payment)/售后(alert)/系统(system)
+    formal_spec: {key: notification.supplier_inbox.type.enum, allowed: [order, inventory, payment, alert, system]}
+    expected_value: "order|inventory|payment|alert|system"
+    verifiable_pattern: '订单 \| `order`.*库存 \| `inventory`.*结算 \| `payment`.*售后 \| `alert`.*系统 \| `system`'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 3.1 通知类型体系, quote: "订单 | `order` ... 库存 | `inventory` ... 结算 | `payment` ... 售后 | `alert` ... 系统 | `system`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与01-平台端/14-系统管理/通知管理_功能概述.rules.yaml#R01的notification.type.enum（系统/订单/风控告警/营销，4值）取值集不同，本条为供应商收件箱分类，对方为平台发送侧分类，二者受众与用途不同，非同一枚举但建议确认映射关系", cluster: 通知分类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 通知阅读状态二值枚举——未读(unread)/已读(read)
+    formal_spec: {key: notification.supplier_inbox.status.enum, allowed: [unread, read]}
+    expected_value: "unread|read"
+    verifiable_pattern: '未读 \| unread.*已读 \| read'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "未读 | unread | 新推送的通知，供应商尚未查看 | 系统生成并推送通知 | 已读 ... 已读 | read | 供应商已查看或已处理的通知 | 点击通知项或全部标为已读 | —"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知阅读状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 未读→已读单向转换——点击通知项或点击"全部标为已读"触发，已读为终态
+    formal_spec: {key: notification.supplier_inbox.status.transitions, transitions: [{from: unread, to: [read]}]}
+    expected_value: "unread→read"
+    verifiable_pattern: '点击通知项或全部标为已读'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "未读 | unread | 新推送的通知，供应商尚未查看 | 系统生成并推送通知 | 已读"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知阅读状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 通知列表分页——默认每页20条，采用无限滚动加载而非传统分页控件
+    formal_spec: {key: notification.supplier_inbox.page_size_default, value: 20, mode: infinite_scroll}
+    expected_value: "20，无限滚动"
+    verifiable_pattern: '每页默认显示：20条.{0,30}无限滚动加载'
+    priority: low
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：20条 ... 分页控件位置：无传统分页控件，采用无限滚动加载"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与01-平台端/14-系统管理/通知管理_功能概述.rules.yaml#R15平台端通知列表分页默认10条不同（本文档20条），属不同列表（供应商收件箱vs平台管理列表），非冲突", cluster: 数据列表, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 通知筛选维度五值枚举——全部/未读/订单/库存/结算，无需点击查询按钮即时生效
+    formal_spec: {key: notification.supplier_inbox.filter.enum, allowed: [全部, 未读, 订单, 库存, 结算]}
+    expected_value: "全部|未读|订单|库存|结算"
+    verifiable_pattern: '全部/未读/订单/库存/结算'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.2 筛选查询区, quote: "通知类型 | 按钮组 | 全部/未读/订单/库存/结算 | 精准匹配"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: R01, conflict_with: [], preset_violation: null, quality_issue: "筛选枚举比R01多\"全部\"\"未读\"两个非类型维度，非纯重复", cluster: 通知分类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 点击含跳转链接的通知项时，系统先标记该通知为已读，再执行页面跳转
+    formal_spec: {key: notification.supplier_inbox.click_jump.mark_read_first, value: true}
+    expected_value: "先标记已读，再跳转"
+    verifiable_pattern: '系统 SHALL 先标记该通知为已读，再跳转至对应业务页面'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.4 EARS需求, quote: "WHEN 供应商点击包含跳转链接的通知项时，系统 SHALL 先标记该通知为已读，再跳转至对应业务页面"}
+    extracted_by: ai
+    confidence: 0.82
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知跳转, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,136 @@
+prd_source: 06-消费端/01-首页/首页_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 首页商品展示区块清单及各自筛选/排序逻辑——新品上市(onshelf且approved，createdAt降序)、游戏充值(category=game，运营配置排序)、热门游戏(category=game，salesCount降序)、充值卡(category=phone，运营配置排序)、代金券(category=voucher，运营配置排序)、礼品卡(category=giftcard，运营配置排序)
+    formal_spec: {key: consumer_home.section.filter_rules, sections: [{name: 新品上市, filter: "status=onshelf AND approved=true", sort: createdAt_desc}, {name: 游戏充值, filter: "category=game", sort: 运营配置}, {name: 热门游戏, filter: "category=game", sort: salesCount_desc}, {name: 充值卡, filter: "category=phone", sort: 运营配置}, {name: 代金券, filter: "category=voucher", sort: 运营配置}, {name: 礼品卡, filter: "category=giftcard", sort: 运营配置}]}
+    expected_value: "6个区块，各自filter+sort"
+    verifiable_pattern: 'status\s*=\s*.onshelf.*approved\s*=\s*true.*category\s*=\s*.game.*salesCount.*category\s*=\s*.phone.*category\s*=\s*.voucher.*category\s*=\s*.giftcard.'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.3 商品区块（商品区块筛选逻辑）, quote: "新品上市 | `status = 'onshelf'` 且 `approved = true`，按 `createdAt` 降序 | 最新创建优先\n游戏充值 | `category = 'game'` | 运营配置排序\n热门游戏 | `category = 'game'`，按 `salesCount` 降序 | 销量最高优先\n充值卡 | `category = 'phone'` 话费流量等 | 运营配置排序\n代金券 | `category = 'voucher'` 优惠券/代金券类 | 运营配置排序\n礼品卡 | `category = 'giftcard'` 礼品卡类 | 运营配置排序"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "1.2节功能清单与7.3节标题、7.8节EARS需求均称首页'7个商品区块/商品展示区块'，但实际枚举的商品区块（新品上市/游戏充值/热门游戏/充值卡/代金券/礼品卡）仅6个，'7'与实际列出数量不一致，疑似遗漏一个区块名称或计数笔误", cluster: 首页商品区块, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 首页可选地区12个APAC地区——HK/CN/TW/MO/JP/KR/ID/MY/PH/TH/VN/SG
+    formal_spec: {key: consumer_home.region.enum, allowed: [HK, CN, TW, MO, JP, KR, ID, MY, PH, TH, VN, SG]}
+    expected_value: "12个"
+    verifiable_pattern: 'HK/CN/TW/MO/JP/KR/ID/MY/PH/TH/VN/SG'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "可选地区 | 12个APAC地区：HK/CN/TW/MO/JP/KR/ID/MY/PH/TH/VN/SG"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页地区语言, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 地区切换影响商品定价（汇率换算）、支付方式、语言显示，切换后持久化写入localStorage
+    formal_spec: {key: consumer_home.region.switch_effect, affects: [商品定价, 支付方式, 语言显示], persistence: localStorage}
+    expected_value: "影响定价/支付方式/语言，持久化"
+    verifiable_pattern: '切换影响 \| 影响商品定价（汇率换算）、支付方式、语言显示'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "切换影响 | 影响商品定价（汇率换算）、支付方式、语言显示\n持久化 | 切换后写入 localStorage，后续页面读取"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页地区语言, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "汇率换算与支付方式联动需人工核验代码侧实现"}
+
+  - id: R04
+    rule_type: enum
+    description: 客服联系方式三种渠道——Twitter/X、WhatsApp、Email
+    formal_spec: {key: consumer_home.support.contact_channels.enum, allowed: [Twitter/X, WhatsApp, Email]}
+    expected_value: "3种"
+    verifiable_pattern: 'Twitter/X、WhatsApp、Email'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.5 客服联系方式弹窗, quote: "点击客服图标后弹出的联系方式浮层，展示 Twitter/X、WhatsApp、Email 三种客服联系方式及服务时间。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页客服, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 点击Email联系方式后复制邮箱地址到剪贴板（非打开邮件客户端），提示"已复制到剪贴板"2秒后恢复
+    formal_spec: {key: consumer_home.support.email_copy_behavior, operator: "=", value: "复制到剪贴板"}
+    expected_value: "复制而非跳转邮件客户端"
+    verifiable_pattern: '点击Email复制到剪贴板（非打开邮件客户端）.*已复制到剪贴板.*2秒后恢复'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.5 客服联系方式弹窗, quote: "步骤2：点击Email复制到剪贴板（非打开邮件客户端）\n成功：Email复制后显示\"已复制到剪贴板\"2秒后恢复"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页客服, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "剪贴板复制行为需人工核验代码侧前端实现"}
+
+  - id: R06
+    rule_type: condition
+    description: 商品卡片响应式网格布局——≥1200px 4列、768-1200px 2列、<768px 1-2列
+    formal_spec: {key: consumer_home.grid.responsive_columns, breakpoints: [{min: 1200, columns: 4}, {min: 768, max: 1200, columns: 2}, {max: 768, columns: "1-2"}]}
+    expected_value: "4列/2列/1-2列"
+    verifiable_pattern: '≥1200px：4列商品卡片网格.*768px-1200px：2列商品卡片网格.*<768px：1-2列商品卡片网格'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 10.1 全局交互, quote: "≥1200px：4列商品卡片网格\n768px-1200px：2列商品卡片网格\n<768px：1-2列商品卡片网格，头部简化"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页响应式布局, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: timing
+    description: Banner轮播自动切换间隔5秒，支持左右滑动切换
+    formal_spec: {key: consumer_home.banner.auto_rotate_interval_seconds, operator: "=", value: 5}
+    expected_value: "5秒"
+    verifiable_pattern: '自动轮播间隔5秒'
+    priority: low
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 10.2 特殊交互, quote: "Banner轮播：自动轮播间隔5秒，支持左右滑动切换，指示器显示当前位置。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页Banner, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 商品已下架时首页卡片置灰不可点击
+    formal_spec: {key: consumer_home.product_card.off_shelf_disabled, operator: "=", value: true}
+    expected_value: "置灰不可点击"
+    verifiable_pattern: '商品已下架时卡片置灰不可点击'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.3 商品区块（操作反馈）, quote: "失败：商品已下架时卡片置灰不可点击"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页商品区块, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "商品下架态卡片置灰需人工核验代码侧渲染逻辑"}
+
+  - id: R09
+    rule_type: condition
+    description: 未登录状态可浏览首页，下单时引导登录；已登录状态显示用户名及下拉菜单（个人中心/我的订单/退出登录）
+    formal_spec: {key: consumer_home.user_area.login_state_display, unauthenticated: "登录入口", authenticated: "用户名+下拉菜单(个人中心/我的订单/退出登录)"}
+    expected_value: "见规则"
+    verifiable_pattern: '未登录状态 \| 可浏览首页，下单时引导登录.*已登录状态 \| 显示用户名、下拉菜单（个人中心/我的订单/退出登录）'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.3 用户会话逻辑, quote: "未登录状态 | 可浏览首页，下单时引导登录\n已登录状态 | 显示用户名、下拉菜单（个人中心/我的订单/退出登录）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页用户会话, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
