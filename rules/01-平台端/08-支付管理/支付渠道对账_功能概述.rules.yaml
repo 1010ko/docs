@@ -148,4 +148,4 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账模块依赖, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(D)确认：前置依赖成立为权威；供应商对账侧『互补双向』表述已改写，其触发改事件驱动"}

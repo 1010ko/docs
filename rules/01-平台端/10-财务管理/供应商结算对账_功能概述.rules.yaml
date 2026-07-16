@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: timing
-    description: 定时触发时机——日度T+1 06:00、周度每周一08:00、月度每月2号08:00
-    formal_spec: {key: finance.supplier_recon.scheduled_trigger, daily: "T+1 06:00", weekly: "周一 08:00", monthly: "每月2号 08:00"}
-    expected_value: "日度T+1 06:00/周度周一08:00/月度2号08:00"
-    verifiable_pattern: '日度 T\+1 06:00.*周度每周一 08:00.*月度每月 2 号 08:00'
+    description: 定时触发时机——日度T+1 渠道对账完成事件驱动(兜底09:30)、周度每周一08:00、月度每月2号08:00
+    formal_spec: {key: finance.supplier_recon.scheduled_trigger, daily: "T+1 渠道对账完成事件驱动(兜底09:30)", weekly: "周一 08:00", monthly: "每月2号 08:00"}
+    expected_value: "日度T+1 渠道对账完成事件驱动(兜底09:30)/周度周一08:00/月度2号08:00"
+    verifiable_pattern: '日度 T\+1 渠道对账完成事件驱动(兜底09:30).*周度每周一 08:00.*月度每月 2 号 08:00'
     priority: critical
     status: active
-    source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.1 自动对账触发条件, quote: "定时触发 | 系统在对账周期到期后自动执行（日度 T+1 06:00、周度每周一 08:00、月度每月 2 号 08:00）"}
+    source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.1 自动对账触发条件, quote: "定时触发 | 系统在对账周期到期后自动执行（日度 T+1 渠道对账完成事件驱动(兜底09:30)、周度每周一 08:00、月度每月 2 号 08:00）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(D)：前置依赖+时序错开——渠道对账先行，本模块事件驱动触发(兜底09:30)"}
 
   - id: R05
     rule_type: threshold
