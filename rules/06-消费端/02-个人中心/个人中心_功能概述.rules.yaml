@@ -167,9 +167,9 @@ rules:
 
   - id: R12
     rule_type: condition
-    description: 退出登录确认后清除4个localStorage键——fulomax_isLoggedIn、fulomax_current_user、fulomax_cart、fulomax_selected_coupon，并跳转首页
-    formal_spec: {key: consumer_profile.logout.cleared_keys, allowed: [fulomax_isLoggedIn, fulomax_current_user, fulomax_cart, fulomax_selected_coupon]}
-    expected_value: "4个键"
+    description: 退出登录确认后清除3个localStorage键——fulomax_isLoggedIn、fulomax_current_user、fulomax_selected_coupon，并跳转首页（fulomax_cart 键随全站直购裁决移除）
+    formal_spec: {key: consumer_profile.logout.cleared_keys, allowed: [fulomax_isLoggedIn, fulomax_current_user, fulomax_selected_coupon]}
+    expected_value: "3键清除+跳首页"
     verifiable_pattern: 'fulomax_isLoggedIn.*fulomax_current_user.*fulomax_cart.*fulomax_selected_coupon'
     priority: critical
     status: active
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端退出登录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型——cart键移除，快捷菜单购物车入口删除"}
 
   - id: R13
     rule_type: condition

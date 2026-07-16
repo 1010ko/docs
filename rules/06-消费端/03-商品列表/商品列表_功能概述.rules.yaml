@@ -97,13 +97,13 @@ rules:
     expected_value: "查看(公开)/加购(个人)"
     verifiable_pattern: '查看 \| 浏览商品列表、搜索、筛选、排序 \| 公开数据.*加购 \| 点击商品卡片.加入购物车. \| 个人数据'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 浏览商品列表、搜索、筛选、排序 | 公开数据\n加购 | 点击商品卡片\"加入购物车\" | 个人数据\n商品列表为公开页面，未登录用户可浏览和加购。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：匿名设备级购物车+登录合并——原『加购=个人数据』与未登录可加购的张力消解"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)撤销前裁决：全站去购物车改直购模型——匿名购物车+登录合并整体废弃，本条rejected；直购契约见新增规则"}
 
   - id: R08
     rule_type: condition
@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表响应式, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：UI展示项以原型 consumer/products.html 实际CSS断点为准（原型即视觉验收基准），区间重叠冲突消解；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
+  - id: R09
+    rule_type: condition
+    description: 商品卡片「立即购买」直连订单确认页（全站直购模型，2026-07-16 裁决）——校验库存，未登录先引导登录后携带所选商品继续；无购物车中间态
+    formal_spec: {key: consumer.product_list.buy_now.direct, flow: [库存校验, 未登录引导登录, 直连订单确认], cart: none}
+    expected_value: "直连订单确认，无购物车"
+    verifiable_pattern: '立即购买.*直连订单确认'
+    priority: normal
+    status: active
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.x 购买模型（2026-07-16 裁决更新）, quote: "商品卡片操作为「立即购买」直连订单确认页（与商品详情 v1.2 直购一致）；未登录点击引导登录后携带所选商品继续"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 直购模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型；PRD九处同步改写"}

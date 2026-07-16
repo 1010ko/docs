@@ -107,8 +107,8 @@ rules:
 
   - id: R08
     rule_type: condition
-    description: 再次购买逻辑——先检查商品是否仍在售，在售则加入购物车并跳转购物车页；已下架/售罄则提示"该商品已下架/售罄"，不加入购物车
-    formal_spec: {key: consumer_order_list.rebuy.availability_check, on_sale: "加入购物车+跳转购物车页", unavailable: "提示已下架/售罄"}
+    description: 再次购买逻辑——先检查商品是否仍在售，在售则携带商品直连订单确认页（全站直购，2026-07-16 裁决）；已下架/售罄则提示"该商品已下架/售罄"
+    formal_spec: {key: consumer_order_list.rebuy.availability_check, on_sale: "携带商品直连订单确认页", unavailable: "提示已下架/售罄"}
     expected_value: "见规则"
     verifiable_pattern: '在售 → 将商品加入购物车.*已下架/售罄 → 提示.该商品已下架/售罄.'
     priority: normal
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表再次购买, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "商品可用性校验需人工核验代码侧实现"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "商品可用性校验需人工核验代码侧实现；2026-07-16 裁决(H)：全站去购物车——直购模型"}
 
   - id: R09
     rule_type: condition
