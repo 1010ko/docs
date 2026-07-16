@@ -206,6 +206,6 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.6 健康评分与熔断联动, quote: "≥60分 | B级 | 20% | 可能降级 | ≥45分 | C级 | 8% | 可能熔断 | <45分 | D级 | 2% | 高概率熔断"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01(评分/权重部分)", conflict_with: [], preset_violation: null, quality_issue: "评分与权重数值复用供应商管理文档的supplier.rating.S~D分级（见该文件R01-R05），本条仅新增\"熔断状态\"关联列，非完全重复", cluster: 熔断健康评分联动, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "评分与权重数值复用供应商管理文档的supplier.rating.S~D分级（见该文件R01-R05），本条仅新增\"熔断状态\"关联列，非完全重复", cluster: 熔断健康评分联动, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：3.6五级评级熔断关联表随裁决废弃——评级(九级,供应商管理#R10)只影响分配权重，熔断联动以健康态80/50判定线(供应商管理#R08)为权威"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：3.6五级评级熔断关联表随裁决废弃——评级(九级,供应商管理#R10)只影响分配权重，熔断联动以健康态80/50判定线(供应商管理#R08)为权威；duplicate_of原带『(评分/权重部分)』尾缀已规范化，且目标R01已rejected(双双废弃自洽)"}

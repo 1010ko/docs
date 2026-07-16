@@ -161,9 +161,9 @@ rules:
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 供应商确认保存] 系统 SHALL 提交数据并记录操作日志（account_change类型，敏感标记）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "操作日志_功能概述.rules.yaml#R01;R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志关联, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "03-供应商端/07-账户设置/操作日志_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志关联, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "敏感操作留痕属资金/安全相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "敏感操作留痕属资金/安全相关critical，按硬原则4强制test_pass；亦与同文件#R02相关（duplicate_of 单值化+路径补全，2026-07-16 格式修复）"}
 
   - id: R12
     rule_type: condition
