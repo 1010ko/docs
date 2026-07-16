@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 新建充值弹窗——充值金额最小值0.01，支持小数点后两位
-    formal_spec: {key: enterprise_recharge.form.amount.min, operator: ">=", value: 0.01}
-    expected_value: ">=0.01"
+    description: 新建充值弹窗——充值金额最小值100（2026-07-16 裁决统一），支持小数点后两位
+    formal_spec: {key: enterprise_recharge.form.amount.min, operator: ">=", value: 100}
+    expected_value: ">=100（2026-07-16 裁决统一）"
     verifiable_pattern: '最小值\s*0\.01'
     priority: normal
     status: active
-    source: {file: 01-平台端/07-企业用户管理/企业用户充值管理_功能概述.md, section: 10.2.4 弹窗交互, quote: "新建充值金额输入支持小数点后两位，最小值 0.01。"}
+    source: {file: 01-平台端/07-企业用户管理/企业用户充值管理_功能概述.md, section: 10.2.4 弹窗交互, quote: "新建充值金额输入支持小数点后两位，最小值 100（2026-07-16 裁决统一）。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户充值表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(G)：与企业支付路由¥100统一（原0.01万倍差消解），后台代录同受¥100约束"}
 
   - id: R07
     rule_type: condition
