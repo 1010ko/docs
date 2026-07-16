@@ -86,19 +86,19 @@ rules:
     source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.3 恢复方式, quote: "自动恢复 | 冷却期（30分钟）结束后系统自动尝试恢复 | 触发条件已消除 | 无需操作，等待自动恢复"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.half_open.interval)", conflict_with: [], preset_violation: null, quality_issue: 与平台端默认值一致，无冲突，属跨端交叉验证, cluster: 供应商熔断恢复, suggested_action: reject}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.half_open.interval)", conflict_with: [], preset_violation: null, quality_issue: "与平台端默认值一致，无冲突，属跨端交叉验证", cluster: 供应商熔断恢复, suggested_action: reject}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
 
   - id: R07
     rule_type: threshold
-    description: "即将恢复数"统计口径——恢复方式为自动恢复且冷却期剩余时间≤1小时的渠道数
+    description: "『即将恢复数』统计口径——恢复方式为自动恢复且冷却期剩余时间≤1小时的渠道数"
     formal_spec: {key: supplier_fuse.dashboard.upcoming_recovery_threshold_hours, operator: "<=", value: 1}
     expected_value: "1小时"
     verifiable_pattern: '恢复方式为.{0,5}自动恢复.{0,5}且冷却期剩余时间≤1小时的渠道数'
     priority: normal
     status: pending
-    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 7.1 统计卡片, quote: "即将恢复数 | 反映即将自动恢复的渠道数量 | 统计恢复方式为"自动恢复"且冷却期剩余时间≤1小时的渠道数"}
+    source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 7.1 统计卡片, quote: "即将恢复数 | 反映即将自动恢复的渠道数量 | 统计恢复方式为『自动恢复』且冷却期剩余时间≤1小时的渠道数"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断统计口径, suggested_action: accept}

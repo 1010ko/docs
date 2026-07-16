@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业操作员权限分配, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "最少1名操作员"约束需业务逻辑测试验证，grep不足以证明强制生效}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "『最少1名操作员』约束需业务逻辑测试验证，grep不足以证明强制生效"}
 
   - id: R10
     rule_type: condition
