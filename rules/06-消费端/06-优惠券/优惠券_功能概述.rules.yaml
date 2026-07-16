@@ -2,18 +2,18 @@ prd_source: 06-消费端/06-优惠券/优惠券_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 消费者已领取优惠券实例状态四态——可用(available)/已使用(used)/已过期(expired)/已领取(claimed)
-    formal_spec: {key: coupon.holder_status.enum, allowed: [available, used, expired, claimed]}
+    description: 消费者券实例状态四态（2026-07-16 裁决表侧为准）——已领取(claimed，待生效)→可用(available，可使用)→已使用(used，终态)/已过期(expired，终态)；claimed到期亦转expired
+    formal_spec: {key: coupon.holder_status.enum, allowed: [claimed, available, used, expired], transitions: {claimed: [available, expired], available: [used, expired], used: [], expired: []}}
     expected_value: "available/used/expired/claimed"
     verifiable_pattern: 'available.*used.*expired.*claimed'
     priority: critical
     status: active
-    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 8. 状态机定义, quote: "available（可用）→ used（已使用）/ expired（已过期）/ claimed（已领取）"}
+    source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 8. 状态机定义, quote: "领取成功进入已领取（claimed），生效后转为可用（available）；可用券在订单核销后转为已使用，或到期自动转为已过期"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与平台侧 coupon.status.enum（01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R01，取值not_started/active/paused/ended）为同名'coupon.status'概念但不同粒度——平台侧是优惠券活动/模板生命周期，本条是消费者个人已领取券实例状态，故取独立key避免同名异义，非重复", cluster: 优惠券-消费者实例状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(I)：图表相反消解——available=可使用为准（表侧），图已重画为claimed→available→used/expired"}
 
   - id: R02
     rule_type: threshold
