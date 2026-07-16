@@ -2,33 +2,33 @@ prd_source: 05-商户端/03-订单管理/订单列表_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户端订单状态6态——待处理(pending)/处理中(processing)/已完成(completed)/失败(failed)/已退款(refunded)/已取消(cancelled)
-    formal_spec: {key: merchant_order.merchant_view.status.enum, allowed: [pending, processing, completed, failed, refunded, cancelled]}
+    description: 商户端订单6态为展示聚合视图——权威=平台端商户订单八态：pending←pending、processing←paid+processing（failed为发放失败展示细分）、completed←completed+settled、refunded←refunded、cancelled←cancelled，disputing独立标签展示
+    formal_spec: {key: merchant_portal.order.display_status, authority: "01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01", mapping: {pending: [pending], processing: [paid, processing], completed: [completed, settled], refunded: [refunded], cancelled: [cancelled]}, failed_is_display_substate_of: processing, disputing_display: 独立标签}
     expected_value: "6态"
     verifiable_pattern: 'pending.*processing.*completed.*failed.*refunded.*cancelled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.4 状态标签样式, quote: "待支付 | `pending` | 待支付 | ...\n处理中 | `processing` | 处理中 | ...\n成功 | `completed` | 成功 | ...\n失败 | `failed` | 失败 | ...\n已退款 | `refunded` | 已退款 | ...\n已取消 | `cancelled` | 已取消 | ..."}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "本文档§9另给出'平台端统一13态状态机+商户端视角映射'，映射结果的展示状态集合与§3.4本6态定义部分对不上（如映射表无'退款中'单独展示态，13态映射产出的商户端展示仅7类文案）；且与01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01定义的商户订单8态(pending/paid/processing/completed/settled/cancelled/disputing/refunded)在状态码和数量上均不一致，两文档描述同一商户订单实体但状态机口径不同，需人工裁决何为落库真实状态集", cluster: 商户订单状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原引用13态状态机系张冠李戴已删除；failed/settled 归属为默认映射，PM 可修正"}
 
   - id: R02
     rule_type: data_flow
-    description: 商户端订单状态转换矩阵（原型TRANSITIONS）——pending→processing/cancelled；processing→completed/failed（仅系统触发）；failed→processing/cancelled；completed→refunded；refunded/cancelled为终态
+    description: 商户端展示状态转换矩阵（原型TRANSITIONS，展示层）——底层跃迁以平台端商户订单八态为权威，本矩阵为商户可操作动作的展示层约束
     formal_spec: {key: merchant_order.merchant_view.status.transitions, edges: [{from: pending, to: processing, trigger: 去支付}, {from: pending, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 系统自动(API调用成功)}, {from: processing, to: failed, trigger: 系统自动(API调用失败)}, {from: failed, to: processing, trigger: 重试}, {from: failed, to: cancelled, trigger: 取消}, {from: completed, to: refunded, trigger: 申请退款}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "严格对齐原型 `orders.html` 的 `TRANSITIONS` 定义。终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。\npending | processing | 去支付\npending | cancelled | 取消\nprocessing | completed | 系统自动（API调用成功）\nprocessing | failed | 系统自动（API调用失败）\nfailed | processing | 重试\nfailed | cancelled | 取消\ncompleted | refunded | 申请退款"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: "与01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02定义的8态流转边不一致，同一实体两套转移图，需人工裁决", cluster: 商户订单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：降级为展示层约束，数据层跃迁以八态权威为准"}
 
   - id: R03
     rule_type: condition

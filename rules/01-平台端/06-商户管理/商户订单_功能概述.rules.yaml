@@ -2,18 +2,18 @@ prd_source: 01-平台端/06-商户管理/商户订单_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户订单状态八态——待处理(pending)/已支付(paid)/处理中(processing)/已完成(completed)/已结算(settled)/已关闭(cancelled)/争议中(disputing)/已退款(refunded)
+    description: 商户订单权威状态机八态（独立采购/分发实体，含结算生命周期）——pending/paid/processing/completed/settled/cancelled/disputing/refunded；3.2 列表展示为聚合视图（settled并入已完成、pending不进列表）
     formal_spec: {key: merchant_order.status.enum, allowed: [pending, paid, processing, completed, settled, cancelled, disputing, refunded]}
     expected_value: "8态"
     verifiable_pattern: 'pending.*paid.*processing.*completed.*settled.*cancelled.*disputing.*refunded'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待处理 | `pending` | ... | 已支付、已关闭\n已支付 | `paid` | ... | 处理中、已关闭\n处理中 | `processing` | ... | 已完成\n已完成 | `completed` | ... | 已结算、争议中\n已结算 | `settled` | ... | —\n已关闭 | `cancelled` | ... | —\n争议中 | `disputing` | ... | 已退款\n已退款 | `refunded` | ... | —"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "3.2节'订单状态定义'表和7.3列表页操作按钮矩阵只列出6种展示状态（已完成/发放中/已支付/争议中/已退款/已关闭），既不含待处理(pending)也不含已结算(settled)，且用'发放中'指代8态机中的'processing'；与8节完整8态状态机存在展示层/数据层粒度不一致，需人工确认列表页是否隐藏pending/settled两态或以其他状态代显", cluster: 商户订单状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商户订单为独立实体八态权威（非13态视角），展示层/数据层粒度问题以聚合声明消解"}
 
   - id: R02
     rule_type: data_flow

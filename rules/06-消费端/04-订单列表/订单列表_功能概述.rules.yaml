@@ -2,18 +2,18 @@ prd_source: 06-消费端/04-订单列表/订单列表_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 消费端订单状态九态——待付款(pending_payment)/已支付(paid)/已发货(delivered)/待完成(pending_complete)/已完成(completed)/已取消(cancelled)/争议中(dispute)/退款中(refunding)/已退款(refunded)
+    description: 消费端订单状态九态（消费者视角权威）——pending_payment/paid/delivered/pending_complete/completed/cancelled/dispute/refunding/refunded；平台商城订单管理5态为其列表简化聚合
     formal_spec: {key: mall_order.consumer_status.enum, allowed: [pending_payment, paid, delivered, pending_complete, completed, cancelled, dispute, refunding, refunded]}
     expected_value: "9态"
     verifiable_pattern: 'pending_payment.*paid.*delivered.*pending_complete.*completed.*cancelled.*dispute.*refunding.*refunded'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待付款 | pending_payment | 订单已生成，等待支付 | 下单成功 | 已支付、已取消\n已支付 | paid | 支付成功，等待卡密生成 | 支付成功 | 已发货\n已发货 | delivered | 卡密已生成，等待查收 | 卡密生成 | 待完成、争议中\n待完成 | pending_complete | 消费者已查收，等待确认 | 确认查收 | 已完成\n已完成 | completed | 订单完成 | 确认到账/T+1自动确认 | —\n已取消 | cancelled | 订单已取消 | 消费者取消/超时取消 | —\n争议中 | dispute | 售后争议处理中 | 发起争议 | 退款中、已完成\n退款中 | refunding | 退款处理中 | 争议解决/平台退款 | 已退款\n已退款 | refunded | 退款已完成 | 退款处理完成 | —"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02将同一实体（商城订单消费者视角状态，key同为mall_order.consumer_status.enum）定义为5态简化枚举(pending/paid/processing/completed/cancelled)，与本文档消费端自身定义的9态（pending_payment/paid/delivered/pending_complete/completed/cancelled/dispute/refunding/refunded）在状态码命名和数量上均不一致，两文档对'消费者视角订单状态'存在实质性枚举冲突，需人工裁决以哪一套为落库真实状态集", cluster: 消费端订单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：九态为消费者视角权威，平台5态改为简化展示映射"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（统一订单状态枚举 v2.0）, quote: "双触发完成逻辑：\n消费者主动确认 → `pending_complete` → `completed`\nT+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R01 九态权威激活"}
 
   - id: R03
     rule_type: timing
