@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: enum
-    description: 订单三种类型与来源定义——商城订单/企业用户订单/采购订单/商户订单，各自付款方与履约对象不同
+    description: 订单四种类型与来源定义——商城订单/企业用户订单/采购订单/商户订单，各自付款方与履约对象不同（原"三种"措辞笔误已修正）
     formal_spec: {key: order.type.enum, allowed: [normal, enterprise, api, merchant]}
     expected_value: "普通|采购|API|商户"
     verifiable_pattern: '商城订单.*企业用户订单.*采购订单.*商户订单'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.2 三种订单类型与来源, quote: "商城订单 | 普通 | 消费者在商城直接购买 | 消费者个人支付 | 消费者本人"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 标题为"三种订单类型"但表格实际列出4种（含商户订单），措辞与实际数量不一致, cluster: 订单类型, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 标题为"三种订单类型"但表格实际列出4种（含商户订单），措辞与实际数量不一致, cluster: 订单类型, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：措辞笔误修正（三种→四种），表格内容不变"}
 
   - id: R06
     rule_type: condition

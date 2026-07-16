@@ -22,13 +22,13 @@ rules:
     expected_value: "30分钟超时→退回重新分配"
     verifiable_pattern: '30 分钟内必须确认接单，超时自动退回平台重新分配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/03-订单管理/订单管理_功能概述.md, section: 3.2 业务规则, quote: "确认时限 | 30 分钟内必须确认接单，超时自动退回平台重新分配"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.pending_confirmation.timeout_minutes)", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义数值一致（30分钟），无冲突，属跨端复述, cluster: 订单确认时限, suggested_action: reject}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：跨端复述确认（30分钟与平台端一致），引用激活"}
 
   - id: R03
     rule_type: timing

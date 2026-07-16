@@ -32,33 +32,33 @@ rules:
 
   - id: R03
     rule_type: threshold
-    description: 渠道降级触发条件——主渠道响应时间>3s或失败率>5%（复用平台端路由总台配置阈值）
+    description: 渠道降级触发条件——主渠道响应时间>3s或失败率>5%（引用视图，权威=平台端路由总台配置）
     formal_spec: {key: payment.route_channel.degradation.trigger, condition: "response_time_ms > 3000 OR failure_rate > 0.05"}
     expected_value: "响应时间>3s 或 失败率>5%"
     verifiable_pattern: '主渠道响应时间 > 3s 或 失败率 > 5%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 3.3 路由匹配与降级策略, quote: "降级触发条件 | 主渠道响应时间 > 3s 或 失败率 > 5% 时触发降级"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "01-平台端/08-支付管理/路由总台_功能概述.rules.yaml#(payment.route_channel.degradation.trigger)", conflict_with: [], preset_violation: null, quality_issue: 本文档为消费平台端路由总台配置的引用性复述，非独立规则来源，与平台端原始定义值一致（3s/5%），非独立规则, cluster: 支付降级链, suggested_action: reject}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：引用性复述确认——权威=平台端路由总台，本条引用"}
 
   - id: R04
     rule_type: condition
-    description: 降级链顺序——主渠道→备用渠道1→备用渠道2→全链路失败（复用平台端路由总台配置）
+    description: 降级链顺序——主渠道→备用渠道1→备用渠道2→全链路失败（引用视图，权威=平台端路由总台配置）
     formal_spec: {key: payment.route_channel.degradation.chain_order, value: ["primary", "backup1", "backup2", "全链路失败"]}
     expected_value: "主渠道→备用渠道1→备用渠道2→全链路失败"
     verifiable_pattern: '主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 3.3 路由匹配与降级策略, quote: "降级链顺序 | 主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "01-平台端/08-支付管理/路由总台_功能概述.rules.yaml#(payment.route_channel.degradation.chain_order)", conflict_with: [], preset_violation: null, quality_issue: 与平台端原始定义值一致，本文档为消费引用，非独立规则, cluster: 支付降级链, suggested_action: reject}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：引用性复述确认——权威=平台端路由总台，本条引用"}
 
   - id: R05
     rule_type: threshold
