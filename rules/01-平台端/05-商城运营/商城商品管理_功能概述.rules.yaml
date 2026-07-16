@@ -104,3 +104,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单校验, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R08
+    rule_type: condition
+    description: 商城商品消费端可见文本（名称/副标题/描述）按语言库逐语言配置——默认语言必填、缺失降级；独立于主商品库维护，不借主库i18n豁免（铁律②实例化）
+    formal_spec: {key: mall_product.i18n.coverage, fields: [name, subtitle, description], per_language: true, default_language_required: true, fallback: default_language}
+    expected_value: "逐语言配置，默认语言必填"
+    verifiable_pattern: '逐语言配置.*默认语言必填'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 基本信息, quote: "商品名称/副标题/商品描述为消费端可见文本，按语言库逐语言配置（默认语言必填，其余缺失降级到默认语言）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：全球化配置#R12在本模块实例化，PRD 7.3同步补设计"}

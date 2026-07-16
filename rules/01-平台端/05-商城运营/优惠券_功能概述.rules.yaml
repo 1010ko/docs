@@ -314,3 +314,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券操作按钮矩阵, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R22
+    rule_type: condition
+    description: 优惠券名称与使用说明（消费端可见文本）按语言库逐语言配置——默认语言必填、缺失降级，不得单语言硬编码（铁律②实例化）
+    formal_spec: {key: coupon.i18n.coverage, fields: [name, usage_instruction], per_language: true, default_language_required: true, fallback: default_language}
+    expected_value: "逐语言配置，默认语言必填"
+    verifiable_pattern: '逐语言配置.*默认语言必填'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHERE 优惠券名称与使用说明面向消费端展示] 系统 SHALL 支持按语言库逐语言配置（默认语言必填，其余语言缺失降级到默认语言），不得单语言硬编码"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：全球化配置#R12在本模块实例化，PRD EARS同步补句"}
