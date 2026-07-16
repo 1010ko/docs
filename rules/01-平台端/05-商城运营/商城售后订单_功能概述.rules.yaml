@@ -32,7 +32,7 @@ rules:
 
   - id: R03
     rule_type: timing
-    description: 供应商超时未反馈默认48小时后系统自动将争议升级为待裁决
+    description: 供应商超时未反馈自动升级待裁决——时限权威=供应商端售后申请#R03优先级分档(48/24/12/4h)，48小时仅为未定级争议默认值
     formal_spec: {key: dispute.supplier_timeout.default_hours, event: supplier_no_response, within: 48, unit: hours}
     expected_value: "48小时"
     verifiable_pattern: '48.*hour|超时.*48小时'
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 超时机制, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：优先级分档为权威，本条48h=未定级默认；扫描修复补authority指向"}
 
   - id: R04
     rule_type: timing
@@ -52,13 +52,13 @@ rules:
     expected_value: "24h/48h/72h，默认48h"
     verifiable_pattern: '24.*hour.*48.*hour.*72.*hour'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 15.7.1 处理时限, quote: "虚拟卡密类 | 24小时 | 快速核实卡密状态\n直充类 | 48小时 | 查询充值日志，核实到账情况\n服务类 | 72小时 | 核实服务履约情况\n默认时限：48小时（如未特殊配置）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 超时机制, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商品类型分档(24/48/72h)废弃，供应商响应时限权威=供应商端售后申请3.3优先级分档；48h默认语义由#R03承载"}
 
   - id: R05
     rule_type: condition
