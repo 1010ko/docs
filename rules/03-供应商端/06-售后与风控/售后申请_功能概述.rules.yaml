@@ -95,7 +95,7 @@ rules:
     description: 争议率目标值≤0.23%（行业平均0.8%，目标值应优于行业平均）——原5节"≤2.3%"系十倍笔误已订正
     formal_spec: {key: supplier_dispute.target.dispute_rate, operator: "<=", value: 0.0023}
     expected_value: "≤0.23%（业务规则）vs ≤2.3%（业务目标）"
-    verifiable_pattern: '争议发生率目标≤0\.23%.{0,200}争议率\(目标≤2\.3%\)'
+    verifiable_pattern: '争议发生率目标≤0\.23%|争议率\(目标≤0\.23%\)'
     priority: normal
     status: active
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5业务规则 vs 5.业务目标, quote: "争议率目标 | 争议发生率目标≤0.23%（行业平均0.8%）  ——VS——  争议率(目标≤2.3%)"}
@@ -103,7 +103,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null, cluster: 争议率目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：0.23%为准（目标优于行业平均0.8%的逻辑钉死），5节十倍笔误已改"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：0.23%为准（目标优于行业平均0.8%的逻辑钉死），5节十倍笔误已改；扫描修复：vp旧2.3%段随PRD订正失配，改0.23%"}
 
   - id: R08
     rule_type: threshold

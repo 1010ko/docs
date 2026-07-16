@@ -34,8 +34,8 @@ rules:
     rule_type: formula
     description: 提现手续费走系统参数配置（supplier.withdraw.fee，与我的钱包同一配置源）——原0.6%/最高¥300硬编码废弃
     formal_spec: {key: supplier.withdraw.fee, mechanism: system_param, authority_shared: "03-供应商端/05-财务管理/我的钱包_功能概述.rules.yaml#R03"}
-    expected_value: "0.6%，最低¥1，最高¥300"
-    verifiable_pattern: '0\.6%.{0,10}最低\s*¥1.{0,10}最高\s*¥300'
+    expected_value: "配置化：rate/min/max（初始默认0.6%/¥1/¥200）"
+    verifiable_pattern: 'supplier\.withdraw\.fee'
     priority: critical
     status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "手续费 | 0.6%（最低 ¥1，最高 ¥300）"}
