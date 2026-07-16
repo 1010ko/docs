@@ -67,13 +67,13 @@ rules:
     expected_value: "created/processing/resolved/closed"
     verifiable_pattern: 'created.*processing.*resolved.*closed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 8.1 工单状态机, quote: "已创建(created) → 处理中(processing) → 已解决(resolved) → 已关闭(closed)"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "原型中工单号硬编码TK20260420001，工单状态流转（分配/处理/解决/关闭）未见对应原型交互实现，本状态机为设计态描述，缺配套原型/接口可核验", cluster: 客服-工单状态机, suggested_action: accept}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-工单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "原型未实现工单后台流转，需人工核验后端实现或标注为待实现"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：设计态契约激活（原型未实现流转交互，实现时按本状态机落，manual核验）"}
 
   - id: R06
     rule_type: enum

@@ -227,18 +227,18 @@ rules:
 
   - id: R16
     rule_type: condition
-    description: 优惠券默认时区为平台默认时区（Asia/Shanghai），可切换为其他时区
-    formal_spec: {key: coupon.timezone.default, operator: "=", value: "Asia/Shanghai"}
+    description: 优惠券默认时区为 Asia/Shanghai（确定默认值，原"如"字歧义已消），可切换为其他时区
+    formal_spec: {key: coupon.timezone.default, value: Asia/Shanghai, switchable: true}
     expected_value: "Asia/Shanghai"
     verifiable_pattern: 'Asia/Shanghai'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.6.3 指定时区配置, quote: "默认时区为平台默认时区（如 Asia/Shanghai），可切换为其他时区（如 America/New_York、Europe/London 等）"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "原文'如 Asia/Shanghai'用'如'字表述，属举例还是确定默认值语义不完全明确，建议人工确认是否为强制默认值", cluster: 优惠券时区配置, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券时区配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：确定默认值（去『如』消歧）"}
 
   - id: R17
     rule_type: timing

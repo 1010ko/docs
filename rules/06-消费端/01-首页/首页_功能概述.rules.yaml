@@ -7,13 +7,13 @@ rules:
     expected_value: "6个区块，各自filter+sort"
     verifiable_pattern: 'status\s*=\s*.onshelf.*approved\s*=\s*true.*category\s*=\s*.game.*salesCount.*category\s*=\s*.phone.*category\s*=\s*.voucher.*category\s*=\s*.giftcard.'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.3 商品区块（商品区块筛选逻辑）, quote: "新品上市 | `status = 'onshelf'` 且 `approved = true`，按 `createdAt` 降序 | 最新创建优先\n游戏充值 | `category = 'game'` | 运营配置排序\n热门游戏 | `category = 'game'`，按 `salesCount` 降序 | 销量最高优先\n充值卡 | `category = 'phone'` 话费流量等 | 运营配置排序\n代金券 | `category = 'voucher'` 优惠券/代金券类 | 运营配置排序\n礼品卡 | `category = 'giftcard'` 礼品卡类 | 运营配置排序"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "1.2节功能清单与7.3节标题、7.8节EARS需求均称首页'7个商品区块/商品展示区块'，但实际枚举的商品区块（新品上市/游戏充值/热门游戏/充值卡/代金券/礼品卡）仅6个，'7'与实际列出数量不一致，疑似遗漏一个区块名称或计数笔误", cluster: 首页商品区块, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页商品区块, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：区块数『7』计数笔误修正为6（枚举清单为准）"}
 
   - id: R02
     rule_type: enum

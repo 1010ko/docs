@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: enum
-    description: 优惠券类型标签5类——全场通用券/大额神券/无门槛券/游戏专场券/生活服务券（非fixed/percentage枚举）
-    formal_spec: {key: coupon.consumer_view.type_label.enum, allowed: ["全场通用券", "大额神券", "无门槛券", "游戏专场券", "生活服务券"]}
+    description: 优惠券展示标签5类（全场通用/大额神券/无门槛/游戏专场/生活服务）为面向消费者的运营展示分类，与平台侧 coupon.type 计价枚举（满减/折扣/无门槛/新人）为两个独立维度——展示标签由运营配置，计价类型决定优惠计算
+    formal_spec: {key: consumer.coupon.display_tag.enum, allowed: [全场通用券, 大额神券, 无门槛券, 游戏专场券, 生活服务券], dimension: 运营展示分类, independent_of: coupon.type.enum}
     expected_value: "5类标签文案"
     verifiable_pattern: '全场通用券.*大额神券.*无门槛券.*游戏专场券.*生活服务券'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.3 优惠券类型, quote: "全场通用券 | 全品类商品通用……大额神券 | 高面额满减券……无门槛券 | 无最低消费要求……游戏专场券 | 限定游戏品类……生活服务券 | 限定生活服务品类"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "此5类为面向消费者的展示范围标签，与平台侧 coupon.type.enum（满减券/折扣券/无门槛券/新人券，按优惠方式分类）为不同维度的分类体系，仅'无门槛券'字面重合，语义是否对应同一后端类型字段不明，需人工确认两套枚举的映射关系或是否应合并", cluster: 优惠券-类型标签, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-类型标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "两套分类维度关系未在PRD中明确，需人工核对"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：双维度独立声明（展示标签≠计价类型），同名『无门槛券』仅字面重合"}
 
   - id: R06
     rule_type: condition
