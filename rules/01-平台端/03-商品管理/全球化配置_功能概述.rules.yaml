@@ -194,3 +194,17 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地；资金相关critical需统计口径测试"}
+  - id: R14
+    rule_type: api_contract
+    description: 文案契约与i18n key规范（铁律②配套）——key三段式<端>.<模块>.<场景>；规则文案契约=i18n{key,default_zh}双元组；PRD中文=默认语言基准值；未实现前grep miss=manual_required
+    formal_spec: {key: i18n.copy_contract.convention, key_format: "<end>.<module>.<scene>", ends: [admin, enterprise, supplier, merchant, consumer], contract_shape: {i18n_key: stable_grep_target, default_zh: 基准文案}, pre_impl_miss: manual_required}
+    expected_value: "三段式key+双元组契约"
+    verifiable_pattern: 'i18n.*key.*default_zh'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（文案契约与i18n key规范）, quote: "i18n key 命名：<端>.<模块>.<场景> 三段小写下划线…规则库文案契约形态 = i18n: {key, default_zh} 双元组"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造：对外契约(全站文案键名空间)critical"}
