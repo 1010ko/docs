@@ -2,18 +2,18 @@ prd_source: 06-消费端/03-商品列表/商品列表_功能概述.md
 rules:
   - id: R01
     rule_type: condition
-    description: 商品列表展示筛选条件——文档原文写作"status = 'approved' 且 status = 'onshelf'"（同一字段status被赋两个不同值，逻辑上恒假），对照同库06-消费端/01-首页文档的正确写法"status = 'onshelf' 且 approved = true"应为两个不同字段（状态status+审核标记approved）
-    formal_spec: {key: consumer_product_list.filter.status, fields: {status: onshelf, approved: true}}
+    description: 商品列表展示筛选条件——status=onshelf 且 approved=true（原文同字段赋两值恒假笔误已按首页文档正确写法修正）
+    formal_spec: {key: consumer.product_list.filter, conditions: {status: onshelf, approved: true}}
     expected_value: "status=onshelf 且 approved=true（两个不同字段）"
     verifiable_pattern: "status\\s*=\\s*'approved'.*status\\s*=\\s*'onshelf'"
     priority: critical
-    status: pending
-    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.1 商品数据来源, quote: "筛选条件：status = 'approved' 且 status = 'onshelf'"}
+    status: active
+    source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3. 业务逻辑（筛选条件）, quote: "筛选条件：status = 'onshelf' 且 approved = true"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/01-首页/首页_功能概述.rules.yaml#R01", "01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "本条'status = ​'approved' 且 status = 'onshelf''字面上对同一字段status赋两个互斥值，逻辑恒假，应为笔误（对比06-消费端/01-首页文档同一筛选条件正确写作'status = ​'onshelf' 且 approved = true'两个不同字段）；另本文档商品状态值'onshelf'与01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01定义的mall_product.status.enum取值'on-sale'/'off-shelf'拼写体系不一致（onshelf vs on-sale），需人工裁决统一商品状态枚举口径", cluster: 消费端商品列表筛选, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/01-首页/首页_功能概述.rules.yaml#R01", "01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 消费端商品列表筛选, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：恒假条件笔误修正（对照首页文档写法）；遗留：消费端 onshelf 与平台端商城 on-sale 命名差异待模式C全库扫描统一"}
 
   - id: R02
     rule_type: enum

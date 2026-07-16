@@ -2,18 +2,18 @@ prd_source: 03-供应商端/02-商品与库存/商品中心_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商品（SPU）状态机5态——草稿(draft)/待审核(pending_review)/审核驳回(review_rejected)/在售(on_sale)/已下架(off_shelf)，与平台端商品列表/商品审核文档定义完全一致
-    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf]}
+    description: 商品（SPU）状态机5态跨端引用视图——权威源=平台端商品列表 9.1（裁决点13），供应商端同构复述
+    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf], authority: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01"}
     expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
     verifiable_pattern: '草稿 \| `draft`.*待审核 \| `pending_review`.*审核驳回 \| `review_rejected`.*在售 \| `on_sale`.*已下架 \| `off_shelf`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 8.1 商品生命周期状态机, quote: "草稿 | `draft` | 灰色 | 商品已创建但未提交审核 | 供应商创建商品 | 待审核\n待审核 | `pending_review` | 黄色 | 已提交审核，等待平台处理 | 供应商提交审核 | 审核驳回、在售\n审核驳回 | `review_rejected` | 红色 | 平台审核不通过 | 平台审核驳回 | 待审核（修改重提）\n在售 | `on_sale` | 绿色 | 商品在商城正常销售 | 供应商上架 | 已下架\n已下架 | `off_shelf` | 灰色 | 商品暂停销售 | 供应商主动下架 | 在售（重新上架）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#(product.status.enum)", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义完全一致，无冲突，属跨端复述, cluster: 商品生命周期状态机, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：裁决点13延伸——平台端商品列表为SPU状态机权威"}
 
   - id: R02
     rule_type: data_flow

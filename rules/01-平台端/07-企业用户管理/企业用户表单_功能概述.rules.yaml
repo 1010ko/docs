@@ -67,13 +67,13 @@ rules:
     expected_value: "JPG/PNG/PDF，≤10MB"
     verifiable_pattern: 'JPG.*PNG.*PDF.*10MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.4 资质文件上传交互, quote: "支持 JPG/PNG/PDF 格式，单个文件不超过 10MB。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户资质上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：本条为营业执照上传约束权威定义（列表文档引用）"}
 
   - id: R06
     rule_type: condition

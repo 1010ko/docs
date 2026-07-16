@@ -122,15 +122,15 @@ rules:
 
   - id: R09
     rule_type: condition
-    description: 独立表单页营业执照上传——支持JPG/PNG/PDF格式，不超过10MB（与企业用户表单文档口径一致）
-    formal_spec: {key: enterprise_user.form.business_license.file_constraint, allowed_ext: [jpg, png, pdf], max_size_mb: 10}
+    description: 独立表单页营业执照上传——支持JPG/PNG/PDF格式，不超过10MB（引用视图，权威源=企业用户表单R05）
+    formal_spec: {key: enterprise_user.license_upload, formats: [JPG, PNG, PDF], max_size_mb: 10, authority: "01-平台端/07-企业用户管理/企业用户表单_功能概述.rules.yaml#R05"}
     expected_value: "JPG/PNG/PDF，≤10MB"
     verifiable_pattern: 'JPG/PNG/PDF.*10MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.4.3 独立表单页字段, quote: "资质文件 | 营业执照 | 否 | 文件上传（JPG/PNG/PDF，≤10MB）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "企业用户表单_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: "与企业用户表单_功能概述.rules.yaml#R05为同一字段约束在两文档重复声明，数值一致无冲突，建议合并保留一处权威定义", cluster: 企业用户资质上传, suggested_action: reject}
+    ai_review: {verifiability: high, duplicate_of: "企业用户表单_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户资质上传, suggested_action: reject}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：同值重复声明合并——表单文档为字段约束权威"}
