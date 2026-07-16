@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: condition
-    description: 超级管理员角色不可删除，商户至少保留一个超级管理员
-    formal_spec: {key: merchant_operator.super_admin.delete_protection, operator: "=", value: true}
-    expected_value: "至少保留1个超级管理员"
-    verifiable_pattern: '超级管理员角色不可删除，至少保留一个超级管理员'
+    description: 超级管理员角色为系统内置，不可删除、不可禁用、权限不可修改；root 账号不可禁用、不可剥离超级管理员角色（"至少保留一个超级管理员"由 root 保护机制保障，非人数计数校验；权威源=代码 ErrRootProtected）
+    formal_spec: {key: merchant_operator.super_admin.delete_protection, builtin_immutable: [delete, disable, edit_permission], root_protected: [disable, revoke_superadmin]}
+    expected_value: "内置不可删/禁/改权 + root不可禁/不可剥superadmin"
+    verifiable_pattern: 'ErrRootProtected|不可剥离超级管理员'
     priority: critical
-    status: pending
-    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "超级管理员角色不可删除，至少保留一个超级管理员"}
-    extracted_by: ai
-    confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条文案位于'操作员与角色的关系'节，未明确该保护规则约束的是角色实体(超级管理员角色不可被删除)还是操作员账号数量(至少1个操作员持有超级管理员角色)，需人工确认落库校验对象，且需与角色管理_功能概述文档的同类规则对照一致性", cluster: 商户操作员超级管理员保护, suggested_action: accept}
+    status: active
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "超级管理员角色为系统内置，不可删除、不可禁用、权限不可修改；root 账号不可禁用、不可剥离超级管理员角色（\"至少保留一个超级管理员\"由 root 保护机制保障，非人数计数校验）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "05-商户端/06-权限管理/角色管理_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员超级管理员保护, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：保护对象订正——角色实体保护+root账号保护两层，非操作员数量约束"}
 
   - id: R06
     rule_type: condition

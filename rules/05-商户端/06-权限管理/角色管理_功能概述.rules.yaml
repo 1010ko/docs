@@ -77,24 +77,24 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 自定义角色删除前必须校验——①非预设角色 ②该角色下无关联操作员；有关联操作员则禁止删除并提示"该角色下存在N名操作员，请先移除后再删除"
-    formal_spec: {key: merchant_role.delete.validation, checks: [非预设角色, 无关联操作员]}
-    expected_value: "非预设角色且无关联操作员"
-    verifiable_pattern: '校验该角色是否为预设角色，预设角色不可删除.*校验该角色下是否有关联的操作员'
+    description: 角色删除三层保护（权威源=代码，与平台/企业端同一套 iam）——①预设/系统内置角色（is_system）不可删除、不可禁用、权限不可修改；②有关联操作员的角色不可删除（提示"该角色下存在N名操作员，请先移除后再删除"）；③root 账号不可禁用、不可剥离超级管理员（"至少保留一个超级管理员"由 root 保护保障，非人数计数）
+    formal_spec: {key: merchant_role.delete.validation, builtin_immutable: [delete, disable, edit_permission], role_in_use_undeletable: true, root_protected: [disable, revoke_superadmin]}
+    expected_value: "内置不可删/禁/改权 + 有关联不可删 + root保护"
+    verifiable_pattern: 'ErrSuperadminProtected|ErrRoleSystemImmutable|ErrRoleInUse|ErrRootProtected'
     priority: critical
-    status: pending
-    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.4 角色删除校验逻辑, quote: "删除自定义角色前，系统必须执行以下校验：\n1. 校验该角色是否为预设角色，预设角色不可删除\n2. 校验该角色下是否有关联的操作员，如有成员关联则禁止删除并提示\"该角色下存在N名操作员，请先移除后再删除\"\n3. 校验通过后，方可执行删除操作"}
-    extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["05-商户端/06-权限管理/操作员列表_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "05-商户端/06-权限管理/操作员列表_功能概述.rules.yaml#R05声称'超级管理员角色不可删除，至少保留一个超级管理员'，暗示存在'系统至少保留1名超级管理员操作员'的数量约束；但本文档§3.4完整删除校验逻辑仅含'非预设角色'和'无关联操作员'两项，未包含任何'至少保留1个超级管理员操作员'的显式校验，两文档对该约束的落地方式不一致，需人工裁决该约束是否真实存在及由哪个校验点实现", cluster: 商户角色删除校验, suggested_action: edit}
+    status: active
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.4 角色删除校验逻辑, quote: "1. 校验该角色是否为预设/系统内置角色（`is_system`），预设角色不可删除、不可禁用、权限不可修改\n2. 校验该角色下是否有关联的操作员，如有成员关联则禁止删除并提示\"该角色下存在N名操作员，请先移除后再删除\"\n3. 校验通过后，方可执行删除操作（物理删除，非状态）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "02-企业端/07-权限管理/角色管理_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色删除校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：与企业端裁决点8同款三层口径，操作员列表R05 的『至少保留一个』订正为 root 保护语义"}
 
   - id: R07
     rule_type: enum
-    description: 功能权限矩阵七种操作权限——仅看盘/查看/编辑/添加/删除/分配权限/分配用户
-    formal_spec: {key: merchant_role.permission_matrix.actions.enum, allowed: [仅看盘, 查看, 编辑, 添加, 删除, 分配权限, 分配用户]}
-    expected_value: "7种"
+    description: 功能权限矩阵七种操作权限——仅看盘(stats-view)/查看(view)/编辑(edit)/添加(create)/删除(delete)/分配权限(assign-permission)/分配用户(assign-user)，映射代码权限码操作段（权威源=proto option 扫描）
+    formal_spec: {key: merchant_role.permission_matrix.actions.enum, allowed: [stats-view, view, edit, create, delete, assign-permission, assign-user], authority: "01-平台端/13-权限管理/权限配置_功能概述.rules.yaml#R03"}
+    expected_value: "7种（映射代码操作段 stats-view|view|edit|create|delete|assign-permission|assign-user）"
     verifiable_pattern: '仅看盘.*查看.*编辑.*添加.*删除.*分配权限.*分配用户'
     priority: critical
     status: pending

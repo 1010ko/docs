@@ -1,3 +1,4 @@
+# 2026-07-16 裁决：权限配置页整篇废弃（权限必须按角色配置，唯一入口=角色管理功能权限Tab），本文件全部规则 rejected 留档
 prd_source: 05-商户端/06-权限管理/权限配置_功能概述.md
 rules:
   - id: R01
@@ -7,7 +8,7 @@ rules:
     expected_value: "5模块×3项"
     verifiable_pattern: '商品管理.*订单管理.*财务管理.*商品授权.*账户设置'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.1 权限模块卡片列表, quote: "1 | 商品管理 | ... | 3 | 查看商品列表、商品上架/下架、查看商品详情\n2 | 订单管理 | ... | 3 | 查看订单列表、查看订单详情、订单重试\n3 | 财务管理 | ... | 3 | 查看账户余额、账户充值、查看对账单\n4 | 商品授权 | ... | 3 | 查看授权商品列表、查看授权详情与价格、申请商品授权\n5 | 账户设置 | ... | 3 | 查看角色、编辑角色、管理操作员"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +23,7 @@ rules:
     expected_value: "取消勾选+禁用"
     verifiable_pattern: '关闭模块级Toggle时，该模块下所有权限项的查看/操作checkbox同步取消勾选并置为禁用状态'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "1. **Toggle启用 → 禁用**：关闭模块级Toggle时，该模块下所有权限项的查看/操作checkbox同步取消勾选并置为禁用状态"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +38,7 @@ rules:
     expected_value: "可勾选，不自动勾选"
     verifiable_pattern: '开启模块级Toggle时，该模块下所有权限项的查看/操作checkbox恢复为可勾选状态，默认不自动勾选'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "2. **Toggle禁用 → 启用**：开启模块级Toggle时，该模块下所有权限项的查看/操作checkbox恢复为可勾选状态，默认不自动勾选"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +53,7 @@ rules:
     expected_value: "相互独立"
     verifiable_pattern: '查看/操作独立：两项checkbox相互独立，无互斥关系'
     priority: normal
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "3. **查看/操作独立**：两项checkbox相互独立，无互斥关系"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +68,7 @@ rules:
     expected_value: "点击保存后生效"
     verifiable_pattern: '保存生效：所有权限变更需点击.保存配置.按钮后生效'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.3 模块级Toggle与逐项权限联动逻辑, quote: "4. **保存生效**：所有权限变更需点击\"保存配置\"按钮后生效"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +83,7 @@ rules:
     expected_value: "查看/编辑，数据范围均为本商户数据"
     verifiable_pattern: '查看.*查看权限配置页面.*本商户数据.*编辑.*修改权限配置、保存配置.*本商户数据'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看权限配置页面 | 本商户数据\n编辑 | 修改权限配置、保存配置 | 本商户数据"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +98,7 @@ rules:
     expected_value: "商品管理默认展开"
     verifiable_pattern: '第一个卡片（商品管理）默认展开，其余默认折叠'
     priority: low
-    status: pending
+    status: rejected
     source: {file: 05-商户端/06-权限管理/权限配置_功能概述.md, section: 3.1 权限模块卡片列表, quote: "共5个权限模块卡片...第一个卡片（商品管理）默认展开，其余默认折叠。"}
     extracted_by: ai
     confidence: 0.8
