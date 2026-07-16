@@ -182,9 +182,9 @@ rules:
 
   - id: R13
     rule_type: enum
-    description: 账户充值支付方式二分类——对公转账/支付宝
-    formal_spec: {key: purchase_center.recharge.method.enum, allowed: [bank_transfer, alipay]}
-    expected_value: "对公转账/支付宝"
+    description: 账户充值支付方式三分类——对公转账/支付宝/微信支付（权威=充值订单#R03/企业支付路由#R08，2026-07-16 枚举对齐）
+    formal_spec: {key: purchase_center.recharge.method.enum, allowed: [bank_transfer, alipay, wechat]}
+    expected_value: "bank_transfer/alipay/wechat"
     verifiable_pattern: '对公转账.*支付宝'
     priority: normal
     status: active
@@ -193,4 +193,4 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心充值, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：入口投影缺微信补齐；最低金额引支付路由(值待¥100/0.01裁决)"}

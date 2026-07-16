@@ -17,8 +17,8 @@ rules:
 
   - id: R02
     rule_type: data_flow
-    description: 支付状态流转——待支付→路由匹配中；路由匹配中→支付处理中/支付失败；支付处理中→支付成功/支付失败；支付失败→路由匹配中（用户点击重试）
-    formal_spec: {key: enterprise_payment_route.status.transitions, edges: [{from: pending, to: routing, trigger: 用户点击确认支付}, {from: routing, to: processing, trigger: 路由匹配成功}, {from: routing, to: failed, trigger: 全链路失败}, {from: processing, to: success, trigger: 支付渠道回调成功}, {from: processing, to: failed, trigger: 支付渠道回调失败}, {from: failed, to: routing, trigger: 用户点击重试}]}
+    description: 支付状态流转——待支付→路由匹配中→支付处理中→支付成功/支付失败；failed为终态（重试=创建新充值单重新走路由，2026-07-16 对齐充值订单裁决）
+    formal_spec: {key: enterprise_payment_route.status.transitions, edges: [{from: pending, to: routing, trigger: 用户点击确认支付}, {from: routing, to: processing, trigger: 路由匹配成功}, {from: routing, to: failed, trigger: 全链路失败}, {from: processing, to: success, trigger: 支付渠道回调成功}, {from: processing, to: failed, trigger: 支付渠道回调失败}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业支付路由状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(语义矛盾)：failed→routing重试边删除(failed终态,重试=新单)；『不生成充值订单』三处EARS/场景与建单裁决相抵已改写"}
 
   - id: R03
     rule_type: threshold
