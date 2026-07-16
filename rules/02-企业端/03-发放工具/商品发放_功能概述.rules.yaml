@@ -18,7 +18,7 @@ rules:
   - id: R02
     rule_type: data_flow
     description: 商品发放状态流转——编辑中→待确认→发放中→已完成/发放失败(失败可重试回发放中)；H5领取路径叠加领取中→部分领取→已完成/已过期
-    formal_spec: {key: product_gift.status.transitions, edges: [{from: editing, to: pending, trigger: 完成步骤3校验}, {from: pending, to: distributing, trigger: 点击确认发放}, {from: distributing, to: completed, trigger: 发放完成或全部领取}, {from: distributing, to: failed, trigger: 发放异常}, {from: failed, to: distributing, trigger: 重试}, {from: distributing, to: claiming, trigger: H5领取方式首个客户领取}, {from: claiming, to: partial, trigger: 部分客户领取}, {from: partial, to: expired, trigger: 到达有效期截止}, {from: claiming, to: completed, trigger: 全部领取}, {from: partial, to: completed, trigger: 剩余全部领取}]}
+    formal_spec: {key: product_gift.status.transitions, edges: [{from: editing, to: pending, trigger: 完成步骤3校验}, {from: pending, to: distributing, trigger: 点击确认发放}, {from: distributing, to: completed, trigger: 发放完成或全部领取}, {from: distributing, to: failed, trigger: 发放异常}, {from: failed, to: distributing, trigger: 重试}, {from: distributing, to: claiming, trigger: H5领取方式首个客户领取}, {from: claiming, to: partial, trigger: 部分客户领取}, {from: partial, to: expired, trigger: 到达有效期截止}, {from: claiming, to: completed, trigger: 全部领取}, {from: partial, to: completed, trigger: 剩余全部领取}, {from: claiming, to: expired, trigger: 有效期截止且零领取}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发放状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：spec缺claiming→completed与partial→completed两边(source引句明确列出)，补齐与余额发放R02对齐"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：spec缺claiming→completed与partial→completed两边(source引句明确列出)，补齐与余额发放R02对齐；补claiming→expired死滞出边(对齐余额发放)"}
 
   - id: R03
     rule_type: condition

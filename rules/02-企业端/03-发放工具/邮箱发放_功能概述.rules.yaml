@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 可发放商品必须处于"已授权"状态才能被选择
-    formal_spec: {key: email_gift.product_eligibility, allowed_status: [authorized]}
+    description: 可发放商品资格三重约束——已授权 + 有已完成采购订单 + 发放数量≤企业可用库存（兑换成功扣减企业库存池；与商品发放#R03/#R04口径统一）
+    formal_spec: {key: email_gift.product.eligibility, authorized: true, purchased_completed: true, qty_lte_available_stock: true, redeem_deducts: enterprise_stock_pool}
     expected_value: "已授权"
     verifiable_pattern: '所选商品必须处于「已授权」状态'
     priority: critical
     status: active
-    source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤1商品选择）, quote: "规则2：所选商品必须处于「已授权」状态"}
+    source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤1商品选择）, quote: "规则2：所选商品必须处于「已授权」状态…规则3：所选商品须有已完成采购订单且发放数量 ≤ 企业可用库存；兑换成功时从企业库存池扣减——无采购来源不可发码"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-商品选择, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补,推导待抽查)：原仅『已授权』无库存/采购约束，无中生有发码商业上不可能——对齐商品发放三重资格，PRD补规则3"}
 
   - id: R04
     rule_type: threshold
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-邮件模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记(铁律②)：主题按语言库逐语言配置，见#R11"}
 
   - id: R06
     rule_type: condition
@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-邮件模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记(铁律②)：默认值为默认语言初始值，逐语言配置，见#R11"}
 
   - id: R07
     rule_type: condition
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-邮件模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记(铁律②)：正文按语言库逐语言配置，{兑换码}变量语言无关，见#R11"}
 
   - id: R08
     rule_type: threshold
@@ -149,3 +149,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮箱发放-确认发送, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R11
+    rule_type: condition
+    description: 邮箱发放邮件模板（主题/正文/发件人名称）按语言库逐语言配置——默认语言必填缺失降级，按收件人语言偏好发送；变量占位不受语言影响（铁律②实例化，邮件直达C端）
+    formal_spec: {key: email_gift.template.i18n, fields: [subject, body, sender_name], per_language: true, default_language_required: true, fallback: default_language, send_by: recipient_language_preference}
+    expected_value: "逐语言配置，按收件人偏好发送"
+    verifiable_pattern: '逐语言配置.*收件人语言偏好'
+    priority: normal
+    status: active
+    source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 3. 业务逻辑（多语言注记）, quote: "主题/正文/发件人名称均为用户可见文本——按语言库逐语言配置（默认语言必填，缺失降级），发送时按收件人语言偏好取对应版本"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：全球化配置#R12在发放工具实例化，R05/R06/R07单语言设计受此约束"}

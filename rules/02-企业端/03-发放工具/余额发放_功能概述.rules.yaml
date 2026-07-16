@@ -18,7 +18,7 @@ rules:
   - id: R02
     rule_type: data_flow
     description: 余额发放状态流转——编辑中→待确认(完成步骤1校验)→已创建(确认创建成功)→领取中(首个客户开始领取)→已完成/部分领取(部分客户领取)→已完成/已过期(有效期截止)
-    formal_spec: {key: balance_gift.status.transitions, edges: [{from: editing, to: pending, trigger: 完成步骤1校验}, {from: pending, to: created, trigger: 确认创建成功}, {from: created, to: claiming, trigger: 首个客户开始领取}, {from: claiming, to: completed, trigger: 全部客户领取完成}, {from: claiming, to: partial, trigger: 部分客户领取}, {from: partial, to: completed, trigger: 全部客户领取完成}, {from: partial, to: expired, trigger: 到达有效期截止}]}
+    formal_spec: {key: balance_gift.status.transitions, edges: [{from: editing, to: pending, trigger: 完成步骤1校验}, {from: pending, to: created, trigger: 确认创建成功}, {from: created, to: claiming, trigger: 首个客户开始领取}, {from: claiming, to: completed, trigger: 全部客户领取完成}, {from: claiming, to: partial, trigger: 部分客户领取}, {from: partial, to: completed, trigger: 全部客户领取完成}, {from: partial, to: expired, trigger: 到达有效期截止}, {from: created, to: expired, trigger: 有效期截止且零领取}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额发放状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(死滞)：created零领取到期无出边与30天有效期矛盾，补created→expired；PRD状态表同步"}
 
   - id: R03
     rule_type: threshold
