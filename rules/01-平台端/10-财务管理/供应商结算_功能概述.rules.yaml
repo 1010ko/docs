@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 财务审核中驳回结算单——按业务场景JS-03与状态流转规则说明，驳回后回到"待提交申请"状态
+    description: 财务审核中驳回结算单——退回至待提交申请(pending_submit)状态（文档内四处表述取多数+结算审核模块佐证，原EARS"退回至已接收"笔误已修正）
     formal_spec: {key: finance.settlement.reject_target, value: "pending_submit"}
     expected_value: "驳回→待提交申请"
     verifiable_pattern: '驳回后回到「待提交申请」状态'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机（状态流转规则）, quote: "驳回后回到「待提交申请」状态"}
     extracted_by: ai
     confidence: 0.6
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 本文档对"审核驳回"目标状态存在自相矛盾三处表述——本节文字与场景JS-03（4.场景表）均写"回到待提交申请"；但状态说明表（行"财务审核中"）与EARS需求7.9节均写"退回至已接收状态"。两套表述指向不同状态码，需人工裁决以哪个为准, cluster: 结算状态机, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 本文档对"审核驳回"目标状态存在自相矛盾三处表述——本节文字与场景JS-03（4.场景表）均写"回到待提交申请"；但状态说明表（行"财务审核中"）与EARS需求7.9节均写"退回至已接收状态"。两套表述指向不同状态码，需人工裁决以哪个为准, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：驳回目标=待提交申请（3:1多数表述+审核文档全篇一致佐证）"}
 
   - id: R04
     rule_type: condition

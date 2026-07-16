@@ -107,18 +107,18 @@ rules:
 
   - id: R08
     rule_type: threshold
-    description: "固定费率默认值3%（3.7.3节费率类型说明表，列头虽标注为\"示例\"但正文明确写\"默认3%\"）"
+    description: 固定费率默认值3%（真实默认值——正文明确写"默认"，已从示例列挪出至说明列）
     formal_spec: {key: settlement_rule.fixed_rate.default, value: 0.03}
     expected_value: "3%"
     verifiable_pattern: '固定费率 \| 按品类统一比例 \| 默认3%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.3 平台费率配置, quote: "固定费率 | 按品类统一比例 | 默认3%"}
     extracted_by: ai
     confidence: 0.5
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 该值位于表格"示例"列下（表头：费率类型|说明|示例），按抽取准则示例列数据不应抽取；但单元格正文用词是"默认3%"而非"如3%"等示例措辞，与3.4节明确标注"示例"的费率（话费充值5%）写法不同，是否为真实默认值需人工裁决, cluster: 结算计算, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 该值位于表格"示例"列下（表头：费率类型|说明|示例），按抽取准则示例列数据不应抽取；但单元格正文用词是"默认3%"而非"如3%"等示例措辞，与3.4节明确标注"示例"的费率（话费充值5%）写法不同，是否为真实默认值需人工裁决, cluster: 结算计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按『正文写默认即真默认』判定保留，PRD表格已订正示例/默认边界"}
 
   - id: R09
     rule_type: condition

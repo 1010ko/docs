@@ -32,33 +32,33 @@ rules:
 
   - id: R03
     rule_type: threshold
-    description: 商户结算周期T+7，平台佣金率5.5%，支付费率0.6%（与商户订单模块口径一致）
+    description: 商户结算周期T+7，平台佣金率5.5%，支付费率0.6%（引用视图，结算参数权威=商户订单文档）
     formal_spec: {key: merchant_order.settlement.cycle_days, operator: "=", value: 7}
     expected_value: "T+7，佣金5.5%，支付费0.6%"
     verifiable_pattern: 'T\+7.*5\.5%.*0\.6%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 3.3 结算体系, quote: "结算周期 | T+7（订单完成后7天结算）\n平台佣金率 | 5.5%\n支付费率 | 0.6%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "商户订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与商户订单_功能概述.rules.yaml#R03/#R04为同一结算参数在两文档重复声明，数值一致无冲突，建议合并保留一处权威定义", cluster: 商户结算体系, suggested_action: reject}
+    ai_review: {verifiability: high, duplicate_of: "商户订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户结算体系, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：同值重复合并——商户订单文档为结算参数权威，本条引用"}
 
   - id: R04
     rule_type: condition
-    description: 商户结算方式为平台T+N统一结算，v7.3版本已废弃线下结算
+    description: 商户结算方式为平台T+7统一结算，v7.3已废弃线下结算（原T+N泛化表述统一为T+7固定值）
     formal_spec: {key: merchant.settlement.method, operator: "=", value: platform_unified_settlement}
-    expected_value: "平台T+N统一结算，线下结算已废弃(v7.3)"
-    verifiable_pattern: 'T\+N统一结算.*废弃线下结算'
+    expected_value: "平台T+7统一结算，线下结算已废弃(v7.3)"
+    verifiable_pattern: 'T\+7统一结算.*废弃线下结算'
     priority: normal
-    status: pending
-    source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 3.3 结算体系, quote: "结算方式 | 平台T+N统一结算（v7.3已废弃线下结算）"}
+    status: active
+    source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 3.3 结算体系, quote: "结算方式 | 平台T+7统一结算（v7.3已废弃线下结算；结算参数权威=商户订单文档）"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'T+N'与3.3表格上方及商户订单文档均写'T+7'固定值，此处又用'T+N'泛化表述，属同名异义的粒度表述差异，需人工确认N是否恒等于7或存在可变周期", cluster: 商户结算体系, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户结算体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "T+N与T+7的关系未在PRD中明确，需人工澄清是否为同一固定周期"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：T+N即T+7（无可变周期），泛化表述已订正"}
 
   - id: R05
     rule_type: condition
