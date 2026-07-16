@@ -122,18 +122,18 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 资金状态机六值枚举——待结算(pending)/已结算(settled)/冻结中(frozen)/已到账(completed)/已拒绝(rejected)/已解冻(unfrozen)
+    description: 资金条目状态机六值（资金全链路权威）——pending待结算/settled已结算/frozen冻结中(提现处理期，展示别名"审核中")/completed已到账/rejected已拒绝/unfrozen已解冻；提现单另有独立五态流程状态机（结算管理文档），对象不同互不冲突
     formal_spec: {key: supplier_wallet.fund.status.enum, allowed: [pending, settled, frozen, completed, rejected, unfrozen]}
     expected_value: "pending|settled|frozen|completed|rejected|unfrozen"
     verifiable_pattern: 'pending.*settled.*frozen.*completed.*rejected.*unfrozen'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 8 状态机定义-状态说明, quote: "待结算 | pending ... 已结算 | settled ... 冻结中 | frozen ... 已到账 | completed ... 已拒绝 | rejected ... 已解冻 | unfrozen"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: "本状态机覆盖\"待结算→提现到账\"全链路（6态），结算管理_功能概述.rules.yaml#R10仅覆盖提现子流程（5态：pending/processing/completed/rejected/cancelled），两者对\"处理中\"阶段命名不同（frozen vs processing）、拒绝后终态命名也不同（unfrozen vs cancelled），需人工确认是否为同一状态机的不同粒度描述", cluster: 资金状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: null待结算→提现到账\"全链路（6态），结算管理_功能概述.rules.yaml#R10仅覆盖提现子流程（5态：pending/processing/completed/rejected/cancelled），两者对\"处理中\"阶段命名不同（frozen vs processing）、拒绝后终态命名也不同（unfrozen vs cancelled），需人工确认是否为同一状态机的不同粒度描述", cluster: 资金状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及资金且与结算管理文档命名冲突，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分层各管各对象（资金条目 vs 提现单）"}
 
   - id: R10
     rule_type: condition
@@ -152,33 +152,33 @@ rules:
 
   - id: R11
     rule_type: enum
-    description: 收支明细筛选-交易类型下拉——全部类型/收入/结算入账/提现/手续费，精准匹配
-    formal_spec: {key: supplier_wallet.wallet_transaction_filter.type.enum, allowed: [全部类型, 收入, 结算入账, 提现, 手续费]}
+    description: 收支明细筛选-交易类型下拉——统一五类字典：全部类型/收入(原销售并入)/结算入账/提现/手续费/扣费，与结算管理同表
+    formal_spec: {key: supplier.transaction.type.enum, allowed: [收入, 结算入账, 提现, 手续费, 扣费]}
     expected_value: "全部类型|收入|结算入账|提现|手续费"
     verifiable_pattern: '全部类型/收入/结算入账/提现/手续费'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "类型 | 下拉选择 | 全部类型/收入/结算入账/提现/手续费 | 精准匹配 | 收支明细"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: "与结算管理_功能概述.rules.yaml#R08交易类型枚举（销售/扣费/提现）同为\"交易类型\"概念但取值集不同（本文档含收入/结算入账/手续费，无销售/扣费），疑为同一交易分类体系的两种不一致表述，需人工裁决统一口径", cluster: 收支明细, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: null交易类型\"概念但取值集不同（本文档含收入/结算入账/手续费，无销售/扣费），疑为同一交易分类体系的两种不一致表述，需人工裁决统一口径", cluster: 收支明细, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：交易类型并集统一五类，两文档同表"}
 
   - id: R12
     rule_type: enum
-    description: 结算记录筛选-状态下拉——全部状态/待结算/已结算/审核中，精准匹配
+    description: 结算记录筛选-状态下拉——全部状态/待结算/已结算/冻结中（展示文案"审核中"=资金状态机 frozen 别名），精准匹配
     formal_spec: {key: supplier_wallet.settlement_filter.status.enum, allowed: [全部状态, 待结算, 已结算, 审核中]}
     expected_value: "全部状态|待结算|已结算|审核中"
     verifiable_pattern: '全部状态/待结算/已结算/审核中'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/待结算/已结算/审核中 | 精准匹配 | 结算记录"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "\"审核中\"状态未在本文档8节资金状态机中定义（状态机仅有pending/settled/frozen/completed/rejected/unfrozen），存在筛选枚举与状态机定义不一致的潜在缺口", cluster: 结算记录, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null审核中\"状态未在本文档8节资金状态机中定义（状态机仅有pending/settled/frozen/completed/rejected/unfrozen），存在筛选枚举与状态机定义不一致的潜在缺口", cluster: 结算记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：『审核中』订正为 frozen 展示别名，筛选枚举与状态机对齐"}
 
   - id: R13
     rule_type: enum

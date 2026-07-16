@@ -17,18 +17,18 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 结算类型四值枚举——月结(monthly)/周结(weekly)/实时结算(realtime)/人工结算(manual)，决定结算单生成频率
-    formal_spec: {key: settlement_rule.type.enum, allowed: [monthly, weekly, realtime, manual]}
+    description: 结算类型/周期统一六档全集（3.2与3.7.1合并）——日结T+1/周期结T+7/周结weekly/月结monthly/实时realtime/人工manual，逐规则下拉选配
+    formal_spec: {key: settlement.rule.cycle.enum, allowed: [T+1, T+7, weekly, monthly, realtime, manual], configurable_per_rule: true}
     expected_value: "monthly|weekly|realtime|manual"
     verifiable_pattern: '月结（monthly）.*周结（weekly）.*实时结算（realtime）.*人工结算（manual）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.2 结算周期规则维度, quote: "结算类型 | 月结（monthly）/ 周结（weekly）/ 实时结算（realtime）/ 人工结算（manual） | 定义结算单生成频率"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [R11], preset_violation: null, quality_issue: 本文档3.7.1节"结算周期"表定义了另一套周期编码（日结T+1/周结weekly/月结monthly），缺少3.2节的"实时结算/人工结算"两种类型，且新增3.2未提及的"日结"类型，两处对结算周期的类型集合不一致, cluster: 结算规则配置, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [R11], preset_violation: null, quality_issue: 本文档3.7.1节"结算周期"表定义了另一套周期编码（日结T+1/周结weekly/月结monthly），缺少3.2节的"实时结算/人工结算"两种类型，且新增3.2未提及的"日结"类型，两处对结算周期的类型集合不一致, cluster: 结算规则配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两处集合合并为六档，T+7 收编入集合（自然日）"}
 
   - id: R03
     rule_type: enum
@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: threshold
-    description: 最低结算额——低于该金额不生成结算单，3.7.4节给出具体值1000元；但7.3.1弹窗字段将其定义为逐条规则可自定义配置的数字输入项，两处对"是否可配置"表述不一致
-    formal_spec: {key: settlement_rule.min_settlement_amount.default, value: 1000, unit: CNY}
+    description: 最低结算额为逐规则可配置项，默认 1,000 元——低于该金额不生成结算单，自动累积至下一周期合并
+    formal_spec: {key: settlement.rule.min_amount, default: 1000, configurable_per_rule: true, below_behavior: 累积至下一周期}
     expected_value: "1000元（3.7.4）；同时7.3.1声明为逐规则自定义字段"
     verifiable_pattern: '最低结算额为1,000元'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.4 最低结算额, quote: "最低结算额为1,000元，当期结算金额低于此值时不生成结算单"}
     extracted_by: ai
     confidence: 0.55
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.7.4节称"最低结算额为1,000元"（暗示全局固定值），但3.2节与7.3.1弹窗字段均将"最低结算额"定义为每条规则可自定义的数字输入项（无默认值说明），两处对该字段是全局常量还是逐规则可配置项表述矛盾，需人工裁决, cluster: 结算规则配置, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.7.4节称"最低结算额为1,000元"（暗示全局固定值），但3.2节与7.3.1弹窗字段均将"最低结算额"定义为每条规则可自定义的数字输入项（无默认值说明），两处对该字段是全局常量还是逐规则可配置项表述矛盾，需人工裁决, cluster: 结算规则配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：可配置+默认1000（3.7.4固定值即默认值），两处表述矛盾消解"}
 
   - id: R06
     rule_type: condition
@@ -152,18 +152,18 @@ rules:
 
   - id: R11
     rule_type: enum
-    description: 结算周期三档编码（3.7.1节）——日结(T+1,次日执行)/周结(weekly,每周一)/月结(monthly,每月1日)，与3.2节结算类型枚举（月结/周结/实时/人工）不完全一致
-    formal_spec: {key: settlement_rule.cycle.enum, allowed: [{code: "T+1", name: "日结", exec: "次日执行"}, {code: weekly, name: "周结", exec: "每周一"}, {code: monthly, name: "月结", exec: "每月1日"}]}
+    description: 结算周期六档编码（3.7.1，与3.2同一集合）——T+1次日/T+7完成后第7自然日/weekly每周一/monthly每月1日/realtime即结/manual人工触发
+    formal_spec: {key: settlement.rule.cycle.enum, allowed: [T+1, T+7, weekly, monthly, realtime, manual]}
     expected_value: "T+1(日结,次日) / weekly(周结,每周一) / monthly(月结,每月1日)"
     verifiable_pattern: '日结 \| T\+1 \| 次日执行.*周结 \| weekly \| 每周一.*月结 \| monthly \| 每月1日'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算规则_功能概述.md, section: 3.7.1 结算周期, quote: "日结 | T+1 | 次日执行 | 每日汇总前一日已完成订单，T+1日生成结算单\n周结 | weekly | 每周一 | 每周一汇总上周已完成订单，生成结算单\n月结 | monthly | 每月1日 | 每月1日汇总上月已完成订单，生成结算单"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [R02], preset_violation: null, quality_issue: 与R02（3.2节结算类型：月结/周结/实时结算/人工结算四值）不是同一套集合——本节缺"实时/人工"两值、多出"日结"一值，两处结算周期/类型定义需人工统一, cluster: 结算规则配置, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [R02], preset_violation: null, quality_issue: 与R02（3.2节结算类型：月结/周结/实时结算/人工结算四值）不是同一套集合——本节缺"实时/人工"两值、多出"日结"一值，两处结算周期/类型定义需人工统一, cluster: 结算规则配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：与R02统一六档"}
 
   - id: R12
     rule_type: enum
