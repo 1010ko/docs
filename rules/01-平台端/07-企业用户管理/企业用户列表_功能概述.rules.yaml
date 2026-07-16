@@ -2,18 +2,18 @@ prd_source: 01-平台端/07-企业用户管理/企业用户列表_功能概述.m
 rules:
   - id: R01
     rule_type: enum
-    description: 企业用户完整状态机五态——待审核(pending)/正常(active)/冻结(frozen)/已拒绝(rejected，终态)/已终止(terminated，终态)
+    description: 企业用户完整状态机五态（权威源）——待审核(pending)/正常(active)/冻结(frozen)/已拒绝(rejected，终态)/已终止(terminated，终态)；表单页开关为 active↔frozen 快捷操作视图
     formal_spec: {key: enterprise_user.status_full.enum, allowed: [pending, active, frozen, rejected, terminated]}
     expected_value: "pending/active/frozen/rejected/terminated"
     verifiable_pattern: 'pending.*active.*frozen.*rejected.*terminated'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | pending | 新企业用户准入审核中 | 企业用户注册提交 | 正常、已拒绝\n正常 | active | 正常合作状态 | 审核通过/解冻 | 冻结、已终止\n冻结 | frozen | 账号被冻结 | 管理员手动冻结 | 正常（解冻）\n已拒绝 | rejected | 审核未通过 | 审核拒绝 | —\n已终止 | terminated | 合作关系终止 | 管理员操作 | —"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["企业用户表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "企业用户表单_功能概述.md只定义了active/inactive二态开关（无pending/frozen/rejected/terminated），与本文档定义的5态完整状态机严重不一致；本文档自身'列表页状态简化展示'表也承认列表页只用已启用/已禁用二值展示，将frozen与terminated都折叠进'已禁用'，需人工裁决企业用户表单页的二态开关是否只是列表页简化视图、还是遗漏了完整状态机", cluster: 企业用户状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["企业用户表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 企业用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：五态为权威，表单二态开关定位为 active↔frozen 快捷操作（inactive 值废弃）"}
 
   - id: R02
     rule_type: data_flow
@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 列表页状态简化展示——展示"已启用"对应状态机"正常(active)"，展示"已禁用"同时对应"冻结(frozen)"和"已终止(terminated)"两个状态机值
-    formal_spec: {key: enterprise_user.list_status_display.mapping, active_display: 已启用, disabled_display_maps_to: [frozen, terminated]}
+    description: 列表页状态简化展示——"已启用"=active；"已禁用"=frozen+terminated 折叠展示；批量启用仅对 frozen 生效、terminated 自动跳过并提示"跳过N个已终止用户"，批量禁用仅对 active 生效同规则跳过
+    formal_spec: {key: enterprise_user.list.status_display, display_map: {已启用: [active], 已禁用: [frozen, terminated]}, batch_enable: {applies_to: [frozen], skip: [terminated], skip_prompt: 跳过N个已终止用户}, batch_disable: {applies_to: [active]}}
     expected_value: "已启用=active；已禁用=frozen或terminated"
     verifiable_pattern: '已启用.*正常.*active|已禁用.*冻结.*已终止'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义（列表页状态简化展示）, quote: "已启用 | 正常（active）| `status-active`\n已禁用 | 冻结/已终止 | `status-inactive`"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "列表页'已禁用'折叠了frozen和terminated两个语义不同（可解冻恢复 vs 终态不可逆）的状态，用户在列表页对已禁用企业用户执行'批量启用'时无法区分目标是从frozen恢复还是试图恢复已终止关系，需人工确认列表页批量启用操作对terminated状态企业用户的处理方式", cluster: 企业用户状态机, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "已禁用展示折叠两态导致批量启用对terminated企业用户的行为未定义，需人工裁决"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：批量启用自动跳过 terminated+提示数量（与商品批量审核跳过模式一致）"}
 
   - id: R04
     rule_type: condition
