@@ -93,7 +93,7 @@ rules:
   - id: R07
     rule_type: condition
     description: 新增角色状态字段默认值为"启用"
-    formal_spec: {key: role.new.default_status, value: active}
+    formal_spec: {key: role.new.default_status, value: enabled}
     expected_value: "启用"
     verifiable_pattern: '状态 \| 开关 \| 否 \| 启用/禁用，默认启用'
     priority: normal
@@ -103,7 +103,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：value残留旧三态字面量active，同文件R02已裁定enabled/disabled二值"}
 
   - id: R08
     rule_type: condition
