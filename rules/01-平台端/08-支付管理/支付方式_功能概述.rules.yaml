@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 新增/编辑支付方式表单必填字段——方式名称、编码、国家/地区、手续费率
-    formal_spec: {key: payment.method.form.required_fields, value: ["name", "code", "country", "fee_rate"]}
+    description: 新增/编辑支付方式表单必填字段——方式名称、编码、支付方式类型、国家/地区、手续费率（与路由总台#R09同口径）
+    formal_spec: {key: payment.method.form.required_fields, value: ["name", "code", "type", "country", "fee_rate"]}
     expected_value: "方式名称/编码/国家地区/手续费率"
     verifiable_pattern: '方式名称.*编码.*国家.*手续费率'
     priority: normal
     status: active
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（方式名称、编码、国家/地区、手续费率），校验金额字段格式（最小金额 <= 最大金额）"}
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（方式名称、编码、支付方式类型、国家/地区、手续费率），校验金额字段格式（最小金额 <= 最大金额）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(值冲突)：类型7值枚举(#R03)此前无表单来源，补type必填对齐路由总台#R09五项（功能清单1.2本就含类型）"}
 
   - id: R05
     rule_type: condition

@@ -48,7 +48,7 @@ rules:
   - id: R04
     rule_type: threshold
     description: 路由健康状态"一般"判定区间——成功率 90%~95%
-    formal_spec: {key: payment.route_monitor.health_status.normal_range, operator: "range", value: [0.90, 0.95]}
+    formal_spec: {key: payment.route_monitor.health_status.fair_range, operator: "range", value: [0.90, 0.95]}
     expected_value: "90%~95%"
     verifiable_pattern: '90%.*95%'
     priority: critical
@@ -58,12 +58,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：评级码normal/error改fair/poor与运行状态机区分；本表对象=路由(99/95/90)，渠道评级另见路由总台R05(99.5/99/95)各自权威"}
 
   - id: R05
     rule_type: threshold
     description: 路由健康状态"异常"判定阈值——成功率 < 90%
-    formal_spec: {key: payment.route_monitor.health_status.error_threshold, operator: "<", value: 0.90}
+    formal_spec: {key: payment.route_monitor.health_status.poor_threshold, operator: "<", value: 0.90}
     expected_value: "<90%"
     verifiable_pattern: '<\s*90%'
     priority: critical
@@ -73,7 +73,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：评级码normal/error改fair/poor与运行状态机区分；本表对象=路由(99/95/90)，渠道评级另见路由总台R05(99.5/99/95)各自权威"}
 
   - id: R06
     rule_type: enum

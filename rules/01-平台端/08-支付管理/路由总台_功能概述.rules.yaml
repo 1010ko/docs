@@ -63,7 +63,7 @@ rules:
   - id: R05
     rule_type: threshold
     description: 渠道健康度评级——成功率：优秀≥99.5%/良好99%-99.5%/一般95%-99%/异常<95%
-    formal_spec: {key: payment.route_channel.health.success_rate_bands, bands: [["excellent", 0.995, 1], ["good", 0.99, 0.995], ["normal", 0.95, 0.99], ["error", 0, 0.95]]}
+    formal_spec: {key: payment.route_channel.health.success_rate_bands, bands: [["excellent", 0.995, 1], ["good", 0.99, 0.995], ["fair", 0.95, 0.99], ["poor", 0, 0.95]]}
     expected_value: "≥99.5%/99%-99.5%/95%-99%/<95%"
     verifiable_pattern: '99\.5%.*99%.*95%'
     priority: critical
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 同文档8.1状态机以"响应时间>3s或失败率>5%"作为error判定，与本表95%-99.5%分档口径不完全一致，需人工核对是否为同一状态机, cluster: 渠道健康度, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：健康度评级（成功率四档展示）与8.1状态机（3s/5%降级判定）为两个独立维度——展示评级≠路由判定，非同一状态机"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：健康度评级（成功率四档展示）与8.1状态机（3s/5%降级判定）为两个独立维度——展示评级≠路由判定，非同一状态机；2026-07-16 扫描修复(同名异义)：评级档码normal/error改fair/poor避免与本文件#R06状态机(normal=运行正常/error=运行异常)同码反义；本表对象=渠道，路由评级另见路由监控(99/95/90)各自权威"}
 
   - id: R06
     rule_type: enum
@@ -194,3 +194,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: payment.route_channel.degradation.trigger, conflict_with: [], preset_violation: null, quality_issue: 与R01同一数值组，此处标注为"默认值可改"而R01为固定判定条件，需确认二者是否为同一参数, cluster: 降级链, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：3s/5%为可配置默认值（R13语义正确），R01判定条件即此默认值的引用，同一参数组"}
+  - id: R14
+    rule_type: condition
+    description: 渠道状态映射——路由总台聚合态由支付渠道双维状态投影：enabled+healthy→normal；enabled+(degraded|abnormal|offline)→error；disabled→disabled；未接入→unconfigured
+    formal_spec: {key: payment.route_channel.status.mapping, basis: [payment.channel.health_status.enum, payment.channel.enable_status.enum], mapping: {"enabled+healthy": normal, "enabled+degraded": error, "enabled+abnormal": error, "enabled+offline": error, "disabled+*": disabled, "unregistered": unconfigured}}
+    expected_value: "双维投影四值聚合态"
+    verifiable_pattern: 'enabled\+healthy→normal'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标（状态映射注记）, quote: "enabled+healthy→normal；enabled+(degraded|abnormal|offline)→error；disabled(任意健康态)→disabled；渠道未接入/未配置→unconfigured"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态映射, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(枚举冲突闭环)：支付渠道#R01/#R03双维与本文件#R06聚合态此前无映射，反馈链路断——补投影规则"}
