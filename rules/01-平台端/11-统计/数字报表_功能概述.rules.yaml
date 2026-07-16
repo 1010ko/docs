@@ -13,22 +13,22 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
 
   - id: R02
     rule_type: formula
-    description: 财务报表导出字段——实付金额=结算金额-手续费
-    formal_spec: {key: digital_report.export_field.finance.actual_amount.formula, formula: "结算金额 - 手续费"}
+    description: 财务报表导出字段——实付金额=结算金额-打款手续费（打款环节费用；结算金额内已扣的支付通道手续费为另一项，不重复扣）
+    formal_spec: {key: digital_report.export_field.finance.actual_amount.formula, formula: "结算金额 - 打款手续费", fee_scope: payout_fee, distinct_from: 支付通道手续费(结算规则R07已扣)}
     expected_value: "结算金额-手续费"
     verifiable_pattern: '实付金额 \| 数字 \| 实付金额 = 结算金额 - 手续费'
     priority: normal
     status: active
-    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.3 财务报表字段, quote: "实付金额 | 数字 | 实付金额 = 结算金额 - 手续费"}
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.3 财务报表字段, quote: "实付金额 | 数字 | 实付金额 = 结算金额 - 打款手续费（结算金额权威公式见结算规则 3.x，其中通道手续费已扣，此处不重复扣）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：报表手续费=打款手续费(结算后)，与结算规则#R07公式内通道手续费(结算前)异义澄清，双重扣除疑云消解"}
 
   - id: R03
     rule_type: formula
@@ -43,7 +43,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
 
   - id: R04
     rule_type: formula
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
 
   - id: R05
     rule_type: threshold
@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R09
+    rule_type: condition
+    description: 数字报表全模块金额类指标与导出字段禁跨币种直接加总——按币种分组统计，或按公示汇率换算为本位币并在报表头标注换算口径与汇率时点（铁律③实例化）
+    formal_spec: {key: digital_report.amount_stats.currency_policy, cross_currency_sum: forbidden, allowed: [group_by_currency, convert_with_disclosed_rate], disclosure: 报表头标注口径与汇率时点}
+    expected_value: "按币种分组或换算标注口径"
+    verifiable_pattern: '禁跨币种直接加总'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 3.2 数据汇总规则, quote: "本模块所有金额类指标与导出字段（净利润/总收入/总支出/净销售额/客单价/结算金额/实付金额等）禁跨币种直接加总——按币种分组统计，或按公示汇率换算为本位币并在报表头标注换算口径与汇率时点"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13点名数字报表，本条实例化；资金口径critical强制test_pass"}
