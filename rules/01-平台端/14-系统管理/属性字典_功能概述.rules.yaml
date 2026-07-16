@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: enum
-    description: 供应商类型字典（supplier_type）3 项枚举：MANUFACTURER(生产商)/DISTRIBUTOR(企业用户，含经销商/多级分销渠道商)/PERSONAL(个人供应商)，项值唯一不得重复（原"企业用户""经销商"两项重复值已按 2026-07-16 裁决合并为单一"企业用户"项）
-    formal_spec: {key: attr_dict.supplier_type.enum, allowed: [MANUFACTURER, DISTRIBUTOR, PERSONAL], invariant: 项值唯一}
-    expected_value: "MANUFACTURER|DISTRIBUTOR|PERSONAL（3项，项值唯一）"
-    verifiable_pattern: 'MANUFACTURER.*DISTRIBUTOR.*PERSONAL'
+    description: 供应商类型字典（supplier_type）2 项枚举：MANUFACTURER(生产商)/PERSONAL(个人供应商)；企业用户为纯采购方（v4.5 独立成端，见 07-企业用户管理），不属于供应商类型
+    formal_spec: {key: attr_dict.supplier_type.enum, allowed: [MANUFACTURER, PERSONAL], invariant: 项值唯一}
+    expected_value: "MANUFACTURER|PERSONAL（2项）"
+    verifiable_pattern: 'MANUFACTURER.*PERSONAL'
     priority: normal
     status: active
-    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.4 供应商类型（supplier_type）, quote: "原\"企业用户\"与\"经销商\"两项项值重复（均为 `DISTRIBUTOR`），已合并为单一\"企业用户\"项，原型 `dictData` 需同步删除\"经销商\"项。"}
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.4 供应商类型（supplier_type）, quote: "v4.5 起企业用户为独立采购方（见 07-企业用户管理），不属于供应商类型，两项已整体移除，原型 `dictData` 需同步删除；本表与 00-PRD总览 11.4 一致。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典数据完整性, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：合并重复项而非改值 DEALER；原型 dictData 删除\"经销商\"项待实现侧核验。注意：00-PRD总览.md 11.4 的 supplier_type 仅 2 项（无 DISTRIBUTOR），与本字典分歧未裁决"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 二次裁决：企业用户纯买方→原企业用户/经销商(DISTRIBUTOR)两项整体移除（推翻同日早前『合并保留』裁决），与 00-PRD总览 11.4 对齐；原型 dictData 同步删除待实现侧核验"}
 
   - id: R08
     rule_type: data_flow
