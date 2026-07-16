@@ -47,33 +47,33 @@ rules:
 
   - id: R04
     rule_type: enum
-    description: 客户状态三态——活跃(active)/流失(inactive)/封禁(frozen)
-    formal_spec: {key: customer.status.enum, allowed: [active, inactive, frozen]}
-    expected_value: "active/inactive/frozen"
-    verifiable_pattern: 'active.*inactive.*frozen'
+    description: 客户状态三态——活跃(active)/已禁用(disabled)/封禁(frozen)；原"流失(inactive)"系术语误用（触发=管理员禁用非行为流失），2026-07-16 改名
+    formal_spec: {key: customer.status.enum, allowed: [active, disabled, frozen]}
+    expected_value: "active/disabled/frozen"
+    verifiable_pattern: 'active.*disabled.*frozen'
     priority: critical
     status: active
-    source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "活跃 | active | 客户账号正常使用中 | 注册成功/激活/解封 | 流失（禁用）、封禁\n流失 | inactive | 客户账号被禁用，暂时无法使用 | 管理员执行禁用操作 | 活跃（激活）\n封禁 | frozen | 客户账号被封禁，通常因违规 | 管理员执行封禁操作 | 活跃（解封）"}
+    source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "活跃 | active | 客户账号正常使用中 | 注册成功/激活/解封 | 已禁用（禁用）、封禁\n已禁用 | disabled | 客户账号被禁用，暂时无法使用 | 管理员执行禁用操作 | 活跃（激活）\n封禁 | frozen | 客户账号被封禁，通常因违规 | 管理员执行封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：inactive改disabled——与05商城用户inactive(行为流失,90天自动)双语义消解；frozen保留(与distributor先例一致，05消费端为banned系不同实体)"}
 
   - id: R05
     rule_type: data_flow
-    description: 客户状态流转——活跃→流失(禁用)；流失→活跃(激活)；活跃→封禁(封禁操作)；封禁→活跃(解封)
-    formal_spec: {key: customer.status.transitions, edges: [{from: active, to: inactive, trigger: 禁用}, {from: inactive, to: active, trigger: 激活}, {from: active, to: frozen, trigger: 封禁}, {from: frozen, to: active, trigger: 解封}]}
+    description: 客户状态流转——活跃→已禁用(禁用)；已禁用→活跃(激活)；活跃→封禁(封禁操作)；封禁→活跃(解封)
+    formal_spec: {key: customer.status.transitions, edges: [{from: active, to: disabled, trigger: 禁用}, {from: disabled, to: active, trigger: 激活}, {from: active, to: frozen, trigger: 封禁}, {from: frozen, to: active, trigger: 解封}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3 弹窗定义（状态切换确认）, quote: "禁用 | \"确定要禁用客户 {ID} 吗？\" | 活跃->流失\n激活 | \"确定要激活客户 {ID} 吗？\" | 流失->活跃\n封禁 | \"确定要封禁客户 {ID} 吗？此操作不可逆！\" | 活跃->封禁（提示不可逆）\n解封 | \"确定要解封客户 {ID} 吗？\" | 封禁->活跃"}
+    source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3 弹窗定义（状态切换确认）, quote: "禁用 | \"确定要禁用客户 {ID} 吗？\" | 活跃->已禁用\n激活 | \"确定要激活客户 {ID} 吗？\" | 已禁用->活跃\n封禁 | \"确定要封禁客户 {ID} 吗？此操作不可逆！\" | 活跃->封禁（提示不可逆）\n解封 | \"确定要解封客户 {ID} 吗？\" | 封禁->活跃"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：封禁可解封（状态机为准），弹窗『此操作不可逆』文案已改为『可由管理员解封恢复』"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：随#R04改名 inactive→disabled"}
 
   - id: R06
     rule_type: condition
