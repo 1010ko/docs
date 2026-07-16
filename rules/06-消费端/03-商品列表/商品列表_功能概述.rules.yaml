@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 商品标签触发规则——Hot标签(status=onshelf且为前2条商品)，New标签(status=approved)
-    formal_spec: {key: consumer_product_list.badge.trigger_rules, hot: "onshelf且前2条", new: "approved"}
+    description: 商品标签触发规则——Hot标签(status=onshelf 且为当前列表渲染顺序的前2条，随排序/筛选结果变化)，New标签(status=approved)
+    formal_spec: {key: consumer.product_list.tags, hot: {when: "status=onshelf AND render_index<2", basis: 当前列表渲染顺序}, new: {when: "status=approved"}}
     expected_value: "见规则"
     verifiable_pattern: 'Hot \| `status = .onshelf.` 且为前2条商品.*New \| `status = .approved.`'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.3 商品标签逻辑, quote: "Hot | `status = 'onshelf'` 且为前2条商品 | 红色渐变标签\nNew | `status = 'approved'` | 金色标签"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "Hot标签'为前2条商品'未说明基于何种排序取前2条（是当前列表排序结果的前2条，还是全局固定的前2条商品），存在歧义，需人工确认判定基准", cluster: 消费端商品列表标签, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原型钉死（products.html index<2）——前2条=当前列表渲染顺序前两位，非全局固定"}
 
   - id: R04
     rule_type: condition
