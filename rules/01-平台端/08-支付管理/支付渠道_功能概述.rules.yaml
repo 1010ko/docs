@@ -43,7 +43,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道启用状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(E)：系统自动熔断参数见#R09(三级熔断→disabled)"}
 
   - id: R04
     rule_type: condition
@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道启用状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R09
+    rule_type: threshold
+    description: 渠道自动熔断四级分级（2026-07-16 裁决补齐）——预警(失败率≥5%或响应≥3s)/一级(≥10%或≥5s,降权50%,2h)/二级(≥20%,暂停路由,4h)/三级(≥30%,自动停用,人工恢复)；探测期30min成功率≥95%恢复；阈值均为运营配置初始默认值
+    formal_spec: {key: payment.channel.breaker.tiers, mechanism: operations_config, window_minutes: 10, tiers: {warning: {fail_rate: 0.05, action: 告警}, level1: {fail_rate: 0.10, action: 降权50%, duration_hours: 2}, level2: {fail_rate: 0.20, action: 暂停路由, duration_hours: 4}, level3: {fail_rate: 0.30, action: 自动停用, recovery: 人工}}, probe: {minutes: 30, recover_rate: 0.95, extend_hours: 2}}
+    expected_value: "四级分级+探测恢复（配置化）"
+    verifiable_pattern: '渠道自动熔断四级|payment\.channel\.breaker'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 3.X 渠道自动熔断分级, quote: "一级熔断 | 失败率 ≥ 10% 或 响应 ≥ 5s | 路由降权 50% | 2小时…三级熔断 | 失败率 ≥ 30% 或 严重异常 | 自动停用（enable_status→disabled，触发源=系统自动熔断） | 需人工恢复"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道熔断, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(E)：类比供应商3.7范式补齐,R03『系统自动熔断』触发源的参数缺口闭合;资金链路critical强制test_pass"}
