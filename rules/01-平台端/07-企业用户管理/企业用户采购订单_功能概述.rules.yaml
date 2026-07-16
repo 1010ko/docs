@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单超时, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：值源=全局参数order.timeout.minutes(系统参数#R03)，改全局即生效"}
 
   - id: R07
     rule_type: threshold

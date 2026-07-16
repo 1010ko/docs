@@ -16,11 +16,11 @@ rules:
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
 
   - id: R02
-    rule_type: enum
-    description: 权限分组状态三值状态机——启用(active)/停用(inactive)/已删除(deleted，终态)
-    formal_spec: {key: permission.group.status.enum, allowed: [active, inactive, deleted]}
-    expected_value: "active|inactive|deleted"
-    verifiable_pattern: '启用 \| `active`.*停用 \| `inactive`.*已删除 \| `deleted`'
+    rule_type: condition
+    description: 权限分组无运行时状态机——权限点由proto-option静态定义(pkg/perm三段码)，分组=模块前缀展示分类；原三态(active/inactive/deleted)系原型虚构（权威源=代码，与角色管理#R02同款裁决）
+    formal_spec: {key: permission.group.status.enum, runtime_status: none, definition: proto_option_static, grouping: module_prefix_display_only}
+    expected_value: "无运行时状态（静态定义）"
+    verifiable_pattern: 'required_permission|perm\.v1'
     priority: critical
     status: active
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 8. 状态机定义, quote: "启用 | `active` | 分组可用，权限点可分配给角色 | 新增/启用操作 | 停用（停用操作）、已删除（删除）\n停用 | `inactive` | 分组不可用，权限点不再可分配 | 停用操作 | 启用（启用操作）\n已删除 | `deleted` | 分组已删除 | 删除操作 | 无"}
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限分组状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(代码为准)：iam无权限分组实体，权限=proto-option静态定义不可停用/删除；三态与角色同源虚构，同款裁决延伸"}
 
   - id: R03
     rule_type: api_contract

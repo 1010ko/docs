@@ -17,7 +17,7 @@ rules:
 
   - id: R02
     rule_type: threshold
-    description: 默认结算周期为7天
+    description: 供应商结算周期全局兜底默认7天（对应T+7档）——周期体系权威=结算规则六档按规则可配置；商户侧独立权威merchant_order.settlement.cycle_days
     formal_spec: {key: settlement.cycle.days, operator: "=", value: 7}
     expected_value: "7"
     verifiable_pattern: 'settlement\.cycle\.days.*7'
@@ -28,7 +28,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与商户结算周期 merchant_order.settlement.cycle_days（T+7，见01-平台端/06-商户管理）数值相同但实体归属未明确是否为同一参数，需模式C核对是否为同一全局参数的两处引用", cluster: 系统参数-结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：实体归属明确为供应商结算兜底，与结算规则六档体系/商户侧周期三者各司其职"}
 
   - id: R03
     rule_type: timing
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与企业用户采购订单超时取消规则（enterprise_purchase_order.timeout_cancel.minutes=30分钟，见01-平台端/07-企业用户管理）为同一数值同一概念，疑为同一参数在两文档重复表述，需模式C判重合并", cluster: 系统参数-订单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：企业采购订单#R06(30分钟未支付自动取消)同值——本参数为全局配置源，企业侧引用"}
 
   - id: R04
     rule_type: threshold
@@ -122,18 +122,18 @@ rules:
 
   - id: R09
     rule_type: threshold
-    description: 操作日志保留天数参数值为90天
-    formal_spec: {key: log.retention.days, operator: "=", value: 90}
-    expected_value: "90"
-    verifiable_pattern: 'log\.retention\.days.*90'
+    description: 操作日志总保留天数参数值为180天（分层保留：活跃期见 log.active.days=90）
+    formal_spec: {key: log.retention.days, operator: "=", value: 180}
+    expected_value: "180"
+    verifiable_pattern: 'log\.retention\.days.*180'
     priority: normal
     status: active
-    source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "日志保留天数 | `log.retention.days` | 90 | 操作日志保留天数"}
+    source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "日志总保留天数 | `log.retention.days` | 180 | 操作日志总保留期，超期自动删除（2026-07-16 裁决分层保留）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：裁决(分层保留90活跃+180总)只落了操作日志侧，本条90旧值随裁决改180，补 log.active.days 见#R18"}
 
   - id: R10
     rule_type: threshold
@@ -167,7 +167,7 @@ rules:
 
   - id: R12
     rule_type: threshold
-    description: 文件上传最大字节数参数值为10485760（10MB）
+    description: 通用文件上传兜底上限10MB——仅场景未配置上传策略时生效；各场景上限权威=资源服务UploadPolicy({service}_{module})
     formal_spec: {key: file.upload.max.size, operator: "=", value: 10485760}
     expected_value: "10485760"
     verifiable_pattern: 'file\.upload\.max\.size.*10485760'
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-运维, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：与素材库200/50/20MB冲突消解——本参数限定为兜底作用域（上传裁决：分场景策略在资源服务UploadPolicy）"}
 
   - id: R13
     rule_type: threshold
@@ -254,3 +254,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-表单, suggested_action: accept}
     stale_count: 0
     verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R18
+    rule_type: threshold
+    description: 操作日志活跃保留天数90天——超期自动归档（归档后仍可查询），与log.retention.days=180总保留期构成分层保留
+    formal_spec: {key: log.active.days, operator: "=", value: 90}
+    expected_value: "90"
+    verifiable_pattern: 'log\.active\.days.*90'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "日志活跃保留天数 | `log.active.days` | 90 | 操作日志活跃期，超期自动归档（归档后仍可查询）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 日志保留, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：裁决要求补的log.active.days配置项落地（此前只落了操作日志侧）"}
