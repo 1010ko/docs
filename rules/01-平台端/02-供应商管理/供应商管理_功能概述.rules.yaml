@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: threshold
-    description: 履约成功率满分条件≥98%，零分条件<90%（健康评分子指标）
-    formal_spec: {key: supplier.health_score.fulfillment_rate.range, full_score_threshold: ">=98%", zero_score_threshold: "<90%"}
-    expected_value: "满分≥98%，零分<90%"
-    verifiable_pattern: '98%.{0,20}90%'
+    description: 三因子子指标归一化锚点走运营配置（2026-07-16 裁决）——初始默认：履约≥98%满/<90%零、响应≤1s满/≥10s零、SLA≥99%满/<95%零，锚点间线性插值
+    formal_spec: {key: supplier.health_score.normalization_anchors, mechanism: operations_config, initial_default: {fulfillment_rate: {full: ">=98%", zero: "<90%"}, response_time: {full: "<=1s", zero: ">=10s"}, sla_rate: {full: ">=99%", zero: "<95%"}}, interpolation: linear}
+    expected_value: "锚点配置化（三因子各配满/零分线）"
+    verifiable_pattern: '归一化锚点.*运营配置'
     priority: normal
-    status: stale
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "履约成功率 | 40% | ≥98% | <90%"}
+    status: active
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "锚点为运营配置项（与九级分数线配置化同款），初始默认：履约成功率 ≥98% 满分 / <90% 零分；平均响应时间 ≤1s 满分 / ≥10s 零分；SLA 达标率 ≥99% 满分 / <95% 零分；锚点间线性插值"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-16 扫描：引句(≥98%/<90%锚点行)已随四因子表删除，引文悬空标stale；同时暴露缺口——三因子权威公式缺子指标归一化锚点(响应时间为绝对量必须折算)，锚点口径待裁决"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(B)：锚点走运营配置，规则改写复活(原stale)；PRD 3.4 补锚点注记为新引句源"}
 
   - id: R08
     rule_type: enum
