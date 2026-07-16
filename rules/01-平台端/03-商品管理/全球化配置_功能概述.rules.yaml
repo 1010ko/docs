@@ -222,3 +222,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n-PRD补全：受众分层定界(通知R16受众分层的端级推广)"}
+  - id: R16
+    rule_type: condition
+    description: 语言与地区皆为运营配置（横切④）——启用语言集与启用地区集（含币种映射）为全球化配置管理的运营资产，全库一切语言/地区引用以启用集为唯一权威；PRD具体清单皆编写时快照，禁实现为硬编码枚举；开市场/加语言=纯配置操作不改代码
+    formal_spec: {key: i18n.region_language.config_authority, language_set: {source: 语言管理, ops: [新增, 启用, 禁用, 设默认]}, region_set: {source: 区域配置, includes: 币种映射}, all_references: enabled_sets_only, prd_lists: snapshot_examples, hardcoded_enum: forbidden}
+    expected_value: "启用集唯一权威，清单皆快照，禁硬编码"
+    verifiable_pattern: '启用集为唯一权威|config_authority'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（第4条）, quote: "启用语言集（语言管理：新增/启用/禁用/设默认）与启用地区集（区域配置：含币种映射）均为本模块管理的运营配置资产…全库一切语言/地区引用以启用集为唯一权威…禁止实现为硬编码枚举"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户明确(语言和地区都是配置的)：横切④升格——组7#7四清单快照化、官网语言库集合、H5协商候选集皆此条实例；对外契约critical强制test_pass"}
