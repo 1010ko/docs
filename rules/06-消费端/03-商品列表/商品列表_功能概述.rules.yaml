@@ -2,10 +2,10 @@ prd_source: 06-消费端/03-商品列表/商品列表_功能概述.md
 rules:
   - id: R01
     rule_type: condition
-    description: 商品列表展示筛选条件——status=onshelf 且 approved=true（原文同字段赋两值恒假笔误已按首页文档正确写法修正）
-    formal_spec: {key: consumer.product_list.filter, conditions: {status: onshelf, approved: true}}
-    expected_value: "status=onshelf 且 approved=true（两个不同字段）"
-    verifiable_pattern: "status\\s*=\\s*'approved'.*status\\s*=\\s*'onshelf'"
+    description: 商品列表展示筛选条件——status=on-sale（权威=平台端商城商品管理#R01 单状态枚举 on-sale/off-shelf；原 onshelf+approved 双字段为原型模型，on-sale 蕴含已审核可售）
+    formal_spec: {key: consumer.product_list.filter, conditions: {status: on-sale}}
+    expected_value: "status=on-sale"
+    verifiable_pattern: "status\\s*=\\s*'on-sale'"
     priority: critical
     status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3. 业务逻辑（筛选条件）, quote: "筛选条件：status = 'onshelf' 且 approved = true"}
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/01-首页/首页_功能概述.rules.yaml#R01", "01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 消费端商品列表筛选, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：恒假条件笔误修正（对照首页文档写法）；遗留：消费端 onshelf 与平台端商城 on-sale 命名差异待模式C全库扫描统一"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：恒假条件笔误修正（对照首页文档写法）；遗留：消费端 onshelf 与平台端商城 on-sale 命名差异待模式C全库扫描统一；2026-07-16 扫描修复(同名异义)：onshelf/approved原型双字段收敛为平台端权威on-sale单状态，authority=商城商品管理#R01"}
 
   - id: R02
     rule_type: enum
@@ -32,10 +32,10 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 商品标签触发规则——Hot标签(status=onshelf 且为当前列表渲染顺序的前2条，随排序/筛选结果变化)，New标签(status=approved)
-    formal_spec: {key: consumer.product_list.tags, hot: {when: "status=onshelf AND render_index<2", basis: 当前列表渲染顺序}, new: {when: "status=approved"}}
-    expected_value: "见规则"
-    verifiable_pattern: 'Hot \| `status = .onshelf.` 且为前2条商品.*New \| `status = .approved.`'
+    description: 商品标签触发规则——Hot标签(status=on-sale 且为当前列表渲染顺序前2条)；New标签判据原文(status=approved)系恒假笔误，正确判据待定义（建议按上架时间近N天），暂不生效
+    formal_spec: {key: consumer.product_list.tags, hot: {when: "status=on-sale AND render_index<2", basis: 当前列表渲染顺序}, new: {when: null, pending_definition: 原文恒假笔误}}
+    expected_value: "Hot=前2条；New待定义"
+    verifiable_pattern: 'Hot.*前2条'
     priority: normal
     status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.3 商品标签逻辑, quote: "Hot | `status = 'onshelf'` 且为前2条商品 | 红色渐变标签\nNew | `status = 'approved'` | 金色标签"}
@@ -43,7 +43,7 @@ rules:
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原型钉死（products.html index<2）——前2条=当前列表渲染顺序前两位，非全局固定"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原型钉死（products.html index<2）——前2条=当前列表渲染顺序前两位，非全局固定；2026-07-16 扫描修复：Hot条件码值改on-sale；New判据恒假笔误无可靠原文推导，标待定义"}
 
   - id: R04
     rule_type: condition
@@ -109,8 +109,8 @@ rules:
     rule_type: condition
     description: 商品网格响应式——>900px 自适应列数(auto-fill minmax(200px,1fr)，容器上限1200px)；≤900px 隐藏侧栏固定2列；≤480px 保持2列并隐藏排序按钮（原4列/3列固定分档描述有误且900-1200区间重叠，按原型实际断点修正）
     formal_spec: {key: consumer.product_list.responsive, breakpoints: [{when: ">900px", grid: "auto-fill minmax(200px,1fr)", container_max: 1200}, {when: "<=900px", grid: 2列, sidebar: hidden}, {when: "<=480px", grid: 2列, sort_buttons: hidden}]}
-    expected_value: "4列/3列/2列"
-    verifiable_pattern: '≥1200px：4列网格.*768px-1200px：3列网格.*≤900px：商品网格变为2列'
+    expected_value: ">900px auto-fill / ≤900px 2列 / ≤480px 2列"
+    verifiable_pattern: 'auto-fill.*minmax\(200px.*2列'
     priority: low
     status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 10.1 全局交互, quote: "≥1200px：4列网格\n768px-1200px：3列网格\n≤900px：商品网格变为2列\n≤480px：隐藏排序按钮"}
@@ -118,4 +118,4 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表响应式, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：UI展示项以原型 consumer/products.html 实际CSS断点为准（原型即视觉验收基准），区间重叠冲突消解"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：UI展示项以原型 consumer/products.html 实际CSS断点为准（原型即视觉验收基准），区间重叠冲突消解；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}

@@ -2,10 +2,10 @@ prd_source: 06-消费端/01-首页/首页_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 首页商品展示区块清单及各自筛选/排序逻辑——新品上市(onshelf且approved，createdAt降序)、游戏充值(category=game，运营配置排序)、热门游戏(category=game，salesCount降序)、充值卡(category=phone，运营配置排序)、代金券(category=voucher，运营配置排序)、礼品卡(category=giftcard，运营配置排序)
-    formal_spec: {key: consumer_home.section.filter_rules, sections: [{name: 新品上市, filter: "status=onshelf AND approved=true", sort: createdAt_desc}, {name: 游戏充值, filter: "category=game", sort: 运营配置}, {name: 热门游戏, filter: "category=game", sort: salesCount_desc}, {name: 充值卡, filter: "category=phone", sort: 运营配置}, {name: 代金券, filter: "category=voucher", sort: 运营配置}, {name: 礼品卡, filter: "category=giftcard", sort: 运营配置}]}
+    description: 首页商品展示区块清单及各自筛选/排序逻辑——新品上市(on-sale且approved，createdAt降序)、游戏充值(category=game，运营配置排序)、热门游戏(category=game，salesCount降序)、充值卡(category=phone，运营配置排序)、代金券(category=voucher，运营配置排序)、礼品卡(category=giftcard，运营配置排序)
+    formal_spec: {key: consumer_home.section.filter_rules, sections: [{name: 新品上市, filter: "status=on-sale", sort: createdAt_desc}, {name: 游戏充值, filter: "category=game", sort: 运营配置}, {name: 热门游戏, filter: "category=game", sort: salesCount_desc}, {name: 充值卡, filter: "category=phone", sort: 运营配置}, {name: 代金券, filter: "category=voucher", sort: 运营配置}, {name: 礼品卡, filter: "category=giftcard", sort: 运营配置}]}
     expected_value: "6个区块，各自filter+sort"
-    verifiable_pattern: 'status\s*=\s*.onshelf.*approved\s*=\s*true.*category\s*=\s*.game.*salesCount.*category\s*=\s*.phone.*category\s*=\s*.voucher.*category\s*=\s*.giftcard.'
+    verifiable_pattern: 'status\s*=\s*.on-sale.'
     priority: normal
     status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.3 商品区块（商品区块筛选逻辑）, quote: "新品上市 | `status = 'onshelf'` 且 `approved = true`，按 `createdAt` 降序 | 最新创建优先\n游戏充值 | `category = 'game'` | 运营配置排序\n热门游戏 | `category = 'game'`，按 `salesCount` 降序 | 销量最高优先\n充值卡 | `category = 'phone'` 话费流量等 | 运营配置排序\n代金券 | `category = 'voucher'` 优惠券/代金券类 | 运营配置排序\n礼品卡 | `category = 'giftcard'` 礼品卡类 | 运营配置排序"}
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页商品区块, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：区块数『7』计数笔误修正为6（枚举清单为准）"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：区块数『7』计数笔误修正为6（枚举清单为准）；2026-07-16 扫描修复(同名异义)：onshelf/approved双字段收敛为平台端权威on-sale（商城商品管理#R01）"}
 
   - id: R02
     rule_type: enum

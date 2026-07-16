@@ -34,8 +34,8 @@ rules:
     rule_type: enum
     description: 使用码状态机七态权威骨架（3.3.2）——待验证/有效(待确认)/无效(终态)/使用中/使用成功(终态)/使用失败(终态)/已取消(补入，待确认阶段放弃)；7.11直充/卡密流程为场景化路径，命名以骨架为准
     formal_spec: {key: consumer.usage_code.status.enum, allowed: [待验证, 有效, 无效, 使用中, 使用成功, 使用失败, 已取消]}
-    expected_value: "6态"
-    verifiable_pattern: '待验证.*有效（待确认）.*无效.*使用中.*使用成功.*使用失败'
+    expected_value: "7态（含已取消）"
+    verifiable_pattern: '待验证.*有效.*无效.*使用中.*使用成功.*使用失败.*已取消'
     priority: critical
     status: active
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.3.2 使用流程状态机, quote: "待验证 | 输入使用码后，系统验证码的有效性 | 有效、无效\n有效（待确认） | 使用码验证通过，等待用户确认使用 | 使用中、已取消\n无效 | 使用码不存在、已过期或已使用 | 终态\n使用中 | 用户确认使用，系统处理中 | 使用成功、使用失败\n使用成功 | 商品已发放，卡密已发送至收货邮箱 | 终态\n使用失败 | 使用过程中出现异常（如库存不足） | 终态"}
@@ -43,7 +43,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用码状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：3.3.2骨架统一（已取消补入清单），7.11两套命名对齐骨架"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：3.3.2骨架统一（已取消补入清单），7.11两套命名对齐骨架；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
 
   - id: R04
     rule_type: condition
@@ -78,9 +78,9 @@ rules:
   - id: R06
     rule_type: condition
     description: 充值流程为五步式（v1.6权威）——选择金额→选择地区→选择支付方式→支付验证→支付完成；原四步式表述系版本升级编辑残留，全文已统一
-    formal_spec: {key: consumer_profile.recharge.flow_step_count, conflicting_values: [4, 5]}
-    expected_value: "文档内5步与4步两种表述冲突"
-    verifiable_pattern: '五步式流程.*四步式充值流程'
+    formal_spec: {key: consumer_profile.recharge.flow_step_count, operator: "=", value: 5}
+    expected_value: "5步（v1.6权威）"
+    verifiable_pattern: '五步式|选择金额.*选择地区.*选择支付方式.*支付验证.*支付完成'
     priority: critical
     status: active
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 1.2 功能清单 / 7.x 需求（EARS格式）/ 8. 业务流程图, quote: "充值弹窗 | 五步式流程 | 弹窗内五步式流程：选择金额 → 选择国家/地区 → 选择支付方式 → 支付验证 → 支付完成\n[WHEN 用户在我的余额页面点击充值按钮] 系统 SHALL 打开充值弹窗并默认进入步骤1（选择金额），弹窗内完成四步式充值流程。\n### 充值四步流程\n│  步骤1      │────▶│  步骤2      │────▶│  步骤3      │────▶│  步骤4      │\n│  选择金额    │     │  选择地区    │     │  选择支付    │     │  支付完成    │"}
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按v1.6版本记录统一为五步式（5处残留已改，版本记录历史行保留原文）"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按v1.6版本记录统一为五步式（5处残留已改，版本记录历史行保留原文）；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
 
   - id: R07
     rule_type: condition
