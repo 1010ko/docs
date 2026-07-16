@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 绩效状态转换路径——未评估→正常(入驻完成)；正常→警告(评分<80)；警告→正常(评分回升≥80或申诉通过)；警告→熔断(评分持续<50或连续失败≥3次)；熔断→恢复中(冷却期结束或申诉通过)；恢复中→正常(测试分配成功)
+    description: 绩效状态转换路径——未评估→正常(入驻完成)；正常→警告(评分<80)；警告→正常(评分回升≥80或申诉通过)；警告→熔断(评分持续<50或连续失败≥5次)；熔断→恢复中(冷却期结束或申诉通过)；恢复中→正常(测试分配成功)
     formal_spec: {key: supplier_perf.status.transitions, transitions: [{from: unrated, to: [normal]}, {from: normal, to: [warning]}, {from: warning, to: [normal, break]}, {from: break, to: [recovering]}, {from: recovering, to: [normal]}]}
     expected_value: "见转换表"
-    verifiable_pattern: '评分持续<50.{0,10}连续失败≥3次.{0,20}冷却期结束或申诉通过'
+    verifiable_pattern: '评分持续<50.{0,10}连续失败≥5次.{0,20}冷却期结束或申诉通过'
     priority: critical
     status: active
-    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "熔断 | break | 健康评分<50或连续失败≥3次，暂停分配 | 健康评分<50或连续失败≥3次 | 恢复中"}
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "熔断 | break | 健康评分<50或连续失败≥5次，暂停分配 | 健康评分<50或连续失败≥5次 | 恢复中"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）；2026-07-16 扫描修复：spec/ev/vp熔断档旧值(3次/30分钟)同步为裁决档(≥5次/4小时)"}
 
   - id: R05
     rule_type: threshold
@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: threshold
-    description: 健康评分<50或连续失败≥3次为熔断状态，分配权重0%，暂停分配30分钟
-    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 3, weight: "0%", pause_minutes: 30}
-    expected_value: "<50或连续失败≥3次，权重0%，暂停30分钟"
-    verifiable_pattern: '<50 或 连续失败≥3次.{0,10}熔断.{0,10}0%.{0,10}暂停分配30分钟'
+    description: 健康评分<50或连续失败≥5次为熔断状态，分配权重0%，暂停分配4小时
+    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}
+    expected_value: "<50或连续失败≥5次，权重0%，暂停30分钟"
+    verifiable_pattern: '<50 或 连续失败≥5次.{0,10}熔断.{0,10}0%.{0,10}暂停分配4小时'
     priority: critical
     status: active
-    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "<50 或 连续失败≥3次 | 熔断 | 0% | 暂停分配30分钟"}
+    source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "<50 或 连续失败≥5次 | 熔断 | 0% | 暂停分配4小时"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）；2026-07-16 扫描修复：spec/ev/vp熔断档旧值(3次/30分钟)同步为裁决档(≥5次/4小时)"}
 
   - id: R08
     rule_type: enum

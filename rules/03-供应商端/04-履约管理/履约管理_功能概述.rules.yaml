@@ -78,7 +78,7 @@ rules:
   - id: R06
     rule_type: threshold
     description: 健康评分阈值分级（引用视图，权威=绩效评估80/50两线+平台熔断3.7）——正常(≥80,权重100%)/警告(50-79,基础权重×50%)/熔断(<50或连续失败≥5次,暂停4小时)
-    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 3, weight: "0%", pause_minutes: 30}
+    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}
     expected_value: "正常>=80；警告50-79降权50%；熔断<50或连续失败>=3暂停30分钟"
     verifiable_pattern: '正常（≥80分）：正常分配.*警告（50-79分）：降低权重50%.*熔断（<50分或连续失败≥3次）：暂停分配30分钟'
     priority: critical
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "03-供应商端/05-财务管理/绩效评估_功能概述.rules.yaml#(supplier_perf.status.break.trigger)", conflict_with: [], preset_violation: null, quality_issue: 与绩效评估文档定义完全一致，无冲突，属跨文档交叉验证, cluster: 供应商健康评分, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(五件套收尾)：80/50两线引用+熔断档已对齐5次/4h（PRD 3.5同步改）"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(五件套收尾)：80/50两线引用+熔断档已对齐5次/4h（PRD 3.5同步改）；2026-07-16 扫描修复：spec旧档(3次/30分钟)同步为裁决档(≥5次/4小时)，与description引用视图一致"}
 
   - id: R07
     rule_type: enum

@@ -3,9 +3,9 @@ rules:
   - id: R01
     rule_type: enum
     description: 订单履约状态13值枚举（复用平台端统一订单状态机，全称码）——原简写码 pending_cfm/pending_cpt/reallocate 已全文替换为 pending_confirmation/pending_complete/reallocate_pending，跨端 code 字符串统一
-    formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_cfm, assigned, shipped, pending_cpt, completed, reallocate, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
-    expected_value: "13态，状态代码需与平台端统一"
-    verifiable_pattern: 'pending_cfm.*assigned.*shipped.*pending_cpt.*completed.*reallocate'
+    formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_confirmation, assigned, shipped, pending_complete, completed, reallocate_pending, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    expected_value: "13态全称码，与平台端订单管理#R01一致"
+    verifiable_pattern: 'pending_confirmation.*assigned.*shipped.*pending_complete.*completed.*reallocate_pending'
     priority: critical
     status: active
     source: {file: 03-供应商端/03-订单管理/订单管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "待确认 | `pending_cfm` | 已匹配供应商，等待确认接单（30min超时） | ✅ | 已分配、待重新分配\n已分配 | `assigned` | ...\n待完成 | `pending_cpt` | ...\n待重新分配 | `reallocate` | 供应商未确认，等待重新分配"}
@@ -13,7 +13,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：13态权威延伸——供应商端简写码全文替换为平台端全称码，防跨端对接失败"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：13态权威延伸——供应商端简写码全文替换为平台端全称码，防跨端对接失败；2026-07-16 扫描修复：spec/ev/vp简写码残留(pending_cfm/pending_cpt/reallocate)同步为全称码，对齐平台端权威"}
 
   - id: R02
     rule_type: timing

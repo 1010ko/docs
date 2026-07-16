@@ -34,8 +34,8 @@ rules:
     rule_type: enum
     description: 库存水位状态四态（全平台统一安全库存法，与 inventory ComputeStatus 一致）——NORMAL(≥安全阈值)/LOW(阈值÷2~阈值)/CRITICAL(0<x<阈值÷2)/OUT_OF_STOCK(=0)；同步异常(abnormal)为独立同步状态字段（synced/abnormal，仅API供货模式），不混入水位态
     formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold, sync_status: {key: inventory.sync_status.enum, allowed: [synced, abnormal]}}
-    expected_value: "sufficient/warning/critical/outofstock/abnormal"
-    verifiable_pattern: '库存充足 \| `sufficient`.*库存预警 \| `warning`.*库存紧急 \| `critical`.*已售罄 \| `outofstock`.*同步异常 \| `abnormal`'
+    expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK（同步状态另字段synced/abnormal）"
+    verifiable_pattern: 'NORMAL|LOW|CRITICAL|OUT_OF_STOCK'
     priority: critical
     status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.4 库存状态体系, quote: "库存充足 | `sufficient` | 可用库存占比 >= 50% | 绿色进度条\n库存预警 | `warning` | 0 < 可用库存占比 < 50% | 橙色进度条 + 行背景高亮\n库存紧急 | `critical` | 可用库存占比 < 20% 且 > 0 | 红色进度条\n已售罄 | `outofstock` | 可用库存 = 0 | 红色行背景高亮\n同步异常 | `abnormal` | API同步失败/同步异常 | 红色左边框 + 异常标签"}
@@ -47,24 +47,24 @@ rules:
 
   - id: R04
     rule_type: data_flow
-    description: 库存状态流转——库存充足→库存预警(占比<50%，订单履约扣减)→已售罄(=0，订单履约扣减)；已售罄→库存预警(补充库存)→库存充足(占比>=50%，补充库存)
-    formal_spec: {key: inventory.status.transitions, edges: [{from: sufficient, to: warning, trigger: 订单履约扣减_占比小于50%}, {from: warning, to: outofstock, trigger: 订单履约扣减_库存为0}, {from: outofstock, to: warning, trigger: 导入或输入卡密}, {from: warning, to: sufficient, trigger: 导入或输入卡密_占比大于等于50%}]}
+    description: 库存水位为计算态（安全库存法）——状态=f(可用库存,安全阈值)按ComputeStatus档位实时重算，无路径依赖；触发重算=履约扣减/卡密补充/阈值调整（原占比法流转废弃）
+    formal_spec: {key: inventory.status.recompute, model: computed_state, function: "ComputeStatus(available, safety_threshold)", triggers: [履约扣减, 卡密补充, 阈值调整], enum_ref: inventory.stock_status.enum}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.1 库存状态机, quote: "库存充足 | 库存预警 | 库存占比 < 50% 且 > 0 | 订单履约扣减\n库存预警 | 已售罄 | 可用库存 = 0 | 订单履约扣减\n已售罄 | 库存预警 | 可用库存 > 0 且 < 50% | 导入/输入卡密\n库存预警 | 库存充足 | 库存占比 >= 50% | 导入/输入卡密"}
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.1 库存水位状态（计算态，安全库存法）, quote: "水位为计算态——状态 = f(可用库存, 安全库存阈值)，每次扣减/补充后重算，无路径依赖…触发重算的动作：订单履约扣减 / 导入·输入卡密补充 / 安全库存阈值调整"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：占比法状态机整条废弃改计算态模型，PRD 8.1/7.1 同步重写"}
 
   - id: R05
     rule_type: enum
-    description: 卡密状态三值枚举——可用(available)/已用(used)/已删(deleted)
-    formal_spec: {key: inventory.card.status.enum, allowed: [available, used, deleted]}
-    expected_value: "available/used/deleted"
+    description: 卡密状态四值枚举——可用(available)/已用(used)/已删(deleted)/已过期(expired)（2026-07-16 裁决四值为准，权威=履约管理#R03）
+    formal_spec: {key: inventory.card.status.enum, allowed: [available, used, deleted, expired]}
+    expected_value: "available/used/deleted/expired"
     verifiable_pattern: '可用 \| `available`.*已用 \| `used`.*已删 \| `deleted`'
     priority: critical
     status: active
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：同key裁决(履约管理#R03四值)未落本侧，补expired收口"}
 
   - id: R06
     rule_type: data_flow
@@ -182,18 +182,18 @@ rules:
 
   - id: R13
     rule_type: enum
-    description: 库存同步状态三值枚举——已同步(success)/同步中(warning)/同步失败(error)
-    formal_spec: {key: supplier_inventory.sync_status.enum, allowed: [success, warning, error]}
-    expected_value: "success/warning/error"
-    verifiable_pattern: '已同步.*同步中.*同步失败'
+    description: 库存同步过程状态三值——已同步(synced)/同步中(syncing)/同步异常(abnormal)；稳态二值(synced/abnormal)与#R03.sync_status同族，syncing为过程中间态（原success/warning/error系样式色名误用）
+    formal_spec: {key: inventory.sync_status.machine, allowed: [synced, syncing, abnormal], steady_states: [synced, abnormal], ref: inventory.sync_status.enum}
+    expected_value: "synced/syncing/abnormal"
+    verifiable_pattern: 'synced.*syncing.*abnormal'
     priority: normal
     status: active
-    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.3 同步状态机, quote: "已同步 success ──▶ 同步中 warning ──同步成功──▶ 已同步 success；同步中 warning ──同步失败──▶ 同步失败 error"}
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.3 同步状态机, quote: "已同步 synced ───▶ 同步中 syncing …同步成功→synced / 同步失败→abnormal（码值对齐库存记录同步状态字段）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存同步状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：两套同步码收敛——与#R03.sync_status同族+过程态syncing，PRD 8.3同步"}
 
   - id: R14
     rule_type: enum
