@@ -91,34 +91,34 @@ rules:
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
 
   - id: R07
-    rule_type: condition
-    description: 供应商类型字典（supplier_type）中"企业用户"与"经销商"两个字典项的项值均为DISTRIBUTOR，存在重复，PRD原文自述为已知缺陷并建议后续调整"经销商"项值为DEALER
-    formal_spec: {key: attr_dict.supplier_type.duplicate_value_bug, dup_value: "DISTRIBUTOR", affected_items: ["企业用户", "经销商"]}
-    expected_value: "企业用户与经销商项值同为DISTRIBUTOR（已知缺陷，未修复）"
-    verifiable_pattern: '原型中"企业用户"与"经销商"项值均为 `DISTRIBUTOR`，存在重复'
+    rule_type: enum
+    description: 供应商类型字典（supplier_type）3 项枚举：MANUFACTURER(生产商)/DISTRIBUTOR(企业用户，含经销商/多级分销渠道商)/PERSONAL(个人供应商)，项值唯一不得重复（原"企业用户""经销商"两项重复值已按 2026-07-16 裁决合并为单一"企业用户"项）
+    formal_spec: {key: attr_dict.supplier_type.enum, allowed: [MANUFACTURER, DISTRIBUTOR, PERSONAL], invariant: 项值唯一}
+    expected_value: "MANUFACTURER|DISTRIBUTOR|PERSONAL（3项，项值唯一）"
+    verifiable_pattern: 'MANUFACTURER.*DISTRIBUTOR.*PERSONAL'
     priority: normal
-    status: pending
-    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.4 供应商类型（supplier_type）, quote: "注：原型中\"企业用户\"与\"经销商\"项值均为 `DISTRIBUTOR`，存在重复，建议后续将\"经销商\"项值调整为 `DEALER`。"}
+    status: active
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.4 供应商类型（supplier_type）, quote: "原\"企业用户\"与\"经销商\"两项项值重复（均为 `DISTRIBUTOR`），已合并为单一\"企业用户\"项，原型 `dictData` 需同步删除\"经销商\"项。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "PRD原文已自行标注该缺陷但截至本文档版本（v3.0）尚未修复，属遗留已知问题，建议裁决是否代改PRD将\"经销商\"项值改为DEALER并同步原型dictData", cluster: 属性字典数据完整性, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典数据完整性, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：合并重复项而非改值 DEALER；原型 dictData 删除\"经销商\"项待实现侧核验。注意：00-PRD总览.md 11.4 的 supplier_type 仅 2 项（无 DISTRIBUTOR），与本字典分歧未裁决"}
 
   - id: R08
-    rule_type: enum
-    description: 属性字典中的订单状态字典（order_status，8值：PENDING_PAY/PENDING_SHIP/SHIPPED/COMPLETED/CANCELED/REFUNDING/REFUNDED/PENDING_REVIEW）与订单风控域订单管理模块定义的订单履约状态枚举（order.fulfillment_status.enum，13值：wait_pay/unassigned/pending_confirmation/assigned/shipped/pending_complete/completed/reallocate_pending/fulfill_failed/completed_abnormal/cancelled/refunding/refunded）命名风格与值集合均不一致，疑似两套并行的订单状态定义未同步
-    formal_spec: {key: attr_dict.order_status.enum, allowed: [PENDING_PAY, PENDING_SHIP, SHIPPED, COMPLETED, CANCELED, REFUNDING, REFUNDED, PENDING_REVIEW]}
-    expected_value: "8值大写下划线枚举，与订单管理模块13值蛇形枚举不一致"
-    verifiable_pattern: 'PENDING_PAY.*PENDING_SHIP.*SHIPPED.*COMPLETED.*CANCELED.*REFUNDING.*REFUNDED.*PENDING_REVIEW'
+    rule_type: data_flow
+    description: 订单状态展示字典（order_status，8值）是订单履约状态机（13态，权威源=09-订单风控/订单管理）的展示层聚合映射：PENDING_PAY←wait_pay、PENDING_SHIP←unassigned/pending_confirmation/assigned/reallocate_pending、SHIPPED←shipped/pending_complete、COMPLETED←completed、CANCELED←cancelled、REFUNDING←refunding、REFUNDED←refunded；不得反向作为履约状态权威源使用
+    formal_spec: {key: attr_dict.order_status.display_mapping, source: order.fulfillment_status.enum(13态), sink: order_status展示字典(8值), mapping: {PENDING_PAY: [wait_pay], PENDING_SHIP: [unassigned, pending_confirmation, assigned, reallocate_pending], SHIPPED: [shipped, pending_complete], COMPLETED: [completed], CANCELED: [cancelled], REFUNDING: [refunding], REFUNDED: [refunded]}, unresolved: [fulfill_failed, completed_abnormal]}
+    expected_value: "展示层聚合映射，13态履约状态机为唯一权威"
+    verifiable_pattern: '面向前台展示的简化订单状态'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.2 订单状态（order_status）, quote: "1 | 待支付 | `PENDING_PAY` | 启用 | 订单已创建等待支付\n...\n8 | 待评价 | `PENDING_REVIEW` | 禁用 | 交易完成等待评价"}
+    status: active
+    source: {file: 01-平台端/14-系统管理/属性字典_功能概述.md, section: 3.3.2 订单状态（order_status）, quote: "本字典为**面向前台展示的简化订单状态**，不是订单履约状态的权威定义。订单履约状态机以 09-订单风控/订单管理_功能概述.md 的 13 态枚举…为唯一权威"}
     extracted_by: ai
-    confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: 与订单风控域../09-订单风控/订单管理_功能概述.md所定义的order.fulfillment_status.enum（13值，snake_case如wait_pay/unassigned/shipped等）在命名风格、值数量、覆盖状态上均不一致，两套"订单状态"定义并存，需人工裁决属性字典是否为过时/示意性字典（不作为实际枚举来源）还是需要同步修订, cluster: 属性字典数据完整性, suggested_action: edit}
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 属性字典数据完整性, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：13态权威、字典降为展示映射。遗留：fulfill_failed/completed_abnormal 的展示归属待订单管理域确认（已在 PRD 注明）"}
 
   - id: R09
     rule_type: condition
