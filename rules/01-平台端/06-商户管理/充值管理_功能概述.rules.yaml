@@ -7,13 +7,13 @@ rules:
     expected_value: "processing/success/failed"
     verifiable_pattern: 'processing.*success.*failed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/充值管理_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "处理中 | `processing` | 充值正在处理中，待财务确认或第三方回调 | 发起充值 | 成功（审核通过/支付成功）、失败（审核拒绝/支付失败）\n成功 | `success` | 充值完成，商户余额已增加 | 审核通过/支付成功 | 无\n失败 | `failed` | 充值失败，商户余额未变化 | 审核拒绝/支付失败/超时 | 无"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "7.3数据表格/EARS需求多处用'处理中/待审核'并列描述批量操作对象，但3.2/8节状态定义只有processing一个码，无独立'待审核'状态码，属同名异义/状态粒度不一致，需人工确认'待审核'是否为processing的别称还是遗漏的独立状态", cluster: 商户充值状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户充值状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三态为准（processing/success/failed），『待审核』文案已全文统一为『处理中』（processing 含待审核语义）"}
 
   - id: R02
     rule_type: data_flow

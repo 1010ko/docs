@@ -2,33 +2,33 @@ prd_source: 02-企业端/04-财务管理/充值订单_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 充值订单状态四态——待支付(pending)/充值中(processing)/充值成功(success，终态)/充值失败(failed，终态)
+    description: 企业在线支付充值状态四态（网关回调流）——待支付(pending)/充值中(processing)/充值成功(success，终态)/充值失败(failed，终态)；对公转账等人工确认充值走平台端企业用户充值管理审核流（待审核→处理中→已到账/失败可重提），按充值方式分流并存
     formal_spec: {key: enterprise_recharge.status.enum, allowed: [pending, processing, success, failed]}
     expected_value: "pending/processing/success/failed"
     verifiable_pattern: '待支付.*`pending`.*充值中.*`processing`.*充值成功.*`success`.*充值失败.*`failed`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 9. 状态机定义, quote: "待支付 | `pending` | 订单已创建，等待支付 | 发起充值请求 | 充值中\n充值中 | `processing` | 支付处理中 | 支付渠道回调 | 充值成功、充值失败\n充值成功 | `success` | 支付完成，余额已到账 | 支付成功回调 | —\n充值失败 | `failed` | 支付失败 | 支付失败回调 | —"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: 复用同一key但语义不同——平台端版本为"待审核/处理中/已到账/失败"（人工审核流转），本文档为"待支付/充值中/充值成功/充值失败"（支付网关回调流转），触发条件（审核通过 vs 支付发起）不一致，疑为同一充值单在两处被不同视角描述但未对齐，需人工裁决统一或拆分为两个子状态维度, cluster: 充值单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: 复用同一key但语义不同——平台端版本为"待审核/处理中/已到账/失败"（人工审核流转），本文档为"待支付/充值中/充值成功/充值失败"（支付网关回调流转），触发条件（审核通过 vs 支付发起）不一致，疑为同一充值单在两处被不同视角描述但未对齐，需人工裁决统一或拆分为两个子状态维度, cluster: 充值单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按充值方式分流——本条限定在线支付流，与平台端审核流互不冲突（两文档已互引）"}
 
   - id: R02
     rule_type: data_flow
-    description: 充值订单状态流转——待支付→充值中(支付渠道回调)；充值中→充值成功(支付成功回调)/充值失败(支付失败回调)
+    description: 在线支付充值流转（网关回调流）——待支付→充值中(支付渠道回调)；充值中→成功(支付成功回调)/失败(支付失败回调)，均终态；审核流的"失败→重新提交"回退边属对公转账路径（平台端文档），不适用于本流
     formal_spec: {key: enterprise_recharge.status.transitions, edges: [{from: pending, to: processing, trigger: 支付渠道回调}, {from: processing, to: success, trigger: 支付成功回调}, {from: processing, to: failed, trigger: 支付失败回调}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 9. 状态机定义, quote: "待支付 ────────────► 充值中（支付发起）；充值中 ──► 充值成功 / 充值失败"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: 与R01同源冲突——平台端转移图含"失败→待审核(重新提交)"回退边，本文档终态失败无回退边，需人工裁决, cluster: 充值单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: 与R01同源冲突——平台端转移图含"失败→待审核(重新提交)"回退边，本文档终态失败无回退边，需人工裁决, cluster: 充值单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分流后回退边之争消解（在线支付失败即终态，重新发起=新充值单）"}
 
   - id: R03
     rule_type: enum

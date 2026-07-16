@@ -122,33 +122,33 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 商户端充值状态机（自视角）五态——发起充值(init)/处理中(processing)/已完成(completed)/已失败(failed)/已取消(cancelled)
-    formal_spec: {key: merchant_recharge.merchant_view.status.enum, allowed: [init, processing, completed, failed, cancelled]}
+    description: 商户充值状态三态（权威=平台端充值管理）——processing(含待审核)/success(展示"已完成")/failed；init 为前端瞬时态不落库、cancelled 删除（充值提交即处理不可取消），原五态废弃
+    formal_spec: {key: merchant.recharge.status.enum, allowed: [processing, success, failed], authority: "01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R01"}
     expected_value: "5态"
     verifiable_pattern: 'init.*processing.*completed.*failed.*cancelled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "发起充值 | init | 商户发起充值请求 | 点击确认充值 | 处理中\n处理中 | processing | 充值正在处理中 | 提交充值申请 | 已完成、已失败、已取消\n已完成 | completed | 充值成功到账 | 平台确认到账 | 无（终态）\n已失败 | failed | 充值失败 | 支付失败或审核驳回 | 无（终态）\n已取消 | cancelled | 充值已取消 | 商户主动取消 | 无（终态）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "与01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R01定义的商户充值三态(processing/success/failed)状态码不一致（completed vs success），且本文档多出init/cancelled两态；本文档§3.4充值状态表也只列3态（已完成/处理中/已失败），与本节§9的5态自相矛盾，需人工裁决落库真实状态集", cluster: 商户充值状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 商户充值状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三态为准，码名与平台端统一（success）"}
 
   - id: R10
     rule_type: data_flow
-    description: 商户端充值状态转换（自视角）——init→processing；processing→completed/failed/cancelled
-    formal_spec: {key: merchant_recharge.merchant_view.status.transitions, edges: [{from: init, to: processing, trigger: 提交充值申请}, {from: processing, to: completed, trigger: 平台确认到账}, {from: processing, to: failed, trigger: 支付失败或审核驳回}, {from: processing, to: cancelled, trigger: 商户主动取消}]}
-    expected_value: "见edges"
+    description: 商户充值状态转换——processing→success(审核通过/到账确认)/failed(支付失败/审核拒绝)，success/failed 终态
+    formal_spec: {key: merchant.recharge.status.transitions, edges: [{from: processing, to: success}, {from: processing, to: failed}]}
+    expected_value: "processing→success|failed"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 9. 状态机定义, quote: "发起充值 (init) ──提交充值──▶ 处理中 (processing) ──▶ 已完成(completed)/已失败(failed)/已取消(cancelled)"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: "与01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R02定义的转换边（仅processing→success/failed两条）不一致，需人工裁决", cluster: 商户充值状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/充值管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 商户充值状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R09 三态订正"}
 
   - id: R11
     rule_type: threshold
