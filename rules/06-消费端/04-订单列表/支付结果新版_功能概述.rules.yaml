@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 产品决策——消费端不支持余额支付，支付方式名称映射表中已移除balance项
-    formal_spec: {key: payment_result.balance_payment.supported, operator: "=", value: false}
+    description: 产品决策（2026-07-16 更新）——消费端支持余额支付（订单确认文档v1.3为准），balance/fuyou_balance 映射"账号余额"已恢复；原"不支持余额支付"决策作废
+    formal_spec: {key: consumer.payment.balance_support, value: true, mapping: {balance: 账号余额, fuyou_balance: 账号余额}}
     expected_value: "false"
     verifiable_pattern: "消费端不支持余额支付"
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.6 支付方式名称映射, quote: '产品决策：原 PRD 含 `balance 余额支付` 项，与"消费端不支持余额支付"决策冲突，已移除。'}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R02", "06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: "本文档明文记录的产品决策与同批订单确认文档（v1.3，更新时间晚于本文档）大篇幅保留的余额支付功能描述直接冲突，两文档孰为准需人工裁决——若余额支付应保留则本条需改写，若应移除则订单确认文档需大幅删改", cluster: 支付结果-余额支付决策, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R02", "06-消费端/04-订单列表/订单确认_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: null, cluster: 支付结果-余额支付决策, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：反转旧决策——支持余额支付，映射表已补回"}
 
   - id: R05
     rule_type: condition

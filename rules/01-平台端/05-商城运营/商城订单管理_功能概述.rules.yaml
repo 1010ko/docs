@@ -52,13 +52,13 @@ rules:
     expected_value: "仅待支付可取消"
     verifiable_pattern: 'cancel.*pending|取消.*待支付'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.4.6 操作按钮（按状态动态显示）, quote: "待支付 | 取消订单、添加备注\n已支付 | 手动完成、取消订单、添加备注"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "7.4.6节显示已支付状态也可取消订单，与7.6节操作按钮矩阵'待支付才可取消'的描述存在粒度差异，需人工确认已支付订单是否也允许平台取消", cluster: 订单取消, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单取消, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：仅待支付可取消（操作矩阵为准），7.4.6 已支付取消入口已删（退单走售后/退款流程）"}
 
   - id: R05
     rule_type: condition

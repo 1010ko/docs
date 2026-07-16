@@ -22,13 +22,13 @@ rules:
     expected_value: "禁用+提示"
     verifiable_pattern: '余额不足.*请选择其他支付方式或充值'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.4 支付方式区, quote: '若选择余额支付且余额不足，禁用并提示"余额不足，请选择其他支付方式或充值"'}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "支付结果新版文档7.6节明确记录产品决策——原PRD含balance余额支付项与'消费端不支持余额支付'决策冲突已移除；本文档（v1.3，更新晚于支付结果新版）仍完整保留余额支付功能描述，两文档对'消费端是否支持余额支付'存在正面冲突，需人工裁决哪侧为准", cluster: 订单确认-余额支付, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 订单确认-余额支付, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：消费端支持余额支付（订单确认为准），与支付结果文档的旧决策冲突消解"}
 
   - id: R03
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "全球通用+置顶"
     verifiable_pattern: 'fuyou_balance.*全球通用.*置顶'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.4 支付方式区, quote: "账号余额支付（fuyou_balance）为全球通用方式，在 balance 分组中置顶展示"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "同R02——与支付结果新版文档'消费端不支持余额支付'的产品决策冲突，需人工裁决", cluster: 订单确认-余额支付, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["06-消费端/04-订单列表/支付结果新版_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 订单确认-余额支付, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：余额支付保留（fuyou_balance 全球通用置顶）"}
 
   - id: R09
     rule_type: formula

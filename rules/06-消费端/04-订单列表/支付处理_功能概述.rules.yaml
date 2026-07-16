@@ -17,18 +17,18 @@ rules:
 
   - id: R02
     rule_type: timing
-    description: 支付处理页15分钟（900秒）支付倒计时，归零自动取消支付并跳转支付结果页
-    formal_spec: {key: payment_processing.timeout.minutes, operator: "=", value: 15, unit: minute}
+    description: 支付处理页15分钟（900秒）支付会话倒计时——归零取消本次支付并跳转结果页，订单仍为待支付可重新发起；与订单级30分钟未支付自动取消（系统参数 order.timeout.minutes）为分层事件互不冲突
+    formal_spec: {key: consumer.payment_session.countdown_seconds, value: 900, on_expire: 取消本次支付跳转结果页_订单保持待支付, order_level_timeout: {param: order.timeout.minutes, value: 30, on_expire: 订单自动取消}}
     expected_value: "15"
     verifiable_pattern: '900\s*秒|15\s*分钟.*倒计时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 7.2 15分钟支付倒计时, quote: "startPaymentCountdown() 启动900秒倒计时……归零时自动取消支付"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "与系统参数 order.timeout.minutes=30分钟（订单未支付自动取消时间）为同一业务事件（未支付订单超时取消）的两套数值（15 vs 30），需人工裁决二者关系（是否同一参数/是否分层覆盖）", cluster: 支付处理-倒计时, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: null, cluster: 支付处理-倒计时, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冲突未裁决前不核验，见ai_review.conflict_with"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分层确认——支付会话15分钟 vs 订单生命周期30分钟，两个不同事件"}
 
   - id: R03
     rule_type: threshold

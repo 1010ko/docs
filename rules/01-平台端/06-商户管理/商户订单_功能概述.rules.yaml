@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: enum
-    description: 争议/退款原因下拉枚举六项——充值失败未到账/到账金额不符/重复扣款/商户服务异常/用户主动申请/其他原因
-    formal_spec: {key: merchant_order.dispute.refund_reason.enum, allowed: [充值失败未到账, 到账金额不符, 重复扣款, 商户服务异常, 用户主动申请, 其他原因]}
+    description: 争议/退款原因下拉枚举六项（订单场景，2026-07-16 订正）——履约失败未发货/卡密无效或异常/重复下单/商户服务异常/用户主动申请/其他原因（原充值场景措辞系复制粘贴遗留）
+    formal_spec: {key: merchant_order.refund_reason.enum, allowed: [履约失败未发货, 卡密无效或异常, 重复下单, 商户服务异常, 用户主动申请, 其他原因]}
     expected_value: "6项"
     verifiable_pattern: '充值失败未到账.*到账金额不符.*重复扣款'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 7.5 争议处理弹窗, quote: "退款原因 | 下拉选择 | 是 | 充值失败未到账/到账金额不符/重复扣款/商户服务异常/用户主动申请/其他原因"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "退款原因选项文案（充值失败未到账/到账金额不符等）明显沿用充值场景措辞，与本文档虚拟商品/API订单场景的争议原因（履约失败/商品异常等）不符，疑似跨模块复制粘贴遗留，建议人工核实", cluster: 商户订单退款, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单退款, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：枚举改订单场景六项"}
 
   - id: R08
     rule_type: condition
