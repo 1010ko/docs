@@ -31,19 +31,19 @@ rules:
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
 
   - id: R03
-    rule_type: enum
-    description: 权限操作类型7值编码——查看/列表(C)/查看详情(R)/编辑修改(U)/删除取消(D)/导出(E)/审核特殊(A)/上架下架(S)，与角色管理模块权限矩阵的7操作编码集合（C重复用于仅看盘+添加，U重复用于编辑+分配用户）不同
-    formal_spec: {key: permission.action_type.enum, allowed: [C, R, U, D, E, A, S]}
-    expected_value: "C(List)|R(Read)|U(Update)|D(Delete)|E(Export)|A(Audit)|S(Status)"
-    verifiable_pattern: '查看/列表 \| C \(Create/List\).*查看详情 \| R \(Read\).*编辑/修改 \| U \(Update\).*删除/取消 \| D \(Delete\).*导出 \| E \(Export\).*审核/特殊 \| A \(Audit\).*上架/下架 \| S \(Status\)'
+    rule_type: api_contract
+    description: 权限码为三段字符串码 端:模块:操作（如 admin:role:create），标注在 rpc 的 proto method option（perm.v1.required_permission）上、启动期扫描派生权限点清单——proto 标注是唯一权威源；操作段为英文单词（view/create/edit/delete/export/status/audit/assign-permission/assign-user 等），不使用单字母编码；超管持通配码 ["*"] 由 iam bootstrap 直接建库
+    formal_spec: {key: permission.code.model, format: "realm:module:action", authority: proto_method_option_scan, common_actions: [view, create, edit, delete, export, status, audit, review, assign-permission, assign-user, assign-role], superadmin: "*"}
+    expected_value: "三段码，操作段英文单词，权威源=proto option 扫描"
+    verifiable_pattern: 'required_permission'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 3.3 权限操作类型编码, quote: "查看/列表 | C (Create/List) | 查看列表或创建\n查看详情 | R (Read) | 查看详细信息\n编辑/修改 | U (Update) | 修改已有数据\n删除/取消 | D (Delete) | 删除或取消\n导出 | E (Export) | 导出数据\n审核/特殊 | A (Audit) | 审核或特殊操作\n上架/下架 | S (Status) | 状态切换操作"}
-    extracted_by: ai
-    confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../13-权限管理/角色管理_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: 与../角色管理_功能概述.md 3.3节"功能权限矩阵"定义的7操作类型（仅看盘/查看/编辑/添加/删除/分配权限/分配用户）是完全不同的操作集合与编码方案，两处对"权限操作类型体系"存在互不兼容的两套定义，需人工裁决统一为一套, cluster: 权限操作编码, suggested_action: edit}
+    status: active
+    source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 3.3 权限码模型（权威源 = 代码 proto 标注）, quote: "权限码为三段字符串码 端:模块:操作（如 admin:role:create、admin:supplier:status），标注在各 rpc 的 proto method option（perm.v1.required_permission）上，服务启动期扫描派生权限点清单——proto 标注是唯一权威源"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限操作编码, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：代码为准——原 C/R/U/D/E/A/S 字母码表与角色管理七操作字母表均为原型虚构，两文档 3.3 节已按 backend pkg/perm + api/perm/v1/perm.proto 实现模型重写"}
 
   - id: R04
     rule_type: condition

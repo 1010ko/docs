@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: enum
-    description: 功能权限矩阵7种操作权限编码——仅看盘(C)/查看(R)/编辑(U)/添加(C)/删除(D)/分配权限(A)/分配用户(U)，其中"仅看盘"与"添加"同编码C、"编辑"与"分配用户"同编码U，编码存在内部重复冲突
-    formal_spec: {key: role.permission_matrix.actions.enum, allowed: ["仅看盘", "查看", "编辑", "添加", "删除", "分配权限", "分配用户"]}
-    expected_value: "仅看盘/查看/编辑/添加/删除/分配权限/分配用户（编码C、U各重复使用两次）"
-    verifiable_pattern: '仅看盘 \| C \(Dashboard\).*查看 \| R \(Read\).*编辑 \| U \(Update\).*添加 \| C \(Create\).*删除 \| D \(Delete\).*分配权限 \| A.*分配用户 \| U \(Assign User\)'
+    description: 功能权限矩阵7种操作权限，勾选项对应模块权限码的操作段（权威源=代码 proto option 扫描，模型见权限配置R03）——仅看盘(stats-view)/查看(view)/编辑(edit)/添加(create)/删除(delete)/分配权限(assign-permission)/分配用户(assign-user)，不使用单字母编码
+    formal_spec: {key: role.permission_matrix.actions.enum, allowed: [stats-view, view, edit, create, delete, assign-permission, assign-user], authority: "01-平台端/13-权限管理/权限配置_功能概述.rules.yaml#R03"}
+    expected_value: "stats-view|view|edit|create|delete|assign-permission|assign-user"
+    verifiable_pattern: 'stats-view.*assign-permission.*assign-user'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.3 功能权限矩阵, quote: "仅看盘 | C (Dashboard) | 只能查看统计面板，不可操作\n查看 | R (Read) | 查看列表和详情\n编辑 | U (Update) | 编辑已有数据\n添加 | C (Create) | 新增数据\n删除 | D (Delete) | 删除数据\n分配权限 | A (Assign Permission) | 分配权限给其他角色\n分配用户 | U (Assign User) | 分配用户给角色"}
-    extracted_by: ai
-    confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../13-权限管理/权限配置_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "本表自身编码重复——\"仅看盘\"与\"添加\"均标注编码C，\"编辑\"与\"分配用户\"均标注编码U，同一枚举内编码不唯一；且该7操作类型集合与同域../权限配置_功能概述.md 3.3节定义的7操作编码集合（C/R/U/D/E/A/S，Create-List/Read/Update/Delete/Export/Audit/Status）完全不同，两文档对\"权限操作类型\"存在两套互不兼容的编码体系，需人工裁决统一", cluster: 角色权限矩阵, suggested_action: edit}
+    status: active
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.3 功能权限矩阵, quote: "操作编码以代码权限码为权威源——三段码 端:模块:操作（proto method option 标注、启动期扫描派生，模型见权限配置 3.3），矩阵勾选项对应模块权限码的操作段，不使用单字母编码"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色权限矩阵, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：代码为准——原字母码表（C/U 各重复两次）废弃，矩阵操作映射到代码操作段词汇"}
 
   - id: R05
     rule_type: condition
