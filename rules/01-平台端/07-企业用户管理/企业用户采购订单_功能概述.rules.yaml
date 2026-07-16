@@ -2,33 +2,33 @@ prd_source: 01-平台端/07-企业用户管理/企业用户采购订单_功能�
 rules:
   - id: R01
     rule_type: enum
-    description: 采购订单主状态机五态——待支付(pending)/已支付(paid)/已完成(completed，终态)/履约失败(failed)/已取消(cancelled，终态)
-    formal_spec: {key: enterprise_purchase_order.status.enum, allowed: [pending, paid, completed, failed, cancelled]}
+    description: 采购订单权威状态机六态——待支付(pending_pay)/已支付(paid)/卡密入库中(stocking)/已完成(completed，终态)/履约失败(failed)/已取消(cancelled，终态)；stocking 为正式对外状态（2026-07-16 裁决，原五态废弃、pending 码名统一 pending_pay）
+    formal_spec: {key: purchase_order.status.enum, allowed: [pending_pay, paid, stocking, completed, failed, cancelled], transitions: {pending_pay: [paid, cancelled], paid: [stocking, cancelled], stocking: [completed, failed], failed: [stocking, cancelled], completed: [], cancelled: []}}
     expected_value: "pending/paid/completed/failed/cancelled"
     verifiable_pattern: 'pending.*paid.*completed.*failed.*cancelled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.1 采购订单主状态机（状态说明表）, quote: "待支付 | `pending` | ... | 已支付（支付成功+触发履约）、已取消（取消/超时）\n已支付 | `paid` | ... | 已完成（强制完成/履约完成）、履约失败（履约异常）、已取消（取消）\n已完成 | `completed` | ...（终态） | —\n履约失败 | `failed` | ... | 已支付（重试履约）、已取消（取消）\n已取消 | `cancelled` | ...（终态，无退款流程） | —"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: "8.2节'卡密入库与超时分支'另给出一套6态状态机（pending_pay/paid/stocking/completed/failed/cancelled），把'待支付'重命名为pending_pay并新增'卡密入库中(stocking)'状态码，与本节5态机（pending不含stocking）状态码不一致，属同一实体两套并行状态定义，需人工确认落库权威状态集", cluster: 采购订单状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：六态为权威（stocking 正式态），同文档两套状态机合一"}
 
   - id: R02
     rule_type: enum
-    description: 卡密入库与超时分支状态机六态——待支付(pending_pay)/已支付(paid)/卡密入库中(stocking)/已完成(completed)/履约失败(failed)/已取消(cancelled)
-    formal_spec: {key: enterprise_purchase_order.status_detailed.enum, allowed: [pending_pay, paid, stocking, completed, failed, cancelled]}
+    description: 卡密入库与超时分支（9.2）与主状态机（9.1 六态）同一状态集，详展 stocking 环节与 30min 支付超时——非独立状态机
+    formal_spec: {key: purchase_order.status.stocking_branch, same_enum_as: purchase_order.status.enum, details: [30min支付超时自动取消, stocking全部入库转completed]}
     expected_value: "pending_pay/paid/stocking/completed/failed/cancelled"
     verifiable_pattern: 'pending_pay.*stocking'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.2 卡密入库与超时分支（补充状态流转说明）, quote: "待支付 | pending_pay | 订单创建后等待支付 | 企业用户 | 已支付（支付成功+触发履约）、已取消（30分钟超时未支付）\n卡密入库中 | stocking | 已支付状态下供应商开始交付卡密 | 系统/供应商 | 已完成（全部入库）、履约失败（部分入库异常）"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: "与R01同一实体不同状态码集合，需人工裁决该细分状态机是否为内部实现细节（stocking为paid的子状态）还是应正式纳入对外状态枚举", cluster: 采购订单状态机, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "与R01状态机口径冲突，需人工裁决权威状态集后再核验"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R01 合一，两套并行状态定义消解"}
 
   - id: R03
     rule_type: data_flow
