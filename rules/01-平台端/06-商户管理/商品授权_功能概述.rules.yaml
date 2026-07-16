@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | ... | 授权中（通过）、待审核（驳回后重新提交）\n授权中 | ... | 已解除（关闭/取消授权）\n已解除 | ... | 授权中（重新授权/恢复授权）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["本文件#R06"], preset_violation: null, quality_issue: "状态说明表明确'驳回'后可转换状态仅为'待审核'（重新提交），但7.4 EARS需求'[WHEN 管理员点击驳回]'描述'状态保持待审核或变更为已解除'，多出'变更为已解除'分支，两处对驳回后终态描述不一致，见R06", cluster: 商品授权状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["本文件#R06"], preset_violation: null, quality_issue: null, cluster: 商品授权状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：驳回后固定回待审核（状态表为准），EARS 多余分支已删"}
 
   - id: R03
     rule_type: enum
@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 驳回授权申请后，状态保持待审核或变更为已解除（EARS描述，分支条件未定义）
-    formal_spec: {key: merchant_product_auth.reject_effect, operator: "in", value: [pending, inactive]}
+    description: 驳回授权申请后状态保持待审核（商户可修改后重新提交）——原"或变更为已解除"分支无判定条件系笔误已删除，驳回结果确定性
+    formal_spec: {key: merchant_auth.reject.target_status, value: 待审核, deterministic: true}
     expected_value: "pending 或 inactive（条件未定义）"
     verifiable_pattern: '驳回.*状态保持待审核或变更为已解除'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击驳回] 系统 SHALL 驳回授权申请，状态保持待审核或变更为已解除。"}
     extracted_by: ai
     confidence: 0.6
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: "驳回后落到'待审核'还是'已解除'的判定条件PRD未给出，且与8节状态说明表（驳回后固定回到待审核）矛盾，需人工裁决驳回的确定性结果", cluster: 商品授权状态机, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: null, cluster: 商品授权状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "驳回后状态分支条件缺失，且与状态说明表矛盾，需人工裁决"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：确定性驳回（回待审核），与状态说明表统一"}
 
   - id: R07
     rule_type: condition

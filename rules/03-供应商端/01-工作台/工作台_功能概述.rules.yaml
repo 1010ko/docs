@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: formula
-    description: 待处理订单计算口径——3.2节定义为状态"待确认"或"待发货"，7.2节统计卡片说明为状态"待履约"，同文档内两处口径不一致
-    formal_spec: {key: supplier_dashboard.pending_orders.formula, expr: "count(orders WHERE status IN [待确认,待发货])"}
+    description: 待处理订单计算口径统一——状态为待确认(pending_confirmation)或已分配(assigned)的订单数（"待履约"为二者合称），3.2与7.2两节同口径
+    formal_spec: {key: supplier.dashboard.pending_orders.formula, statuses: [pending_confirmation, assigned], alias: 待履约}
     expected_value: "待确认或待发货（另一处写待履约）"
     verifiable_pattern: '待处理订单 \| 状态为「待确认」或「待发货」的订单数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "待处理订单 | 状态为「待确认」或「待发货」的订单数 | 橙色预警提示\"需及时处理\""}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: "同一文档3.2节（待确认/待发货二值）与7.2节统计卡片表（\"状态为'待履约'的订单数\"，单值）口径不一致，需人工裁决统一", cluster: 供应商工作台指标口径, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: null状态为'待履约'的订单数\"，单值）口径不一致，需人工裁决统一", cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两节口径统一（待履约=待确认+已分配）"}
 
   - id: R05
     rule_type: formula

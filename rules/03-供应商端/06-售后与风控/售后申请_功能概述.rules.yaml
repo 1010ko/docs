@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: threshold
-    description: 争议率目标值——业务规则表述为≤0.23%（行业平均0.8%），业务目标表述为≤2.3%，同一文档两处数值不一致
-    formal_spec: {key: supplier_dispute.target.dispute_rate, value_section_3_5: 0.0023, value_section_5: 0.023}
+    description: 争议率目标值≤0.23%（行业平均0.8%，目标值应优于行业平均）——原5节"≤2.3%"系十倍笔误已订正
+    formal_spec: {key: supplier_dispute.target.dispute_rate, operator: "<=", value: 0.0023}
     expected_value: "≤0.23%（业务规则）vs ≤2.3%（业务目标）"
     verifiable_pattern: '争议发生率目标≤0\.23%.{0,200}争议率\(目标≤2\.3%\)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5业务规则 vs 5.业务目标, quote: "争议率目标 | 争议发生率目标≤0.23%（行业平均0.8%）  ——VS——  争议率(目标≤2.3%)"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: "同一文档内3.5节\"争议发生率目标≤0.23%\"与5节\"争议率(目标≤2.3%)\"数值相差10倍，疑为笔误，需人工确认权威值", cluster: 争议率目标, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null争议发生率目标≤0.23%\"与5节\"争议率(目标≤2.3%)\"数值相差10倍，疑为笔误，需人工确认权威值", cluster: 争议率目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "同文档内部数值矛盾，需人工裁决后才可核验"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：0.23%为准（目标优于行业平均0.8%的逻辑钉死），5节十倍笔误已改"}
 
   - id: R08
     rule_type: threshold

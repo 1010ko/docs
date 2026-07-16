@@ -167,15 +167,15 @@ rules:
 
   - id: R12
     rule_type: condition
-    description: 差异金额显示颜色规则——差异金额<0显示红色"-¥"前缀；差异金额=0显示绿色"¥0.00"
-    formal_spec: {key: merchant_statement.diff_amount.display_rule, cases: [{condition: "diff<0", color: red, format: "-¥N.NN"}, {condition: "diff=0", color: green, format: "¥0.00"}]}
+    description: 差异金额显示三情形——diff<0红色-¥前缀（实付多于账单）/diff>0橙色+¥前缀（实付少于账单，2026-07-16补齐原缺失情形）/diff=0绿色¥0.00
+    formal_spec: {key: merchant.reconciliation.diff_display, negative: {color: error红, prefix: "-¥"}, positive: {color: warning橙, prefix: "+¥"}, zero: {color: success绿, format: "¥0.00"}}
     expected_value: "diff<0红色/diff=0绿色"
     verifiable_pattern: '差异金额<0时显示红色.*差异金额=0时显示绿色'
     priority: low
-    status: pending
+    status: active
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 3.4 差异金额颜色规则 / 10.2 特殊交互, quote: "有差异（diff < 0） | `var(--error-main)` 红色 #EF4444 | -¥400.00\n无差异（diff = 0） | `var(--success-main)` 绿色 #10B981 | ¥0.00"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "3.3节差异金额公式明确diff>0（实付金额少于账单金额）与diff<0（实付金额多于账单金额）为两种不同的差异情形，但3.4/10.2颜色规则只覆盖diff<0与diff=0两种情形，diff>0情形的显示颜色/格式未定义，属需求缺口", cluster: 商户对账差异展示, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：diff>0 情形补齐（橙色+¥，展示规格PM可调）"}

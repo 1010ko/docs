@@ -97,10 +97,10 @@ rules:
     expected_value: "manual/deduction/auto_deduction"
     verifiable_pattern: '手动供货 \| `manual`.*库存减扣 \| `deduction`.*自动减扣 \| `auto_deduction`'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.2 三种供货模式, quote: "手动供货 | `manual` | 人工录入卡密→确认发货\n库存减扣 | `deduction` | 从库存池减扣→确认发货\n自动减扣 | `auto_deduction` | 系统自动减扣→自动发货"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "03-供应商端/02-商品与库存/库存管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: 与库存管理、商品中心文档定义一致，无冲突，属跨文档交叉验证, cluster: 供应商供货模式, suggested_action: reject}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三文档交叉验证一致确认，激活"}

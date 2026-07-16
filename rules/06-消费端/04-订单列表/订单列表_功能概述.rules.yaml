@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 争议类型选项数量在文档内不一致——3.5节业务逻辑与7.5节功能需求均明确写"4选1"并仅列出4项(card_invalid卡密无效/未到账、wrong_product商品发错、amount_error金额不符、other其他问题)；但9节业务流程图与10.2节交互设计均写"6选1"/"6种争议类型"
-    formal_spec: {key: consumer_order_list.dispute.type_count, conflicting_values: [4, 6], listed_types: [card_invalid, wrong_product, amount_error, other]}
+    description: 争议类型四项枚举（4选1）——card_invalid卡密无效未到账/wrong_product商品发错/amount_error金额不符/other其他；原9/10.2节"6种"无对应枚举定义系笔误已修正
+    formal_spec: {key: consumer.dispute.type.enum, allowed: [card_invalid, wrong_product, amount_error, other]}
     expected_value: "文档内4选1与6选1两种表述冲突，仅列出4项"
     verifiable_pattern: 'radio \+ chip 4选1.*选择争议类型（6选1）.*6种争议类型带emoji图标'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（9节）选择争议类型（6选1）\n（10.2节）争议类型选择：radio + chip样式，6种争议类型带emoji图标"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "全文仅在3.5节列出4个争议类型的具体名称与代码，9节和10.2节声称有6种但未补充另外2种的名称/代码，属需求缺口叠加数量矛盾，需人工确认真实枚举数量并补全", cluster: 消费端订单列表争议, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：4项为准（全文仅4项有名称与代码，『6种』无出处）"}
 
   - id: R07
     rule_type: condition
