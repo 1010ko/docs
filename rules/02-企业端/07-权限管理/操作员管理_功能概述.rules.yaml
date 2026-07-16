@@ -2,33 +2,33 @@ prd_source: 02-企业端/07-权限管理/操作员管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 企业操作员账号状态三态——启用(enabled)/禁用(disabled)/已删除(deleted，终态)
-    formal_spec: {key: enterprise_operator.status.enum, allowed: [enabled, disabled, deleted]}
-    expected_value: "enabled/disabled/deleted"
-    verifiable_pattern: '启用.*`enabled`.*禁用.*`disabled`.*已删除.*`deleted`'
+    description: 企业操作员账号状态二值——启用(enabled)/禁用(disabled)；删除为物理删除非状态值（2026-07-16 与角色同款裁决，代码为准，平台企业同一套iam）
+    formal_spec: {key: enterprise_operator.status.enum, allowed: [enabled, disabled], delete_is_physical: true}
+    expected_value: "enabled|disabled（删除非状态）"
+    verifiable_pattern: 'enabled/disabled|物理删除'
     priority: critical
     status: active
-    source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | `enabled` | 账号正常可用，可登录系统 | 新增操作员或启用禁用账号 | 禁用、已删除\n禁用 | `disabled` | 账号被暂停，无法登录，数据保留 | 管理员禁用 | 启用、已删除\n已删除 | `deleted` | 账号永久删除，不可恢复 | 管理员删除并确认 | —"}
+    source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "状态仅 enabled/disabled 二值；删除为物理删除，不是状态值；平台端与企业端同一套 iam"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 与平台端operator.status.enum（同为enabled/disabled二值，但无deleted终态）为不同实体——本key为企业端自建操作员账号，不复用平台端key, cluster: 企业操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同款裁决延伸)：deleted三态系文档虚构，对齐角色二值+物理删除；PRD 8章同步重写"}
 
   - id: R02
     rule_type: data_flow
-    description: 操作员状态流转——启用↔禁用；启用/禁用→已删除（管理员删除并确认，终态）
-    formal_spec: {key: enterprise_operator.status.transitions, edges: [{from: enabled, to: disabled, trigger: 管理员禁用}, {from: disabled, to: enabled, trigger: 管理员启用}, {from: enabled, to: deleted, trigger: 管理员删除并确认}, {from: disabled, to: deleted, trigger: 管理员删除并确认}]}
+    description: 操作员状态流转仅 启用↔禁用；删除为物理删除动作（管理员删除并确认），非流转边
+    formal_spec: {key: enterprise_operator.status.transitions, edges: [{from: enabled, to: disabled, trigger: 管理员禁用}, {from: disabled, to: enabled, trigger: 管理员启用}], delete_is_physical: true}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义, quote: "[待创建 idle] → [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] │ └── 启用 ──▶ [启用 enabled] └── 删除 ──▶ [已删除 deleted]"}
+    source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义, quote: "（创建）→ [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] └── 删除 ──▶ （物理删除，非状态——管理员删除并确认后移除记录）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：deleted边随二值裁决删除"}
 
   - id: R03
     rule_type: threshold

@@ -17,18 +17,18 @@ rules:
 
   - id: R02
     rule_type: data_flow
-    description: 角色状态流转——启用↔禁用；启用/禁用→已删除（无关联操作员时，终态）；系统内置角色不参与流转
-    formal_spec: {key: enterprise_role.status.transitions, edges: [{from: enabled, to: disabled, trigger: 管理员禁用}, {from: disabled, to: enabled, trigger: 管理员启用}, {from: enabled, to: deleted, trigger: 管理员删除并确认_无关联操作员}, {from: disabled, to: deleted, trigger: 管理员删除并确认_无关联操作员}]}
+    description: 角色状态流转仅 启用↔禁用（二值）；删除为物理删除非状态值，前置校验=无关联操作员(ErrRoleInUse)且非系统内置(ErrRoleSystemImmutable)
+    formal_spec: {key: enterprise_role.status.transitions, edges: [{from: enabled, to: disabled, trigger: 管理员禁用}, {from: disabled, to: enabled, trigger: 管理员启用}], delete_is_physical: true, delete_precondition: 无关联操作员且非系统内置}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "[待创建 idle] → [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] │ └── 启用 ──▶ [启用 enabled] └── 删除 ──▶ [已删除 deleted]\n[系统内置 built-in] ── 不可禁用/删除"}
+    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "（创建）→ [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] └── 删除 ──▶ （物理删除，非状态——校验无关联操作员后移除记录）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：deleted流转边随二值裁决删除(删除=物理动作)，quote旧四态图已失更新现文"}
 
   - id: R03
     rule_type: condition
@@ -137,18 +137,18 @@ rules:
 
   - id: R10
     rule_type: condition
-    description: 角色禁用后不可分配给新操作员，但已关联操作员权限保留不受影响
-    formal_spec: {key: enterprise_role.disabled.effect, new_assignment_blocked: true, existing_assignment_preserved: true}
+    description: 角色禁用效果——不可分配给新操作员；已关联操作员保留关联但该角色权限即时失效（鉴权并集仅计启用角色，重新启用恢复）
+    formal_spec: {key: enterprise_role.disabled.effect, new_assignment_blocked: true, existing_assignment_preserved: true, permission_immediately_revoked: true}
     expected_value: "禁止新分配+已分配权限保留"
     verifiable_pattern: '禁用后角色不可分配给新操作员，已关联操作员权限保留'
     priority: critical
     status: active
-    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户管理员切换角色启用/禁用状态] 系统 SHALL 弹出二次确认，禁用后角色不可分配给新操作员，已关联操作员权限保留。"}
+    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "禁用后角色不可分配给新操作员；已关联操作员保留关联但该角色权限即时失效（鉴权并集仅计启用角色，重新启用后恢复）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：原『权限保留不受影响』与裁决(disabled=权限即时失效)相抵，改为关联保留+权限失效；PRD场景/EARS两处同步"}
 
   - id: R11
     rule_type: threshold
