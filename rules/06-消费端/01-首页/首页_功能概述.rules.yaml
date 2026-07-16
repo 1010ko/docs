@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: condition
-    description: 地区切换影响商品定价（汇率换算）、支付方式、语言显示，切换后持久化写入localStorage
-    formal_spec: {key: consumer_home.region.switch_effect, affects: [商品定价, 支付方式, 语言显示], persistence: localStorage}
-    expected_value: "影响定价/支付方式/语言，持久化"
-    verifiable_pattern: '切换影响 \| 影响商品定价（汇率换算）、支付方式、语言显示'
+    description: 地区切换=切换该地区商品集（各地区独立商品记录、本币定价，铁律①无跨区汇率换算）、支付方式、语言显示，切换后持久化写入localStorage
+    formal_spec: {key: consumer_home.region.switch_effect, affects: [地区商品集, 支付方式, 语言显示], pricing: region_native_currency, persistence: localStorage}
+    expected_value: "切商品集(本币定价)/支付方式/语言，持久化"
+    verifiable_pattern: '切换该地区商品集|region_native_currency'
     priority: normal
     status: active
-    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "切换影响 | 影响商品定价（汇率换算）、支付方式、语言显示\n持久化 | 切换后写入 localStorage，后续页面读取"}
+    source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "切换影响 | 切换该地区商品集（各地区独立商品记录、本币定价，非同一商品汇率换算——铁律①）、支付方式、语言显示\n持久化 | 切换后写入 localStorage，后续页面读取"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页地区语言, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "汇率换算与支付方式联动需人工核验代码侧实现"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "汇率换算与支付方式联动需人工核验代码侧实现；2026-07-16 扫描修复(铁律①)：汇率换算展示=单商品多市场旧模型残留，改为切地区=切该地区商品集(与首页配置1.1.2地区维度裁决一致)；PRD五处同步"}
 
   - id: R04
     rule_type: enum
