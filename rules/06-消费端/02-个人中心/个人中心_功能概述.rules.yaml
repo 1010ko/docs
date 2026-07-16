@@ -170,7 +170,7 @@ rules:
     description: 退出登录确认后清除3个localStorage键——fulomax_isLoggedIn、fulomax_current_user、fulomax_selected_coupon，并跳转首页（fulomax_cart 键随全站直购裁决移除）
     formal_spec: {key: consumer_profile.logout.cleared_keys, allowed: [fulomax_isLoggedIn, fulomax_current_user, fulomax_selected_coupon]}
     expected_value: "3键清除+跳首页"
-    verifiable_pattern: 'fulomax_isLoggedIn.*fulomax_current_user.*fulomax_cart.*fulomax_selected_coupon'
+    verifiable_pattern: 'fulomax_isLoggedIn.*fulomax_current_user.*fulomax_selected_coupon'
     priority: critical
     status: active
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.8 退出登录, quote: "清除数据：`fulomax_isLoggedIn`、`fulomax_current_user`、`fulomax_cart`、`fulomax_selected_coupon`。"}
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端退出登录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型——cart键移除，快捷菜单购物车入口删除"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型——cart键移除，快捷菜单购物车入口删除；2026-07-16 C复扫修复：vp残留fulomax_cart键，该键已随全站去购物车裁决(H)移除，对PRD永久NO_MATCH"}
 
   - id: R13
     rule_type: condition

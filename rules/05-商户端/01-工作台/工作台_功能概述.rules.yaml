@@ -123,9 +123,9 @@ rules:
   - id: R09
     rule_type: condition
     description: 动态问候语按时间段切换——5:00-11:59早上好；12:00-17:59下午好；18:00-4:59晚上好
-    formal_spec: {key: merchant_dashboard.greeting.time_ranges, ranges: [{start: "05:00", end: "11:59", text: 早上好}, {start: "12:00", end: "17:59", text: 下午好}, {start: "18:00", end: "04:59", text: 晚上好}]}
+    formal_spec: {key: merchant_dashboard.greeting.time_ranges, ranges: [{start: "05:00", end: "11:59", text: 早上好}, {start: "12:00", end: "17:59", text: 下午好}, {start: "18:00", end: "04:59", text: 晚上好}], i18n: {key: merchant.dashboard.greeting, default_zh: "早上好/下午好/晚上好（按时段切换）"}}
     expected_value: "5-12早上好，12-18下午好，18-5晚上好"
-    verifiable_pattern: '5:00-11:59早上好；12:00-17:59下午好；18:00-4:59晚上好'
+    verifiable_pattern: 'merchant\\.dashboard\\.greeting'
     priority: low
     status: active
     source: {file: 05-商户端/01-工作台/工作台_功能概述.md, section: 10.2 特殊交互, quote: "动态问候语：根据当前时间自动切换（5:00-11:59早上好；12:00-17:59下午好；18:00-4:59晚上好）"}
@@ -133,4 +133,4 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 欢迎栏, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造补遗：商户端(外部受众,R15)动态问候语未纳入本轮改造，补齐"}

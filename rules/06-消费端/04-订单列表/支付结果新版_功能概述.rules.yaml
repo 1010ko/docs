@@ -34,7 +34,7 @@ rules:
     rule_type: enum
     description: 支付结果失败原因错误码（统一枚举并集，与支付处理#R06同key）——含PAYMENT_PENDING(上游轮询终止产生)与PASSWORD_ERROR
     formal_spec: {key: consumer.payment.error_code.enum, allowed: [NETWORK_ERROR, TIMEOUT, GATEWAY_ERROR, INSUFFICIENT_BALANCE, USER_CANCELLED, PAYMENT_PENDING, PASSWORD_ERROR]}
-    expected_value: "6种错误码"
+    expected_value: "7种错误码"
     verifiable_pattern: 'TIMEOUT.*PASSWORD_ERROR.*INSUFFICIENT_BALANCE.*NETWORK_ERROR.*GATEWAY_ERROR.*USER_CANCELLED'
     priority: normal
     status: active
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与支付处理文档的错误码枚举（含PAYMENT_PENDING、不含PASSWORD_ERROR）高度重叠但不完全一致，见 06-消费端/04-订单列表/支付处理_功能概述.rules.yaml#R06，需模式C统一枚举来源", cluster: 支付结果-错误码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(枚举断裂)：补PAYMENT_PENDING渲染支持，并集统一同key"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(枚举断裂)：补PAYMENT_PENDING渲染支持，并集统一同key；2026-07-16 C复扫修复：ev计数残留旧值6，formal_spec.allowed/description实为7项(含PASSWORD_ERROR并集统一后)"}
 
   - id: R04
     rule_type: condition
