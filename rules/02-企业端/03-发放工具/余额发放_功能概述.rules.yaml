@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额发放-金额校验, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R09
+    rule_type: condition
+    description: 余额发放H5领取页系统文案（领取按钮/成功·过期·已领完提示/校验错误）按语言库逐语言配置——浏览器语言协商、缺失降级默认语言；祝福语为UGC原样展示不翻译（铁律②实例化）
+    formal_spec: {key: balance_gift.h5_page.i18n, scope: system_copy, per_language: true, negotiate: browser_language, fallback: default_language, ugc_greeting: as_is}
+    expected_value: "系统文案逐语言，UGC原样"
+    verifiable_pattern: 'H5.*系统文案.*逐语言|balance_gift\.h5_page\.i18n'
+    priority: normal
+    status: active
+    source: {file: 02-企业端/03-发放工具/余额发放_功能概述.md, section: 3. 业务逻辑（H5领取页多语言注记）, quote: "系统文案（领取按钮/成功·过期·已领完提示/校验错误）按语言库逐语言配置，展示语言按客户浏览器语言协商、缺失降级默认语言；企业填写的祝福语为 UGC 原样展示"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n-PRD补全(铁律②)：H5触达页属外部受众端(全球化配置R15)"}

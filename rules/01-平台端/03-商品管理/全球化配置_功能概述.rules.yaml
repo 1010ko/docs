@@ -208,3 +208,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造：对外契约(全站文案键名空间)critical"}
+  - id: R15
+    rule_type: condition
+    description: 端级受众分层（铁律②配套）——外部受众端（消费端/官网/H5触达页/商户端/企业端/供应商端）界面文本按语言库多语言全覆盖；平台端admin内部豁免（对外发送内容仍强制多语言）；UGC原样展示不翻译
+    formal_spec: {key: i18n.audience_tiers, external_multilingual: [consumer, website, h5_reach, merchant, enterprise, supplier], internal_exempt: [admin], admin_outbound: multilingual_required, ugc: as_is}
+    expected_value: "外部六端多语言，admin豁免，UGC原样"
+    verifiable_pattern: '端级受众分层|external_multilingual'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（端级受众分层）, quote: "消费端、官网、H5 触达页（发放领取页等）、商户端、企业端、供应商端为外部受众——界面文本按语言库多语言全覆盖；平台端（admin）为内部运营界面，豁免界面多语言"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n-PRD补全：受众分层定界(通知R16受众分层的端级推广)"}

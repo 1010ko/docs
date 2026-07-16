@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 标签表单校验, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R09
+    rule_type: condition
+    description: 商品标签名称（消费端可见）按语言库逐语言配置——默认语言必填、缺失降级；标签为全局资产不带地区维度（铁律②实例化）
+    formal_spec: {key: mall_tag.name.i18n, per_language: true, default_language_required: true, fallback: default_language, region_dimension: none}
+    expected_value: "逐语言配置，全局资产"
+    verifiable_pattern: '标签.*逐语言配置'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 3. 业务逻辑（标签多语言注记）, quote: "商品标签名称为消费端可见文本——按语言库逐语言配置（默认语言必填，缺失降级）；标签为全局资产，不带地区维度"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n-PRD补全(铁律②)：运营配置类『其中一个』推广——标签文案"}
