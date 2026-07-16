@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 本文档8.2节存在另一套完全不同的补充状态机（pending_confirm/confirmed/rejected/pending_pay/pending_offline_confirm/frozen/completed），状态码与本主状态机（pending_submit/received/financial_review等）不重叠、互不兼容，疑似历史版本残留未清理，已计入文档级问题, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(C)：8.2(现9.2)七态补充状态机整节废弃，八值主状态机唯一权威；重复节号8→9已修"}
 
   - id: R02
     rule_type: condition
