@@ -107,8 +107,8 @@ rules:
 
   - id: R08
     rule_type: formula
-    description: 采购订单总金额 = Σ(采购单价 × 数量)
-    formal_spec: {key: enterprise_purchase_order.total_amount.formula, operator: "=", expression: "sum(purchase_price * qty)"}
+    description: 采购订单总金额 = Σ(采购单价 × 数量)——仅同币种商品可入同一采购车/订单直加总；跨币种下单须分单或按公示汇率换算并标注口径（铁律③约束）
+    formal_spec: {key: enterprise_purchase_order.total_amount.formula, operator: "=", expression: "sum(purchase_price * qty)", currency_constraint: same_currency_or_disclosed_conversion}
     expected_value: "Σ(采购单价×数量)"
     verifiable_pattern: 'Σ\s*\(\s*采购单价\s*×\s*数量\s*\)|sum\(.*price.*qty.*\)'
     priority: critical
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：9地区9币种目录下总额公式无币种约束即跨币种混加——补同币种约束；企业余额(CNY)跨币种支付模型待裁决(金额批)"}
 
   - id: R09
     rule_type: threshold
