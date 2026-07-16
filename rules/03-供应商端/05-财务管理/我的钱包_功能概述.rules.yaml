@@ -182,18 +182,18 @@ rules:
 
   - id: R13
     rule_type: enum
-    description: 提现记录筛选-状态下拉——全部状态/审核中/已通过/已拒绝/已到账，精准匹配
-    formal_spec: {key: supplier_wallet.withdraw_filter.status.enum, allowed: [全部状态, 审核中, 已通过, 已拒绝, 已到账]}
+    description: 提现记录筛选-状态下拉四项映射提现单五态状态机——审核中=pending/已通过=processing(审核通过打款中)/已拒绝=rejected/已到账=completed，精准匹配
+    formal_spec: {key: supplier_wallet.withdraw_filter.status, mapping: {审核中: pending, 已通过: processing, 已拒绝: rejected, 已到账: completed}}
     expected_value: "全部状态|审核中|已通过|已拒绝|已到账"
     verifiable_pattern: '全部状态/审核中/已通过/已拒绝/已到账'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/审核中/已通过/已拒绝/已到账 | 精准匹配 | 提现记录"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "筛选项\"审核中/已通过\"与本文档状态机的frozen/completed标识未建立显式映射关系，命名不一致", cluster: 提现记录, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null审核中/已通过\"与本文档状态机的frozen/completed标识未建立显式映射关系，命名不一致", cluster: 提现记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：筛选文案与提现五态建立显式映射（资金分层裁决延伸）"}
 
   - id: R14
     rule_type: enum

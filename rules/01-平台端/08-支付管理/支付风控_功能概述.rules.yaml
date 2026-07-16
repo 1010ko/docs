@@ -97,13 +97,13 @@ rules:
     expected_value: "单笔≤5000元→审核"
     verifiable_pattern: '单笔金额.*5000元'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "金额阈值 | 单笔金额 | ≤ 5000元 | 超阈值触发人工审核"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"单笔>¥50,000"，与3.7.1节规则表"单笔金额≤5000元"数值不一致，同一文档两处单笔阈值口径矛盾（示例列不抽取为规则，但差异应人工核对）, cluster: 风控金额规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"单笔>¥50,000"，与3.7.1节规则表"单笔金额≤5000元"数值不一致，同一文档两处单笔阈值口径矛盾（示例列不抽取为规则，但差异应人工核对）, cluster: 风控金额规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：正文阈值5000为权威，3.4表示例列（>5万）仅演示格式不作数值权威"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "日累计≤20000元→冻结24小时"
     verifiable_pattern: '日累计金额.*20000元'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "金额阈值 | 日累计金额 | ≤ 20000元 | 超阈值冻结24小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"日累计>¥200,000"，与3.7.1节规则表"日累计≤20000元"数值不一致，需人工核对, cluster: 风控金额规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"日累计>¥200,000"，与3.7.1节规则表"日累计≤20000元"数值不一致，需人工核对, cluster: 风控金额规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：正文阈值20000为权威，示例列（>20万）仅演示格式"}
 
   - id: R09
     rule_type: threshold

@@ -262,13 +262,13 @@ rules:
     expected_value: "任一条件满足即全额退款"
     verifiable_pattern: '全额退款.*条件|fullRefund.*criteria'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.2.4 全额退款判定标准, quote: "满足以下任一条件可判定全额退款：\n供应商确认商品无效且无法补救\n平台技术核实卡密已被使用但非消费者操作\n充值类商品核实未到账且无法补充\n商品与描述严重不符且影响核心功能\n供应商超时未举证（按消费者主张推定）"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "判定标准涉及人工裁决主观判断（如'严重不符'程度），难以用grep/test直接核验，仅可核验系统是否提供对应裁决选项", cluster: 裁决规则, suggested_action: accept}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 裁决规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "裁决标准含主观业务判断，需人工核验流程是否支持而非自动判定"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：激活为裁决选项契约（判定标准主观项 manual 核验系统是否提供对应选项）"}
 
   - id: R19
     rule_type: timing
@@ -277,13 +277,13 @@ rules:
     expected_value: "受理2h/裁决24h/执行4h"
     verifiable_pattern: '2小时.*24小时.*4小时'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.4.3 平台处理时效要求, quote: "争议受理 | 2小时内 | 工作时间内\n平台裁决 | 24小时内 | 供应商反馈后\n退款执行 | 4小时内 | 裁决生效后"}
     extracted_by: ai
     confidence: 0.7
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "为目标时效(SLA)而非强制系统拦截规则，代码核验需确认是否有超时告警/统计逻辑而非拦截逻辑", cluster: 处理时效, suggested_action: accept}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 处理时效, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "SLA目标值，非强制拦截规则，需人工确认是否有对应监控/统计代码"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：激活为 SLA 目标契约（核验超时告警/统计而非拦截）"}
 
   - id: R20
     rule_type: condition

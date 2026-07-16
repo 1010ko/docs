@@ -122,18 +122,18 @@ rules:
 
   - id: R09
     rule_type: condition
-    description: 数据表格中仅"处理中"/"待审核"状态记录复选框可选，成功/失败状态复选框置灰不可选
+    description: 数据表格中仅"处理中"状态记录复选框可选（随商户充值三态裁决，"待审核"文案已统一为"处理中"），成功/失败置灰不可选
     formal_spec: {key: merchant_recharge.batch_select.eligible_status, allowed: [processing]}
     expected_value: "仅处理中可勾选"
     verifiable_pattern: '仅.处理中.*待审核.*状态的记录可被勾选'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/充值管理_功能概述.md, section: 10.2 特殊交互（批量操作限制）, quote: "批量操作限制：仅\"处理中\"/\"待审核\"状态的记录可被勾选，成功/失败状态的记录复选框置灰不可选。"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "同R01，'待审核'非3.2/8节定义的正式状态码，落库需与R01一并澄清", cluster: 商户充值批量审核, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户充值批量审核, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随商户充值三态裁决同步（待审核=处理中）"}
 
   - id: R10
     rule_type: timing
