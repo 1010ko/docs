@@ -47,8 +47,8 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 域名状态为已停用，或SSL状态为已过期/未配置SSL时，新建投放链接时从可选列表中排除
-    formal_spec: {key: campaign_domain.selection_filter.excluded_when, condition: "status=disabled OR ssl_status IN (expired, unconfigured)"}
+    description: 新建投放链接排除集——域名已停用，或 SSL∈{urgent(<7天), expired, unconfigured}；expiring(7-30天)可选但标黄提醒（2026-07-16 分档裁决，与投放链接#R08 同口径）
+    formal_spec: {key: campaign_domain.selection_filter.excluded_when, condition: "status=disabled OR ssl_status IN (urgent, expired, unconfigured)", expiring_hint: 标黄提醒续期}
     expected_value: "已停用 或 SSL已过期/未配置 → 从新建链接可选列表排除"
     verifiable_pattern: '域名状态为"已停用"或SSL状态为"已过期"/"未配置SSL".*系统 SHALL 在新建投放链接时将该域名从可选列表中排除'
     priority: critical
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 域名SSL状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(F)：SSL分档统一——valid可选/expiring(7-30天)可选但标黄提醒续期/urgent(<7天)与expired、unconfigured禁选"}
 
   - id: R05
     rule_type: enum

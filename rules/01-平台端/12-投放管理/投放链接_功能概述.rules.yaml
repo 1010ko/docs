@@ -107,8 +107,8 @@ rules:
 
   - id: R08
     rule_type: condition
-    description: 新建链接的落地域名下拉仅展示"已启用"且SSL证书状态正常的域名
-    formal_spec: {key: campaign_link.domain_selector.filter, condition: "status=enabled AND ssl_status=valid"}
+    description: 新建链接的落地域名下拉——已启用且 SSL∈{valid, expiring}（expiring 7-30天可选但标黄提醒续期）；urgent(<7天)/expired/unconfigured 禁选（2026-07-16 分档裁决）
+    formal_spec: {key: campaign_link.domain_selector.filter, condition: "status=enabled AND ssl_status IN (valid, expiring)", expiring_hint: 标黄提醒续期, excluded: [urgent, expired, unconfigured]}
     expected_value: "仅已启用且SSL正常的域名"
     verifiable_pattern: '落地域名下拉仅展示"已启用"且SSL证书状态正常的域名'
     priority: critical
@@ -118,7 +118,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(F)：SSL分档统一——valid可选/expiring(7-30天)可选但标黄提醒续期/urgent(<7天)与expired、unconfigured禁选"}
 
   - id: R09
     rule_type: condition
