@@ -193,4 +193,4 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心充值, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：入口投影缺微信补齐；最低金额引支付路由(值待¥100/0.01裁决)"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：入口投影缺微信补齐；最低金额引支付路由，已于当日裁决(G)统一¥100（原0.01万倍差消解），note随更新"}

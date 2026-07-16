@@ -18,7 +18,7 @@ rules:
   - id: R02
     rule_type: data_flow
     description: 企业用户视角订单状态流转——待付款→已支付(支付成功/余额扣款)；已支付→已完成(供应商履约完成，卡密入库)
-    formal_spec: {key: enterprise_purchase_order.consumer_view.status.transitions, edges: [{from: pending, to: paid, trigger: 支付成功（余额扣款）}, {from: paid, to: completed, trigger: 供应商履约完成，卡密入库}]}
+    formal_spec: {key: enterprise_purchase_order.consumer_view.status.transitions, edges: [{from: pending_pay, to: paid, trigger: 支付成功（余额扣款）}, {from: paid, to: completed, trigger: 供应商履约完成，卡密入库}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：edges仍用pending旧码，同文件R01/R04/R13已改pending_pay，今日码名统一遗漏此条"}
 
   - id: R03
     rule_type: condition

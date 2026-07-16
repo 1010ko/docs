@@ -63,7 +63,7 @@ rules:
   - id: R05
     rule_type: threshold
     description: 单笔充值最低金额 ¥100.00
-    formal_spec: {key: enterprise_payment_route.amount.min, operator: ">=", value: 100.00}
+    formal_spec: {mechanism: per_currency_config, key: enterprise_payment_route.amount.min, operator: ">=", value: 100.00}
     expected_value: "¥100.00"
     verifiable_pattern: '最低充值金额.{0,5}¥?100(\.00)?'
     priority: critical
@@ -73,12 +73,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 与enterprise_recharge.form.amount.min（平台端手动充值弹窗最小值0.01）为不同入口不同数值，若二者本应为同一充值单约束，需人工确认是否应统一, cluster: 充值金额限制, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥100.00为CNY档初始值，与充值订单#R09企业余额按币种记账一致口径）"}
 
   - id: R06
     rule_type: threshold
     description: 单笔充值最高金额 ¥500,000.00
-    formal_spec: {key: enterprise_payment_route.amount.max, operator: "<=", value: 500000.00}
+    formal_spec: {mechanism: per_currency_config, key: enterprise_payment_route.amount.max, operator: "<=", value: 500000.00}
     expected_value: "¥500,000.00"
     verifiable_pattern: '最高充值金额.{0,5}¥?500,000(\.00)?'
     priority: critical
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 充值金额限制, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥500,000.00为CNY档初始值）"}
 
   - id: R07
     rule_type: formula
@@ -182,8 +182,8 @@ rules:
 
   - id: R13
     rule_type: condition
-    description: 金额精度——充值金额支持两位小数，单位人民币（CNY）
-    formal_spec: {key: enterprise_payment_route.amount.precision, operator: "=", value: 2}
+    description: 金额精度——充值金额支持两位小数（精度规则跨币种通用，非CNY专属；零小数位货币如JPY另行标注）
+    formal_spec: {key: enterprise_payment_route.amount.precision, operator: "=", value: 2, currency_agnostic: true}
     expected_value: "两位小数"
     verifiable_pattern: '支持两位小数|金额最多保留两位小数'
     priority: normal
@@ -193,4 +193,4 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 充值金额限制, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：『单位人民币CNY』与企业余额按币种记账(充值订单#R09)矛盾，精度规则本身与币种无关，解除CNY绑定"}
