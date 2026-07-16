@@ -7,13 +7,13 @@ rules:
     expected_value: "响应时间>3s → 权重降至30%"
     verifiable_pattern: '3s.{0,20}30%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.1 三重保护策略, quote: "第一层 - 降级（Degradation） 响应时间 > 3s → 降低分配权重至30%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: "与3.7.1节\"一级熔断\"（响应≥5s触发，权重降至50%）为同类降权动作但阈值与幅度不同，两套并行的分级体系（三重保护策略 vs 熔断等级与阈值）需人工裁定是否为同一机制的两个版本", cluster: 熔断分级阈值双体系冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: null一级熔断\"（响应≥5s触发，权重降至50%）为同类降权动作但阈值与幅度不同，两套并行的分级体系（三重保护策略 vs 熔断等级与阈值）需人工裁定是否为同一机制的两个版本", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断触发条件属critical，按硬原则4强制test_pass，且与R06冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.1三重保护整节废弃，3.7分级体系为权威（连续失败≥5次暂停4小时）"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "连续失败≥5次 → 暂停分配24小时"
     verifiable_pattern: '5次.{0,20}24小时'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.1 三重保护策略, quote: "第二层 - 熔断（Circuit Breaker） 连续失败 ≥ 5次 → 暂停分配24小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R08"], preset_violation: null, quality_issue: "与3.7.1节\"二级熔断\"（失败率≥20%或连续失败≥5次触发，暂停分配4小时）触发条件相同（连续失败≥5次）但暂停时长不同（24小时 vs 4小时），属同文档内部数值冲突，需人工裁定以哪个时长为准", cluster: 熔断分级阈值双体系冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R08"], preset_violation: null, quality_issue: null二级熔断\"（失败率≥20%或连续失败≥5次触发，暂停分配4小时）触发条件相同（连续失败≥5次）但暂停时长不同（24小时 vs 4小时），属同文档内部数值冲突，需人工裁定以哪个时长为准", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断持续时长属critical，按硬原则4强制test_pass，且与R08冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.1三重保护整节废弃，3.7分级体系为权威（连续失败≥5次暂停4小时）"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "熔断触发→自动切换备选供应商"
     verifiable_pattern: '切换.{0,10}备选供应商'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.1 三重保护策略, quote: "第三层 - 切换（Switch） 熔断触发时 → 自动切换到备选供应商"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 熔断三重保护策略, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断自动切换属critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.1三重保护整节废弃，3.7分级体系为权威（连续失败≥5次暂停4小时）"}
 
   - id: R04
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "失败率≥5% 或 响应≥3s"
     verifiable_pattern: '5%.{0,20}3s'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.1 熔断等级与阈值, quote: "预警 | 履约失败率 ≥ 5% 或 平均响应 ≥ 3s | 发送预警通知，不影响分配"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R01"], preset_violation: null, quality_issue: "见R01冲突说明——本节（3.7分级阈值体系）与3.1三重保护策略为两套并行体系，人工裁定后需合并或明确适用场景差异", cluster: 熔断分级阈值双体系冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R01"], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "预警触发条件属critical，按硬原则4强制test_pass，且与R01冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "失败率≥10% 或 响应≥5s → 权重50%，2小时"
     verifiable_pattern: '10%.{0,20}5s.{0,20}50%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.1 熔断等级与阈值, quote: "一级熔断 | 失败率 ≥ 10% 或 响应 ≥ 5s | 降权分配（权重降至50%） | 2小时"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断分级动作属critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "失败率≥20% 或 连续失败≥5次 → 暂停分配，4小时"
     verifiable_pattern: '20%.{0,20}5次.{0,20}4小时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.1 熔断等级与阈值, quote: "二级熔断 | 失败率 ≥ 20% 或 连续失败 ≥ 5次 | 暂停分配，已分配订单不召回 | 4小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R02"], preset_violation: null, quality_issue: "见R02冲突说明——触发条件\"连续失败≥5次\"与3.1节第二层-熔断相同，但暂停时长本节为4小时、3.1节为24小时，需人工裁定", cluster: 熔断分级阈值双体系冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R02"], preset_violation: null, quality_issue: null连续失败≥5次\"与3.1节第二层-熔断相同，但暂停时长本节为4小时、3.1节为24小时，需人工裁定", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断持续时长属critical，按硬原则4强制test_pass，且与R02冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "失败率≥30% 或 严重违规 → 完全熔断+召回，人工恢复"
     verifiable_pattern: '30%.{0,20}(召回|recall)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.1 熔断等级与阈值, quote: "三级熔断 | 失败率 ≥ 30% 或 严重违规 | 完全熔断，已分配订单自动召回重分配 | 需人工恢复"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "最高级熔断动作属critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 
   - id: R10
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "探测成功率≥95%恢复；<95%延长熔断2小时"
     verifiable_pattern: '95%.{0,20}2小时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.4 恢复探测策略, quote: "探测成功率 ≥ 95%：自动恢复正常分配状态 | 探测失败（成功率 < 95%）：延长熔断2小时，到期后重新进入探测期"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R10"], preset_violation: null, quality_issue: "见R10冲突说明——恢复判据口径与3.4节不一致，需人工裁定", cluster: 熔断恢复判据冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R10"], preset_violation: null, quality_issue: null, cluster: 熔断恢复判据冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "恢复判据属critical，按硬原则4强制test_pass，且与R10冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 
   - id: R12
     rule_type: threshold

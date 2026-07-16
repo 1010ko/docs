@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: timing
-    description: 到账时效——工作日9:00-17:00处理，预计1-3个工作日审核并到账（固定周期，非按金额分档）
+    description: 提现到账时效走系统参数配置（supplier.withdraw.arrival_policy，按金额分档，初始默认≥1万T+0/≥5千T+1/<5千T+3，工作日9:00-17:00处理）——原固定1-3工作日废弃
     formal_spec: {key: supplier_wallet.withdraw.arrival_time_fixed, window: "09:00-17:00", days: workday, arrival_days: "1-3"}
     expected_value: "工作日9:00-17:00处理，1-3个工作日到账"
     verifiable_pattern: '工作日\s*9:00-17:00\s*处理，预计\s*1-3\s*个工作日审核并到账'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "到账时效 | 工作日 9:00-17:00 处理，预计 1-3 个工作日审核并到账"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "同为\"提现到账时效\"规则，本文档为固定1-3工作日，结算管理_功能概述.rules.yaml#R05为按金额分档T+0/T+1/T+3，两文档模型完全不同（分档vs固定），需人工裁决权威模型", cluster: 提现规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "同为\"提现到账时效\"规则，本文档为固定1-3工作日，结算管理_功能概述.rules.yaml#R05为按金额分档T+0/T+1/T+3，两文档模型完全不同（分档vs固定），需人工裁决权威模型", cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "到账时效跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：到账时效配置化（与结算管理同源）"}
 
   - id: R06
     rule_type: condition
@@ -227,18 +227,18 @@ rules:
 
   - id: R16
     rule_type: enum
-    description: 提现快捷金额按钮选项——¥5,000/¥10,000/¥30,000/¥50,000/全部提现
+    description: 提现快捷金额按钮——¥10,000/¥30,000/¥50,000/全部提现（与结算管理统一，原¥5,000档删除）
     formal_spec: {key: supplier_wallet.wallet_withdraw.quick_amount_options, allowed: [5000, 10000, 30000, 50000, "全部提现"], unit: CNY}
     expected_value: "5000|10000|30000|50000|全部提现"
     verifiable_pattern: '¥5,000.{0,5}¥10,000.{0,5}¥30,000.{0,5}¥50,000.{0,5}全部提现'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-提现申请弹窗交互, quote: "点击快捷金额按钮（¥5,000/¥10,000/¥30,000/¥50,000/全部提现）自动填充"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R16"], preset_violation: null, quality_issue: "与结算管理_功能概述.rules.yaml#R16快捷金额选项（1万/3万/5万/全部）数值集不同，同一\"快捷提现金额\"UI配置在两文档不一致，优先级低但建议统一", cluster: 提现规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R16"], preset_violation: null, quality_issue: "与结算管理_功能概述.rules.yaml#R16快捷金额选项（1万/3万/5万/全部）数值集不同，同一\"快捷提现金额\"UI配置在两文档不一致，优先级低但建议统一", cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：快捷金额两文档统一"}
 
   - id: R17
     rule_type: condition

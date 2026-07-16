@@ -67,13 +67,13 @@ rules:
     expected_value: "履约成功率×40+响应时间×30+SLA达标率×30"
     verifiable_pattern: '履约成功率×40 \+ 响应时间×30 \+ SLA达标率×30'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.6 供应商匹配机制, quote: "健康分数 = 履约成功率×40 + 响应时间×30 + SLA达标率×30"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [order.allocation.weight.formula], preset_violation: null, quality_issue: 3.8.1节权重公式为"健康度评分×0.4+履约率×0.3+响应速度×0.3"与本公式权重系数(40/30/30对应0.4/0.3/0.3)一致但表述参数命名不同（"履约成功率"vs"履约率"、"响应时间"vs"响应速度"），需人工确认是否为同一公式的两种写法, cluster: 供应商评分公式, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [order.allocation.weight.formula], preset_violation: null, quality_issue: 3.8.1节权重公式为"健康度评分×0.4+履约率×0.3+响应速度×0.3"与本公式权重系数(40/30/30对应0.4/0.3/0.3)一致但表述参数命名不同（"履约成功率"vs"履约率"、"响应时间"vs"响应速度"），需人工确认是否为同一公式的两种写法, cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式/分配权重公式确立为全平台权威源"}
 
   - id: R06
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "健康度评分×0.4+履约率×0.3+响应速度×0.3"
     verifiable_pattern: '权重 = 健康度评分×0\.4 \+ 履约率×0\.3 \+ 响应速度×0\.3'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.1 策略定义, quote: "权重 | `weighted` | 差异化供应商 | 按供应商权重值分配，权重 = 健康度评分×0.4 + 履约率×0.3 + 响应速度×0.3"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: order.allocation.supplier_health_score.formula, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式/分配权重公式确立为全平台权威源"}
 
   - id: R08
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "按健康分数排序选最优"
     verifiable_pattern: '按权重排序选择得分最高的可用供应商进行分配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.4 兜底策略, quote: "当所有策略匹配失败时，按权重排序选择得分最高的可用供应商进行分配，确保订单不因策略未命中而挂起。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式/分配权重公式确立为全平台权威源"}
 
   - id: R11
     rule_type: enum

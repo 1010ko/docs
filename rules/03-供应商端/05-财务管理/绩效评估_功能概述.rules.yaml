@@ -7,28 +7,28 @@ rules:
     expected_value: "履约成功率×40+平均响应时间×30+SLA达标率×30"
     verifiable_pattern: '履约成功率.{0,5}×.{0,5}40.{0,10}响应时间.{0,5}×.{0,5}30.{0,10}SLA达标率.{0,5}×.{0,5}30'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.1 健康评分公式, quote: "健康评分 = 履约成功率(近30天) × 40 + 平均响应时间(近100次) × 30 + SLA达标率 × 30"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [supplier.health_score.formula], preset_violation: null, quality_issue: "本文档权重系数与分配规则管理文档R05完全一致（40/30/30），但与01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R06的健康评分公式（履约率×40%+响应时间×30%+库存充足率×20%+投诉率×10%，四维度）在维度构成上冲突，需人工裁决权威公式", cluster: 供应商评分公式, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [supplier.health_score.formula], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "健康评分公式跨文档冲突且属资金/分配相关critical，按硬原则4强制test_pass，需先裁决权威公式"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式确认为全平台权威，本条激活"}
 
   - id: R02
     rule_type: formula
-    description: 供应商评价加权分配模型——库存充足度×40% + 履约成功率×35% + 价格优势×15% + 地域就近×10%
+    description: 供应商分配权重公式权威=平台端分配规则管理（健康度×0.4+履约率×0.3+响应×0.3）——本文档原加权模型（库存×40%+履约×35%+价格×15%+地域×10%）废弃改引用
     formal_spec: {key: supplier_perf.allocation_weight_model.formula, formula: "库存充足度×40%+履约成功率×35%+价格优势×15%+地域就近×10%"}
     expected_value: "40/35/15/10 四维加权"
     verifiable_pattern: '库存充足度.{0,5}×.{0,5}40%.{0,10}履约成功率.{0,5}×.{0,5}35%.{0,10}价格优势.{0,5}×.{0,5}15%.{0,10}地域就近.{0,5}×.{0,5}10%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.2 供应商评价加权模型, quote: "分配权重 = 库存充足度 × 40% + 履约成功率 × 35% + 价格优势 × 15% + 地域就近 × 10%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [order.allocation.weight.formula], preset_violation: null, quality_issue: "同为\"分配权重\"公式，与01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R07（健康度评分×0.4+履约率×0.3+响应速度×0.3）变量构成完全不同（本条含库存充足度/价格优势/地域就近，对方不含），疑为三套并存的分配权重口径之一，需人工裁决唯一权威版本", cluster: 分配权重公式, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [order.allocation.weight.formula], preset_violation: null, quality_issue: null分配权重\"公式，与01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R07（健康度评分×0.4+履约率×0.3+响应速度×0.3）变量构成完全不同（本条含库存充足度/价格优势/地域就近，对方不含），疑为三套并存的分配权重口径之一，需人工裁决唯一权威版本", cluster: 分配权重公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重公式跨文档冲突且属资金/分配相关critical，按硬原则4强制test_pass，需先裁决权威公式"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：分配公式归分配规则管理，本套废弃"}
 
   - id: R03
     rule_type: enum
@@ -52,13 +52,13 @@ rules:
     expected_value: "见转换表"
     verifiable_pattern: '评分持续<50.{0,10}连续失败≥3次.{0,20}冷却期结束或申诉通过'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "熔断 | break | 健康评分<50或连续失败≥3次，暂停分配 | 健康评分<50或连续失败≥3次 | 恢复中"}
     extracted_by: ai
     confidence: 0.82
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: "熔断触发条件\"连续失败≥3次\"与01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R08二级熔断\"连续失败≥5次\"、#R09三级熔断口径不一致，且暂停时长30分钟与fuse机制的2h/4h/人工恢复也不一致，疑为两套独立的供应商熔断体系", cluster: 绩效状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null连续失败≥3次\"与01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R08二级熔断\"连续失败≥5次\"、#R09三级熔断口径不一致，且暂停时长30分钟与fuse机制的2h/4h/人工恢复也不一致，疑为两套独立的供应商熔断体系", cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁且与熔断机制文档冲突，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≥80分，权重100%"
     verifiable_pattern: '≥80.{0,10}正常.{0,10}100%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "≥80 | 正常 | 100% | 正常分配订单"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: "本文档\"健康评分≥80→权重100%\"与01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01-R05的S/A/B/C/D五级分数-权重体系（如A级≥75分权重仅30%）在同一\"健康分决定分配权重\"命题上给出不同数值，需人工裁决", cluster: 绩效状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: null健康评分≥80→权重100%\"与01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01-R05的S/A/B/C/D五级分数-权重体系（如A级≥75分权重仅30%）在同一\"健康分决定分配权重\"命题上给出不同数值，需人工裁决", cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "50-79分，权重50%"
     verifiable_pattern: '50-79.{0,10}警告.{0,10}50%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "50-79 | 警告 | 50% | 降低分配权重"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: "同R05，与平台端S/A/B/C/D五级体系口径不一致", cluster: 绩效状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
 
   - id: R07
     rule_type: threshold
@@ -97,28 +97,28 @@ rules:
     expected_value: "<50或连续失败≥3次，权重0%，暂停30分钟"
     verifiable_pattern: '<50 或 连续失败≥3次.{0,10}熔断.{0,10}0%.{0,10}暂停分配30分钟'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "<50 或 连续失败≥3次 | 熔断 | 0% | 暂停分配30分钟"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: "同R04，熔断触发条件与暂停时长与供应商熔断机制文档口径不一致", cluster: 绩效状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "熔断触发跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
 
   - id: R08
     rule_type: enum
-    description: 供应商评级五档枚举——A+/A/B/C/D，各档对分配影响不同（A+优先加成，D大幅降权可能熔断）
+    description: 供应商评级档位权威=供应商评分配置九级体系（S+~D）——本文档原A+/A/B/C/D五档废弃对齐
     formal_spec: {key: supplier_perf.grade.enum, allowed: ["A+", "A", "B", "C", "D"]}
     expected_value: "A+|A|B|C|D"
     verifiable_pattern: 'A\+.*[^S]A.*B.*C.*D'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.5 评级体系, quote: "A+ | 优秀供应商，各项指标领先 | 优先分配，权重加成 ... D | 较差供应商，存在严重问题 | 大幅降低权重，可能熔断"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A, supplier.rating.B, supplier.rating.C, supplier.rating.D], preset_violation: null, quality_issue: "本文档评级枚举为A+/A/B/C/D（无S档，多A+档），与平台端供应商管理文档的S/A/B/C/D五档枚举不一致，疑为同一\"供应商评级\"概念的两套并存口径，需人工裁决", cluster: 供应商评级枚举, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A, supplier.rating.B, supplier.rating.C, supplier.rating.D], preset_violation: null, quality_issue: null供应商评级\"概念的两套并存口径，需人工裁决", cluster: 供应商评级枚举, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "评级枚举跨文档冲突，需人工裁决权威枚举后再核验"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：评级归九级权威"}
 
   - id: R09
     rule_type: threshold

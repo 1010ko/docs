@@ -82,13 +82,13 @@ rules:
     expected_value: "0.80"
     verifiable_pattern: 'supplier\.breaker\.threshold.*0\.8'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "供应商熔断阈值 | `supplier.breaker.threshold` | 0.80 | 履约率低于该值时触发熔断"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "供应商熔断机制_功能概述.md（01-平台端/02-供应商管理）已定义基于failure_rate/response_time的多级熔断阈值体系，本参数以履约率(fulfillment_rate)为口径，两套熔断判据指标不同但同指'供应商熔断阈值'，需模式C核实是否为独立判据还是表述冲突", cluster: 系统参数-供应商, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-供应商, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "与既有熔断分级体系口径关系待人工裁决"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：supplier.breaker.threshold(履约率0.80)并入平台熔断3.7分级体系作为预警输入，非独立判据（Tier0推迟项收口）"}
 
   - id: R07
     rule_type: threshold

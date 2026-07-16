@@ -7,13 +7,13 @@ rules:
     expected_value: "≥90分，权重40%"
     verifiable_pattern: '90.{0,10}40%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "S级 | ≥ 90分 | 40% | 金色"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "分配权重直接影响订单分配，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：评级档位权威=九级体系（已内联供应商管理3.3，五级废弃）"}
 
   - id: R02
     rule_type: threshold
@@ -22,7 +22,7 @@ rules:
     expected_value: "≥75分，权重30%"
     verifiable_pattern: '75.{0,10}30%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "A级 | ≥ 75分 | 30% | 银灰色"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "≥60分，权重20%"
     verifiable_pattern: '60.{0,10}20%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "B级 | ≥ 60分 | 20% | 铜色"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "≥45分，权重8%"
     verifiable_pattern: '45.{0,10}8%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "C级 | ≥ 45分 | 8% | 灰色"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "<45分，权重2%"
     verifiable_pattern: '45.{0,10}2%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "D级 | < 45分 | 2% | 红色"}
     extracted_by: ai
     confidence: 0.9
@@ -82,13 +82,13 @@ rules:
     expected_value: "40/30/20/10 加权求和"
     verifiable_pattern: '40%.{0,20}30%.{0,20}20%.{0,20}10%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "总分 = 履约率得分 × 40% + 响应时间得分 × 30% + 库存充足率得分 × 20% + 投诉率得分 × 10%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R09"], preset_violation: null, quality_issue: "同文档10.业务流程图脚注给出另一套评级维度权重（履约率30%+质量评分25%+响应速度20%+投诉率15%+价格竞争力10%），维度数量与权重均与本公式不一致，需人工裁定二者关系（是否为同一概念的两版本，还是刻意区分\"健康评分\"与\"综合评级\"两套体系）", cluster: 供应商健康评分公式冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R09"], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "公式类计算需单测覆盖，且与R09冲突待裁定后才可核验"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式为全平台权威（履约×40+响应×30+SLA×30），本文档原四因子/五因子废弃——若本条载体为旧公式则以权威公式为准"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "满分≥98%，零分<90%"
     verifiable_pattern: '98%.{0,20}90%'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "履约成功率 | 40% | ≥98% | <90%"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式为全平台权威（履约×40+响应×30+SLA×30），本文档原四因子/五因子废弃——若本条载体为旧公式则以权威公式为准"}
 
   - id: R08
     rule_type: enum
@@ -127,10 +127,25 @@ rules:
     expected_value: "30/25/20/15/10 五维加权"
     verifiable_pattern: '30%.{0,20}25%.{0,20}20%.{0,20}15%.{0,20}10%'
     priority: critical
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 10. 业务流程图, quote: "评级维度：履约率(30%) + 质量评分(25%) + 响应速度(20%) + 投诉率(15%) + 价格竞争力(10%)"}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: "与本文档3.4节\"健康评分计算公式\"（履约率40%+响应时间30%+库存充足率20%+投诉率10%，仅4维）权重体系不一致，维度数量、维度组成、权重占比均不同，属同文档内部数值冲突", cluster: 供应商健康评分公式冲突, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "与R06冲突待裁定后才可核验"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：五因子脚注权重废弃（评分公式=三因子，评级档位=九级）"}
+
+  - id: R10
+    rule_type: enum
+    description: 供应商评级九级体系（权威）——S+/S/A+/A/A-/B+/B/C/D，基础分配权重 25/20/15/12/8/6/4/2/1%；各档分数线为运营配置项；实际分配权重=基础权重×健康态系数（normal=100%/warning=50%/breaker=0）
+    formal_spec: {key: supplier.rating.nine_tier, tiers: {S+: 0.25, S: 0.20, A+: 0.15, A: 0.12, A-: 0.08, B+: 0.06, B: 0.04, C: 0.02, D: 0.01}, score_lines: 运营配置项, effective_weight: 基础权重×健康态系数}
+    expected_value: "九级 25/20/15/12/8/6/4/2/1%"
+    verifiable_pattern: 'S\+.*25%.*S.*20%'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "评级档位权威 = 九级体系（S+~D，本表）……实际分配权重 = 基础权重 × 健康态系数（normal=100% / warning=50% / breaker=0）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：九级为评级档位权威（原评分配置文档v4.5已并入，本节唯一落位）；分数线配置化"}
