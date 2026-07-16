@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 权限点划分——查看（浏览/搜索/筛选/排序，公开数据）、加购（点击加入购物车，个人数据）；商品列表为公开页面，未登录用户可浏览和加购
-    formal_spec: {key: consumer_product_list.permission.points, allowed: [查看, 加购]}
+    description: 商品列表为公开页面，未登录可浏览和加购——未登录加购写入设备级匿名购物车（fulomax_cart，随设备不随账号）；登录成功后匿名购物车自动合并入账号购物车（同SKU数量累加，合并后清空本地匿名车），此后加购写账号购物车
+    formal_spec: {key: consumer.cart.ownership, anonymous: {scope: device, storage: fulomax_cart}, on_login: {action: merge_into_account_cart, same_sku: quantity_add, then: clear_anonymous}, after_login: account_cart}
     expected_value: "查看(公开)/加购(个人)"
     verifiable_pattern: '查看 \| 浏览商品列表、搜索、筛选、排序 \| 公开数据.*加购 \| 点击商品卡片.加入购物车. \| 个人数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 浏览商品列表、搜索、筛选、排序 | 公开数据\n加购 | 点击商品卡片\"加入购物车\" | 个人数据\n商品列表为公开页面，未登录用户可浏览和加购。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'未登录用户可浏览和加购'与2.2表格中'加购'权限点数据范围标注为'个人数据'存在张力——未登录用户无个人账号，加购写入的购物车归属需人工确认（是否用匿名/设备级购物车，登录后合并）", cluster: 消费端商品列表权限, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：匿名设备级购物车+登录合并——原『加购=个人数据』与未登录可加购的张力消解"}
 
   - id: R08
     rule_type: condition
