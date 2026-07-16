@@ -17,8 +17,8 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 结算单状态三态：处理中/已到账/已驳回
-    formal_spec: {key: supplier.detail.settlement_status, allowed: ["处理中", "已到账", "已驳回"]}
+    description: 结算单状态三态（企业展示子集，权威=供应商结算#R01八值）——处理中(pending_submit/received/financial_review/pending_payment合并)/已到账(paid)/已驳回(voided+disputed+payment_failed合并)
+    formal_spec: {key: supplier.detail.settlement_status, allowed: ["处理中", "已到账", "已驳回"], authority: "01-平台端/10-财务管理/供应商结算_功能概述.rules.yaml#R01", mapping: {处理中: [pending_submit, received, financial_review, pending_payment], 已到账: [paid], 已驳回: [voided, disputed, payment_failed]}}
     expected_value: "处理中|已到账|已驳回"
     verifiable_pattern: '处理中|已到账|已驳回'
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结算状态机跃迁涉及资金，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结算状态机跃迁涉及资金，按硬原则4强制test_pass；2026-07-16 C复扫修复：补authority指向权威八值，三态=展示层粗粒度映射（同族模式：采购订单六态→企业视图三态）"}
 
   - id: R03
     rule_type: condition

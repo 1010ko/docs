@@ -11,9 +11,9 @@ rules:
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.2 状态流转说明, quote: "草稿 | draft | 商品创建后的初始状态 | 供应商/平台运营 | 待审核（提交审核）\n待审核 | pending_review | ...\n审核驳回 | review_rejected | ...\n在售 | on_sale | ...\n已下架 | off_shelf | ..."}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商品列表为权威，本文档改引用+审核环节详展"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商品列表为权威，本文档改引用+审核环节详展；2026-07-16 C复扫修复：短路径改全路径消歧义（全库同名文件3份）"}
 
   - id: R02
     rule_type: condition

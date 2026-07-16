@@ -168,7 +168,7 @@ rules:
   - id: R12
     rule_type: threshold
     description: 供应商等级差异化熔断阈值：一级供应商(月流水>50万)阈值上浮20%，二级供应商(5-50万)标准阈值，三级供应商(<5万)阈值下浮20%
-    formal_spec: {key: supplier.fuse.tier_adjustment, level1: {revenue: ">50万", adjustment: "+20%"}, level2: {revenue: "5-50万", adjustment: "standard"}, level3: {revenue: "<5万", adjustment: "-20%"}}
+    formal_spec: {mechanism: per_currency_config, key: supplier.fuse.tier_adjustment, level1: {revenue: ">50万", adjustment: "+20%"}, level2: {revenue: "5-50万", adjustment: "standard"}, level3: {revenue: "<5万", adjustment: "-20%"}}
     expected_value: ">50万+20% / 5-50万标准 / <5万-20%"
     verifiable_pattern: '50万.{0,20}20%'
     priority: critical
@@ -178,7 +178,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 熔断差异化阈值, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "差异化阈值调整供应商分级熔断门槛，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "差异化阈值调整供应商分级熔断门槛，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原月流水>50万/5-50万/<5万为CNY档初始值）"}
 
   - id: R13
     rule_type: timing

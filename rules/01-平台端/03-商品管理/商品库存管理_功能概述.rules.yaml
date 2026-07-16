@@ -17,8 +17,8 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 库存状态4态及判定条件（全平台统一安全库存法，与 inventory ComputeStatus 一致）——正常NORMAL(≥安全阈值)/偏低LOW(阈值÷2~阈值)/紧急CRITICAL(0<x<阈值÷2)/售罄OUT_OF_STOCK(=0)
-    formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold}
+    description: 库存状态4态及判定条件（全平台统一安全库存法，与 inventory ComputeStatus 一致）——正常NORMAL(≥安全阈值)/偏低LOW(阈值÷2~阈值)/紧急CRITICAL(0<x<阈值÷2)/售罄OUT_OF_STOCK(=0)；判定优先级(阈值=0边界)：OUT_OF_STOCK(=0)优先于NORMAL判定，即先判=0再判其余档
+    formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold, eval_order: [OUT_OF_STOCK, CRITICAL, LOW, NORMAL]}
     expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK"
     verifiable_pattern: "NORMAL|LOW|CRITICAL|OUT_OF_STOCK"
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原×2倍数档位废弃，对齐 ComputeStatus 档位（safety 与 safety/2 两条线）；扫描修复：expected_value/pattern 旧枚举同步为大写四态"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原×2倍数档位废弃，对齐 ComputeStatus 档位（safety 与 safety/2 两条线）；扫描修复：expected_value/pattern 旧枚举同步为大写四态；2026-07-16 C复扫修复：安全阈值=0时NORMAL(≥0)与OUT_OF_STOCK(=0)同时成立，补eval_order显式判定优先级——OUT_OF_STOCK优先"}
 
   - id: R03
     rule_type: enum
@@ -107,10 +107,10 @@ rules:
 
   - id: R08
     rule_type: threshold
-    description: 单次补货文件大小限制≤10MB
-    formal_spec: {key: inventory.replenish.file_size_max_mb, operator: "<=", value: 10}
-    expected_value: "10MB"
-    verifiable_pattern: '10\s*\*?\s*1024\s*\*?\s*1024|10MB'
+    description: 卡密补货文件限制由 resource 上传策略统一管理——策略键 inventory_card_import（与供应商端库存管理#R11同一策略），格式/大小数值不硬编码在 PRD
+    formal_spec: {key: upload.policy.inventory_card_import, mechanism: resource_upload_policy, policy_key: inventory_card_import, authority: backend app/resource UploadPolicy}
+    expected_value: "走resource上传策略，不硬编码"
+    verifiable_pattern: 'inventory_card_import.*UploadPolicy'
     priority: normal
     status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "文件大小 | 单次上传文件 ≤ 10MB，卡密条数 ≤ 50000条"}
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：与供应商端库存管理#R11口径不统一（该条已改resource策略），本条同步改写，硬编码10MB废弃"}
 
   - id: R09
     rule_type: threshold

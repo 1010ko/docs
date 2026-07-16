@@ -148,4 +148,4 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：九级为评级档位权威（原评分配置文档v4.5已并入，本节唯一落位）；分数线配置化"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：九级为评级档位权威（原评分配置文档v4.5已并入，本节唯一落位）；分数线配置化；2026-07-16 C复扫标注：九级权重25/20/15/12/8/6/4/2/1%加总93%非算术缺口——为相对分配因子（实际分配权重=基础权重×健康态系数，候选池内加权轮询按weight_i/sum(候选weight)归一化），非闭合分配池，无需加总100%"}
