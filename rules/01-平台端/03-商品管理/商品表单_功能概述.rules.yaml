@@ -62,7 +62,7 @@ rules:
 
   - id: R05
     rule_type: condition
-    description: 目标市场至少选择1个
+    description: 所属地区单选必填（2026-07-16 裁决：一个商品一个市场，币种由地区推导；原目标市场多选废弃，多市场=多商品记录）
     formal_spec: {key: product.form.target_market.min_selection, operator: ">=", value: 1}
     expected_value: "1"
     verifiable_pattern: '目标市场.{0,10}至少选择1个'
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）"}
 
   - id: R06
     rule_type: enum
@@ -107,7 +107,7 @@ rules:
 
   - id: R08
     rule_type: condition
-    description: Step 1必填字段校验通过后才能进入Step 2（目标市场与SKU配置）
+    description: 所属地区单选必填（2026-07-16 裁决：一个商品一个市场，币种由地区推导；原目标市场多选废弃，多市场=多商品记录）
     formal_spec: {key: product.form.step1_validation_required, value: true}
     expected_value: "true"
     verifiable_pattern: 'Step\s*1.{0,20}(验证|valid)'
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单步骤流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）"}
 
   - id: R09
     rule_type: condition

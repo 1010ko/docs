@@ -149,3 +149,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 首页配置按"地区×语言"两维——每个已启用地区独立一套配置（轮播/板块/选品），板块选品仅限本地区商品；文本字段按语言库逐语言配置；某地区未配置时展示空态/默认模板，不跨地区借用（2026-07-16 裁决）
+    formal_spec: {key: home_config.dimensions, region_scoped: true, per_region_config: 独立一套, product_selection_constraint: 仅本地区商品, i18n: 按语言库逐语言, missing_region_fallback: 空态或默认模板_不跨地区借用}
+    expected_value: "地区×语言两维配置"
+    verifiable_pattern: '地区维度说明|region'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 1.1.2 地区维度说明, quote: "消费端首页按地区各配置一套——每个已启用地区独立维护自己的轮播图、板块与商品选品（选品只能选本地区的商品）；每套地区配置内的文本字段再按 1.1.1 多语言规则逐语言配置。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地（用户举例点名首页配置为运营配置地区化首例）；商城装修/Banner等运营配置类同理，实现时逐模块补地区维"}

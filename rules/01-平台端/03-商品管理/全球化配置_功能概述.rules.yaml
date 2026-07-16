@@ -149,3 +149,48 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "批量操作跳过逻辑建议专项测试覆盖"}
+
+  - id: R11
+    rule_type: condition
+    description: 全局横切铁律①商品单地区单币种——每个商品归属唯一地区（backend Product.Region 单值），币种由地区推导；多市场销售同款=各地区独立商品记录（2026-07-16 裁决，全平台权威）
+    formal_spec: {key: global.product.single_region, region_cardinality: 1, currency_derived_from: region, multi_market_strategy: 独立商品记录}
+    expected_value: "一个商品一个市场，币种推导"
+    verifiable_pattern: 'Region.*单一所属地区.*推导币种'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "每个商品归属唯一地区（backend Product.Region 单值字段），币种由地区推导（3.2 映射表）；多市场销售同款=各地区独立商品记录。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地；backend 已实现（product.go Region 字段）"}
+
+  - id: R12
+    rule_type: condition
+    description: 全局横切铁律②多语言全覆盖——任何面向用户展示的文本（含alt/邮件模板/错误提示）均为多语言字段，按语言库逐语言配置、默认语言必填、缺失降级；图片独立于文本管理（product_image），可按语言/地区区分（2026-07-16 裁决，全平台权威）
+    formal_spec: {key: global.i18n.user_facing_text, scope: 所有用户可见文本, default_lang_required: true, fallback: 默认语言降级, images: 独立管理可按语言地区区分}
+    expected_value: "用户可见文本全多语言+默认必填+降级"
+    verifiable_pattern: 'I18n.*多语言'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何面向用户展示的文本……均为多语言字段，按语言库已启用语言逐语言配置，默认语言必填、缺失降级展示默认语言……图片属给人看的内容，独立于文本管理（backend product_image 表）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地；范式源自首页配置1.1.1（队友提交）升格全局"}
+
+  - id: R13
+    rule_type: condition
+    description: 全局横切铁律③统计禁止跨币种加总——任何金额类统计必须按币种分组展示，或按全球化配置汇率换算并标注口径（2026-07-16 裁决，全平台权威；商品单币种的推论）
+    formal_spec: {key: global.stats.no_cross_currency_sum, group_by_currency: required, or_convert_with: 全球化配置汇率并标注}
+    expected_value: "按币种分组或换算标注，禁混加"
+    verifiable_pattern: null
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何金额类统计（财务/数字报表/网站概览/工作台交易额/结算汇总）必须按币种分组展示，或按全球化配置汇率（3.3）换算后标注换算口径——禁止不同币种金额直接相加。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地；资金相关critical需统计口径测试"}
