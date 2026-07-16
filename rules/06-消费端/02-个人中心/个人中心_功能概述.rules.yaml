@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 使用码使用流程状态机六态——待验证/有效(待确认)/无效(终态)/使用中/使用成功(终态)/使用失败(终态)
-    formal_spec: {key: consumer_profile.redemption_code.status.enum, allowed: [待验证, 有效待确认, 无效, 使用中, 使用成功, 使用失败]}
+    description: 使用码状态机七态权威骨架（3.3.2）——待验证/有效(待确认)/无效(终态)/使用中/使用成功(终态)/使用失败(终态)/已取消(补入，待确认阶段放弃)；7.11直充/卡密流程为场景化路径，命名以骨架为准
+    formal_spec: {key: consumer.usage_code.status.enum, allowed: [待验证, 有效, 无效, 使用中, 使用成功, 使用失败, 已取消]}
     expected_value: "6态"
     verifiable_pattern: '待验证.*有效（待确认）.*无效.*使用中.*使用成功.*使用失败'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.3.2 使用流程状态机, quote: "待验证 | 输入使用码后，系统验证码的有效性 | 有效、无效\n有效（待确认） | 使用码验证通过，等待用户确认使用 | 使用中、已取消\n无效 | 使用码不存在、已过期或已使用 | 终态\n使用中 | 用户确认使用，系统处理中 | 使用成功、使用失败\n使用成功 | 商品已发放，卡密已发送至收货邮箱 | 终态\n使用失败 | 使用过程中出现异常（如库存不足） | 终态"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本状态机（3.3.2节）出边含'已取消'去向，但状态清单本身未列出'已取消'为独立状态，与7.11节'状态流转'描述（直充：待验证→验证通过→充值中→充值成功/充值失败；卡密：待验证→验证通过→待确认→已使用→已领取）在状态命名上均不一致（验证通过 vs 有效、充值成功 vs 使用成功、已使用/已领取 vs 使用成功），同一使用码/使用管理功能在文档内至少存在3套不同状态命名体系，需人工裁决统一", cluster: 消费端使用码状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用码状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：3.3.2骨架统一（已取消补入清单），7.11两套命名对齐骨架"}
 
   - id: R04
     rule_type: condition

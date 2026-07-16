@@ -22,13 +22,13 @@ rules:
     expected_value: "低48h|中24h|高12h|紧急4h"
     verifiable_pattern: '低.{0,5}48小时内响应.{0,10}中.{0,5}24小时内响应.{0,10}高.{0,5}12小时内响应.{0,10}紧急.{0,5}4小时内响应'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.3 优先级体系, quote: "低 | low | 48小时内响应 ... 中 | medium | 24小时内响应 ... 高 | high | 12小时内响应 ... 紧急 | urgent | 4小时内响应"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: "\"供应商响应争议超时时限\"在本文档按优先级分档(48/24/12/4h)，在01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml中按商品类型分档(24/48/72h)且另有统一48h默认值，三套并存口径，需人工裁决唯一权威依据（优先级 vs 商品类型 vs 固定值）", cluster: 响应时限, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: null供应商响应争议超时时限\"在本文档按优先级分档(48/24/12/4h)，在01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml中按商品类型分档(24/48/72h)且另有统一48h默认值，三套并存口径，需人工裁决唯一权威依据（优先级 vs 商品类型 vs 固定值）", cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "响应时限跨文档冲突且影响责任认定结果，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：优先级分档为供应商响应时限权威（48h为未定级默认），平台端商品类型分档废弃"}
 
   - id: R03
     rule_type: condition
@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: timing
-    description: 平台核实响应时限48小时，超时默认确认责任
+    description: 平台核实响应时限48小时，超时后果统一声明——平台视角"升级为待裁决（平台介入）"=供应商视角"默认确认责任"，同一事件两面
     formal_spec: {key: dispute.supplier_timeout.default_hours, event: supplier_no_response, within: 48, unit: hours}
     expected_value: "48小时"
     verifiable_pattern: '48小时内必须响应，否则默认确认责任'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台核实响应时限 | 48小时内必须响应，否则默认确认责任"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "数值一致(48h)但触发后果表述不同：平台端为\"升级为待裁决\"，本文档为\"默认确认责任\"，需确认是否同一超时事件的两种后续描述", cluster: 响应时限, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null升级为待裁决\"，本文档为\"默认确认责任\"，需确认是否同一超时事件的两种后续描述", cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "超时后果跨文档表述不一致且属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两种表述合并为同一事件两面声明"}
 
   - id: R05
     rule_type: threshold
@@ -122,18 +122,18 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 争议状态机五值枚举——待处理(pending)/处理中(processing)/协商中(negotiating)/已解决(resolved)/已关闭(closed)
-    formal_spec: {key: supplier_dispute.status.enum, allowed: [pending, processing, negotiating, resolved, closed]}
+    description: 争议状态机供应商视角5态投影（权威=平台端商城售后订单7态主态机）——待处理←待受理/处理中←处理中/协商中←待裁决前协商/已解决←已裁决+执行中+已完成/已关闭←已关闭
+    formal_spec: {key: supplier_dispute.status.view, authority: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#(dispute.status.enum)", mapping: {待处理: [待受理], 处理中: [处理中], 协商中: [待裁决前协商], 已解决: [已裁决, 执行中, 已完成], 已关闭: [已关闭]}}
     expected_value: "pending|processing|negotiating|resolved|closed"
     verifiable_pattern: 'pending.*processing.*negotiating.*resolved.*closed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 8.1 争议状态机, quote: "待处理 | `pending` ... 处理中 | `processing` ... 协商中 | `negotiating` ... 已解决 | `resolved` ... 已关闭 | `closed`"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.status.enum], preset_violation: null, quality_issue: "本文档争议状态机为5态，01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R?的dispute.status.enum为7态主态机（待受理/处理中/待裁决/已裁决/执行中/已完成/已关闭），两者状态数量与命名均不同，疑为同一争议生命周期在供应商端的简化投影，需确认映射关系", cluster: 争议状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.status.enum], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁跨文档状态数不一致，按硬原则4强制test_pass，需先裁决映射关系"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：平台7态权威+供应商5态投影映射"}
 
   - id: R10
     rule_type: condition

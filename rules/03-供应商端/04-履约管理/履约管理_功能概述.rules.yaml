@@ -47,16 +47,16 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 订单分配8条规则（R001-R008）——区域就近/权重分配/库存优先/商户等级/轮询/新品推广/销售额度/手动指定，与平台端订单管理文档定义的8条分配规则（商品分类匹配/供应商健康度/库存充足度/历史履约率/价格竞争力/地域偏好/响应时效/熔断状态）内容完全不同
-    formal_spec: {key: order.allocation.match_rules, value: ["区域就近", "权重分配", "库存优先", "商户等级", "轮询", "新品推广", "销售额度", "手动指定"]}
+    description: 订单分配规则权威=平台端分配规则管理文档（供应商为被分配方不维护引擎规则）——原R001-R008表（与平台端权威规则集不一致）已删除，供应商可感知因子：健康评分/库存充足度/区域覆盖/评级
+    formal_spec: {key: order.allocation.rules_reference, authority: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml", perceivable_factors: [健康评分, 库存充足度, 区域覆盖, 供应商评级]}
     expected_value: "8条规则（R001-R008）"
     verifiable_pattern: 'R001 \| 区域就近.*R002 \| 权重分配.*R003 \| 库存优先.*R004 \| 商户等级.*R005 \| 轮询.*R006 \| 新品推广.*R007 \| 销售额度.*R008 \| 手动指定'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.4 订单分配规则（供应商端感知）, quote: "R001 | 区域就近 | 区域覆盖范围广的供应商获得更多分配\nR002 | 权重分配 | 权重值高的供应商获得更多分配\nR003 | 库存优先 | 库存充足的供应商优先获得分配\nR004 | 商户等级 | 高等级商户的订单优先分配给高评级供应商\nR005 | 轮询 | 同等条件下轮询分配，保证公平性\nR006 | 新品推广 | 新上架商品优先分配给合作稳定的供应商\nR007 | 销售额度 | 按销售额度比例分配\nR008 | 手动指定 | 平台管理员手动指定供应商"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.allocation.match_rules)"], preset_violation: null, quality_issue: "两份文档均声称'8条分配规则'但规则名称与内容完全不同，同一key承载两套矛盾定义，必须人工裁决权威规则集（是否为同一分配引擎的不同抽象层——如R001-R008为具体因子，平台端8项为规则分类）", cluster: 订单分配规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.allocation.match_rules)"], preset_violation: null, quality_issue: null, cluster: 订单分配规则, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 需人工确认两套规则清单关系后方可核验}
 
