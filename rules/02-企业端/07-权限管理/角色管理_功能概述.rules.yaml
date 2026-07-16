@@ -2,18 +2,18 @@ prd_source: 02-企业端/07-权限管理/角色管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 企业角色状态四值——启用(enabled)/禁用(disabled)/已删除(deleted，终态)/系统内置(built-in，不可禁用不可删除)
-    formal_spec: {key: enterprise_role.status.enum, allowed: [enabled, disabled, deleted, "built-in"]}
-    expected_value: "enabled/disabled/deleted/built-in"
-    verifiable_pattern: '启用.*`enabled`.*禁用.*`disabled`.*已删除.*`deleted`.*系统内置.*`built-in`'
+    description: 企业角色状态二值——启用(enabled)/禁用(disabled)；删除为物理删除非状态值；系统内置为独立 is_system 标签而非状态（权威源=代码 app/iam/internal/biz/role.go，与平台端同一套 iam）
+    formal_spec: {key: enterprise_role.status.enum, allowed: [enabled, disabled], delete_is_physical: true, builtin_flag: is_system}
+    expected_value: "enabled|disabled（删除非状态，is_system 独立标签）"
+    verifiable_pattern: 'ErrInvalidStatus|enabled/disabled'
     priority: critical
-    status: pending
-    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | `enabled` | 角色正常可用，可分配给操作员 | 新增角色或启用禁用角色 | 禁用、已删除\n禁用 | `disabled` | 角色被暂停，不可分配给新操作员，已关联操作员权限保留 | 管理员禁用 | 启用、已删除\n已删除 | `deleted` | 角色永久删除，不可恢复 | 管理员删除并确认（无关联操作员） | —\n系统内置 | `built-in` | 超级管理员角色，不可禁用、不可删除、权限不可修改 | 系统初始化 | —"}
-    extracted_by: ai
-    confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "built-in是否为独立status值还是enabled之上叠加的标签存在歧义——3.2节业务规则表描述列表\"系统内置角色显示'内置'标签\"（暗示为标签叠加），而8节状态机表将built-in列为与enabled并列的第4个独立状态，两处表述不一致，需人工裁决数据模型设计", cluster: 企业角色状态机, suggested_action: edit}
+    status: active
+    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "Role.Status 仅 enabled/disabled 二值；删除为物理删除，不是状态值；系统内置为独立 is_system 标签而非状态"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：原四态（含deleted/built-in并列状态）为文档虚构；disabled 语义同步订正为『权限即时失效（鉴权并集仅计enabled），非权限保留』"}
 
   - id: R02
     rule_type: data_flow
@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 系统内置超级管理员角色不可禁用、不可删除、权限不可修改（较操作员管理文档定义的"不可删除+至少保留1名操作员"范围更广）
-    formal_spec: {key: enterprise_role.super_admin.delete_protection, undeletable: true, disableable: false, permission_editable: false}
-    expected_value: "不可禁用+不可删除+权限不可修改"
-    verifiable_pattern: '超级管理员角色，不可禁用、不可删除、权限不可修改'
+    description: 角色删除与内置保护三层约束（权威源=代码）——①superadmin/系统内置角色不可删除、不可禁用、权限不可修改（ErrSuperadminProtected/ErrRoleSystemImmutable）；②任何角色有关联操作员时不可删除（ErrRoleInUse）；③root 账号不可禁用、不可剥离 superadmin（ErrRootProtected，超管始终至少 root 一人持有）
+    formal_spec: {key: enterprise_role.super_admin.delete_protection, builtin_immutable: [delete, disable, edit_permission], role_in_use_undeletable: true, root_protected: [disable, revoke_superadmin]}
+    expected_value: "内置不可删/禁/改权 + 有关联不可删 + root不可禁/不可剥superadmin"
+    verifiable_pattern: 'ErrSuperadminProtected|ErrRoleSystemImmutable|ErrRoleInUse|ErrRootProtected'
     priority: critical
-    status: pending
-    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "系统内置 | `built-in` | 超级管理员角色，不可禁用、不可删除、权限不可修改 | 系统初始化 | —"}
-    extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "02-企业端/07-权限管理/操作员管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: 与操作员管理文档R09（key同为enterprise_role.super_admin.delete_protection，仅定义"不可删除+至少保留1名操作员"）范围不同——本文档额外定义"不可禁用"和"权限不可修改"但未提"至少保留1名操作员"，需人工合并两处定义为统一口径, cluster: 企业角色删除约束, suggested_action: edit}
+    status: active
+    source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（删除与保护约束）, quote: "①superadmin 及系统内置角色不可删除；②任何角色有关联操作员时不可删除（需先移除关联）；③root 账号不可禁用、不可剥离 superadmin 角色（保证超级管理员始终至少 root 一人持有）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "02-企业端/07-权限管理/操作员管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业角色删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：两文档口径合并——『至少保留1名操作员』的真实实现是 root 保护而非人数计数"}
 
   - id: R05
     rule_type: condition

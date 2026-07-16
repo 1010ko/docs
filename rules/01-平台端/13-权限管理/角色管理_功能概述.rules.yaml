@@ -17,18 +17,18 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 角色状态三值状态机——启用(active)/停用(inactive)/已删除(deleted，终态)
-    formal_spec: {key: role.status.enum, allowed: [active, inactive, deleted]}
-    expected_value: "active|inactive|deleted"
-    verifiable_pattern: '启用 \| `active`.*停用 \| `inactive`.*已删除 \| `deleted`'
+    description: 角色状态二值状态机——启用(enabled)/禁用(disabled)；删除为物理删除非状态值；系统内置为独立 is_system 标签（权威源=代码 app/iam/internal/biz/role.go，status 非二值报 ErrInvalidStatus）
+    formal_spec: {key: role.status.enum, allowed: [enabled, disabled], delete_is_physical: true, builtin_flag: is_system}
+    expected_value: "enabled|disabled（删除非状态，is_system 独立标签）"
+    verifiable_pattern: 'ErrInvalidStatus|enabled/disabled'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 8. 状态机定义, quote: "启用 | `active` | 角色可用，可分配给操作员 | 新增/启用操作 | 停用（停用操作）、已删除（删除）\n停用 | `inactive` | 角色不可用，已有操作员保留 | 停用操作 | 启用（启用操作）\n已删除 | `deleted` | 角色已删除 | 删除操作（需无关联操作员） | 无"}
-    extracted_by: ai
-    confidence: 0.9
+    status: active
+    source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "Role.Status 仅 enabled/disabled 二值；删除为物理删除，不是状态值；系统内置为独立 is_system 标签而非状态"}
+    extracted_by: manual
+    confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：原 active/inactive/deleted 三态为原型虚构，实现是 enabled/disabled 二态+is_system 标签+物理删除；平台端与企业端同一套 iam"}
 
   - id: R03
     rule_type: condition
