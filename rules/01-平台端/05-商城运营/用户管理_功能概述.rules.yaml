@@ -32,33 +32,33 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 用户状态三态——活跃(active)/流失(inactive)/封禁(banned)
+    description: 用户状态三态——活跃(active)/流失(inactive)/封禁(banned)；游客(visitor)为用户类型维度非状态，注册为状态机入口不作状态节点
     formal_spec: {key: mall_user.status.enum, allowed: [active, inactive, banned]}
     expected_value: "active/inactive/banned"
     verifiable_pattern: 'active.*inactive.*banned'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 8.1 用户状态机（状态说明表）, quote: "活跃 | `active` | 近期有登录/购买行为 | 注册/解封/重新活跃 | 流失（长期未活跃）、封禁（违规）\n流失 | `inactive` | 长期未活跃，可能已离开 | 长期未活跃 | 活跃（重新活跃）\n封禁 | `banned` | 违规被平台封禁 | 管理员封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "8.1节ASCII状态机图把'游客(visitor)'画作状态机起点节点（游客--注册-->活跃），但状态说明表只定义active/inactive/banned三态、不含visitor；而3.1节明确游客(visitor)属于'用户类型'维度而非'用户状态'维度，图与表/与3.1节分类体系存在维度混淆，需人工澄清visitor是否应作为状态机前置状态", cluster: 用户状态机, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按 PRD 自身 3.1 定性修正 8.1 图（visitor 移出状态节点）"}
 
   - id: R04
     rule_type: data_flow
-    description: 用户状态流转——活跃可转流失(长期未活跃)/封禁(管理员操作)；流失可转活跃(重新活跃)；封禁可转活跃(解封操作)
-    formal_spec: {key: mall_user.status.transitions, edges: [{from: active, to: inactive, trigger: 长期未活跃}, {from: active, to: banned, trigger: 管理员封禁操作}, {from: inactive, to: active, trigger: 重新活跃}, {from: banned, to: active, trigger: 管理员解封操作}]}
+    description: 用户状态流转——活跃→流失(连续90天无登录且无购买，系统自动判定)/活跃→封禁(管理员)；流失→活跃(重新活跃)；封禁→活跃(解封)
+    formal_spec: {key: mall_user.status.transitions, edges: [{from: active, to: inactive, trigger: 连续90天无登录且无购买}, {from: active, to: banned, trigger: 管理员封禁操作}, {from: inactive, to: active, trigger: 重新活跃}, {from: banned, to: active, trigger: 管理员解封操作}], churn_threshold_days: 90}
     expected_value: "active<->inactive, active<->banned"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 8.1 用户状态机（状态说明表）, quote: "活跃 | `active` | ... | 注册/解封/重新活跃 | 流失（长期未活跃）、封禁（违规）\n流失 | `inactive` | ... | 长期未活跃 | 活跃（重新活跃）\n封禁 | `banned` | ... | 管理员封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "无明确'长期未活跃'量化阈值（多少天算长期未活跃触发流失），PRD未给数值，落库前需补充判定周期", cluster: 用户状态机, suggested_action: edit}
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "长期未活跃的量化阈值未在PRD中给出，需人工补充或代码侧核实"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：流失阈值=连续90天无登录且无购买（口头给值即激活，PRD 已同步补写）"}
 
   - id: R05
     rule_type: condition

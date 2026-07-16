@@ -2,18 +2,18 @@ prd_source: 01-平台端/03-商品管理/商品审核_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商品（SPU）状态机5态：草稿/待审核/审核驳回/在售/已下架（与商品列表文档重复定义）
-    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf]}
+    description: 商品（SPU）状态机5态引用视图——权威源=商品列表 9.1（2026-07-16 裁决），本文档仅详展审核环节（pending_review/review_rejected）进出跳迁
+    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf], authority: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01"}
     expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
     verifiable_pattern: "draft|pending_review|review_rejected|on_sale|off_shelf"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.2 状态流转说明, quote: "草稿 | draft | 商品创建后的初始状态 | 供应商/平台运营 | 待审核（提交审核）\n待审核 | pending_review | ...\n审核驳回 | review_rejected | ...\n在售 | on_sale | ...\n已下架 | off_shelf | ..."}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "商品状态机在商品列表与商品审核两文档重复完整定义，建议以其中一份为准并互相引用", cluster: 商品状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商品列表为权威，本文档改引用+审核环节详展"}
 
   - id: R02
     rule_type: condition

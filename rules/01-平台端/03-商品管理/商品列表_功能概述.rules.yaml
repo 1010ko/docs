@@ -7,13 +7,13 @@ rules:
     expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
     verifiable_pattern: "draft|pending_review|review_rejected|on_sale|off_shelf"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 9.1 商品上下架状态机, quote: "草稿 | draft | 商品创建后的初始状态 | 商品创建 | 待审核\n待审核 | pending_review | ...\n审核驳回 | review_rejected | ...\n在售 | on_sale | ...\n已下架 | off_shelf | ..."}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：本条为 SPU 状态机权威定义（商品审核文档改引用）"}
 
   - id: R02
     rule_type: condition

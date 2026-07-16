@@ -2,18 +2,18 @@ prd_source: 01-平台端/05-商城运营/商城商品管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商城商品状态2态（已上架on-sale/已下架off-shelf），互相可转换（状态说明表误标"是否终态=是"与流转图矛盾）
+    description: 商城商品状态2态（已上架on-sale/已下架off-shelf），双向互转、均非终态（原状态表终态列误标已修正）
     formal_spec: {key: mall_product.status.enum, allowed: ["on-sale", "off-shelf"]}
     expected_value: "on-sale/off-shelf"
     verifiable_pattern: "on-sale|off-shelf"
     priority: critical
-    status: pending
-    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 3.4 商品状态机（2态）, quote: "已上架 | `on-sale` | 商品在商城前端对消费者可见可购买 | 下架、编辑、查看 | 是\n已下架 | `off-shelf` | 商品在商城前端不可见不可购买 | 上架、编辑、查看 | 是"}
+    status: active
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 3.4 商品状态机（2态）, quote: "两状态双向互转（见 9.1 状态机图），均非终态；原表\"是否终态\"两行误标\"是\"，2026-07-16 修正。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "3.4节状态表\"是否终态\"列两个状态都标\"是\"，但9.1节状态机图显示on-sale与off-shelf可双向互转，与'终态'定义矛盾（终态应不可再转换），疑似模板字段误填", cluster: 商品状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null是否终态\"列两个状态都标\"是\"，但9.1节状态机图显示on-sale与off-shelf可双向互转，与'终态'定义矛盾（终态应不可再转换），疑似模板字段误填", cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：终态列模板误填直接修正（流转图为准）"}
 
   - id: R02
     rule_type: condition
