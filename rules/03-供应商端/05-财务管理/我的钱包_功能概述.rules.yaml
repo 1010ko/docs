@@ -257,15 +257,15 @@ rules:
 
   - id: R18
     rule_type: condition
-    description: 添加银行账户必填字段——开户银行（下拉必填）、开户名（需与实名一致）、银行卡号必填；开户支行选填
-    formal_spec: {key: supplier_wallet.bank_account.required_fields, required: [开户银行, 开户名, 银行卡号], optional: [开户支行]}
+    description: 添加银行账户必填字段——开户银行（下拉必填，清单由出款通道支持能力动态提供、不硬编码）、开户名（需与实名一致）、银行卡号必填；开户支行选填
+    formal_spec: {key: supplier_wallet.bank_account.required_fields, required: [开户银行, 开户名, 银行卡号], optional: [开户支行], bank_list_source: payout_channel_capability}
     expected_value: "开户银行+开户名+银行卡号必填，开户支行选填"
     verifiable_pattern: '开户银行下拉必填.{0,20}开户名文本必填.{0,20}银行卡号文本必填.{0,20}开户支行选填'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-添加银行账户弹窗交互, quote: "开户银行下拉必填（枚举10家主流银行），开户名文本必填（需与实名一致），银行卡号文本必填，开户支行选填"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "\"枚举10家主流银行\"未列出具体银行名称清单，规格不完整", cluster: 银行账户管理, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null枚举10家主流银行\"未列出具体银行名称清单，规格不完整", cluster: 银行账户管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原『枚举10家主流银行』为原型演示数据，清单改由出款通道能力动态提供"}

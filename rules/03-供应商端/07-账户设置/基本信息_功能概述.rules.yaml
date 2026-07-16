@@ -107,18 +107,18 @@ rules:
 
   - id: R08
     rule_type: enum
-    description: 开户银行下拉六个选项——请选择开户银行（空值）/中国工商银行(icbc)/中国建设银行(ccb)/中国农业银行(abc)/中国银行(boc)/招商银行(cmb)/其他银行(other)
-    formal_spec: {key: supplier_profile.bank.enum, allowed: [icbc, ccb, abc, boc, cmb, other]}
+    description: 开户银行下拉清单由结算出款通道支持能力动态提供（接入支付公司决定可打款银行范围，接口获取不硬编码）——原6项静态清单为原型演示数据废弃；出款通道机制归支付渠道域（待建），建成前以钱包侧清单过渡
+    formal_spec: {key: settlement.bank_list.source, mechanism: payout_channel_capability, hardcoded: false, note: 出款通道机制待建于支付渠道域}
     expected_value: "icbc|ccb|abc|boc|cmb|other"
     verifiable_pattern: '中国工商银行（icbc）.{0,10}中国建设银行（ccb）.{0,10}中国农业银行（abc）.{0,10}中国银行（boc）.{0,10}招商银行（cmb）.{0,10}其他银行（other）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.4 结算银行账户-开户银行, quote: "选项：请选择开户银行（空值）/ 中国工商银行（icbc）/ 中国建设银行（ccb）/ 中国农业银行（abc）/ 中国银行（boc）/ 招商银行（cmb）/ 其他银行（other）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["我的钱包_功能概述.rules.yaml#R18"], preset_violation: null, quality_issue: "与我的钱包_功能概述.rules.yaml#R18\"开户银行下拉必填（枚举10家主流银行）\"银行数量不一致（本文档6个含其他/对方称10家），疑为同一\"开户银行选择器\"在两处页面配置不同步，需人工统一", cluster: 银行账户, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["我的钱包_功能概述.rules.yaml#R18"], preset_violation: null, quality_issue: null开户银行下拉必填（枚举10家主流银行）\"银行数量不一致（本文档6个含其他/对方称10家），疑为同一\"开户银行选择器\"在两处页面配置不同步，需人工统一", cluster: 银行账户, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：银行清单权威=出款通道能力（用户裁定——填了银行不代表能转账，每家支付公司支持的银行不同），6家/10家之争消解；不入属性字典（该模块已删除）"}
 
   - id: R09
     rule_type: enum

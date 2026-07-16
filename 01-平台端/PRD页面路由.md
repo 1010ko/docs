@@ -173,7 +173,6 @@
 |:---|:---|:---|:---|
 | 通知管理 | `admin/notification.html` | `14-系统管理/通知管理_功能概述.md` | 站内信/公告管理 |
 | 操作日志 | `admin/operation-log.html` | `14-系统管理/操作日志_功能概述.md` | 全链路操作审计 |
-| 属性字典 | `admin/attribute-dictionary.html` | `14-系统管理/属性字典_功能概述.md` | 含新建/编辑弹窗 |
 | 系统参数 | `admin/params.html` | `14-系统管理/系统参数_功能概述.md` | 全局配置项 |
 | 素材库管理 | `admin/material-library.html` | `14-系统管理/素材库管理_功能概述.md` | 图片/视频素材 |
 
