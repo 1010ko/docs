@@ -103,7 +103,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志脱敏规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：产生源=操作员列表重置密码操作(IAM.ResetPassword，操作员列表#R09)，此前PRD无入口系缺口已补"}
 
   - id: R08
     rule_type: condition

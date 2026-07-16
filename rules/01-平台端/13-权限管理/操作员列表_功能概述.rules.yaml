@@ -104,3 +104,31 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作员状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R08
+    rule_type: condition
+    description: 新增操作员账号字段校验——3-50字符、仅字母/数字/下划线（登录侧用户名约束镜像，创建侧不得造出登录侧校验不过的账号）
+    formal_spec: {key: operator.account.format, min_length: 3, max_length: 50, charset: "字母/数字/下划线"}
+    expected_value: "3-50字符，字母/数字/下划线"
+    verifiable_pattern: '账号 3-50 字符.*字母/数字/下划线'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHERE 新增弹窗账号字段] 系统 SHALL 校验账号 3-50 字符、仅字母/数字/下划线（与登录侧用户名约束一致，2026-07-16 镜像补齐）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作员表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：登录#R01/#R02约束在创建源头镜像"}
+  - id: R09
+    rule_type: api_contract
+    description: 重置密码为独立管理操作（IAM.ResetPassword）——编辑弹窗不含密码字段；操作记入操作日志安全类敏感操作
+    formal_spec: {key: operator.reset_password.api, api: IAM.ResetPassword, ui: 独立确认弹窗, audit: 操作日志安全类}
+    expected_value: "IAM.ResetPassword + 日志留痕"
+    verifiable_pattern: 'ResetPassword'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 超级管理员对操作员执行\"重置密码\"] 系统 SHALL 独立弹窗确认并调用 IAM.ResetPassword 重置该操作员登录密码，操作记入操作日志（安全类敏感操作）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作员安全操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补,代码参考)：backend IAM.ResetPassword已存在而PRD无入口——操作日志R07/R09所记『修改/重置密码』操作的产生源补齐；对外契约critical强制test_pass"}
