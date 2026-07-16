@@ -152,18 +152,18 @@ rules:
 
   - id: R11
     rule_type: condition
-    description: 卡密导入文件限制——支持txt/csv/xlsx格式，单文件不超过20MB
-    formal_spec: {key: inventory.replenish.file_size_max_mb, operator: "<=", value: 20}
+    description: 卡密导入文件限制由 resource 上传策略统一管理——策略键 inventory_card_import（与平台端卡密补货同一策略），格式/大小数值不硬编码在 PRD，前端上传前拉策略、后端 InitiateUpload 自动应用
+    formal_spec: {key: upload.policy.inventory_card_import, mechanism: resource_upload_policy, policy_key: inventory_card_import, authority: backend app/resource UploadPolicy}
     expected_value: "20MB"
     verifiable_pattern: '支持格式：\.txt / \.csv / \.xlsx.{0,30}文件大小限制：单文件不超过20MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.3.2 文件上传区, quote: "支持格式：.txt / .csv / .xlsx\n文件大小限制：单文件不超过20MB"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.replenish.file_size_max_mb)"], preset_violation: null, quality_issue: 平台端定义单次补货文件大小限制为≤10MB，本文档为≤20MB，同一key不同数值，需人工裁决统一, cluster: 供应商库存文件上传, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.replenish.file_size_max_mb)"], preset_violation: null, quality_issue: 平台端定义单次补货文件大小限制为≤10MB，本文档为≤20MB，同一key不同数值，需人工裁决统一, cluster: 供应商库存文件上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：上传限制走 resource 上传策略机制（用户点名），原 20MB vs 平台端 10MB 之争消解为同一策略键的配置项"}
 
   - id: R12
     rule_type: enum
