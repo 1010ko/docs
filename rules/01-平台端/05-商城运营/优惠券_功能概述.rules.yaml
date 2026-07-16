@@ -52,13 +52,13 @@ rules:
     expected_value: "平台券≤1，企业用户券≤1"
     verifiable_pattern: '1张平台券.*1张企业用户券'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.1 叠加规则, quote: "同一订单最多使用1张平台券 + 1张企业用户券"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "企业用户券的定义/来源本文档未展开，需结合企业用户相关PRD核对口径一致性", cluster: 优惠券叠加, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决『严格仅1张券』收紧了1平台+1企业口径，本条废弃；引句已随PRD 3.5.1重写消失；权威=本文件#R06"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "50%"
     verifiable_pattern: '优惠金额.*订单金额.*50%'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.1 叠加规则, quote: "多张优惠券叠加时，总优惠金额不超过订单金额的50%"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券叠加, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决后『多张优惠券叠加』前提不复存在（仅1张券），50%上限语义已并入#R06（券与活动等其他优惠并用口径）；引句已随PRD 3.5.1重写消失"}
 
   - id: R06
     rule_type: condition
