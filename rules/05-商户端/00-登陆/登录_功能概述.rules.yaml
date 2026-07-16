@@ -2,18 +2,18 @@ prd_source: 05-商户端/00-登陆/登录_功能概述.md
 rules:
   - id: R01
     rule_type: threshold
-    description: 用户名长度至少2个字符
-    formal_spec: {key: merchant.login_username.min_length, operator: ">=", value: 2}
-    expected_value: "≥2字符"
-    verifiable_pattern: '用户名≥2字符|用户名至少2个字符'
+    description: 用户名长度至少3个字符（2026-07-16 裁决与全平台统一，原≥2废弃）
+    formal_spec: {key: merchant.login_username.min_length, operator: ">=", value: 3}
+    expected_value: "≥3字符"
+    verifiable_pattern: '用户名≥3字符|用户名至少3个字符'
     priority: normal
-    status: pending
-    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥2字符、密码≥4字符、验证码4位"}
+    status: active
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥3字符、密码≥6字符、验证码4位"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：商户端登录校验统一到用户名≥3/密码≥6"}
 
   - id: R02
     rule_type: threshold
@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: threshold
-    description: 密码长度至少4个字符
-    formal_spec: {key: merchant.login_password.min_length, operator: ">=", value: 4}
-    expected_value: "≥4字符"
-    verifiable_pattern: '密码≥4字符|密码至少4个字符'
+    description: 密码长度至少6个字符（2026-07-16 裁决与平台创建商户标准及全平台统一，原≥4废弃）
+    formal_spec: {key: merchant.login_password.min_length, operator: ">=", value: 6}
+    expected_value: "≥6字符"
+    verifiable_pattern: '密码≥6字符|密码至少6个字符'
     priority: critical
-    status: pending
-    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥2字符、密码≥4字符、验证码4位"}
+    status: active
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 3.1 登录认证流程, quote: "前端校验：用户名≥3字符、密码≥6字符、验证码4位"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户列表_功能概述.rules.yaml#R06"], preset_violation: null, quality_issue: "同名key merchant.login_password.min_length在平台端商户列表_功能概述.rules.yaml#R06中值为≥6位（平台创建商户账号时的密码要求），本文档商户端自身登录校验为≥4位，同一账号体系密码强度要求不一致，需人工裁决权威值", cluster: 登录安全, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/06-商户管理/商户列表_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "密码强度要求属安全相关critical，按硬原则4强制test_pass，需先裁决权威值"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：统一≥6，与平台创建商户账号标准一致；critical 需登录校验测试用例"}
 
   - id: R04
     rule_type: threshold

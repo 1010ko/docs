@@ -77,12 +77,12 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 新建商户弹窗——登录密码最少6位
+    description: 新建商户弹窗——登录密码最少6位（2026-07-16 裁决确认为商户账号密码强度权威值，商户端登录校验已对齐）
     formal_spec: {key: merchant.login_password.min_length, operator: ">=", value: 6}
     expected_value: "≥6位"
     verifiable_pattern: '最少6位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 7.4 弹窗功能（新建商户弹窗-登录凭证）, quote: "登录密码 | 密码输入 | 是 | 最少6位，支持显示/隐藏切换"}
     extracted_by: ai
     confidence: 0.85
