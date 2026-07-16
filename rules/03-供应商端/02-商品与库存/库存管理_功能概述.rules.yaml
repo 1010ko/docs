@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 库存状态五值枚举——库存充足(sufficient,占比>=50%)/库存预警(warning,0-50%)/库存紧急(critical,<20%)/已售罄(outofstock,=0)/同步异常(abnormal)
-    formal_spec: {key: inventory.status.enum, allowed: [sufficient, warning, critical, outofstock, abnormal], conditions: {sufficient: "available_ratio >= 0.5", warning: "0 < available_ratio < 0.5", critical: "0 < available_ratio < 0.2", outofstock: "available_stock = 0", abnormal: "api_sync_failed"}}
+    description: 库存水位状态四态（全平台统一安全库存法，与 inventory ComputeStatus 一致）——NORMAL(≥安全阈值)/LOW(阈值÷2~阈值)/CRITICAL(0<x<阈值÷2)/OUT_OF_STOCK(=0)；同步异常(abnormal)为独立同步状态字段（synced/abnormal，仅API供货模式），不混入水位态
+    formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold, sync_status: {key: inventory.sync_status.enum, allowed: [synced, abnormal]}}
     expected_value: "sufficient/warning/critical/outofstock/abnormal"
     verifiable_pattern: '库存充足 \| `sufficient`.*库存预警 \| `warning`.*库存紧急 \| `critical`.*已售罄 \| `outofstock`.*同步异常 \| `abnormal`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.4 库存状态体系, quote: "库存充足 | `sufficient` | 可用库存占比 >= 50% | 绿色进度条\n库存预警 | `warning` | 0 < 可用库存占比 < 50% | 橙色进度条 + 行背景高亮\n库存紧急 | `critical` | 可用库存占比 < 20% 且 > 0 | 红色进度条\n已售罄 | `outofstock` | 可用库存 = 0 | 红色行背景高亮\n同步异常 | `abnormal` | API同步失败/同步异常 | 红色左边框 + 异常标签"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.status.enum)"], preset_violation: null, quality_issue: "复用key但判定模型完全不同——平台端为4态（sufficient/low/warning/empty，按安全库存阈值倍数判定）本文档为5态（按可用库存占比百分比判定，另含abnormal同步异常态），两套模型无法共存，需人工裁决统一库存状态判定标准", cluster: 供应商库存状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.status.enum)"], preset_violation: null, quality_issue: null, cluster: 供应商库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：安全库存法为准（占比%法废弃），abnormal 拆为独立字段；判定档位与 backend inventory ComputeStatus 一致"}
 
   - id: R04
     rule_type: data_flow

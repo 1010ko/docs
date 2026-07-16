@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: threshold
-    description: 企业用户修改密码需长度≥8位（与登录密码最小长度6位不一致）
+    description: 企业用户修改密码新密码长度≥8位（含字母+数字、新旧不同、两次一致）——与登录校验≥6为刻意分层（改密提强度、登录兼容存量），非口径冲突
     formal_spec: {key: enterprise_user.password_change.min_length, operator: ">=", value: 8}
     expected_value: "8"
     verifiable_pattern: '校验长度≥8位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户修改密码] 系统 SHALL 实时评估密码强度（4段进度条），校验长度≥8位、含字母+数字、新旧不同、两次一致。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-企业端/00-登陆/登录_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: 登录文档定义登录密码最小长度为6位（enterprise_user.login_password.min_length），本文档修改密码要求≥8位，同一账号的密码规则两处不一致，需人工裁决统一, cluster: 企业账号密码规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-企业端/00-登陆/登录_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: 登录文档定义登录密码最小长度为6位（enterprise_user.login_password.min_length），本文档修改密码要求≥8位，同一账号的密码规则两处不一致，需人工裁决统一, cluster: 企业账号密码规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分层设计确认——新密码≥8/登录≥6 各自成立"}
 
   - id: R05
     rule_type: condition

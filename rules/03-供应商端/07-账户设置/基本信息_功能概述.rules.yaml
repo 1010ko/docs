@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 保存设置需通过9个必填字段全部校验——公司名称、统一社会信用代码、公司地址、联系人姓名、联系电话、电子邮箱、开户银行、银行账号、开户人姓名
-    formal_spec: {key: supplier_profile.required_fields, count: 9, fields: [公司名称, 统一社会信用代码, 公司地址, 联系人姓名, 联系电话, 电子邮箱, 开户银行, 银行账号, 开户人姓名]}
+    description: 保存设置/信息完善门禁需通过10项校验——9个必填字段（公司名称、统一社会信用代码、公司地址、联系人姓名、联系电话、电子邮箱、开户银行、银行账号、开户人姓名）+ 营业执照上传
+    formal_spec: {key: supplier.profile.required_items, fields: [公司名称, 统一社会信用代码, 公司地址, 联系人姓名, 联系电话, 电子邮箱, 开户银行, 银行账号, 开户人姓名], uploads: [营业执照], total: 10}
     expected_value: "9个必填字段"
     verifiable_pattern: '9个必填字段：公司名称、统一社会信用代码、公司地址、联系人姓名、联系电话、电子邮箱、开户银行、银行账号、开户人姓名'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 3.3 业务规则, quote: "必填校验 | 9个必填字段：公司名称、统一社会信用代码、公司地址、联系人姓名、联系电话、电子邮箱、开户银行、银行账号、开户人姓名"}
     extracted_by: ai
     confidence: 0.88
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "营业执照上传在3.1状态机描述为完善状态的前置条件之一（\"填写9个必填项+上传营业执照\"），但本条9项清单未包含营业执照，需确认营业执照上传是否为第10项隐含必填", cluster: 信息完善门禁, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null填写9个必填项+上传营业执照\"），但本条9项清单未包含营业执照，需确认营业执照上传是否为第10项隐含必填", cluster: 信息完善门禁, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "必填项清单门禁决定账户激活（状态机跃迁），按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：营业执照为第10项必要条件（与3.1状态机口径统一）"}
 
   - id: R08
     rule_type: enum

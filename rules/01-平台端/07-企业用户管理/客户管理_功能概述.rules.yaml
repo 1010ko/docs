@@ -67,13 +67,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3 弹窗定义（状态切换确认）, quote: "禁用 | \"确定要禁用客户 {ID} 吗？\" | 活跃->流失\n激活 | \"确定要激活客户 {ID} 吗？\" | 流失->活跃\n封禁 | \"确定要封禁客户 {ID} 吗？此操作不可逆！\" | 活跃->封禁（提示不可逆）\n解封 | \"确定要解封客户 {ID} 吗？\" | 封禁->活跃"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "确认弹窗文案称封禁'此操作不可逆'，但8节状态说明表明确定义封禁(frozen)可通过'解封'转换回活跃(active)，文案措辞与实际状态机允许的解封路径矛盾，需人工确认'不可逆'是否为文案夸大或另有限定含义", cluster: 客户状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：封禁可解封（状态机为准），弹窗『此操作不可逆』文案已改为『可由管理员解封恢复』"}
 
   - id: R06
     rule_type: condition
