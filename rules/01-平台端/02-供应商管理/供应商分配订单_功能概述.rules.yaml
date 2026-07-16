@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: threshold
-    description: 供应商库存状态分级：充足(>500)/紧张(100-500)/不足(<100)
-    formal_spec: {key: supplier.allocation.stock_level.thresholds, sufficient: ">500", tight: "100-500", insufficient: "<100"}
-    expected_value: ">500 / 100-500 / <100"
-    verifiable_pattern: '(>|>=)?\s*500|100.{0,3}500'
+    description: 供应商库存状态取安全库存法四态（权威：商品库存管理#R02），分配侧展示映射——充足=NORMAL/紧张=LOW、CRITICAL/不足=OUT_OF_STOCK（不足禁选）
+    formal_spec: {key: supplier.allocation.stock_level.mapping, sufficient: [NORMAL], tight: [LOW, CRITICAL], insufficient: [OUT_OF_STOCK], basis: safety_threshold}
+    expected_value: "充足=NORMAL / 紧张=LOW,CRITICAL / 不足=OUT_OF_STOCK"
+    verifiable_pattern: 'NORMAL|LOW|CRITICAL|OUT_OF_STOCK'
     priority: critical
     status: active
-    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.3 供应商候选筛选逻辑, quote: "库存状态 | 供应商库存管理系统 | 充足（>500）/ 紧张（100-500）/ 不足（<100）"}
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.3 供应商候选筛选逻辑, quote: "库存状态 | 商品库存管理模块（安全库存法四态） | 充足=NORMAL / 紧张=LOW、CRITICAL / 不足=OUT_OF_STOCK"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配库存门禁, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "库存分级门禁属critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：绝对值三档(>500/100-500/<100)废弃，统一安全库存法（商品库存管理#R02 裁决）；critical强制test_pass"}
 
   - id: R04
     rule_type: condition
