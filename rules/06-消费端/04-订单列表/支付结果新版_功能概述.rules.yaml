@@ -77,8 +77,8 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 货币配置字典支持19个国家/地区（原PRD原记10国/18国均已按原型勘误更正为19国）
-    formal_spec: {key: payment_result.currency_config.country_count, operator: "=", value: 19}
+    description: 货币配置字典支持19个国家/地区（原PRD原记10国/18国均已按原型勘误更正为19国）；未命中币种配置时展示原始币种码+金额，禁静默按CNY格式化（2026-07-16 修复金额展示错误风险）
+    formal_spec: {authority_source: 全球化配置启用地区集, fallback: show_raw_currency_code_not_CNY, key: payment_result.currency_config.country_count, operator: "=", value: 19}
     expected_value: "19"
     verifiable_pattern: "19\\s*个国家|currencyConfig.*19"
     priority: normal
@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-货币配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(清单权威化)：地区/货币支持集权威=全球化配置启用地区（运营配置数据非硬编码清单），本条清单为快照示例；fallback改禁静默CNY"}
 
   - id: R07
     rule_type: condition

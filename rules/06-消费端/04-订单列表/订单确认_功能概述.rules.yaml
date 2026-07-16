@@ -47,8 +47,8 @@ rules:
 
   - id: R04
     rule_type: enum
-    description: 地区选择器支持21个国家/地区，按6大区域分组展示
-    formal_spec: {key: order_confirm.region.count, country_count: 21, group_count: 6}
+    description: 地区选择器支持21个国家/地区，按6大区域分组展示（清单以全球化配置启用地区集为准，本清单为快照示例）
+    formal_spec: {authority_source: 全球化配置启用地区集, key: order_confirm.region.count, country_count: 21, group_count: 6}
     expected_value: "21国家/6分组"
     verifiable_pattern: '21\s*个国家.*6\s*大区域分组'
     priority: normal
@@ -58,7 +58,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-地区, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(清单权威化)：地区/货币支持集权威=全球化配置启用地区（运营配置数据非硬编码清单），本条清单为快照示例"}
 
   - id: R05
     rule_type: condition

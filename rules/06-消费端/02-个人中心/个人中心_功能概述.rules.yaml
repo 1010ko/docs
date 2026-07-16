@@ -227,8 +227,8 @@ rules:
 
   - id: R16
     rule_type: enum
-    description: 充值弹窗支持地区17+个，按四大分组展示——热门推荐(中国大陆/中国香港/中国台湾)、东南亚(印尼/菲律宾/泰国/越南/马来西亚/新加坡)、东亚(日本/韩国)、欧美&其他(美国/英国/德国/印度/巴西/澳大利亚)，各地区支付方式列表不同
-    formal_spec: {key: consumer_profile.recharge.region.enum, groups: [热门推荐, 东南亚, 东亚, 欧美其他], region_count_min: 17}
+    description: 充值弹窗支持地区17+个，按四大分组展示——热门推荐(中国大陆/中国香港/中国台湾)、东南亚(印尼/菲律宾/泰国/越南/马来西亚/新加坡)、东亚(日本/韩国)、欧美&其他(美国/英国/德国/印度/巴西/澳大利亚)，各地区支付方式列表不同（清单以全球化配置启用地区集为准，本清单为快照示例）
+    formal_spec: {authority_source: 全球化配置启用地区集, key: consumer_profile.recharge.region.enum, groups: [热门推荐, 东南亚, 东亚, 欧美其他], region_count_min: 17}
     expected_value: "17+地区，4分组"
     verifiable_pattern: '共17\+地区.*热门推荐：中国大陆.*东南亚：印尼.*东亚：日本.*欧美&其他：美国'
     priority: normal
@@ -238,4 +238,4 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(清单权威化)：地区/货币支持集权威=全球化配置启用地区（运营配置数据非硬编码清单），本条清单为快照示例"}

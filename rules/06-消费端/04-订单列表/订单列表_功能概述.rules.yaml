@@ -18,7 +18,7 @@ rules:
   - id: R02
     rule_type: data_flow
     description: 消费端订单状态转换——pending_payment→paid(支付成功)/cancelled(取消)；paid→delivered(卡密生成)；delivered→pending_complete(消费者确认查收)/dispute(争议)；delivered→completed(T+1自动确认，24小时未操作)；pending_complete→completed(确认到账)；dispute→refunding(争议解决)；refunding→refunded
-    formal_spec: {key: mall_order.consumer_status.transitions, edges: [{from: pending_payment, to: paid, trigger: 支付成功}, {from: pending_payment, to: cancelled, trigger: 取消}, {from: paid, to: delivered, trigger: 卡密生成}, {from: delivered, to: pending_complete, trigger: 消费者确认查收}, {from: delivered, to: dispute, trigger: 发起争议}, {from: delivered, to: completed, trigger: "T+1自动确认(24小时未操作)"}, {from: pending_complete, to: completed, trigger: 确认到账}, {from: dispute, to: refunding, trigger: 争议解决}, {from: refunding, to: refunded, trigger: 退款处理完成}]}
+    formal_spec: {key: mall_order.consumer_status.transitions, edges: [{from: pending_payment, to: paid, trigger: 支付成功}, {from: pending_payment, to: cancelled, trigger: 取消}, {from: paid, to: delivered, trigger: 卡密生成}, {from: delivered, to: pending_complete, trigger: 消费者确认查收}, {from: delivered, to: dispute, trigger: 发起争议}, {from: delivered, to: completed, trigger: "T+1自动确认(24小时未操作)"}, {from: pending_complete, to: completed, trigger: 确认到账}, {from: dispute, to: refunding, trigger: 争议解决}, {from: refunding, to: refunded, trigger: 退款处理完成}, {from: dispute, to: completed, trigger: 争议驳回/协商完成}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R01 九态权威激活"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R01 九态权威激活；2026-07-16 扫描修复：补dispute→completed边(R01状态表已列『可转已完成』,争议败诉订单归宿)"}
 
   - id: R03
     rule_type: timing
