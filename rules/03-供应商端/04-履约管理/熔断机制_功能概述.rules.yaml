@@ -37,13 +37,13 @@ rules:
     expected_value: "见conditions"
     verifiable_pattern: '连续失败率.*>30%.*5分钟内.*响应超时率.*>50%.*10分钟内.*单日退款率.*>15%.*供应商投诉率.*>5%.*24小时内'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.1 熔断触发条件与降级策略, quote: "连续失败率 | >30% | 5分钟内 | 5分钟内履约失败率超过30%\n响应超时率 | >50% | 10分钟内 | 10分钟内响应超时率超过50%\n单日退款率 | >15% | 当日 | 当日退款率超过15%\n供应商投诉率 | >5% | 24小时内 | 24小时内投诉率超过5%"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.1)", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.2)", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.3)"], preset_violation: null, quality_issue: 与平台端三级熔断阈值体系（失败率10%/20%/30%三档+响应时间秒数）维度和数值均不同（本文档新增退款率、投诉率维度，无三级递进），需人工裁决唯一权威熔断触发规则, cluster: 供应商熔断触发条件, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 多套阈值体系冲突未裁决前不可核验}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(随裁决)：四项触发条件体系废弃——触发权威=平台端3.7分级(失败率10/20/30%三级+≥5次/4h)，PRD 3.1已废弃标注留档"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "1次日志/2次降权50%/3次熔断30分钟"
     verifiable_pattern: '第1次失败 \| 1 \| 记录日志.*第2次失败 \| 2 \| 降低权重50%.*第3次失败 \| 3 \| 触发熔断30分钟'
     priority: critical
-    status: active
+    status: rejected
     source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 3.1 熔断触发条件与降级策略, quote: "第1次失败 | 1 | 记录日志 | 无直接影响\n第2次失败 | 2 | 降低权重50% | 分配订单量减少\n第3次失败 | 3 | 触发熔断30分钟 | 暂停分配，自动切换备选"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.tier2.breaker)"], preset_violation: null, quality_issue: 平台端tier2熔断阈值为"连续失败≥5次暂停24小时"，本文档为"第3次失败即熔断30分钟"，失败次数阈值（5次vs3次）与暂停时长（24h vs 30min）均不同，需人工裁决, cluster: 供应商熔断触发条件, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 多套阈值体系冲突未裁决前不可核验}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(随裁决)：1/2/3次递进策略废弃——权威=平台端3.7分级体系，PRD降级策略表已改写为平台端摘要"}
 
   - id: R05
     rule_type: formula
