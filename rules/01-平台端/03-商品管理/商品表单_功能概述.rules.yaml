@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: enum
-    description: 商品状态机五态：草稿→待审核→已上线/审核驳回，已上线可转已下架
-    formal_spec: {key: product.form.status, allowed: ["草稿", "待审核", "已上线", "审核驳回", "已下架"]}
-    expected_value: "草稿|待审核|已上线|审核驳回|已下架"
-    verifiable_pattern: '草稿|待审核|已上线|审核驳回|已下架'
+    description: 商品状态机五态（表单侧引用，权威=商品列表#R01）：草稿→待审核→在售/审核驳回，在售可转已下架
+    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf]}
+    expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
+    verifiable_pattern: 'draft|pending_review|review_rejected|on_sale|off_shelf'
     priority: critical
     status: active
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | 商品信息已保存但未提交 | 待审核 | 已提交，等待审核 | 已上线 | 商品已发布，可销售"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | draft | 商品信息已保存但未提交 | 待审核 | pending_review | 已提交，等待审核 | 在售 | on_sale | 商品已发布，可销售"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：第三份独立定义收敛——『已上线』改『在售(on_sale)』对齐权威商品列表#R01，key 复用 product.status.enum；critical强制test_pass"}
 
   - id: R08
     rule_type: condition
