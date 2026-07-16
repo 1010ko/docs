@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: enum
-    description: 操作员角色三值枚举——管理员/运营专员/查看者，与角色管理模块所定义的7个平台角色（超级管理员/商务管理员/商城运营管理员/供应商务管理员/财务管理员/风控管理员/支付渠道管理员）名称、数量均不一致
-    formal_spec: {key: operator.role_reference.enum, allowed: ["管理员", "运营专员", "查看者"]}
-    expected_value: "管理员|运营专员|查看者（与角色管理模块的7角色定义不一致）"
-    verifiable_pattern: '管理员 \| 高级权限，可管理所有模块.*运营专员 \| 运营权限，可操作业务模块.*查看者 \| 只读权限，只能查看数据'
+    description: 操作员角色为引用视图，清单取自角色管理模块 3.2 的 7 个平台角色枚举（super_admin/business_admin/mall_ops_admin/supply_admin/finance_admin/risk_admin/payment_admin），本文档不自行维护角色集
+    formal_spec: {key: operator.role_reference.enum, allowed: [super_admin, business_admin, mall_ops_admin, supply_admin, finance_admin, risk_admin, payment_admin], authority: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R01"}
+    expected_value: "引用角色管理 7 角色枚举"
+    verifiable_pattern: 'super_admin.*business_admin.*mall_ops_admin.*supply_admin.*finance_admin.*risk_admin.*payment_admin'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 3.3 操作员角色, quote: "管理员 | 高级权限，可管理所有模块\n运营专员 | 运营权限，可操作业务模块\n查看者 | 只读权限，只能查看数据"}
+    status: active
+    source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 3.3 操作员角色, quote: "角色清单取自 角色管理_功能概述.md 3.2 平台角色定义（权威源）；本表为引用视图，角色的新增/修改/编码以角色管理模块为准。"}
     extracted_by: ai
-    confidence: 0.8
-    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["../13-权限管理/角色管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: 本文档描述的操作员角色为"管理员/运营专员/查看者"3个通用角色，与同域../角色管理_功能概述.md 3.2节定义的7个具体平台角色（超级管理员super_admin/商务管理员business_admin/商城运营管理员mall_ops_admin/供应商务管理员supply_admin/财务管理员finance_admin/风控管理员risk_admin/支付渠道管理员payment_admin）在名称、编码、数量上完全不一致，疑似操作员列表文档角色描述未随角色管理模块v1.2改版同步更新，需人工裁决以哪份为准并统一, cluster: 操作员角色引用, suggested_action: edit}
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作员角色引用, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：角色管理 7 角色为权威，操作员列表原 3 通用角色（管理员/运营专员/查看者）废弃，文档 4 处引用已改写"}
 
   - id: R05
     rule_type: condition

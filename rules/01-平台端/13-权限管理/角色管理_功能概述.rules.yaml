@@ -2,18 +2,18 @@ prd_source: 01-平台端/13-权限管理/角色管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 平台角色7值枚举——超级管理员(super_admin)/商务管理员(business_admin)/商城运营管理员(mall_ops_admin)/供应商务管理员(supply_admin)/财务管理员(finance_admin)/风控管理员(risk_admin)/支付渠道管理员(payment_admin)，与操作员列表模块引用的"管理员/运营专员/查看者"3角色不一致
+    description: 平台角色7值枚举（权威源）——超级管理员(super_admin)/商务管理员(business_admin)/商城运营管理员(mall_ops_admin)/供应商务管理员(supply_admin)/财务管理员(finance_admin)/风控管理员(risk_admin)/支付渠道管理员(payment_admin)，全平台操作员角色引用以本枚举为唯一权威
     formal_spec: {key: role.definition.enum, allowed: [super_admin, business_admin, mall_ops_admin, supply_admin, finance_admin, risk_admin, payment_admin]}
     expected_value: "super_admin|business_admin|mall_ops_admin|supply_admin|finance_admin|risk_admin|payment_admin"
     verifiable_pattern: 'super_admin.*business_admin.*mall_ops_admin.*supply_admin.*finance_admin.*risk_admin.*payment_admin'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.2 平台角色定义, quote: "超级管理员 | `super_admin` | #EF4444 | crown | 拥有所有权限...\n商务管理员 | `business_admin` | ...\n商城运营管理员 | `mall_ops_admin` | ...\n供应商务管理员 | `supply_admin` | ...\n财务管理员 | `finance_admin` | ...\n风控管理员 | `risk_admin` | ...\n支付渠道管理员 | `payment_admin` | ..."}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["../13-权限管理/操作员列表_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: 与../操作员列表_功能概述.md 3.3节所述操作员角色（管理员/运营专员/查看者）名称、数量均不一致，需人工裁决统一, cluster: 角色定义, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色定义, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：本 7 角色枚举为全平台权威源，操作员列表侧已改为引用视图"}
 
   - id: R02
     rule_type: enum

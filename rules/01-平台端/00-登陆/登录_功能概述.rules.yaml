@@ -149,3 +149,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 登录失败锁定策略——连续输错密码5次后锁定账号30分钟，成功登录清零计数（2026-07-16 裁决四端统一补齐，对齐商户端既有标准）
+    formal_spec: {key: login.lockout_policy, max_attempts: 5, lockout_minutes: 30, reset_on_success: true}
+    expected_value: "5次失败锁定30分钟"
+    verifiable_pattern: '连续输错密码5次后锁定账号30分钟'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "登录失败锁定 | 连续输错密码5次后锁定账号30分钟，成功登录清零计数"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "05-商户端/00-登陆/登录_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决新增：常态锁定缺口补齐（原仅商户端有）；critical 需锁定路径测试用例"}

@@ -63,11 +63,11 @@ rules:
   - id: R05
     rule_type: condition
     description: 登录失败锁定策略——连续输错密码5次后锁定账号30分钟
-    formal_spec: {key: merchant.login.lockout_policy, max_attempts: 5, lockout_minutes: 30}
+    formal_spec: {key: merchant.login.lockout_policy, max_attempts: 5, lockout_minutes: 30, reset_on_success: true}
     expected_value: "5次失败锁定30分钟"
     verifiable_pattern: '连续输错密码5次后锁定账号30分钟'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "登录失败锁定 | 连续输错密码5次后锁定账号30分钟"}
     extracted_by: ai
     confidence: 0.88
