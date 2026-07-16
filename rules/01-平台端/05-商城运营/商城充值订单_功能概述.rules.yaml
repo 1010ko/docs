@@ -3,7 +3,7 @@ rules:
   - id: R01
     rule_type: enum
     description: 充值订单不支持退款，不存在"已退款"状态；正式状态定义为3态（待支付/充值成功/充值失败）
-    formal_spec: {key: mall_recharge.status.enum, allowed: [pending, paid, failed]}
+    formal_spec: {key: mall_recharge.status.enum, allowed: [pending, paid, failed], transitions: {pending: [paid, failed], paid: [], failed: []}}
     expected_value: "pending/paid/failed（无refunded）"
     verifiable_pattern: "pending|paid|failed"
     priority: critical
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: null, cluster: 充值订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三态为准（文档1.1自身声明无退款状态），第8节四态残留图已重写为三态"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三态为准（文档1.1自身声明无退款状态），第8节四态残留图已重写为三态；扫描修复：并入#R02的transitions增量（pending→paid/failed均终态），#R02转rejected(merged)"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending/completed/cancelled/refunded"
     verifiable_pattern: "pending|completed|cancelled|refunded"
     priority: critical
-    status: active
+    status: rejected
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 8.1 充值订单状态机, quote: "待支付 | `pending` | ... | 已完成、已取消\n已完成 | `completed` | ... | 已退款\n已取消 | `cancelled` | ...\n已退款 | `refunded` | 充值订单已退款 | 退款流程完成"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: null, cluster: 充值订单状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "本文件#R01", conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: null, cluster: 充值订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：残留四态图按文档自身『无退款』声明重写为三态"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(merged)：与#R01同key双active，transitions增量已并入#R01后本条废弃；source所指8.1四态图已从PRD删除（现8章为异常与边界说明），ev/vp四态残值随条废弃不再修"}
 
   - id: R03
     rule_type: api_contract
