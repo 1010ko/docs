@@ -2,48 +2,48 @@ prd_source: 05-商户端/06-权限管理/角色管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户角色状态二态——启用(active)/停用(inactive)
-    formal_spec: {key: merchant_role.status.enum, allowed: [active, inactive]}
-    expected_value: "2态"
-    verifiable_pattern: 'active.*inactive'
+    description: 商户角色状态二值——启用(enabled)/禁用(disabled)；删除为物理删除非状态；预设/内置为独立 is_system 标签（权威源=代码 app/iam/internal/biz/role.go，全端同一套 iam）
+    formal_spec: {key: merchant_role.status.enum, allowed: [enabled, disabled], delete_is_physical: true, builtin_flag: is_system}
+    expected_value: "enabled|disabled（删除非状态，is_system 独立标签）"
+    verifiable_pattern: 'ErrInvalidStatus|enabled/disabled'
     priority: critical
-    status: pending
-    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | active | 角色生效，可分配给操作员 | 创建角色/停用后启用 | 停用\n停用 | inactive | 角色失效，已分配的操作员保留权限但新分配不可用 | 启用后停用 | 启用"}
-    extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R02定义的平台角色状态机为三态(active/inactive/deleted)，本文档商户角色状态机仅二态（无deleted），两域各自独立RBAC体系，非直接冲突但供后续人工确认是否应统一状态模型", cluster: 商户角色状态机, suggested_action: accept}
+    status: active
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "Role.Status 仅 enabled/disabled 二值，全端同一套 iam；删除为物理删除非状态；预设/内置为独立 is_system 标签"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/13-权限管理/角色管理_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准（裁决点7延伸）：原 active/inactive 标识订正为 enabled/disabled"}
 
   - id: R02
     rule_type: data_flow
-    description: 商户角色状态转换——active↔inactive
-    formal_spec: {key: merchant_role.status.transitions, edges: [{from: active, to: inactive, trigger: 停用}, {from: inactive, to: active, trigger: 启用}]}
-    expected_value: "active↔inactive"
+    description: 商户角色状态转换——enabled↔disabled（禁用/启用双向）
+    formal_spec: {key: merchant_role.status.transitions, edges: [{from: enabled, to: disabled, trigger: 禁用}, {from: disabled, to: enabled, trigger: 启用}]}
+    expected_value: "enabled↔disabled"
     verifiable_pattern: null
     priority: critical
-    status: pending
-    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "启用(active) ◀───停用/启用───▶ 停用(inactive)"}
-    extracted_by: ai
-    confidence: 0.85
+    status: active
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "启用(enabled) ◀───禁用/启用───▶ 禁用(disabled)"}
+    extracted_by: manual
+    confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准（裁决点7延伸）"}
 
   - id: R03
     rule_type: condition
-    description: 角色停用后，已分配操作员保留原权限，但该角色不可再被新分配给其他操作员
-    formal_spec: {key: merchant_role.disabled.effect, operator: "=", value: "已分配操作员保留权限，禁止新分配"}
-    expected_value: "保留已分配权限，禁止新分配"
-    verifiable_pattern: '角色失效，已分配的操作员保留权限但新分配不可用'
+    description: 角色禁用后权限即时失效（鉴权并集仅计启用角色），已分配操作员保留关联、重新启用后权限恢复；禁用角色不可再新分配给操作员（权威源=代码"禁用即失效：鉴权并集只算 enabled"）
+    formal_spec: {key: merchant_role.disabled.effect, permission_effect: immediate_invalidation, association_kept: true, new_assignment: forbidden}
+    expected_value: "权限即时失效+保留关联+禁止新分配"
+    verifiable_pattern: '鉴权并集仅计启用角色|鉴权并集只算 enabled'
     priority: critical
-    status: pending
-    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "停用 | inactive | 角色失效，已分配的操作员保留权限但新分配不可用 | 启用后停用 | 启用"}
-    extracted_by: ai
-    confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
+    status: active
+    source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "禁用 | disabled | 角色权限即时失效（鉴权并集仅计启用角色），已分配操作员保留关联、重新启用后权限恢复；不可再新分配 | 启用后禁用 | 启用"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户角色状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "需人工核验代码侧停用角色的权限保留/新分配拦截逻辑"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：原『已分配操作员保留权限』与代码矛盾（GetRolesAndPerms 过滤 disabled），订正为权限即时失效"}
 
   - id: R04
     rule_type: enum
