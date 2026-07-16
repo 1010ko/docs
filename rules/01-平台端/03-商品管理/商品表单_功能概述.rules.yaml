@@ -63,17 +63,17 @@ rules:
   - id: R05
     rule_type: condition
     description: 所属地区单选必填（2026-07-16 裁决：一个商品一个市场，币种由地区推导；原目标市场多选废弃，多市场=多商品记录）
-    formal_spec: {key: product.form.target_market.min_selection, operator: ">=", value: 1}
+    formal_spec: {key: product.form.region.selection, operator: "=", value: 1, currency: derived_from_region}
     expected_value: "1"
-    verifiable_pattern: '目标市场.{0,10}至少选择1个'
+    verifiable_pattern: '所属地区.{0,20}(单选|唯一)'
     priority: normal
     status: active
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.4 目标市场配置, quote: "目标市场 | 商品销售区域 | 是 | 多选 | 至少选择1个"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.4 所属地区配置, quote: "所属地区 | 商品归属的唯一销售地区 | 是 | 单选 | 从全球化配置已启用地区中选择，选定后币种自动推导且不可与地区不符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）；扫描修复：spec/pattern/quote 多选残留同步为单选"}
 
   - id: R06
     rule_type: enum
@@ -107,18 +107,18 @@ rules:
 
   - id: R08
     rule_type: condition
-    description: 所属地区单选必填（2026-07-16 裁决：一个商品一个市场，币种由地区推导；原目标市场多选废弃，多市场=多商品记录）
+    description: Step 1 验证通过方可切换 Step 2（所属地区与SKU配置）
     formal_spec: {key: product.form.step1_validation_required, value: true}
     expected_value: "true"
     verifiable_pattern: 'Step\s*1.{0,20}(验证|valid)'
     priority: normal
     status: active
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.1 步骤导航, quote: "Step 1验证通过，THEN 系统 SHALL 切换至Step 2并显示目标市场配置"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.1 步骤导航, quote: "Step 1验证通过，THEN 系统 SHALL 切换至Step 2并显示所属地区配置（单选）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单步骤流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）"}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：description 曾被 R05 文本误覆盖，还原为 Step1 验证语义；quote 同步现文"}
 
   - id: R09
     rule_type: condition
@@ -137,15 +137,15 @@ rules:
 
   - id: R10
     rule_type: api_contract
-    description: SKU编码由系统自动生成，格式为 SKU-{市场}-{序号}
-    formal_spec: {key: product.form.sku_code.format, pattern: "SKU-{market}-{seq}"}
-    expected_value: "SKU-{市场}-{序号}"
-    verifiable_pattern: 'SKU-\{?(市场|market)\}?-\{?(序号|seq)\}?'
+    description: SKU编码由系统自动生成，格式为 SKU-{地区}-{序号}
+    formal_spec: {key: product.form.sku_code.format, pattern: "SKU-{region}-{seq}"}
+    expected_value: "SKU-{地区}-{序号}"
+    verifiable_pattern: 'SKU-\{?(地区|region)\}?-\{?(序号|seq)\}?'
     priority: normal
     status: active
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（按市场）, quote: "SKU编码 | 系统自动生成 | 否 | 字符串 | 只读，格式：SKU-{市场}-{序号}"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（单地区，币种随地区推导）, quote: "SKU编码 | 系统自动生成 | 否 | 字符串 | 只读，格式：SKU-{地区}-{序号}"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单SKU编码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：SKU-{市场}随单地区裁决改 SKU-{地区}，全套字段同步"}
