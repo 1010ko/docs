@@ -37,13 +37,13 @@ rules:
     expected_value: "pending|active|archived|deleted|error"
     verifiable_pattern: '待记录 \| pending.*正常存储 \| active.*已归档 \| archived.*已删除 \| deleted.*记录异常 \| error'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 11. 状态机定义, quote: "待记录 | pending | 操作已发生，等待写入日志 | 任何管理操作触发 | 正常存储、记录异常\n正常存储 | active | 日志已写入，可正常查询 | 日志写入成功 | 已归档\n已归档 | archived | 日志超过活跃查询期，转入归档存储 | 超过活跃保留期（如90天） | 已删除\n已删除 | deleted | 日志按合规策略永久删除 | 超过总保留期（如180天） | —\n记录异常 | error | 日志写入失败，触发告警 | 存储异常/网络故障 | 正常存储（重试成功）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 状态机中"超过活跃保留期（如90天）"转已归档、"超过总保留期（如180天）"转已删除，与R01"日志数据不可删除"及R02"保留天数默认180天(log.retention.days)"是否指同一180天总保留期需人工确认，90天活跃期未见其他参数定义, cluster: 操作日志存储规则, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 状态机中"超过活跃保留期（如90天）"转已归档、"超过总保留期（如180天）"转已删除，与R01"日志数据不可删除"及R02"保留天数默认180天(log.retention.days)"是否指同一180天总保留期需人工确认，90天活跃期未见其他参数定义, cluster: 操作日志存储规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：分层保留确认——90天活跃期（补配置项 log.active.days）+180天总保留期（=R02 log.retention.days）；R01『不可删除』指人工删除禁止，生命周期自动归档/删除为系统行为，不冲突"}
 
   - id: R04
     rule_type: threshold

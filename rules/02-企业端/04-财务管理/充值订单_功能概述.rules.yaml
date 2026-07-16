@@ -97,13 +97,13 @@ rules:
     expected_value: "充值订单_YYYY-MM-DD.csv"
     verifiable_pattern: '充值订单_YYYY-MM-DD\.csv'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.2 操作栏（表格上方）, quote: "导出选中 | 导出表格中勾选的充值订单为CSV格式，文件命名：`充值订单_YYYY-MM-DD.csv`"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#(export.format)"], preset_violation: null, quality_issue: 平台端同类导出文件命名为"企业用户充值记录_YYYY-MM-DD.csv"，与本文档"充值订单_YYYY-MM-DD.csv"不同——若为同一份数据两处导出入口，需人工确认命名是否应统一, cluster: 充值订单导出, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/07-企业用户管理/企业用户充值管理_功能概述.rules.yaml#(export.format)"], preset_violation: null, quality_issue: 平台端同类导出文件命名为"企业用户充值记录_YYYY-MM-DD.csv"，与本文档"充值订单_YYYY-MM-DD.csv"不同——若为同一份数据两处导出入口，需人工确认命名是否应统一, cluster: 充值订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：端差异化命名确认非缺陷——企业端导出『充值订单_日期』（自视角）、平台端『企业用户充值记录_日期』（管理视角），同数据两视角入口"}
 
   - id: R08
     rule_type: threshold

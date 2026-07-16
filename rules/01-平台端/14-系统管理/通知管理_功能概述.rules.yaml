@@ -172,13 +172,13 @@ rules:
     expected_value: "{{变量名}}"
     verifiable_pattern: '\{\{[a-zA-Z_]+\}\}'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.3 通知模板变量, quote: "模板支持变量占位符（`{{变量名}}`格式），常用变量包括：`{{date}}`、`{{time}}`、`{{user_name}}`..."}
     extracted_by: ai
     confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "第11.1/11.2节的站内信/邮件模板变量语法为单花括号{order_no}，与3.3节声明的双花括号{{变量名}}格式不一致，同文档两套变量占位符语法并存，需人工确认权威格式", cluster: 通知模板, suggested_action: edit}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "第11.1/11.2节的站内信/邮件模板变量语法为单花括号{order_no}，与3.3节声明的双花括号{{变量名}}格式不一致，同文档两套变量占位符语法并存，需人工确认权威格式", cluster: 通知模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "占位符语法文档内自相矛盾，待人工裁决后再选grep模式"}
+    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：双花括号 {{变量名}} 为权威格式，第11节55处单花括号已全文统一"}
 
   - id: R13
     rule_type: condition

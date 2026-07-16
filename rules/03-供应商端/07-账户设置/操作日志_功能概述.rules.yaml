@@ -52,13 +52,13 @@ rules:
     expected_value: "默认15，可选15/30/50"
     verifiable_pattern: '每页默认显示：15条.{0,20}15/30/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：15条 ... 可切换显示：15/30/50条"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [operation_log.list.page_size_default], preset_violation: null, quality_issue: "01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R12平台端操作日志分页默认为10条，本文档供应商端为15条，同名\"操作日志分页\"概念在两端数值不同，可能为端差异化设计而非缺陷，建议人工确认是否有意为之", cluster: 数据列表分页, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [operation_log.list.page_size_default], preset_violation: null, quality_issue: "01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R12平台端操作日志分页默认为10条，本文档供应商端为15条，同名\"操作日志分页\"概念在两端数值不同，可能为端差异化设计而非缺陷，建议人工确认是否有意为之", cluster: 数据列表分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：端差异化设计确认——平台端默认10条/供应商端默认15条，各端UI规范允许不同"}
 
   - id: R05
     rule_type: condition
