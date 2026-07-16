@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 消费端订单详情争议类型5选1——卡密无效/未到账(ci)、商品发错(wp)、金额不符(ae)、质量问题(qi)、其他(ot)
-    formal_spec: {key: order_detail.dispute.type.enum, allowed: [ci, wp, ae, qi, ot]}
-    expected_value: "ci/wp/ae/qi/ot"
-    verifiable_pattern: 'ci.*wp.*ae.*qi.*ot'
+    description: 消费端订单详情争议类型4选1（权威=订单列表#R06裁决全称码）——card_invalid卡密无效未到账/wrong_product商品发错/amount_error金额不符/other其他（原5项缩写码废弃，质量问题qi并入other）
+    formal_spec: {key: consumer.dispute.type.enum, allowed: [card_invalid, wrong_product, amount_error, other]}
+    expected_value: "card_invalid/wrong_product/amount_error/other"
+    verifiable_pattern: 'card_invalid.*wrong_product.*amount_error.*other'
     priority: normal
     status: active
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.6 争议申请逻辑, quote: "选择争议类型（selDT, radio + .dchip 5 选 1）ci 🎴 卡密无效/未到账（默认选中）wp ❌ 商品发错 ae 💰 金额不符 qi 🐛 质量问题 ot 📝 其他"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档3.6节自述与订单列表争议代码（card_invalid/wrong_product/amount_error/other等）为业务同义异名代码，跨端核验code时需按对照表映射，非缺陷", cluster: 订单详情-争议, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "文档3.6节自述与订单列表争议代码（card_invalid/wrong_product/amount_error/other等）为业务同义异名代码，跨端核验code时需按对照表映射，非缺陷", cluster: 订单详情-争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：5项缩写码(ci/wp/ae/qi/ot)对齐裁决4项全称码，qi并入other；两入口落库口径统一"}
 
   - id: R04
     rule_type: condition

@@ -77,8 +77,8 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 支付处理错误码枚举——NETWORK_ERROR/TIMEOUT/GATEWAY_ERROR/INSUFFICIENT_BALANCE/USER_CANCELLED/PAYMENT_PENDING
-    formal_spec: {key: payment_processing.error_code.enum, allowed: [NETWORK_ERROR, TIMEOUT, GATEWAY_ERROR, INSUFFICIENT_BALANCE, USER_CANCELLED, PAYMENT_PENDING]}
+    description: 支付错误码统一枚举（上下游并集，2026-07-16 扫描统一）——NETWORK_ERROR/TIMEOUT/GATEWAY_ERROR/INSUFFICIENT_BALANCE/USER_CANCELLED/PAYMENT_PENDING/PASSWORD_ERROR(大额验证场景)
+    formal_spec: {key: consumer.payment.error_code.enum, allowed: [NETWORK_ERROR, TIMEOUT, GATEWAY_ERROR, INSUFFICIENT_BALANCE, USER_CANCELLED, PAYMENT_PENDING, PASSWORD_ERROR]}
     expected_value: "6种错误码"
     verifiable_pattern: 'NETWORK_ERROR.*TIMEOUT.*GATEWAY_ERROR.*INSUFFICIENT_BALANCE.*USER_CANCELLED.*PAYMENT_PENDING'
     priority: normal
@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与支付结果新版文档的错误码枚举（含PASSWORD_ERROR、不含PAYMENT_PENDING）高度重叠但不完全一致，两文档错误码来源需统一，建议模式C核对", cluster: 支付处理-错误码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(枚举断裂)：与支付结果R03互缺(上游产PAYMENT_PENDING下游无/下游有PASSWORD_ERROR上游无)——并集统一，key改consumer.payment.error_code.enum两文档共用"}
 
   - id: R07
     rule_type: condition
