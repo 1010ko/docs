@@ -7,7 +7,7 @@ rules:
     expected_value: "响应时间>3s 或 失败率>5%"
     verifiable_pattern: '3s.*5%|响应时间.*>.*3s'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级触发条件 | 响应时间 > 3s 或失败率 > 5% 触发降级"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "主渠道→备用渠道1→备用渠道2→全链路失败"
     verifiable_pattern: '主渠道.*备用渠道1.*备用渠道2'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级链顺序 | 主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "记录失败日志并通知管理员"
     verifiable_pattern: '记录.*失败日志.*通知管理员'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "全链路失败 | 所有渠道均异常时记录失败日志并通知管理员"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "≤200ms/200-500ms/500ms-3s/>3s"
     verifiable_pattern: '200ms.*500ms.*3s'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标, quote: "响应时间 | 平均响应时间 | ≤ 200ms | 200-500ms | 500ms-3s | > 3s"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "normal|error|disabled|unconfigured"
     verifiable_pattern: 'normal.*error.*disabled.*unconfigured'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "正常 | `normal` | 渠道运行正常，可正常路由 | 新增渠道完成配置 / 从异常或停用恢复 | 异常、已停用"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "normal<->error; error->disabled; disabled->normal"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "异常 | `error` | 渠道响应超时或成功率下降 | 响应时间 > 3s 或失败率 > 5% | 正常、已停用"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '该渠道不再参与路由匹配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.7 需求（EARS格式）, quote: "确认后将渠道状态变更为\"已停用\"，该渠道不再参与路由匹配。"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "方式名称/编码/支付方式类型/国家地区/手续费率"
     verifiable_pattern: '方式名称.*编码.*支付方式类型.*国家'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 10.2.4 新增支付方式弹窗交互, quote: "方式名称、编码、支付方式类型、国家/地区、手续费率为必填项，未填写保存时提示错误。"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "0-100，精度0.01%"
     verifiable_pattern: '0-100.*精度0\.01%'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "手续费率 | 数字输入 | ✅ | 百分比，0-100，精度0.01%，如：0.60"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "1-99，默认1"
     verifiable_pattern: '1-99.*默认1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "排序优先级 | 数字输入 | ❌ | 1-99，数字越小越优先，默认1"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "1-10"
     verifiable_pattern: '1-10.*越小越优先'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.2 添加渠道弹窗, quote: "支付优先权重 | 数字输入 | ✅ | 1-10，数字越小越优先"}
     extracted_by: ai
     confidence: 0.85

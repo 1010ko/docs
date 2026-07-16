@@ -7,7 +7,7 @@ rules:
     expected_value: "8色预设，不可自定义"
     verifiable_pattern: '8.*color|8色预设'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 3.3 标签样式规则, quote: "8色预设 | 红/橙/黄/绿/蓝/紫/粉/灰，不可自定义"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "9种图标预设，不可自定义"
     verifiable_pattern: '9.*icon|9种图标'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 3.3 标签样式规则, quote: "9种图标 | 火焰/闪电/星星/钻石/礼物/皇冠/盾牌/时钟/配送，不可自定义"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "10字符"
     verifiable_pattern: 'tagName.*maxLength.*10|名称.*10字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 弹出标签表单弹窗，支持所属组（必填）/名称（必填，10字符）"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "20字符"
     verifiable_pattern: 'groupName.*maxLength.*20|标签组名称.*20字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 弹出标签组表单弹窗，支持名称（必填，20字符）/排序/状态配置"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "有引用时需二次确认"
     verifiable_pattern: '标签已被.*引用|refCount.*confirm'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 3.4 删除约束规则, quote: "删除标签 | 标签有用户引用时 | \"标签已被N个用户引用（打标），删除后用户将失去该标签\""}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "标签groupId置空，不删除标签"
     verifiable_pattern: 'groupId.*null|无分组状态'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 9.2 标签组删除流程, quote: "删除成功 | (组内标签groupId置空，变为无分组状态)"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "active/disabled"
     verifiable_pattern: "active|disabled"
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 8.1 标签状态机, quote: "已启用 | active | 标签可用，可被用户引用（打标）\n已停用 | disabled | 标签不可用，已有引用保留"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "仅启用标签组可选"
     verifiable_pattern: 'group.*status.*active.*filter'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/标签库_功能概述.md, section: 10.2 特殊交互, quote: "所属标签组下拉：新建标签时下拉仅展示状态为\"启用\"的标签组"}
     extracted_by: ai
     confidence: 0.8

@@ -7,7 +7,7 @@ rules:
     expected_value: "校验必填→写入fulomax_checkout→跳转order-confirm.html"
     verifiable_pattern: '校验：#accountInput 必填.*写入 checkout 数据对象.*fulomax_checkout.*跳转 order-confirm.html'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.3 立即购买逻辑（buyNow）, quote: "点击\"立即购买\" → window.buyNow()\n校验：#accountInput 必填（空则 showToast('请先输入您的游戏账号', 'warning') + focus）\n通过 → 构造 checkout 数据对象写入 localStorage `fulomax_checkout`\n跳转 order-confirm.html"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "1-99"
     verifiable_pattern: '数量选择器调整购买数量（1-99）|减少按钮在数量≤1时disabled，上限99'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 7.2 商品信息区 / 10.2 特殊交互, quote: "步骤3：使用数量选择器调整购买数量（1-99）\n数量调整：减少按钮在数量≤1时disabled，上限99。"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "push/splice fulomax_favorites"
     verifiable_pattern: '激活 → push\(currentProduct.id\).*取消 → splice'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.4 收藏逻辑, quote: "点击 ♡ 收藏按钮 → toggleFav()\n切换 isFav 状态\n读取 `fulomax_favorites` 数组\n激活 → push(currentProduct.id)，toast \"已添加到收藏\"\n取消 → splice，toast \"已取消收藏\"\n写回 `fulomax_favorites`"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "查看(公开)/购买(个人)"
     verifiable_pattern: '查看 \| 浏览商品信息、图片、价格、规格、关联推荐 \| 公开数据.*购买 \| 点击立即购买、收藏 \| 个人数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 2.2 权限规划, quote: "查看 | 浏览商品信息、图片、价格、规格、关联推荐 | 公开数据\n购买 | 点击立即购买、收藏 | 个人数据\n商品详情为公开页面，未登录用户可浏览，购买时引导登录。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "isFav=false/true"
     verifiable_pattern: 'isFav=false.*isFav=true'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 8. 状态机定义（收藏状态）, quote: "未收藏 | `isFav=false` | 按钮显示空心 | 点击收藏按钮 | 已收藏\n已收藏 | `isFav=true` | 按钮显示实心+active类 | 点击收藏按钮 | 未收藏"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "错误提示+返回按钮"
     verifiable_pattern: '商品不存在或已下架时展示错误提示和返回按钮'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 10.1 全局交互, quote: "空状态：商品不存在或已下架时展示错误提示和返回按钮。"}
     extracted_by: ai
     confidence: 0.8
@@ -97,7 +97,7 @@ rules:
     expected_value: "账号必填，邮箱选填"
     verifiable_pattern: '输入框 #accountInput（必填.*输入框 #emailInput（选填'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品详情_功能概述.md, section: 3.1 SKU选择逻辑, quote: "规格组3：游戏账号（文本输入，非选项组）\n输入框 #accountInput（必填，placeholder=\"请输入您的游戏账号\"）\n规格组4：发送方式（邮箱输入，非选项组）\n输入框 #emailInput（选填，type=\"email\"）"}
     extracted_by: ai
     confidence: 0.85

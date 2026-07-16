@@ -7,7 +7,7 @@ rules:
     expected_value: "pending/routing/processing/success/failed"
     verifiable_pattern: '待支付.*`pending`.*路由匹配中.*`routing`.*支付处理中.*`processing`.*支付成功.*`success`.*支付失败.*`failed`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 9.1 支付状态机, quote: "待支付 | `pending` | 进入充值页面，尚未确认支付 | 页面加载完成 | 路由匹配中\n路由匹配中 | `routing` | 正在匹配最优支付渠道 | 用户点击确认支付 | 支付处理中、支付失败\n支付处理中 | `processing` | 支付渠道执行中，等待回调 | 路由匹配成功，调用支付渠道 | 支付成功、支付失败\n支付成功 | `success` | 支付完成，余额已到账 | 支付渠道回调成功 | —\n支付失败 | `failed` | 支付失败，可重试 | 支付渠道回调失败 / 全链路失败 | 路由匹配中（重试）"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 9.1 支付状态机, quote: "待支付 ──选择支付方式+金额──► 路由匹配中 ──路由匹配完成──► 支付处理中 ──►支付成功/支付失败；支付失败 ──用户点击重试──► 路由匹配中"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "¥100.00"
     verifiable_pattern: '最低充值金额.{0,5}¥?100(\.00)?'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 7.2 充值金额输入区, quote: "最低充值金额：¥100.00\n输入金额低于最低限额时提示\"最低充值金额为 ¥100.00\""}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "¥500,000.00"
     verifiable_pattern: '最高充值金额.{0,5}¥?500,000(\.00)?'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 7.2 充值金额输入区, quote: "最高充值金额：¥500,000.00\n输入金额高于最高限额时提示\"单笔充值上限为 ¥500,000.00\""}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "充值金额×(1+费率)"
     verifiable_pattern: '实付金额.{0,3}=.{0,3}充值金额.{0,3}[×x*].{0,3}\(1.{0,3}\+.{0,3}费率\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 7.3 支付确认区, quote: "实付金额计算 | 自动计算 | 实付金额 = 充值金额 × (1 + 费率)"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "微信0.60%/支付宝0.60%/对公转账0.00%"
     verifiable_pattern: '微信支付.*0\.60%.*支付宝.*0\.60%.*对公转账.*0\.00%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 7.1 支付方式选择区, quote: "微信支付 | 绿色渐变 #07C160 → #39D479 | 0.60%\n支付宝 | 蓝色渐变 #1677FF → #4096FF | 0.60%\n对公转账 | 橙色渐变 #F59E0B → #FBBF24 | 0.00%（免手续费）"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "同时仅一笔处理中"
     verifiable_pattern: '同一企业用户同时只能有一笔支付在处理中'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 8.3 并发与幂等性, quote: "并发控制：同一企业用户同时只能有一笔支付在处理中，新的支付请求需等待上一笔完成。"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "短时间内重复提交被拦截"
     verifiable_pattern: '同一充值金额.{0,5}同一支付方式.{0,10}重复提交.{0,10}拦截'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 8.3 并发与幂等性, quote: "重复支付防护：同一充值金额+同一支付方式在短时间内重复提交时，后端拦截并返回\"支付已提交\"。"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "对公转账跳过路由匹配"
     verifiable_pattern: '对公转账.{0,10}不走实时路由匹配'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 7.5 对公转账特殊处理, quote: "对公转账支付方式不走实时路由匹配，而是展示平台对公账户信息，企业用户线下完成转账后由平台财务审核确认。"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "两位小数"
     verifiable_pattern: '支持两位小数|金额最多保留两位小数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/企业支付路由_功能概述.md, section: 3.4 支付金额规则, quote: "金额精度 | 支持两位小数，单位为人民币（CNY）"}
     extracted_by: ai
     confidence: 0.85

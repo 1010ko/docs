@@ -7,7 +7,7 @@ rules:
     expected_value: "审核通过→待付款"
     verifiable_pattern: '审核通过.*→ 待付款.*\(pending_payment\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 3.1 定义与定位, quote: "审核通过\n→ 待付款\n(pending_payment)"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "通过=可选填；驳回=必填"
     verifiable_pattern: '通过时审核意见可选填，驳回时审核意见必填'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "审核意见输入框：通过时可选填，驳回时必填（失去焦点或点击驳回时校验）"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "未选择记录时阻止批量操作"
     verifiable_pattern: '管理员未勾选记录即点击批量操作按钮.*系统 SHALL 阻止操作并 Toast 提示"请先选择记录"'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员未勾选记录即点击批量操作按钮] 系统 SHALL 阻止操作并 Toast 提示\"请先选择记录\"。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "批量操作前二次确认"
     verifiable_pattern: '批量通过/驳回前弹出确认框'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "批量通过/驳回前弹出确认框：\"确定要批量通过选中的 N 条结算单吗？\""}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '分页组件.*默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 7.3 数据列表, quote: "分页组件：Pagination 组件，默认每页10条"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "结算审核数据_YYYYMMDD_HHMMSS.xlsx"
     verifiable_pattern: '结算审核数据_YYYYMMDD_HHMMSS\.xlsx'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "导出文件命名格式：`结算审核数据_YYYYMMDD_HHMMSS.xlsx`"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "点击卡片自动按状态筛选"
     verifiable_pattern: '点击「待审核」统计卡片，自动将状态筛选设为「待审核」并刷新列表'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/结算审核_功能概述.md, section: 10.2 特殊交互, quote: "点击「待审核」统计卡片，自动将状态筛选设为「待审核」并刷新列表"}
     extracted_by: ai
     confidence: 0.85

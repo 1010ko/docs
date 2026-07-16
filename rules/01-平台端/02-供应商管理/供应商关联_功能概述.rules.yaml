@@ -7,7 +7,7 @@ rules:
     expected_value: "待配置|生效|已取消"
     verifiable_pattern: '待配置|生效|已取消'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.1 关联状态, quote: "待配置 | 商品尚未关联任何供应商"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "合作中|已暂停"
     verifiable_pattern: '合作中|已暂停'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "合作中 | 供应商正常合作，可关联"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "false"
     verifiable_pattern: '已暂停.{0,10}不可关联'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "已暂停 | 供应商暂停合作，不可关联"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "1"
     verifiable_pattern: '至少选择1个商品|selectedRows.length.{0,5}(>|>=).{0,3}0'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 4.1 批量操作, quote: "批量关联 | 操作区 | 为多个商品关联供应商 | 至少选择1个商品"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '弹出确认提示|confirm'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.6 移除供应商, quote: "管理员点击已关联供应商行的\"取消\"按钮，THEN 系统 SHALL 弹出确认提示"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '排除已关联'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.5 编辑功能, quote: "管理员搜索添加供应商，THEN 系统 SHALL 显示匹配的可用供应商列表（排除已关联）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "未做任何修改"
     verifiable_pattern: '未做任何修改'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 5.5 编辑功能, quote: "管理员未做任何修改直接保存，THEN 系统 SHALL 显示\"未做任何修改\"提示"}
     extracted_by: ai
     confidence: 0.8

@@ -7,7 +7,7 @@ rules:
     expected_value: "3-50"
     verifiable_pattern: 'length.{0,10}(3|50)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明 / 8.2 边界条件, quote: "长度3-50，仅字母/数字/下划线"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "仅字母/数字/下划线"
     verifiable_pattern: '[A-Za-z0-9_]\+'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "用户名非空且 ≥ 3 位，仅字母/数字/下划线"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "6"
     verifiable_pattern: 'password.{0,15}(>=|min).{0,5}6'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "长度至少6位"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "4"
     verifiable_pattern: 'captcha.{0,15}4'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "4位字符，不区分大小写"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "false"
     verifiable_pattern: 'toLowerCase|toUpperCase|case.?insensitive'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "验证码非空且匹配（不区分大小写）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "UNAUTH|LOADING|AUTHED"
     verifiable_pattern: 'UNAUTH|LOADING|AUTHED'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 9. 状态机定义, quote: "未登录 | UNAUTH | 未通过身份验证 | 访问登录页 | Loading"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "fy:session:admin:v1"
     verifiable_pattern: 'fy:session:admin:v1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 13.2 特殊交互, quote: "登录成功跳转：成功后缓存session（fy:session:admin:v1），跳转至工作台。"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "仅存储用户名"
     verifiable_pattern: 'remember.{0,20}username'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "勾选后本地存储用户名"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'refreshCaptcha|刷新验证码'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/00-登陆/登录_功能概述.md, section: 7.3 操作按钮, quote: "登录失败：显示失败提示，刷新验证码"}
     extracted_by: ai
     confidence: 0.85

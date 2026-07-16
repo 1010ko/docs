@@ -7,7 +7,7 @@ rules:
     expected_value: "running|pending|ended|paused"
     verifiable_pattern: 'running|pending|ended|paused'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.2 活动状态规则, quote: "进行中 | `running` | 活动正在进行，用户可享受优惠 | 查看、编辑、暂停"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "pending->running; running<->paused; ->ended(终态)"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 8.1 活动状态机, quote: "已结束 | ended | 活动已到期或手动结束 | 到期自动结束/管理员手动结束/从已暂停结束 | 无（终态）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "instant_discount|discount|full_reduction|installment_free"
     verifiable_pattern: 'instant_discount|discount|full_reduction|installment_free'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.3 活动类型定义, quote: "折扣 | `discount` | 支付时按比例折扣 | 优惠金额 = 订单金额 × (1-折扣率)"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "订单金额×(1-折扣率)"
     verifiable_pattern: '订单金额\s*×\s*\(1-折扣率\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.3 活动类型定义, quote: "优惠金额 = 订单金额 × (1-折扣率)"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "未配置=全部支付方式"
     verifiable_pattern: '未配置时默认为.全部支付方式.'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "默认值 | 未配置时默认为\"全部支付方式\"，即不限制支付方式"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "取最高优先级活动，优惠不叠加"
     verifiable_pattern: '优先级最高的活动生效，优惠不叠加'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "多活动叠加 | 同一订单命中多个支付活动时，仅匹配支付方式相符且优先级最高的活动生效，优惠不叠加"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "即时生效，不影响已享受优惠订单"
     verifiable_pattern: '对进行中的活动即时生效；已享受优惠的订单不受影响'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.6 支付方式选择规则, quote: "变更影响 | 编辑活动调整指定支付方式后，对进行中的活动即时生效；已享受优惠的订单不受影响"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "Asia/Shanghai"
     verifiable_pattern: 'Asia/Shanghai'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.7 时区匹配规则, quote: "默认值 | 未配置时默认为平台默认时区（Asia/Shanghai）"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "仅时区一致时活动生效"
     verifiable_pattern: '仅时区一致时活动生效'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 3.7 时区匹配规则, quote: "用户匹配 | 用户支付时，系统按用户所在时区与活动指定时区进行匹配；仅时区一致时活动生效"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "两项均命中才生效"
     verifiable_pattern: '两项均命中时活动优惠生效'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验当前支付方式是否在活动指定支付方式范围内，并同时校验用户所在时区与活动指定时区是否一致，两项均命中时活动优惠生效。"}
     extracted_by: ai
     confidence: 0.9
@@ -157,7 +157,7 @@ rules:
     expected_value: "活动名称/预算/开始/结束日期必填，开始<=结束"
     verifiable_pattern: '开始日期.*<=.*结束日期'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.4 需求（EARS格式）, quote: "校验必填字段（活动名称、预算、开始日期、结束日期），校验日期逻辑（开始日期 <= 结束日期）"}
     extracted_by: ai
     confidence: 0.9
@@ -172,7 +172,7 @@ rules:
     expected_value: "2-50字符，不可重复"
     verifiable_pattern: '2-50字符.*不可重复'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 10.2 特殊交互, quote: "活动名称 | 必填，2-50字符，不可重复 | \"请输入活动名称\" / \"活动名称长度需在2-50字符之间\" / \"活动名称已存在\""}
     extracted_by: ai
     confidence: 0.9
@@ -187,7 +187,7 @@ rules:
     expected_value: ">0，2位小数"
     verifiable_pattern: '预算.*>0.*2位小数'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 10.2 特殊交互, quote: "预算 | 必填，>0，最多2位小数 | \"请输入预算金额\" / \"预算金额必须大于0\""}
     extracted_by: ai
     confidence: 0.9
@@ -202,7 +202,7 @@ rules:
     expected_value: "0%蓝/1-50%红/51-80%橙/81-100%绿"
     verifiable_pattern: '0%.*1%-50%.*51%-80%.*81%-100%'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.3 预算使用进度条, quote: "1%-50% | `.progress-fill.low` 红色 | `var(--error-dark)`"}
     extracted_by: ai
     confidence: 0.8
@@ -217,7 +217,7 @@ rules:
     expected_value: "按订单号去重，退款/取消不计入"
     verifiable_pattern: '按订单号去重.*退款订单、取消订单不计入'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付活动_功能概述.md, section: 7.1 总参与人次计算规则, quote: "去重规则：按订单号去重，同一用户多次参与分别计数；异常排除：退款订单、取消订单不计入"}
     extracted_by: ai
     confidence: 0.85

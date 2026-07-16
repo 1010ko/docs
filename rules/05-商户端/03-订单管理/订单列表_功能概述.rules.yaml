@@ -37,7 +37,7 @@ rules:
     expected_value: "商户不可取消processing订单"
     verifiable_pattern: 'processing.*不可由商户主动取消'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "**说明**：`processing` 状态在原型中不可由商户主动取消，仅可由系统流转至 `completed` 或 `failed`。"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "completed/refunded/cancelled"
     verifiable_pattern: '终态（isTerminal=true）：`completed`、`refunded`、`cancelled`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "校验余额→扣款→processing→API调用"
     verifiable_pattern: '校验账户余额.*扣款后.*订单状态变更为processing并发起API调用'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击去支付] 系统 SHALL 校验账户余额，扣款后将订单状态变更为processing并发起API调用。"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "pending/failed"
     verifiable_pattern: '校验订单状态为pending或failed.*确认后将状态变更为cancelled并退回已支付金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击取消订单] 系统 SHALL 校验订单状态为pending或failed，弹出二次确认，确认后将状态变更为cancelled并退回已支付金额。"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "completed"
     verifiable_pattern: '校验订单状态为completed.*提交后将状态变更为refunded并退回金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击申请退款] 系统 SHALL 校验订单状态为completed，弹出退款申请弹窗，提交后将状态变更为refunded并退回金额。"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "4项"
     verifiable_pattern: '用户申请.*重复下单.*库存不足.*其他'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.4.4 退款申请弹窗, quote: "退款原因 | 下拉选择 | 是 | 空 | 必须选择 | 用户申请/重复下单/库存不足/其他"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "0-200"
     verifiable_pattern: '补充说明.*长度0-200'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.4.4 退款申请弹窗, quote: "补充说明 | 文本域 | 否 | 空 | 长度0-200 | 退款补充说明"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "1-50"
     verifiable_pattern: '搜索订单编号/商品名称，长度1-50'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.2 筛选查询区, quote: "搜索 | 文本输入 | 自由输入，搜索订单编号/商品名称，长度1-50 | 模糊匹配"}
     extracted_by: ai
     confidence: 0.8
@@ -157,7 +157,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "pending + processing"
     verifiable_pattern: '状态为pending或processing的订单数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.1 统计卡片, quote: "待处理 | 反映待处理订单量 | 状态为pending或processing的订单数"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "failed+refunded+cancelled"
     verifiable_pattern: '状态为failed\+refunded\+cancelled的订单数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.1 统计卡片, quote: "异常/终态 | 反映异常和终态订单量 | 状态为failed+refunded+cancelled的订单数"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "查看/编辑/导出，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*导出.*本商户数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看订单列表、查看订单详情、查看统计卡片 | 本商户数据\n编辑 | 订单支付、重试、取消、申请退款 | 本商户数据\n导出 | 导出订单数据 | 本商户数据"}
     extracted_by: ai
     confidence: 0.85

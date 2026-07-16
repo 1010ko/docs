@@ -7,7 +7,7 @@ rules:
     expected_value: "normal/warning/expired/pending_renewal"
     verifiable_pattern: '正常.*`normal`.*预警.*`warning`.*已过期.*`expired`.*待续约.*`pending_renewal`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "正常 | `normal` | 合同有效期内，企业权限正常 | 合同有效期内 | 预警\n预警 | `warning` | 合同即将到期（≤30天） | 到期前30天 | 正常（续约后）、已过期\n已过期 | `expired` | 合同已过期，企业权限受限 | 超过合同到期日 | 待续约\n待续约 | `pending_renewal` | 已提交续约申请，等待平台审核 | 提交续约申请 | 正常（审核通过）"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 9. 状态机定义, quote: "[正常 normal] ├── 合同到期前30天 ──▶ [预警 warning] └── 合同到期 ──▶ [已过期 expired] ──▶ [待续约 pending_renewal] └── 续约完成 ──▶ [正常 normal]"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '合同到期前30天|合同到期日距今≤30天'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 合同到期日距今≤30天] 系统 SHALL 在资质信息区块显示黄色预警提示\"您的合同将于N天后到期\"。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "含字母+数字/新旧不同/两次一致"
     verifiable_pattern: '含字母\+数字.{0,5}新旧不同.{0,5}两次一致'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 7.x 需求（EARS格式）, quote: "校验长度≥8位、含字母+数字、新旧不同、两次一致。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "5个字段只读"
     verifiable_pattern: '统一社会信用代码.{0,20}不可修改|营业执照.{0,20}不可编辑|登录账号.{0,10}不可编辑'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 3.2 字段可编辑性矩阵, quote: "统一社会信用代码 | 不可修改，需联系平台客服变更 | 否\n营业执照 | 仅可预览，变更需联系平台 | 否\n法人姓名/身份证号 | 脱敏展示，不可编辑 | 否\n登录账号 | 创建后不可修改 | 否"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "两字段均必填"
     verifiable_pattern: '收货邮箱（必填|收货手机号（必填'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 3.1 核心业务链路, quote: "收货邮箱（必填，用于接收虚拟产品）\n收货手机号（必填，用于接收虚拟产品通知）"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "20"
     verifiable_pattern: '最近20条操作记录|内嵌折叠面板展示最近20条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/06-账号管理/企业信息_功能概述.md, section: 1.2 功能清单, quote: "操作日志 | 最近记录 | 内嵌折叠面板展示最近20条操作记录"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "order|inventory|payment|alert|system"
     verifiable_pattern: '订单 \| `order`.*库存 \| `inventory`.*结算 \| `payment`.*售后 \| `alert`.*系统 \| `system`'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 3.1 通知类型体系, quote: "订单 | `order` ... 库存 | `inventory` ... 结算 | `payment` ... 售后 | `alert` ... 系统 | `system`"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "unread|read"
     verifiable_pattern: '未读 \| unread.*已读 \| read'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "未读 | unread | 新推送的通知，供应商尚未查看 | 系统生成并推送通知 | 已读 ... 已读 | read | 供应商已查看或已处理的通知 | 点击通知项或全部标为已读 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "unread→read"
     verifiable_pattern: '点击通知项或全部标为已读'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "未读 | unread | 新推送的通知，供应商尚未查看 | 系统生成并推送通知 | 已读"}
     extracted_by: ai
     confidence: 0.82
@@ -52,7 +52,7 @@ rules:
     expected_value: "20，无限滚动"
     verifiable_pattern: '每页默认显示：20条.{0,30}无限滚动加载'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：20条 ... 分页控件位置：无传统分页控件，采用无限滚动加载"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "全部|未读|订单|库存|结算"
     verifiable_pattern: '全部/未读/订单/库存/结算'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.2 筛选查询区, quote: "通知类型 | 按钮组 | 全部/未读/订单/库存/结算 | 精准匹配"}
     extracted_by: ai
     confidence: 0.82
@@ -82,7 +82,7 @@ rules:
     expected_value: "先标记已读，再跳转"
     verifiable_pattern: '系统 SHALL 先标记该通知为已读，再跳转至对应业务页面'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/通知管理_功能概述.md, section: 7.4 EARS需求, quote: "WHEN 供应商点击包含跳转链接的通知项时，系统 SHALL 先标记该通知为已读，再跳转至对应业务页面"}
     extracted_by: ai
     confidence: 0.82

@@ -7,7 +7,7 @@ rules:
     expected_value: "13态"
     verifiable_pattern: "wait_pay|unassigned|pending_cfm|assigned|shipped|pending_cpt|reallocate|fulfill_failed|completed_abnormal|refunding"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 9. 状态机定义, quote: "商城订单管理为平台端统一订单状态机的消费者视角。以下为平台端统一订单状态机（13态）...\n待支付 | `wait_pay` | ...\n未分配 | `unassigned` | ...\n（等13态完整定义见状态说明表）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "pending + processing"
     verifiable_pattern: 'pending.*processing.*count|待处理.*pending.*processing'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.1 统计卡片, quote: "待处理 | 632 | `pending` + `processing` 状态订单数 | 黄色警示"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "必填"
     verifiable_pattern: 'cancelReason.*required|取消原因.*是'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.5.1 取消订单弹窗, quote: "取消原因 | 下拉选择 | 是 | 用户主动取消/库存不足/支付超时/重复订单/风控拦截"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "pending/active/inactive"
     verifiable_pattern: 'pending.*active.*inactive'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待审核 | `pending` | 授权申请已提交，等待平台审核 | 创建授权 | 授权中（通过）、待审核（驳回后重新提交）\n授权中 | `active` | 商品已授权给商户，商户可通过API下单 | 审核通过/重新授权 | 已解除（关闭/取消授权）\n已解除 | `inactive` | 授权已关闭，商户无法通过API下单 | 关闭操作/取消授权 | 授权中（重新授权/恢复授权）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "中国大陆/东南亚/欧美/全球"
     verifiable_pattern: '中国大陆.*东南亚.*欧美.*全球'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 3.3 状态与目标市场枚举, quote: "中国大陆 | 面向中国大陆市场 | tag-info\n东南亚 | 面向东南亚市场 | tag-info\n欧美 | 面向欧美市场 | tag-info\n全球 | 面向全球市场 | tag-info"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '勾选至少1个商品'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 数据列表（批量操作）, quote: "批量授权 | 勾选至少1个商品 | 打开选择商户弹窗，为选中商品批量授权\n批量取消授权 | 勾选至少1个商品 | 弹出确认框，取消选中商品的所有商户授权"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '至少选择1个商户'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 弹窗功能（批量授权选择商户弹窗）, quote: "选择商户 | 复选框网格 | 至少选择1个商户"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "见分状态列表"
     verifiable_pattern: '授权中.*查看.*编辑|待审核.*查看.*通过.*驳回|已解除.*查看.*重新授权'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 7.3 数据列表（行级操作按钮矩阵）, quote: "授权中（`active`） | 查看、编辑\n待审核（`pending`） | 查看、通过、驳回\n已解除（`inactive`） | 查看、重新授权"}
     extracted_by: ai
     confidence: 0.85

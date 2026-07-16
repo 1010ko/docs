@@ -7,7 +7,7 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: '已启用 \| `enabled`.*已禁用 \| `disabled`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 8. 状态机定义, quote: "已启用 | `enabled` | 可正常登录和操作系统 | 新增/启用操作 | 已禁用（禁用操作）\n已禁用 | `disabled` | 无法登录系统 | 禁用操作 | 已启用（启用操作）"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "禁止登录 + 强制会话失效"
     verifiable_pattern: '操作员状态为"已禁用".*系统 SHALL 禁止该操作员登录系统，已登录的会话强制失效'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 操作员状态为\"已禁用\"] 系统 SHALL 禁止该操作员登录系统，已登录的会话强制失效。"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "账号/密码只读"
     verifiable_pattern: '编辑弹窗：与新增弹窗字段一致，但不含账号和密码字段（不可修改）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "编辑弹窗：与新增弹窗字段一致，但不含账号和密码字段（不可修改）。预填当前操作员数据，保存后即时刷新列表。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "姓名/手机号/账号/密码/角色/状态必填"
     verifiable_pattern: '新增弹窗：包含姓名、手机号、账号、密码、邮箱、角色、状态 7 个字段，其中姓名、手机号、账号、密码、角色、状态为必填项'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "新增弹窗：包含姓名、手机号、账号、密码、邮箱、角色、状态 7 个字段，其中姓名、手机号、账号、密码、角色、状态为必填项。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "138****8888格式脱敏"
     verifiable_pattern: '列表中手机号以 `138\*\*\*\*8888` 格式脱敏展示'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "数据脱敏：列表中手机号以 `138****8888` 格式脱敏展示。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "批量操作前二次确认"
     verifiable_pattern: '管理员勾选操作员并点击"批量启用".*系统 SHALL 弹出二次确认框'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/操作员列表_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员勾选操作员并点击\"批量启用\"] 系统 SHALL 弹出二次确认框，确认后将选中操作员状态变更为已启用。"}
     extracted_by: ai
     confidence: 0.9

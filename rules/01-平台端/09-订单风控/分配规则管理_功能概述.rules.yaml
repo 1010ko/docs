@@ -7,7 +7,7 @@ rules:
     expected_value: "R001~R008，其中R005、R007默认禁用"
     verifiable_pattern: 'R001.*R002.*R003.*R004.*R005.*R006.*R007.*R008'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.2 常规规则优先级链（8条）, quote: "R001 | 区域就近分配 | 启用 | 优先分配距离消费者最近的供应商"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "API_R001~API_R005，API_R005默认禁用"
     verifiable_pattern: 'API_R001.*API_R002.*API_R003.*API_R004.*API_R005'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.3 API规则（5条）, quote: "API_R005 | API供应商熔断保护 | 禁用 | 熔断时自动切换供应商"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "UP_R001~UP_R005，UP_R005默认禁用"
     verifiable_pattern: 'UP_R001.*UP_R002.*UP_R003.*UP_R004.*UP_R005'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.4.2 规则项定义, quote: "UP_R005 | 上游供应商熔断保护 | 禁用 | 上游供应商熔断时自动切换至备用上游供应商"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "API订单→API规则；含上游商品订单→上游规则；否则→常规规则"
     verifiable_pattern: '是否为API订单.*是否包含上游商品'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 10. 业务流程图, quote: "是否为API订单？──否──▶ 常规规则优先级链匹配 ... 是否包含上游商品？──否──▶ 常规规则优先级链匹配"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "主供70%，备供30%"
     verifiable_pattern: '主供应商：承担70%订单量.*备供应商：承担30%订单量'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.6 供应商匹配机制, quote: "主供应商：承担70%订单量；备供应商：承担30%订单量（容灾）"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "数值越小越优先"
     verifiable_pattern: '按优先级数值（数值越小越优先）取最高优先级规则执行'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.2 触发条件, quote: "多条规则同时命中时，按优先级数值（数值越小越优先）取最高优先级规则执行。"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "降级→轮询；熔断→排除；全不可用→挂起告警"
     verifiable_pattern: '熔断供应商自动从候选集中排除，不参与分配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.5 三重保护机制, quote: "熔断跳过 | 供应商处于熔断状态 | 熔断供应商自动从候选集中排除，不参与分配"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "active|inactive"
     verifiable_pattern: 'active|inactive'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 8. 状态机定义, quote: "已启用 | active | 规则处于生效状态，分配引擎会按优先级匹配该规则 | 新建默认/手动启用 | 已禁用"}
     extracted_by: ai
     confidence: 0.9
@@ -172,7 +172,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '更新规则数据并即时生效，无需重启服务'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 更新规则数据并即时生效，无需重启服务。"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "最小为1"
     verifiable_pattern: '数值越小优先级越高，最小为1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 7.4.2 新增规则弹窗, quote: "优先级 | 数字输入 | 是 | 数值越小优先级越高，最小为1"}
     extracted_by: ai
     confidence: 0.85

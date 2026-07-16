@@ -7,7 +7,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: 'todo.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "展示数量 | 5条（按紧急程度排序）"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "紧急|一般|低"
     verifiable_pattern: 'status-error|status-warning|status-success'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "紧急程度标签 | 紧急（status-error 红色）、一般（status-warning 橙色）、低（status-success 绿色）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'top.{0,10}10|TOP10'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "展示数量 | 10条"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "月销量降序"
     verifiable_pattern: 'sort.{0,20}(desc|monthSales)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "排序规则 | 按月销量降序"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "4"
     verifiable_pattern: 'announcement.{0,20}(slice|limit|top)\(?4\)?'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "展示数量 | 4条"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "紧急|系统|更新"
     verifiable_pattern: 'status-alert|status-system|status-update'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "标签类型 | 紧急（status-alert 橙色背景）、系统（status-system 蓝色背景）、更新（status-update 绿色背景）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: 'recentAction.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.4 最近操作, quote: "展示数量 | 5条"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "7/30/90，默认30"
     verifiable_pattern: '(7|30|90).{0,10}(day|天)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.2.1 订单趋势图（按类型）, quote: "时间范围 | 支持7天/30天/90天切换，默认30天"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "每日更新"
     verifiable_pattern: 'daily|每日更新'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 3.2 数据流向, quote: "商品销售TOP10 | 商品销售模块 | 每日更新"}
     extracted_by: ai
     confidence: 0.7

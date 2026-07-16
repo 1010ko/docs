@@ -7,7 +7,7 @@ rules:
     expected_value: "总收入-总支出"
     verifiable_pattern: '净利润 \| 总收入 - 总支出 \| 自动计算'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 3.2 数据汇总规则, quote: "净利润 | 总收入 - 总支出 | 自动计算"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "结算金额-手续费"
     verifiable_pattern: '实付金额 \| 数字 \| 实付金额 = 结算金额 - 手续费'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.3 财务报表字段, quote: "实付金额 | 数字 | 实付金额 = 结算金额 - 手续费"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "销售总额-退款金额"
     verifiable_pattern: '净销售额 \| 数字 \| 净销售额 = 销售总额 - 退款金额'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.2 销售报表字段, quote: "净销售额 | 数字 | 净销售额 = 销售总额 - 退款金额"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "销售总额/订单用户数"
     verifiable_pattern: '客单价 \| 数字 \| 客单价 = 销售总额 / 订单用户数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.4 用户报表字段, quote: "客单价 | 数字 | 客单价 = 销售总额 / 订单用户数"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "≤100000条"
     verifiable_pattern: '单次导出数据量 ≤ 100000 条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.6 导出限制, quote: "单次导出数据量 ≤ 100000 条\n超出上限时提示\"导出数据量过大，请缩小日期范围后重试\""}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "日|周|月"
     verifiable_pattern: '支持按日 / 周 / 月自动生成报表'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.5 定时报表, quote: "支持按日 / 周 / 月自动生成报表\n自动生成的报表发送至指定邮箱\n邮箱地址可在报表设置中配置，支持多个邮箱（逗号分隔）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "近30天"
     verifiable_pattern: '系统 SHALL 自动加载近 30 天的经营数据'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.6 需求（EARS格式）, quote: "[WHEN 页面加载完成] 系统 SHALL 自动加载近 30 天的经营数据。"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "近6个月"
     verifiable_pattern: 'X 轴 \| 近 6 个月'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.2.1 收入与支出趋势图, quote: "X 轴 | 近 6 个月（11月/12月/1月/2月/3月/4月）"}
     extracted_by: ai
     confidence: 0.85

@@ -22,7 +22,7 @@ rules:
     expected_value: "12个"
     verifiable_pattern: 'HK/CN/TW/MO/JP/KR/ID/MY/PH/TH/VN/SG'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "可选地区 | 12个APAC地区：HK/CN/TW/MO/JP/KR/ID/MY/PH/TH/VN/SG"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "影响定价/支付方式/语言，持久化"
     verifiable_pattern: '切换影响 \| 影响商品定价（汇率换算）、支付方式、语言显示'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.2 地区/语言切换逻辑, quote: "切换影响 | 影响商品定价（汇率换算）、支付方式、语言显示\n持久化 | 切换后写入 localStorage，后续页面读取"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "3种"
     verifiable_pattern: 'Twitter/X、WhatsApp、Email'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.5 客服联系方式弹窗, quote: "点击客服图标后弹出的联系方式浮层，展示 Twitter/X、WhatsApp、Email 三种客服联系方式及服务时间。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "复制而非跳转邮件客户端"
     verifiable_pattern: '点击Email复制到剪贴板（非打开邮件客户端）.*已复制到剪贴板.*2秒后恢复'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.5 客服联系方式弹窗, quote: "步骤2：点击Email复制到剪贴板（非打开邮件客户端）\n成功：Email复制后显示\"已复制到剪贴板\"2秒后恢复"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "4列/2列/1-2列"
     verifiable_pattern: '≥1200px：4列商品卡片网格.*768px-1200px：2列商品卡片网格.*<768px：1-2列商品卡片网格'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 10.1 全局交互, quote: "≥1200px：4列商品卡片网格\n768px-1200px：2列商品卡片网格\n<768px：1-2列商品卡片网格，头部简化"}
     extracted_by: ai
     confidence: 0.8
@@ -97,7 +97,7 @@ rules:
     expected_value: "5秒"
     verifiable_pattern: '自动轮播间隔5秒'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 10.2 特殊交互, quote: "Banner轮播：自动轮播间隔5秒，支持左右滑动切换，指示器显示当前位置。"}
     extracted_by: ai
     confidence: 0.8
@@ -112,7 +112,7 @@ rules:
     expected_value: "置灰不可点击"
     verifiable_pattern: '商品已下架时卡片置灰不可点击'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 7.3 商品区块（操作反馈）, quote: "失败：商品已下架时卡片置灰不可点击"}
     extracted_by: ai
     confidence: 0.8
@@ -127,7 +127,7 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '未登录状态 \| 可浏览首页，下单时引导登录.*已登录状态 \| 显示用户名、下拉菜单（个人中心/我的订单/退出登录）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/01-首页/首页_功能概述.md, section: 3.3 用户会话逻辑, quote: "未登录状态 | 可浏览首页，下单时引导登录\n已登录状态 | 显示用户名、下拉菜单（个人中心/我的订单/退出登录）"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "pending|reconciling|completed|discrepancy|adjusting"
     verifiable_pattern: 'pending|reconciling|completed|discrepancy|adjusting'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 8.1 对账记录状态机, quote: "待对账 | pending | 新周期已到达，尚未执行对账 | 对账周期到达自动生成 | 对账中"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "pending->reconciling->{completed|discrepancy}; discrepancy->{completed|adjusting}->completed"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 8.1 对账记录状态机, quote: "有差异 | discrepancy | 发现笔数或金额不一致 | 对账比对发现差异 | 已完成（核实后）、调整中"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "unhandled|verified|adjusting|adjusted-final"
     verifiable_pattern: 'unhandled|verified|adjusting|adjusted-final'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 8.2 差异处理状态机, quote: "未处理 | unhandled | 新发现的差异，尚未处理 | 对账发现差异自动生成 | 已核实、调整中"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "T+1 06:00-09:00"
     verifiable_pattern: 'T\+1 上午.*06:00-09:00'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.3 对账时效规则, quote: "日对账 | T+1 上午（默认 06:00-09:00） | 前一日 00:00-23:59 的交易 | 最常用，日常运营基础"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "小数点后2位"
     verifiable_pattern: 'DECIMAL\(18,2\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.4 金额精度与容差规则, quote: "金额精度 | 统一保留小数点后 2 位（DECIMAL(18,2)）"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "±0.01%（外币±0.05%）"
     verifiable_pattern: '±0\.01%.*±0\.05%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.4 金额精度与容差规则, quote: "容差阈值 | 默认 ±0.01%（即每 10,000 元容许 ±1 元误差） | 外币容差 | 涉及汇率转换时放宽至 ±0.05%"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "diff_count=0 且 |diff_amount|<容差阈值"
     verifiable_pattern: 'diff_count = 0 且 \\|diff_amount\\| < 容差阈值'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.4 金额精度与容差规则, quote: "零差异判定 | diff_count = 0 且 \\|diff_amount\\| < 容差阈值 → 视为无差异"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "已提交→财务审核中→已通过"
     verifiable_pattern: '已提交→财务审核中→已通过'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 7.4 需求（EARS格式）, quote: "确认后发起调账审批流程，处理状态变更为\"调整中\"，并在弹窗底部显示审批进度条（已提交→财务审核中→已通过）"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "渠道API拉取+平台payment_records"
     verifiable_pattern: '渠道 API 拉取.*payment_records'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.2 与其他功能模块的关系, quote: "数据来源 | 渠道 API 拉取 + 平台 payment_records"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "本模块先执行，业务对账依赖其结果"
     verifiable_pattern: '本模块先执行.*确认资金到账'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道对账_功能概述.md, section: 3.2 与其他功能模块的关系, quote: "前置关系 | **本模块先执行**，确认资金到账 | 依赖本模块对账通过后的金额"}
     extracted_by: ai
     confidence: 0.85

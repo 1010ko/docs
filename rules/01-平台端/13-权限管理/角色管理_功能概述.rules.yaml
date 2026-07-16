@@ -37,7 +37,7 @@ rules:
     expected_value: "无关联操作员才能删除"
     verifiable_pattern: '删除角色（需校验无关联操作员）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 管理员点击删除角色] 系统 SHALL 弹出确认框，确认后删除角色（需校验无关联操作员）。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "仅看盘与其他操作权限互斥"
     verifiable_pattern: '勾选「仅看盘」时，自动取消同行其他所有操作权限.*勾选「查看/编辑/添加/删除/分配权限/分配用户」任一权限时，自动取消「仅看盘」'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.3 字段联动逻辑, quote: "勾选「仅看盘」时，自动取消同行其他所有操作权限（查看/编辑/添加/删除/分配权限/分配用户）\n勾选「查看/编辑/添加/删除/分配权限/分配用户」任一权限时，自动取消「仅看盘」"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "可见|不可见|仅录入人可见（4字段单选互斥）"
     verifiable_pattern: '同一字段的三个权限选项（可见/不可见/仅录入人可见）为单选互斥'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 3.4 字段权限, quote: "商户结算账户 | 商户的银行账户信息 | 可见 / 不可见 / 仅录入人可见\n商户手机号 | 商户的手机号码 | 可见 / 不可见 / 仅录入人可见\n用户手机号、邮箱 | 用户的联系方式 | 可见 / 不可见 / 仅录入人可见\n交易流水明细 | 交易的详细流水信息 | 可见 / 不可见 / 仅录入人可见"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "启用"
     verifiable_pattern: '状态 \| 开关 \| 否 \| 启用/禁用，默认启用'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.6 添加角色弹窗, quote: "状态 | 开关 | 否 | 启用/禁用，默认启用"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "角色编码唯一"
     verifiable_pattern: '校验必填字段和编码唯一性后保存'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/13-权限管理/角色管理_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 管理员点击添加角色] 系统 SHALL 打开新增角色弹窗，校验必填字段和编码唯一性后保存。"}
     extracted_by: ai
     confidence: 0.85

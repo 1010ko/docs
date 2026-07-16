@@ -7,7 +7,7 @@ rules:
     expected_value: "search-engine|feed|social|video|other"
     verifiable_pattern: 'search-engine.*feed.*social.*video.*other'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 3.2 渠道类型规则, quote: "搜索引擎 | search-engine | 搜索引擎SEM投放\n信息流 | feed | 信息流广告投放\n社交媒体 | social | 社交媒体广告投放\n短视频 | video | 短视频平台广告投放\n其他 | other | 其他投放渠道"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: '已启用 \| enabled.*已停用 \| disabled'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 8.1 渠道启用状态机, quote: "已启用 | enabled | 渠道正常可用，新建链接时可选择 | 新建默认/管理员启用 | 已停用\n已停用 | disabled | 渠道不可用，新建链接时不可选择，已有链接不受影响 | 管理员停用 | 已启用"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "已停用渠道从新建链接可选列表排除，不影响已有链接"
     verifiable_pattern: '渠道状态为"已停用".*系统 SHALL 在新建投放链接时将该渠道从可选列表中排除'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 渠道状态为\"已停用\"] 系统 SHALL 在新建投放链接时将该渠道从可选列表中排除。"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "≤30字符"
     verifiable_pattern: '渠道名称 \| 文本输入 \| 是 \| 渠道的显示名称，最多30字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道名称 | 文本输入 | 是 | 渠道的显示名称，最多30字符"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "≤200字符"
     verifiable_pattern: '渠道描述 \| 文本域 \| 否 \| 渠道补充说明，最多200字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道描述 | 文本域 | 否 | 渠道补充说明，最多200字符"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "JPG/PNG，≤500KB，建议128×128"
     verifiable_pattern: '支持JPG/PNG，建议尺寸128×128，大小≤500KB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道Logo | 图片上传 | 否 | 渠道图标，支持JPG/PNG，建议尺寸128×128，大小≤500KB"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "大写字母+下划线，唯一"
     verifiable_pattern: '渠道唯一编码（如 BAIDU/TOUTIAO），大写字母+下划线'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "渠道编码 | 文本输入 | 是 | 渠道唯一编码（如 BAIDU/TOUTIAO），大写字母+下划线"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "enabled"
     verifiable_pattern: '状态 \| 单选 \| 是 \| 已启用/已停用，默认"已启用"'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.3 新建/编辑渠道弹窗, quote: "状态 | 单选 | 是 | 已启用/已停用，默认\"已启用\""}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员进入渠道管理页面] 系统 SHALL 展示筛选栏、新建按钮和渠道数据列表，默认每页10条。"}
     extracted_by: ai
     confidence: 0.9
@@ -142,7 +142,7 @@ rules:
     expected_value: "¥前缀，2位小数"
     verifiable_pattern: '总消耗\(¥\)列以¥符号前缀展示，金额保留两位小数'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/渠道管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 渠道消耗金额展示] 系统 SHALL 在列表总消耗列中以¥符号前缀展示金额，保留两位小数。"}
     extracted_by: ai
     confidence: 0.85

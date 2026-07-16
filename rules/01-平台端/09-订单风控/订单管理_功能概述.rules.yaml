@@ -7,7 +7,7 @@ rules:
     expected_value: "13种状态"
     verifiable_pattern: 'wait_pay.*unassigned.*pending_confirmation.*assigned.*shipped.*pending_complete.*completed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "订单履约状态共 13 种，覆盖从待支付到已退款的完整链路"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "30分钟超时→待重新分配"
     verifiable_pattern: '30min超时未确认.*待重新分配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "待确认 --30min超时未确认--> 待重新分配(reallocate_pending)"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "30分钟内确认"
     verifiable_pattern: '供应商在30分钟内确认'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.2 状态流转表, quote: "待确认 | 供应商确认接单 | 已分配 | 供应商 | 供应商在30分钟内确认"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "completed|cancelled|refunded"
     verifiable_pattern: '已完成.*是（正常终态）|已取消.*是（终态）|已退款.*是（终态）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.3 状态终态说明, quote: "已完成 | completed | 是（正常终态） | 订单正常履约完成，进入结算流程"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "8条规则"
     verifiable_pattern: '商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "分配引擎8条匹配规则：商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "降级→熔断→切换"
     verifiable_pattern: '三重保护检查（降级→熔断→切换）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三重保护检查（降级→熔断→切换）→ 最终选择 → 生成供应商订单"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "分配限未分配，取消分配限已分配"
     verifiable_pattern: '仅可选中.未分配.状态的订单.*仅可选中.已分配.状态的订单'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "\"分配订单\"仅可选中\"未分配\"状态的订单，其他状态订单复选框置灰不可选。\"取消分配\"仅可选中\"已分配\"状态的订单，其他状态订单复选框置灰不可选。"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "≤50000条"
     verifiable_pattern: '单次导出数据量 ≤ 50000 条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.3 导出限制, quote: "单次导出数据量 ≤ 50000 条；超出上限时提示\"导出数据量过大，请缩小筛选范围后重试\""}
     extracted_by: ai
     confidence: 0.9
@@ -142,7 +142,7 @@ rules:
     expected_value: "24小时"
     verifiable_pattern: '导出文件保留 24 小时，超时自动删除'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.4 文件保留, quote: "导出文件保留 24 小时，超时自动删除"}
     extracted_by: ai
     confidence: 0.9
@@ -157,7 +157,7 @@ rules:
     expected_value: "300ms"
     verifiable_pattern: '300ms 防抖延迟'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "搜索输入框采用 300ms 防抖延迟触发筛选，避免频繁请求。"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "login|logout|product_update|order_fulfill|inventory_deduct|withdraw_apply|account_change|refund_handle|other"
     verifiable_pattern: 'login.*logout.*product_update.*order_fulfill.*inventory_deduct.*withdraw_apply.*account_change.*refund_handle.*other'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.2 敏感操作定义, quote: "结算提现 | `withdraw_apply` ... 账户设置 | `account_change` ... 登录 | `login` ... 登出 | `logout` ... 商品管理 | `product_update` ... 订单履约 | `order_fulfill` ... 库存变更 | `inventory_deduct` ... 售后处理 | `refund_handle` ... 其他 | `other`"}
     extracted_by: ai
     confidence: 0.88
@@ -22,7 +22,7 @@ rules:
     expected_value: "withdraw_apply+account_change标记敏感"
     verifiable_pattern: 'withdraw_apply\s*和\s*account_change\s*类型自动标记为敏感操作'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "敏感标记 | withdraw_apply 和 account_change 类型自动标记为敏感操作"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "不可修改、不可删除"
     verifiable_pattern: '所有操作自动记录，不可删除、不可修改'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "日志记录 | 所有操作自动记录，不可删除、不可修改"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "记录beforeData和afterData"
     verifiable_pattern: '涉及数据修改的操作记录\s*beforeData\s*和\s*afterData'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "变更对比 | 涉及数据修改的操作记录 beforeData 和 afterData"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "订单履约→订单号，提现→提现单号，售后→售后单号"
     verifiable_pattern: '订单履约关联订单号、提现关联提现单号、售后关联售后单号'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "关联信息 | 订单履约关联订单号、提现关联提现单号、售后关联售后单号"}
     extracted_by: ai
     confidence: 0.82
@@ -97,7 +97,7 @@ rules:
     expected_value: "400ms"
     verifiable_pattern: '400ms防抖'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "搜索 | 支持按操作人、操作内容关键词搜索（400ms防抖）"}
     extracted_by: ai
     confidence: 0.8
@@ -112,7 +112,7 @@ rules:
     expected_value: "今天|近7天(默认)|近30天|自定义"
     verifiable_pattern: '今天/近7天（默认）/近30天/自定义'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.2 筛选查询区, quote: "时间范围 | 下拉选择 | 今天/近7天（默认）/近30天/自定义 | 范围匹配"}
     extracted_by: ai
     confidence: 0.82
@@ -127,7 +127,7 @@ rules:
     expected_value: "generated|unread|read"
     verifiable_pattern: 'generated.*unread.*read'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 8 状态机定义-状态说明, quote: "已产生 | generated ... 未读 | unread ... 已读 | read"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "全部结果|成功|失败"
     verifiable_pattern: '全部结果/成功/失败'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.2 筛选查询区, quote: "操作结果 | 下拉选择 | 全部结果/成功/失败 | 精确匹配"}
     extracted_by: ai
     confidence: 0.8

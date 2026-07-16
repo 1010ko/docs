@@ -7,7 +7,7 @@ rules:
     expected_value: "50"
     verifiable_pattern: 'brand.{0,15}name.{0,15}50'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 3.1 品牌字段定义, quote: "品牌名称 | string | 是 | 品牌展示名称 | 最大50字符，全局唯一"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "该品牌已存在"
     verifiable_pattern: '该品牌已存在'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 8.2 边界条件, quote: "品牌名称重复 | 提示\"该品牌已存在\""}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "active|inactive"
     verifiable_pattern: 'active|inactive'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 8. 状态机定义, quote: "启用 | active | 品牌正常使用，可在商品管理中选择 | 新建默认/手动启用 | 禁用（手动禁用）"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "已有商品不受影响"
     verifiable_pattern: '不在商品管理.{0,10}(新增|编辑).{0,10}(可选|显示)|已有商品不受影响'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 3.2 品牌状态规则, quote: "禁用 | inactive | 品牌暂停使用 | 不在商品管理新增/编辑中可选，已有商品不受影响"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'pageSize.{0,10}10'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 13.1 全局交互, quote: "分页交互：默认每页 10 条，支持页码切换、上一页/下一页。"}
     extracted_by: ai
     confidence: 0.8

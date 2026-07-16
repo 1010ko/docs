@@ -7,7 +7,7 @@ rules:
     expected_value: "excellent|good|normal|error"
     verifiable_pattern: 'excellent|good|normal|error'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "优秀 | `excellent` | 路由运行极佳 | ≥ 99% | 无需关注"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "99%"
     verifiable_pattern: '99%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "优秀 | `excellent` | 路由运行极佳 | ≥ 99%"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "95%~99%"
     verifiable_pattern: '95%.*99%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "良好 | `good` | 路由运行正常 | 95% ~ 99%"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "90%~95%"
     verifiable_pattern: '90%.*95%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "一般 | `normal` | 路由有轻微异常 | 90% ~ 95%"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "<90%"
     verifiable_pattern: '<\s*90%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.2 路由健康状态规则, quote: "异常 | `error` | 路由严重异常 | < 90%"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "active|paused|failed"
     verifiable_pattern: 'active|paused|failed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 3.3 路由运行状态规则, quote: "活跃 | `active` | 路由规则正常运行 | 可正常匹配和执行，绿色圆点标识"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "active<->paused; active->failed; failed->active"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 8.2 路由运行状态机, quote: "活跃 | active | 路由规则正常运行，可正常匹配和执行 | 创建默认/从已暂停启用/从失败修复 | 已暂停、失败"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '风控.*不进入路由'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 9.2 支付请求路由匹配与监控流程, quote: "风控检测 | 风控拦截的交易不进入路由匹配"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "按优先级逐一匹配"
     verifiable_pattern: '按优先级逐一匹配'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 9.2 支付请求路由匹配与监控流程, quote: "路由匹配引擎 | 按优先级逐一匹配路由规则"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "规则名称/规则编码/路由目标/匹配条件"
     verifiable_pattern: '规则名称.*规则编码.*路由目标.*匹配条件'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（规则名称、规则编码、路由目标、匹配条件），校验通过后保存并显示 Toast 提示"}
     extracted_by: ai
     confidence: 0.9
@@ -157,7 +157,7 @@ rules:
     expected_value: "P1~P5"
     verifiable_pattern: 'P1.*P2.*P3.*P4.*P5'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.3 数据列表, quote: "优先级 | `col-priority` | P1/P2/P3/P4/P5，带颜色标签（P1=红色/P2=黄色/P3=蓝色/P4=灰色/P5=灰色）"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "1.5秒"
     verifiable_pattern: '1\.5秒'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 7.4 需求（EARS格式）, quote: "显示 Toast \"正在修复路由...\"（info），1.5秒后显示 Toast \"路由修复完成\"（success）"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/路由监控_功能概述.md, section: 10.1 全局交互, quote: "分页交互：默认每页10条，支持页码切换。"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "768"
     verifiable_pattern: '768px\s*以下.*汉堡菜单'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 3.2 业务规则/枚举, quote: "768px 以下隐藏桌面端导航链接，显示汉堡菜单按钮，侧滑菜单面板"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "480"
     verifiable_pattern: '≤480px'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 10.3 响应式断点, quote: "≤480px | Stats 1列；Hero 标题进一步缩小；导航栏间距缩小；语言按钮缩小"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "50"
     verifiable_pattern: '滚动超过\s*50px.*导航栏收缩'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 3.2 业务规则/枚举, quote: "滚动超过 50px 后导航栏收缩（padding 减小、背景加深），提升内容阅读空间"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "600"
     verifiable_pattern: '滚动超过\s*600px\s*时显示'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 7.10 全局交互功能, quote: "触发条件 | 页面滚动超过 600px 时显示"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "80"
     verifiable_pattern: '锚点偏移\s*80px'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 3.2 业务规则/枚举, quote: "页面内导航采用平滑滚动（smooth scroll），锚点偏移 80px 避免固定导航栏遮挡"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "success/error/warning/info"
     verifiable_pattern: 'success.*error.*warning.*info'
     priority: normal
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 7.10 全局交互功能, quote: "类型 | success / error / warning / info（4种）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "3"
     verifiable_pattern: '3s\s*后自动滑出消失'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 7.10 全局交互功能, quote: "动画 | 从右侧滑入，3s 后自动滑出消失"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "30秒/轮，200ms防抖恢复"
     verifiable_pattern: '30s/轮.*停止滚动200ms后恢复'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 3.2 业务规则/枚举, quote: "14个合作伙伴 Logo 无限循环滚动（30s/轮），滚动时暂停动画以优化性能"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "1.2秒，仅一次"
     verifiable_pattern: '1\\.2s\\s*duration|仅触发一次'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 3.2 业务规则/枚举, quote: "统计卡片数字在进入视口时触发滚动动画（1.2s 缓动），仅触发一次"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "fulomax-lang，默认zh"
     verifiable_pattern: 'fulomax-lang'
     priority: normal
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 10.2 特殊交互, quote: "页面加载时从 localStorage 读取上次选择的语言偏好（默认中文）……语言偏好持久化保存至 localStorage（key: `fulomax-lang`）"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "280"
     verifiable_pattern: '宽度\s*280px'
     priority: low
-    status: pending
+    status: active
     source: {file: 07-官网/官网_功能概述.md, section: 7.1 导航栏（Navbar）, quote: "侧滑面板 | 从右侧滑入，宽度 280px，背景半透明毛玻璃效果"}
     extracted_by: ai
     confidence: 0.85

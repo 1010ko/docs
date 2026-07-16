@@ -7,7 +7,7 @@ rules:
     expected_value: "系统通知/订单通知/风控告警/营销通知"
     verifiable_pattern: '系统通知.*订单通知.*风控告警.*营销通知'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.2.1 通知列表Tab - 筛选条件, quote: "全部类型 / 系统通知 / 订单通知 / 风控告警 / 营销通知"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "站内信/邮件"
     verifiable_pattern: '站内信.*邮件'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "该模块支持站内信、邮件两种通知渠道"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "启用"
     verifiable_pattern: '渠道.*默认状态.*启用'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "站内信 | 平台内部消息通知 | 启用 | 系统通知/订单通知/风控告警子开关"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "系统通知/订单通知/风控告警均启用"
     verifiable_pattern: '站内信子渠道.*系统通知.*启用.*订单通知.*启用.*风控告警.*启用'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "**站内信子渠道**：系统通知（启用）、订单通知（启用）、风控告警（启用）"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "smtp.fulomax.com:587, noreply@fulomax.com"
     verifiable_pattern: 'smtp\.fulomax\.com.*587.*noreply@fulomax\.com'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "**邮件默认配置**：SMTP服务器 `smtp.fulomax.com`、端口 `587`、发件人 `noreply@fulomax.com`"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "pending/sent/failed"
     verifiable_pattern: 'pending.*sent.*failed'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 8. 状态机定义, quote: "待发送 | `pending` | 通知已创建，等待发送 | 创建通知时选择定时发送，或发送队列排队中 | 已发送、发送失败"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 8. 状态机定义, quote: "发送失败 | `failed` | 通知发送失败 | 发送操作失败（网络/配置/服务商问题） | 已发送（重发成功）"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "标题/类型/发送方式(≥1)/接收对象/内容"
     verifiable_pattern: '必填字段.*通知标题.*通知类型.*发送方式.*接收对象.*通知内容'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.2.4 新建通知弹窗交互, quote: "必填字段：通知标题、通知类型、发送方式（至少选一项）、接收对象、通知内容"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '定时发送.*要求选择未来的发送时间'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 平台管理员选择\"定时发送\"] 系统 SHALL 展示日期时间选择器，要求选择未来的发送时间。"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "删除需二次确认，已读无需确认"
     verifiable_pattern: '批量删除需二次确认|批量标记已读无需确认'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.2.8 批量操作交互, quote: "批量删除需二次确认，提示\"确定要删除选中的N条通知吗？\"\n批量标记已读无需确认，操作后立即更新状态并展示Toast。"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "见分状态列表"
     verifiable_pattern: '已发送.*查看.*编辑.*删除|待发送.*查看.*编辑.*立即发送.*删除|发送失败.*查看.*重发.*删除'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.3.1 通知列表表格（8列）, quote: "已发送：查看 / 编辑 / 删除\n待发送：查看 / 编辑 / 立即发送 / 删除\n发送失败：查看 / 重发 / 删除"}
     extracted_by: ai
     confidence: 0.9
@@ -187,7 +187,7 @@ rules:
     expected_value: "4个"
     verifiable_pattern: '预置4个默认模板'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.3.2 通知模板列表, quote: "预置4个默认模板："}
     extracted_by: ai
     confidence: 0.8
@@ -202,7 +202,7 @@ rules:
     expected_value: "禁用后不发新通知，历史记录不变"
     verifiable_pattern: '渠道禁用后.*不再发送新通知.*不影响历史记录'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10. 业务流程图（业务规则）, quote: "5. 渠道禁用后，该渠道不再发送新通知，不影响历史记录"}
     extracted_by: ai
     confidence: 0.85
@@ -217,7 +217,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.1 全局交互, quote: "分页交互：通知列表底部展示分页组件，默认每页10条。"}
     extracted_by: ai
     confidence: 0.9

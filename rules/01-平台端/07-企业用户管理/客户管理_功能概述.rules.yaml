@@ -7,7 +7,7 @@ rules:
     expected_value: "member/visitor"
     verifiable_pattern: 'member.*visitor'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 3.1 客户类型体系, quote: "会员 | `member` | 已注册并具有会员等级的客户 | 钻石会员/金卡会员/银卡会员/普通会员\n游客 | `visitor` | 未注册或未成为会员的客户 | 无（显示\"-\"）"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "diamond/gold/silver/normal"
     verifiable_pattern: 'diamond.*gold.*silver.*normal'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 3.2 会员等级体系, quote: "钻石会员 | `diamond` | ...\n金卡会员 | `gold` | ...\n银卡会员 | `silver` | ...\n普通会员 | `normal` | ..."}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "enterprise_import/activity_register/direct_traffic/manual_add"
     verifiable_pattern: 'enterprise_import.*activity_register.*direct_traffic.*manual_add'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 3.3 注册来源分类, quote: "企业用户导入 | `enterprise_import` | ...\n活动注册 | `activity_register` | ...\n自然流量 | `direct_traffic` | ...\n手动添加 | `manual_add` | ..."}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "active/inactive/frozen"
     verifiable_pattern: 'active.*inactive.*frozen'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "活跃 | active | 客户账号正常使用中 | 注册成功/激活/解封 | 流失（禁用）、封禁\n流失 | inactive | 客户账号被禁用，暂时无法使用 | 管理员执行禁用操作 | 活跃（激活）\n封禁 | frozen | 客户账号被封禁，通常因违规 | 管理员执行封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "≤50字"
     verifiable_pattern: 'maxlength=50'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3.1 新增客户弹窗, quote: "用户名 | 文本输入（maxlength=50） | 是 | 客户用户名"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "必填，11位手机号格式"
     verifiable_pattern: 'maxlength=11|11位手机号格式'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3.1 新增客户弹窗（校验规则）, quote: "手机号：必填，11位手机号格式"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "必填"
     verifiable_pattern: '所属企业用户.*必填.*必须选择'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3.1 新增客户弹窗（校验规则）, quote: "所属企业用户：必填，必须选择一个企业用户"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "member/normal/active/manual_add"
     verifiable_pattern: '默认.会员.*默认.普通会员.*默认.活跃.*默认.手动添加'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 7.3.1 新增客户弹窗, quote: "用户类型 | 下拉选择 | 是 | 会员/游客，默认\"会员\"\n会员等级 | 下拉选择 | 否 | 普通会员/银卡会员/金卡会员/钻石会员，默认\"普通会员\"\n状态 | 下拉选择 | 是 | 活跃/禁用，默认\"活跃\"\n注册来源 | 下拉选择 | 否 | 手动添加/企业用户导入/活动注册/自然流量，默认\"手动添加\""}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "≤100"
     verifiable_pattern: '批量操作最多支持100条记录'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 10. 业务流程图（业务规则）, quote: "4. 批量操作最多支持100条记录"}
     extracted_by: ai
     confidence: 0.8
@@ -157,7 +157,7 @@ rules:
     expected_value: "历史订单数据不受影响"
     verifiable_pattern: '禁用.*封禁客户不影响历史订单数据'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 10. 业务流程图（业务规则）, quote: "3. 禁用/封禁客户不影响历史订单数据"}
     extracted_by: ai
     confidence: 0.8
@@ -172,7 +172,7 @@ rules:
     expected_value: "游客→会员等级筛选置灰"
     verifiable_pattern: '用户类型.*游客.*会员等级.*置灰'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 10.2.1 筛选条件联动, quote: "当\"用户类型\"筛选为\"游客\"时，\"会员等级\"筛选项自动置灰不可选（游客无会员等级）。"}
     extracted_by: ai
     confidence: 0.8
@@ -187,7 +187,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/客户管理_功能概述.md, section: 10.1 全局交互（分页交互）, quote: "分页交互：表格底部展示分页组件，默认每页10条，支持页码切换和跳页。"}
     extracted_by: ai
     confidence: 0.85

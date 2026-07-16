@@ -7,7 +7,7 @@ rules:
     expected_value: "不可修改、不可人工删除"
     verifiable_pattern: '日志数据不可修改、不可人工删除'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 1.1 背景, quote: "日志数据不可修改、不可删除，确保审计数据的完整性和可信度"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "180天"
     verifiable_pattern: '保留天数由参数管理 `log\.retention\.days` 控制（默认180天）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.1 日志记录与存储规则, quote: "保留天数由参数管理 `log.retention.days` 控制（默认180天）"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "1分钟>20次"
     verifiable_pattern: '同一操作人在1分钟内操作次数超过阈值（默认20次）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.7 异常操作判定规则, quote: "高频操作 | 同一操作人在1分钟内操作次数超过阈值（默认20次） | 批量脚本异常调用"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "北京时间00:00-06:00"
     verifiable_pattern: '非工作时间操作 \| 北京时间 00:00-06:00 的管理操作'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.7 异常操作判定规则, quote: "非工作时间操作 | 北京时间 00:00-06:00 的管理操作 | 夜间异常登录操作"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "密钥/证书脱敏为***"
     verifiable_pattern: '密钥、证书等敏感字段在 before_data/after_data 中必须脱敏处理，只显示「\*\*\*」'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.6.3 支付渠道（payment_channel）, quote: "安全注意：密钥、证书等敏感字段在 before_data/after_data 中必须脱敏处理，只显示「***」"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "密码字段不入日志diff，仅文字描述"
     verifiable_pattern: '密码字段在 before_data/after_data 中不记录，只在 operation_content 中描述"修改登录密码"'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.9.2 操作员列表（operator）, quote: "安全注意：密码字段在 before_data/after_data 中不记录，只在 operation_content 中描述\"修改登录密码\""}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "资金类操作标记is_sensitive=1"
     verifiable_pattern: '资金类（sensitive_type=fund）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 5.1 资金类（sensitive_type=fund）, quote: "供应商端：提现申请、结算申请\n企业端：钱包充值、提现申请、余额赠送、结算申请\n商户端：对账确认\n平台端：充值审核、结算审核、退款审核、支付配置变更"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "安全类操作标记is_sensitive=1"
     verifiable_pattern: '安全类（sensitive_type=security）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 5.2 安全类（sensitive_type=security）, quote: "各端：修改密码、重置密码、API密钥变更、权限变更\n平台端：支付渠道配置变更、路由规则变更、风控规则变更\n供应商端：API回调配置变更、银行账户变更\n企业端：银行账户变更"}
     extracted_by: ai
     confidence: 0.9
@@ -142,7 +142,7 @@ rules:
     expected_value: "订单创建不记录操作日志"
     verifiable_pattern: '订单创建由系统自动触发，不记录用户操作日志'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.1.7 交易订单管理（order）, quote: "说明：订单创建由系统自动触发，不记录用户操作日志"}
     extracted_by: ai
     confidence: 0.9
@@ -157,7 +157,7 @@ rules:
     expected_value: "结束日期≥开始日期"
     verifiable_pattern: '结束日期必须大于等于开始日期，否则提示「结束日期不能早于开始日期」'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 9.2 筛选查询区, quote: "筛选校验规则：\n结束日期必须大于等于开始日期，否则提示「结束日期不能早于开始日期」"}
     extracted_by: ai
     confidence: 0.9
@@ -172,7 +172,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '使用统一分页组件 `Pagination`，默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 9.3.3 分页组件, quote: "使用统一分页组件 `Pagination`，默认每页10条"}
     extracted_by: ai
     confidence: 0.9
@@ -187,7 +187,7 @@ rules:
     expected_value: "只记录文件名不记录内容"
     verifiable_pattern: '营业执照图片、法人身份证等敏感信息在日志中只记录文件名，不记录文件内容'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.2.6.1 基本信息（profile）, quote: "安全注意：营业执照图片、法人身份证等敏感信息在日志中只记录文件名，不记录文件内容"}
     extracted_by: ai
     confidence: 0.85

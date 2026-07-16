@@ -7,7 +7,7 @@ rules:
     expected_value: "registered/visitor/enterprise_import"
     verifiable_pattern: 'registered.*visitor.*enterprise_import'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 3.1 用户分类体系, quote: "按用户类型：\n├── 注册用户（registered）— 已注册用户，可购买商品\n├── 游客（visitor）— 未注册/未登录用户，仅浏览商品\n└── 企业导入（enterprise_import）— 通过企业渠道导入的用户"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "enterprise_import/distribution_activity/direct_traffic"
     verifiable_pattern: 'enterprise_import.*distribution_activity.*direct_traffic'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 3.1 用户分类体系, quote: "按用户来源：\n├── 企业用户导入（enterprise_import）— 通过企业用户渠道导入\n├── 分销工具活动（distribution_activity）— 通过分销活动注册\n└── 商城自然流（direct_traffic）— 直接访问商城注册"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "必填，≤50字"
     verifiable_pattern: 'maxlength.*50|用户名称.*50字'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "用户名称 | 文本输入 | 是 | 用户昵称，最长50字"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "必填，≤11位"
     verifiable_pattern: 'maxlength.*11|手机号.*11位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "手机号 | 文本输入 | 是 | 手机号码，最长11位"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "必填，≤100字"
     verifiable_pattern: 'maxlength.*100|邮箱.*100字'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "邮箱 | 邮箱输入 | 是 | 邮箱地址，最长100字"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'pageSize.*10|每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 10.1 全局交互, quote: "分页：表格数据默认每页10条，支持分页切换。"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "3"
     verifiable_pattern: '\+N|最多显示3个标签'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 10.2 用户标签交互, quote: "列表页用户标签列最多显示3个标签，超出部分以\"+N\"形式展示"}
     extracted_by: ai
     confidence: 0.8

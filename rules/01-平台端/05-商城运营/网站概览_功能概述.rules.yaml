@@ -7,7 +7,7 @@ rules:
     expected_value: "单页访问数 ÷ 总访问数"
     verifiable_pattern: 'bounceRate|跳出率.*÷'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "跳出率 | `bounceRate` | 只浏览一个页面就离开的访问占比 | 质量 | 单页访问数 ÷ 总访问数"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "PV ÷ UV"
     verifiable_pattern: 'pagesPerVisit'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "人均浏览页数 | `pagesPerVisit` | 平均每位访客浏览的页面数 | 质量 | PV ÷ UV"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "总停留时间 ÷ 访问次数"
     verifiable_pattern: 'avgDuration'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 3.1 北极星指标体系, quote: "平均访问时长 | `avgDuration` | 平均每次访问的停留时间 | 质量 | 总停留时间 ÷ 访问次数"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "结束日期 >= 起始日期"
     verifiable_pattern: 'endDate.*startDate|结束日期.*早于'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 8.2.2 日期范围筛选交互, quote: "日期校验：结束日期不得早于起始日期，否则显示错误提示。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "30"
     verifiable_pattern: '近30天|range.*30'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/网站概览_功能概述.md, section: 7.2.1 主趋势图, quote: "X轴：日期标签（MM-DD格式），近30天"}
     extracted_by: ai
     confidence: 0.8

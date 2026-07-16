@@ -7,7 +7,7 @@ rules:
     expected_value: "9类"
     verifiable_pattern: '登录/登出.*新增.*修改.*删除.*导出.*充值.*权限变更.*定时任务.*异常登录'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.1 操作类型分类, quote: "登录/登出 | 登录图标 | 蓝色 #0EA5E9 | ...\n新增 | 加号图标 | 绿色 #10B981 | ...\n修改 | 编辑图标 | 黄色 #F59E0B | ...\n删除 | 删除图标 | 红色 #EF4444 | ...\n导出 | 下载图标 | 紫色 #8B5CF6 | ...\n充值 | 钱包图标 | 深绿色 #059669 | ...\n权限变更 | 盾牌图标 | 蓝色 #3B82F6 | ...\n定时任务 | 齿轮图标 | 灰色 #6B7280 | ...\n异常登录 | 感叹号图标 | 红色 #DC2626 | ..."}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "success/failed"
     verifiable_pattern: 'success.*failed'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "成功 | success | 操作成功完成 | 操作执行成功 | 无（终态）\n失败 | failed | 操作执行失败 | 操作执行失败 | 无（终态）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "90天"
     verifiable_pattern: '保留周期\s*\|\s*最近90天'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.3 日志保留策略, quote: "保留周期 | 最近90天\n超期处理 | 自动归档/删除"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "4类"
     verifiable_pattern: '连续密码错误（5次以上）.*境外IP登录.*非常规时间登录.*高风险操作'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.4 异常行为检测, quote: "系统自动检测以下异常行为：\n- 连续密码错误（5次以上）\n- 境外IP登录\n- 非常规时间登录\n- 高风险操作（如批量删除、权限变更）"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "5个字段"
     verifiable_pattern: '修改.*类型的操作日志.*必须包含变更前后对比'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.5 日志详情变更前后对比规则, quote: "对于\"修改\"类型的操作日志，详情弹窗中的\"详细信息\"区块必须包含变更前后对比：\n- **操作对象**：被修改的数据对象标识（如商品ID、订单号）\n- **修改字段**：具体被修改的字段名称\n- **原始值**：修改前的字段值\n- **新值**：修改后的字段值\n- **变动幅度**：如适用，展示变动百分比或差值"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "3个字段"
     verifiable_pattern: '对于.充值.类型的操作日志，详情弹窗必须包含.*充值金额.*充值前余额.*充值后余额'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.5 日志详情变更前后对比规则, quote: "对于\"充值\"类型的操作日志，详情弹窗必须包含：\n- **充值金额**\n- **充值前余额**\n- **充值后余额**"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
@@ -112,7 +112,7 @@ rules:
     expected_value: "start<=end"
     verifiable_pattern: '开始日期不得晚于结束日期.*结束日期不得早于开始日期'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 7.2 筛选查询区 / 10.2 特殊交互, quote: "开始日期 | 日期选择器 | 自由选择，不得晚于结束日期 | 范围匹配\n结束日期 | 日期选择器 | 自由选择，不得早于开始日期 | 范围匹配"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "查看/导出，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*导出.*导出日志数据为Excel.*本商户数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看日志列表、查看日志详情、查看统计卡片 | 本商户数据\n导出 | 导出日志数据为Excel | 本商户数据"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "xlsx"
     verifiable_pattern: '导出为Excel.*\.xlsx'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/操作日志_功能概述.md, section: 3.3 日志保留策略, quote: "导出支持 | 支持导出为Excel（.xlsx格式）"}
     extracted_by: ai
     confidence: 0.85

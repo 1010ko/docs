@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 8. 状态机定义, quote: "待审核 ──审核通过──► 正常 ──冻结──► 冻结；待审核 ──审核拒绝──► 已拒绝；正常 ──终止合作──► 已终止；冻结 ──解冻──► 正常"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "1[3-9]开头11位"
     verifiable_pattern: '1\[3-9\].*11位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 新增/编辑表单提交时] 系统 SHALL 校验必填字段、手机号格式（1[3-9]开头11位）、邮箱格式，校验失败则高亮错误字段并提示。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "企业用户编号/登录账号只读"
     verifiable_pattern: '企业用户编号不可修改|登录账号不可修改'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 7.4.2 编辑企业用户弹窗字段, quote: "企业用户编号 | 文本输入 | 否 | 企业用户编号不可修改\n登录账号 | 文本输入 | 否 | 登录账号不可修改"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "8位"
     verifiable_pattern: '生成.*8位随机密码'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.2.3 弹窗交互, quote: "编辑弹窗中\"生成随机密码\"按钮点击后自动生成8位随机密码并填充。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '请先选择记录'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.2.2 批量操作交互, quote: "批量启用/禁用按钮需校验至少选中1条记录，否则提示\"请先选择记录\"。"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户列表_功能概述.md, section: 10.1 全局交互（分页组件）, quote: "分页组件：列表页默认每页10条，支持页码切换。"}
     extracted_by: ai
     confidence: 0.85

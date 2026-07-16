@@ -7,7 +7,7 @@ rules:
     expected_value: "2"
     verifiable_pattern: 'failCount\s*>=\s*2|failCount\s*≥\s*2'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 3.3 自动转人工逻辑, quote: 'failCount ≥ 2 → 延迟 800ms 后 addSystemMessage └── 系统消息："检测到智能助手未能解决您的问题，建议转接人工客服获得更好的帮助"'}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "P0<2h，P1<8h"
     verifiable_pattern: 'P0.*<\s*2\s*小时.*P1.*<\s*8\s*小时'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 3.5 工单系统, quote: "SLA等级 ├── P0级紧急问题：< 2小时响应 └── P1级一般问题：< 8小时响应"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "6种问题类型"
     verifiable_pattern: 'product.*order.*payment.*cardkey.*refund.*other'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 7.8 转人工弹窗, quote: "问题类型 6 种：商品咨询(product) / 订单问题(order) / 支付问题(payment) / 卡密问题(cardkey) / 退款/售后(refund) / 其他(other)"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "仅problem_type必选"
     verifiable_pattern: 'selectedProblemType.*必选|问题类型.*必选'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 7.8 转人工弹窗, quote: "confirmTransfer() 提交 ├── 校验 selectedProblemType 必选"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "6个快捷按钮，4条FAQ"
     verifiable_pattern: '6\s*个横向滚动快捷按钮|4\s*个FAQ条目'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 1.2 功能清单, quote: "6个横向滚动快捷按钮（订单查询/支付问题/卡密问题/退款咨询/账户问题/转人工客服）……4个FAQ条目"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "15"
     verifiable_pattern: '15\s*分钟倒计时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.5 15分钟倒计时逻辑, quote: '启动15分钟倒计时……倒计时归零 ├── 自动取消订单 ├── 提示"订单已超时取消" └── 跳转回商品详情页或首页'}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "200"
     verifiable_pattern: '备注.*最多\s*200\s*字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 7.6 订单备注, quote: "文本域输入订单备注，最多200字符，实时显示剩余字数。"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "21国家/6分组"
     verifiable_pattern: '21\s*个国家.*6\s*大区域分组'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.3 地区与支付方式映射, quote: "订单确认页支持 **21个国家/地区**，按 **6大区域分组** 展示"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "地区+支付方式必选"
     verifiable_pattern: '请选择地区|请选择支付方式'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 9. 业务流程图, quote: '校验：是否选择地区？└── 否 → 提示"请选择地区" 校验：是否选择支付方式？└── 否 → 提示"请选择支付方式"'}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "300"
     verifiable_pattern: '剩余.*[≤<=]\s*5\s*分钟.*警告'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 8.1 订单倒计时状态机, quote: "警告计时 | warning | 剩余时间≤5分钟，橙色警告 | 倒计时≤300秒 | 危险计时"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "60"
     verifiable_pattern: '剩余.*[≤<=]\s*1\s*分钟.*危险'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 8.1 订单倒计时状态机, quote: "危险计时 | danger | 剩余时间≤1分钟，红色闪烁 | 倒计时≤60秒 | 已超时"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "固定：面额；百分比：subtotal×折扣率"
     verifiable_pattern: 'subtotal\s*[×x*]\s*折扣率'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单确认_功能概述.md, section: 3.4 优惠券计算逻辑, quote: "固定折扣：直接减去面额\n└── 百分比折扣：subtotal × 折扣率"}
     extracted_by: ai
     confidence: 0.8

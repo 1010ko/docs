@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义, quote: "待处理 ──支付──▶ 已支付 ──分配──▶ 处理中 ──完成──▶ 已完成 ──T+7结算──▶ 已结算；争议中(disputing) ──▶ 已退款(refunded)"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "T+7"
     verifiable_pattern: 'T\+7'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 3.4 结算体系, quote: "结算周期 | T+7 | 订单完成后7天结算"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "订单金额×(1-5.5%-0.6%)"
     verifiable_pattern: '5\.5%.*0\.6%|佣金.*支付费.*商户实收'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 3.4 结算体系（结算金额计算）, quote: "订单金额 ¥100.00\n  - 平台佣金 5.5% = ¥5.50\n  - 支付费率 0.6% = ¥0.60\n  = 商户结算金额 ¥93.90"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "STL-YYYYMMDD-序号"
     verifiable_pattern: 'STL-\d{8}-\d{3}'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 3.4 结算体系, quote: "结算单号前缀 | STL- | 如 STL-20260501-001"}
     extracted_by: ai
     confidence: 0.8
@@ -82,7 +82,7 @@ rules:
     expected_value: "原路退回/商户余额扣减"
     verifiable_pattern: '原路退回.*商户余额扣减'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 3.5 退款方式, quote: "原路退回 | 退回到商户原支付渠道\n商户余额扣减 | 从商户余额中扣除"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "默认=订单金额"
     verifiable_pattern: '默认为订单金额.*可修改'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 7.6 退款处理弹窗, quote: "退款金额 | 数字输入 | 是 | 默认为订单金额，可修改"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "disputing"
     verifiable_pattern: '争议中.*查看.*退款'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 7.3 数据列表（操作按钮矩阵）, quote: "已完成/发放中/已支付/已关闭/已退款 | 查看\n争议中 | 查看、退款"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "status=refunded"
     verifiable_pattern: '确认争议处理.*状态变更为.已退款'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 7.7 需求（EARS格式）, quote: "[WHEN 管理员确认争议处理] 系统 SHALL 将订单状态变更为\"已退款\"，售后状态同步更新。"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 7.3 数据列表（分页组件）, quote: "分页组件：默认每页10条"}
     extracted_by: ai
     confidence: 0.85

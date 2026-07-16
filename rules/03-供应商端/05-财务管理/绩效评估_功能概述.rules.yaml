@@ -37,7 +37,7 @@ rules:
     expected_value: "unrated|normal|warning|break|recovering"
     verifiable_pattern: 'unrated.*normal.*warning.*break.*recovering'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "未评估 | unrated ... 正常 | normal ... 警告 | warning ... 熔断 | break ... 恢复中 | recovering"}
     extracted_by: ai
     confidence: 0.88
@@ -127,7 +127,7 @@ rules:
     expected_value: "≥95%"
     verifiable_pattern: '履约及时率.{0,20}≥95%'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约及时率 | 96% | ≥95% | 在规定时间内完成履约的比例"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "≥99%"
     verifiable_pattern: '履约成功率.{0,20}≥99%'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约成功率 | 99.2% | ≥99% | 成功履约占总分配的比率"}
     extracted_by: ai
     confidence: 0.8
@@ -157,7 +157,7 @@ rules:
     expected_value: "≤5min"
     verifiable_pattern: '平均响应时间.{0,20}≤5min'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "平均响应时间 | 2.3min | ≤5min | 从分配到确认的平均时间"}
     extracted_by: ai
     confidence: 0.8
@@ -172,7 +172,7 @@ rules:
     expected_value: "A及以上"
     verifiable_pattern: '质量评级.{0,20}A及以上'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "质量评级 | A+ | A及以上 | 商品质量综合评级"}
     extracted_by: ai
     confidence: 0.78
@@ -187,7 +187,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "7/30/90"
     verifiable_pattern: '7天.{0,5}30天.{0,5}90天'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.3 近30天订单趋势, quote: "支持按时间范围筛选（7天/30天/90天）"}
     extracted_by: ai
     confidence: 0.82
@@ -217,7 +217,7 @@ rules:
     expected_value: "排名升序，当前行高亮"
     verifiable_pattern: '默认按排名升序排列'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-交互说明, quote: "排序：默认按排名升序排列 ... 高亮：当前供应商行以高亮背景色标识"}
     extracted_by: ai
     confidence: 0.75

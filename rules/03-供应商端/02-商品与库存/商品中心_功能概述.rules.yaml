@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 8.1 商品生命周期状态机, quote: "草稿 → 待审核 → [审核通过→在售 / 审核驳回] → 已下架 → 重新上架"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "new_product/price_change/mode_change"
     verifiable_pattern: '新品上架 \| `new_product`.*价格变更 \| `price_change`.*供货模式变更 \| `mode_change`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.2 审核业务链路, quote: "新品上架 | `new_product` | 新创建商品提交审核 | 1-2 个工作日\n价格变更 | `price_change` | 供应价格调整需审核 | 1 个工作日\n供货模式变更 | `mode_change` | 供货模式切换需审核 | 1-2 个工作日"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "审核期间维持原价"
     verifiable_pattern: '审核期间维持原价|驳回.{0,5}保持原值'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 场景 3：编辑商品价格, quote: "输入新价格和变更原因后提交审核。审核通过后新价格生效，审核期间维持原价。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '供货模式变更需提交平台审核，审核通过后生效'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.3 供货模式体系, quote: "供货模式变更需提交平台审核，审核通过后生效。防止供应商恶意变更供货模式影响下游企业用户的正常采购。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "1"
     verifiable_pattern: '动态增减 SKU 卡片，至少保留 1 个 SKU'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.3.2 字段联动逻辑, quote: "动态 SKU 增减：支持动态添加/删除 SKU 卡片，至少保留 1 个 SKU。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "三层价格差异化可见性"
     verifiable_pattern: '供应价格.{0,10}仅平台可见.{0,30}市场价（底价）.{0,10}企业用户可见.{0,30}平台建议零售价.{0,10}面向消费者'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.4 价格体系, quote: "供应价格 | `supply_price` | 仅平台可见 | 供应商给平台的供货价，不对外显示\n市场价（底价） | `market_price` | 企业用户可见 | 企业用户的销售价格不能低于此市场价\n平台建议零售价 | `suggest_price` | 面向消费者 | 仅供参考，实际售价由企业用户决定"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "企业用户售价>=市场价"
     verifiable_pattern: '企业用户的销售价格不能低于此市场价|企业用户售价不能低于市场价'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.6 业务规则, quote: "市场价约束 | 企业用户售价不能低于市场价（底价）"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "0.01"
     verifiable_pattern: 'min=0\.01，step=0\.01'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.1 编辑价格弹窗, quote: "新价格 | 数字输入 | 是 | 带 ¥ 前缀，min=0.01，step=0.01"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '库存更新立即生效，无需审核'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.4 更新库存弹窗, quote: "库存更新立即生效，无需审核。"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "隐藏前台+存量订单不受影响+可重新上架"
     verifiable_pattern: '下架后商品不在商城前台显示，已下单未完成订单不受影响，可随时重新上架'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.3 下架确认弹窗, quote: "提示：下架后商品不在商城前台显示，已下单未完成订单不受影响，可随时重新上架。"}
     extracted_by: ai
     confidence: 0.85

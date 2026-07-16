@@ -7,7 +7,7 @@ rules:
     expected_value: "drafting/active/paused/ended/expired"
     verifiable_pattern: 'drafting.*active.*paused.*ended.*expired'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 8. 状态机定义, quote: "草稿 | `drafting` | 企业用户正在配置，未保存 | 进入页面开始配置 | 进行中\n进行中 | `active` | 活动已上线，客户可参与抽奖 | 保存配置成功 | 已暂停、已结束、已过期"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 8. 状态机定义, quote: "已结束 | `ended` | 活动结束（终态） | 达到总参与人次限制或手动结束 | —\n已过期 | `expired` | 活动超过有效期（终态） | 到达有效期截止 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "100%"
     verifiable_pattern: '概率总和.*必须等于100%|概率总和必须\s*=\s*100%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（奖品配置）, quote: "规则3：所有奖品概率总和必须=100%"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "0-100，步长0.1"
     verifiable_pattern: '0~100.*步长0\.1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（奖品配置）, quote: "中奖概率 | 数字输入 | 是 | — | 0~100，步长0.1 | 每个奖品的中奖概率（%）"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "1-99，默认3"
     verifiable_pattern: '每日次数上限.*1~99.*默认\s*3'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "每日次数上限 | 数字输入 | 是 | 3 | 1~99，整数 | 每人每天参与次数上限"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "0=不限"
     verifiable_pattern: '总参与人次限制.*0为不限.*默认\s*0'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "总参与人次限制 | 数字输入 | 否 | 0 | 0为不限 | 总参与人次限制"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '校验失败.{0,10}Toast提示.概率总和必须等于100%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.3 操作按钮（保存配置）, quote: "校验失败：Toast提示「概率总和必须等于100%，当前为{X}%」"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "normal/gold/diamond"
     verifiable_pattern: '普通.*黄金.*钻石'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（盲盒配置）, quote: "盲盒风格 | 单选卡片 | 是 | 普通 | 普通/黄金/钻石 | 盲盒外观风格"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "1-20，默认6"
     verifiable_pattern: '盲盒数量.*1~20.*整数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（盲盒配置）, quote: "盲盒数量 | 滑块 | 是 | 6 | 1~20，整数 | 盲盒总数"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '发放数量.*≥1.*整数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（奖品配置）, quote: "发放数量 | 数字输入 | 是 | 1 | ≥1，整数 | 每个奖品的发放数量"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '活动规则.*文本域.*是.*非空'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/盲盒抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "活动规则 | 文本域 | 是 | — | 非空 | 活动规则说明"}
     extracted_by: ai
     confidence: 0.85

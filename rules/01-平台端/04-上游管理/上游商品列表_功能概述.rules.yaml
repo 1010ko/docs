@@ -7,7 +7,7 @@ rules:
     expected_value: "active/inactive"
     verifiable_pattern: "active|inactive"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游商品列表_功能概述.md, section: 9.1 上游商品上下架状态机, quote: "已上架 | active | 商品正常销售 | 管理员上架操作 | 已下架\n已下架 | inactive | 商品已下架 | 管理员下架操作 | 已上架"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "2秒后返回结果"
     verifiable_pattern: 'setTimeout.*2000|2秒后'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游商品列表_功能概述.md, section: 13.2 特殊交互, quote: "2秒后返回测试结果：成功则变更为\"正常\"并展示绿色Toast；失败则变更为\"失效\"并展示红色Toast。"}
     extracted_by: ai
     confidence: 0.75

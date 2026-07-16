@@ -37,7 +37,7 @@ rules:
     expected_value: "MRC-YYYYMMDD+6位序号"
     verifiable_pattern: 'MRC-\d{8}'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 3.4 充值单号规则, quote: "格式：`MRC-YYYYMMDD` + 6位序号\n示例：`MRC-20260709000001`\n唯一性：每笔充值订单对应唯一充值单号"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "200"
     verifiable_pattern: 'remark.*maxLength.*200|备注.*200字符'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 10.2 特殊交互, quote: "点击「添加备注」打开备注弹窗，包含文本域（≤200字符）"}
     extracted_by: ai
     confidence: 0.75

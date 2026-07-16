@@ -37,7 +37,7 @@ rules:
     expected_value: "手动确认或24小时自动确认"
     verifiable_pattern: '消费者主动确认 → `pending_complete` → `completed`.*T\+1自动确认 → 超过24小时未操作 → 自动变为 `completed`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（双触发完成逻辑）, quote: "**双触发完成逻辑**：\n- 消费者主动确认 → `pending_complete` → `completed`\n- T+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "见映射表"
     verifiable_pattern: "paid.*已支付/待领取.*status === 'paid' \\|\\| 'delivered'.*pending_complete.*待完成.*status === 'pending_complete'"
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.3 Tab状态映射, quote: "`paid` | 已支付/待领取 | `status === 'paid' \\|\\| 'delivered'` | paid + delivered 合并\n`pending_complete` | 待完成 | `status === 'pending_complete'` | 动态计算\n**原型勘误**：原 PRD 将\"已支付·待领取\"映射为单一 `paid`，将\"待完成\"映射为 `delivered + pending_complete`，与原型 `getTabFilteredOrders()` 实际逻辑不符。原型中 `delivered`（卡密就绪）合并入\"已支付/待领取\" Tab，`pending_complete` 单独成 Tab。已按原型对齐。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "见按状态操作矩阵"
     verifiable_pattern: "pending_payment.*查看订单.*取消订单.*去支付.*delivered.*确认查收.*dispute.*查看进度、补充证据"
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.4 操作按钮矩阵, quote: "`pending_payment` | 查看订单(outline)、取消订单(danger)、去支付(primary)\n`paid` | 查看订单(outline)、联系客服(outline)\n`delivered` | 查看订单(outline)、确认查收(primary)\n`pending_complete` | 查看订单(outline)、确认到账(primary)、联系客服(outline)\n`completed` | 再次购买(outline)、查看订单(primary)、联系客服(outline)\n`dispute` | 查看订单(outline)、查看进度(outline)、补充证据(outline)、联系客服(outline)\n`cancelled` | 再次购买(outline)、查看订单(outline)"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "类型必选+描述必填，图片可选≤5张单张≤5MB"
     verifiable_pattern: '校验：争议类型必选 \+ 描述必填.*最多5张，单张≤5MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 10.2 特殊交互, quote: "提交争议（submitDispute）\n校验：争议类型必选 + 描述必填\n证据上传交互：虚线边框拖拽区，支持点击选择和拖拽上传，最多5张，单张≤5MB"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '在售 → 将商品加入购物车.*已下架/售罄 → 提示.该商品已下架/售罄.'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.6 再次购买逻辑, quote: "检查商品是否仍在售\n在售 → 将商品加入购物车\n已下架/售罄 → 提示\"该商品已下架/售罄\"\n跳转至购物车页"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "查看/编辑/支付，均为个人数据(当前登录消费者)"
     verifiable_pattern: '查看 \| 查看订单列表、订单详情、时间线 \| 个人数据.*编辑 \| 取消订单、确认查收、发起争议、再次购买 \| 个人数据.*支付 \| 待付款订单去支付 \| 个人数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看订单列表、订单详情、时间线 | 个人数据（当前登录消费者）\n编辑 | 取消订单、确认查收、发起争议、再次购买 | 个人数据（当前登录消费者）\n支付 | 待付款订单去支付 | 个人数据（当前登录消费者）"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "实时过滤+desc/asc循环切换"
     verifiable_pattern: '实时搜索：过滤orderId和items\[\].name.*排序切换：desc\(最新优先\)↔asc\(最旧优先\)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 9. 业务流程图（搜索与排序）, quote: "实时搜索：过滤orderId和items[].name\n排序切换：desc(最新优先)↔asc(最旧优先)"}
     extracted_by: ai
     confidence: 0.8

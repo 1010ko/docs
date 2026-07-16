@@ -7,7 +7,7 @@ rules:
     expected_value: "pending_submit|received|financial_review|pending_payment|paid|voided|disputed|payment_failed"
     verifiable_pattern: 'pending_submit|received|financial_review|pending_payment|paid|voided|disputed|payment_failed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机, quote: "待提交申请 | `pending_submit` | 结算单已生成，等待提交审核 | 提交申请 / 作废 | 否"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "voided终态不可恢复；paid可发起争议"
     verifiable_pattern: '作废为终态，不可恢复.*已支付后可发起争议'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机, quote: "作废为终态，不可恢复；已支付后可发起争议，争议需人工处理"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "最少4字符"
     verifiable_pattern: '驳回原因 \| textarea \| 是 \| 最少4个字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.4 弹窗功能, quote: "驳回原因 | textarea | 是 | 最少4个字符"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "待提交申请/已接收/财务审核中 可作废"
     verifiable_pattern: '结算单状态为\"待提交申请\"/\"已接收\"/\"财务审核中\"之一'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 4. 业务场景 场景JS-06, quote: "前置条件 | 结算单状态为\"待提交申请\"/\"已接收\"/\"财务审核中\"之一"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "支付失败->{待支付|已作废}"
     verifiable_pattern: '支付失败 \| 重新支付 \| 待支付'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.3 状态特定操作, quote: "支付失败 | 重新支付 | 待支付；支付失败 | 作废 | 已作废"}
     extracted_by: ai
     confidence: 0.85

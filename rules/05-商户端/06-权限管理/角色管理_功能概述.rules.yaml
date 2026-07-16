@@ -52,7 +52,7 @@ rules:
     expected_value: "4项"
     verifiable_pattern: 'super-admin.*ops.*finance.*readonly'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.2 预设角色, quote: "超级管理员 | `super-admin` | 金色 #F59E0B | 拥有全部权限\n运营人员 | `ops` | 蓝色 #1677FF | 商品和订单管理权限\n财务人员 | `finance` | 绿色 #10B981 | 账户和对账权限\n只读用户 | `readonly` | 紫色 #8B5CF6 | 仅查看权限"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "预设角色不可删除"
     verifiable_pattern: '预设角色（超级管理员/运营人员/财务人员/只读用户）不可删除'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 10.2 特殊交互, quote: "预设角色保护：预设角色（超级管理员/运营人员/财务人员/只读用户）不可删除。"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "7种（映射代码操作段 stats-view|view|edit|create|delete|assign-permission|assign-user）"
     verifiable_pattern: '仅看盘.*查看.*编辑.*添加.*删除.*分配权限.*分配用户'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 功能权限Tab-权限矩阵, quote: "仅看盘 | 只能查看，不能操作 | 与其他操作权限互斥\n查看 | 查看页面和数据 | —\n编辑 | 编辑已有数据 | —\n添加 | 新增数据 | —\n删除 | 删除数据 | —\n分配权限 | 分配权限给其他角色 | —\n分配用户 | 分配用户给角色 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "互斥"
     verifiable_pattern: '勾选.仅看盘.\s*→\s*自动取消其他操作权限.*勾选其他操作权限\s*→\s*自动取消.仅看盘.'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 3.3 "仅看盘"互斥逻辑, quote: "\"仅看盘\"权限与其他操作权限互斥：\n- 勾选\"仅看盘\" → 自动取消其他操作权限\n- 勾选其他操作权限 → 自动取消\"仅看盘\""}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "3值×4字段"
     verifiable_pattern: '账户余额.*充值金额、消耗明细.*对账单明细.*客户联系方式'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 字段权限Tab, quote: "账户余额 | ✅ | ○ | ○\n充值金额、消耗明细 | ✅ | ○ | ○\n对账单明细 | ✅ | ○ | ○\n客户联系方式 | ✅ | ○ | ○\n提示信息：红色提示\"商户端敏感字段权限控制\"——账户余额、充值/消耗明细、对账单明细、客户联系方式"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "1-50字符"
     verifiable_pattern: '不能为空，长度1-50字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.4.1 表单字段说明, quote: "角色名称 | 文本输入 | 是 | 无 | 不能为空，长度1-50字符 | 角色显示名称"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "英文/数字/下划线，编辑只读"
     verifiable_pattern: '只允许英文、数字、下划线.*编辑时该字段只读'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 字段详细说明-角色编码, quote: "规则2：只允许英文、数字、下划线\n规则3：编辑时该字段只读"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "0-200字符"
     verifiable_pattern: '角色描述.*长度0-200字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.4.1 表单字段说明, quote: "角色描述 | 文本域 | 否 | 无 | 长度0-200字符 | 描述角色职责范围"}
     extracted_by: ai
     confidence: 0.8
@@ -187,7 +187,7 @@ rules:
     expected_value: "查看/编辑/添加/删除，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*添加.*本商户数据.*删除.*仅自定义角色.*本商户数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看角色列表、查看角色详情、查看权限配置 | 本商户数据\n编辑 | 编辑角色信息、配置功能/字段/数据权限、分配操作员 | 本商户数据\n添加 | 新增角色 | 本商户数据\n删除 | 删除角色（仅自定义角色，预设角色不可删除） | 本商户数据"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "不分页"
     verifiable_pattern: '每页默认显示：全部角色（角色数量一般较少，不做分页）'
     priority: low
-    status: pending
+    status: active
     source: {file: 05-商户端/06-权限管理/角色管理_功能概述.md, section: 7.3 数据列表（左侧角色列表分页规则）, quote: "每页默认显示：全部角色（角色数量一般较少，不做分页）\n分页控件位置：无"}
     extracted_by: ai
     confidence: 0.8

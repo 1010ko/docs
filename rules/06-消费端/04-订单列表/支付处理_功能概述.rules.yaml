@@ -7,7 +7,7 @@ rules:
     expected_value: "6"
     verifiable_pattern: '6\s*位.*支付密码'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.3 支付密码验证逻辑, quote: "6位支付密码输入（圆点UI）……6位输入完成后自动触发验证"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "0.92"
     verifiable_pattern: '92%概率成功|8%概率失败'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.4 支付执行逻辑, quote: "完成回调（4500ms）├── 92%概率成功 → switchStep(3) └── 8%概率失败 → handlePaymentFailure('NETWORK_ERROR')"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "0.95"
     verifiable_pattern: '95%.*成功率|Math\.random\(\)\s*<\s*0\.95'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.5 结果轮询逻辑, quote: "finalizePayment() ├── 成功率 95%（Math.random() < 0.95）├── 写入 `fulomax_payment_result` └── 失败时附加 reason='timeout', errorCode='PAYMENT_PENDING'"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "500ms/20次"
     verifiable_pattern: 'setInterval.*500|maxPolls\s*=\s*20'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.5 结果轮询逻辑, quote: "setInterval 间隔 500ms……最大轮询次数 maxPolls = 20……终止条件：progress >= 100 或 pollCount >= maxPolls"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "6种错误码"
     verifiable_pattern: 'NETWORK_ERROR.*TIMEOUT.*GATEWAY_ERROR.*INSUFFICIENT_BALANCE.*USER_CANCELLED.*PAYMENT_PENDING'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.7 错误码定义, quote: "NETWORK_ERROR | 网络连接异常……TIMEOUT | 支付超时……GATEWAY_ERROR | 支付网关繁忙……INSUFFICIENT_BALANCE | 账户余额不足……USER_CANCELLED | 用户主动取消……PAYMENT_PENDING | 支付结果确认中"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "Step1/Step2拦截"
     verifiable_pattern: 'beforeunload.*Step\s*1.*Step\s*2'
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付处理_功能概述.md, section: 3.8 页面离开保护, quote: 'Step 1 或 Step 2 进行中 └── 弹出确认提示"支付正在进行中，确定离开吗？" Step 3 或已完成 └── 允许离开'}
     extracted_by: ai
     confidence: 0.85

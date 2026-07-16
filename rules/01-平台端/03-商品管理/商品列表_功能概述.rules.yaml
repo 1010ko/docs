@@ -22,7 +22,7 @@ rules:
     expected_value: "单选（1个）"
     verifiable_pattern: 'targetMarket.*single|市场.*单选'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.8 商品编辑弹窗, quote: "目标市场仅支持单选（一个商品仅归属一个目标市场），提示\"仅可选择1个市场\""}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "仅平台端可见"
     verifiable_pattern: 'costPrice.*role.*admin|成本价.*平台'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 3.4 价格体系, quote: "成本价 | 供应商采购成本 | 仅平台端"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "跳过status=在售的商品"
     verifiable_pattern: 'batchOnSale.*skip|已上架.*跳过'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.4 批量操作栏, quote: "批量上架：自动跳过状态=在售的商品，提示跳过数量"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "跳过status=已下架的商品"
     verifiable_pattern: 'batchOffShelf.*skip|已下架.*跳过'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.4 批量操作栏, quote: "批量下架：自动跳过状态=已下架的商品，提示跳过数量"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "virtual_card/virtual_direct/virtual_api/service"
     verifiable_pattern: "virtual_card|virtual_direct|virtual_api|service"
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.2 字段定义, quote: "商品类型 | 枚举 | 是 | 可选值：virtual_card / virtual_direct / virtual_api / service"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "建议售价 >= 成本价"
     verifiable_pattern: 'suggestedPrice.*>=.*costPrice|建议售价.*成本价'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "建议售价必须 ≥ 成本价，否则提示\"建议售价不能低于成本价\""}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "成本价 > 0"
     verifiable_pattern: 'costPrice.*>\s*0'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "成本价必须 > 0，否则提示\"成本价必须大于 0\""}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "10000"
     verifiable_pattern: '10000|10,000'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.4 导入限制, quote: "单次导入数据量 ≤ 10000 条，超出时提示\"单次导入不可超过 10000 条，请分批导入\""}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "分类必须已存在"
     verifiable_pattern: '分类不存在|category.*not.*exist'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "商品分类必须为平台已存在的分类，否则提示\"分类不存在\""}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "approved"
     verifiable_pattern: '供应商未审核|supplier.*approved'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.12.3 校验规则, quote: "供应商必须为已审核（approved）状态，否则提示\"供应商未审核或不存在\""}
     extracted_by: ai
     confidence: 0.85

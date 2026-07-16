@@ -22,7 +22,7 @@ rules:
     expected_value: "5种"
     verifiable_pattern: '综合排序.*销量优先.*价格升序.*价格降序.*最新上架'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.2 排序逻辑, quote: "综合排序 | 运营权重分 | 降序 | 默认排序，综合销量、上架时间、运营权重\n销量优先 | `salesCount` | 降序 | 按累计销量从高到低\n价格升序 | `price` | 升序 | 按价格从低到高\n价格降序 | `price` | 降序 | 按价格从高到低\n最新上架 | `createdAt` | 降序 | 按创建时间从新到旧"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "全部SKU stock=0才售罄"
     verifiable_pattern: '所有SKU stock = 0 → 商品卡片显示.已售罄.遮罩.*任一SKU stock > 0 → 正常展示，可加购'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.4 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩\n  └── \"加入购物车\"按钮置灰不可点击\n任一SKU stock > 0 → 正常展示，可加购"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '触发条件 \| URL `\?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在.*自动消失 \| 8秒后自动移除.*清理 \| 显示后移除 localStorage 选中优惠券'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.5 优惠券Banner逻辑, quote: "触发条件 | URL `?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在\n自动消失 | 8秒后自动移除\n清理 | 显示后移除 localStorage 选中优惠券"}
     extracted_by: ai
     confidence: 0.8
@@ -82,7 +82,7 @@ rules:
     expected_value: "价格取最低SKU价，库存取SKU总和"
     verifiable_pattern: '价格展示：SKU 最低 price.*库存展示：SKU 总 stock'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.1 商品数据来源, quote: "价格展示：SKU 最低 price\n库存展示：SKU 总 stock"}
     extracted_by: ai
     confidence: 0.85

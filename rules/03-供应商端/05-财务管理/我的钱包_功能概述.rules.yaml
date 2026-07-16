@@ -7,7 +7,7 @@ rules:
     expected_value: "¥1,000"
     verifiable_pattern: '最低提现金额\s*¥1,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "¥50,000"
     verifiable_pattern: '单笔限额\s*¥50,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "≤¥200,000/日"
     verifiable_pattern: '单日累计提现不超过\s*¥200,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "单日限额 | 单日累计提现不超过 ¥200,000"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "待处理订单保证金+售后冻结金额"
     verifiable_pattern: '待处理订单保证金、售后冻结金额不可提现'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "冻结规则 | 待处理订单保证金、售后冻结金额不可提现"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "T+7~T+15"
     verifiable_pattern: 'T\+7\s*~\s*T\+15'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "结算周期 | 按平台与供应商约定的结算周期执行（通常为 T+7 ~ T+15）"}
     extracted_by: ai
     confidence: 0.75
@@ -112,7 +112,7 @@ rules:
     expected_value: "四项构成"
     verifiable_pattern: '销售收入待结算\s*\+\s*服务费返还\s*\+\s*退款押金释放\s*\+\s*其他收入'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "余额构成 | 销售收入待结算 + 服务费返还 + 退款押金释放 + 其他收入"}
     extracted_by: ai
     confidence: 0.82
@@ -142,7 +142,7 @@ rules:
     expected_value: "pending→settled→frozen→{completed,rejected}；rejected→unfrozen"
     verifiable_pattern: '冻结中.{0,10}已到账、已拒绝.{0,20}已拒绝.{0,10}已解冻'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 8 状态机定义-状态说明, quote: "已拒绝 | rejected | 提现审核未通过 | 平台审核拒绝 | 已解冻"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.3.3 提现记录列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
@@ -217,7 +217,7 @@ rules:
     expected_value: "默认时间倒序，可切换升降序"
     verifiable_pattern: '默认按时间倒序.{0,10}支持升序/降序切换'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.3 数据列表-交互说明, quote: "排序：点击表头排序图标，支持升序/降序切换；默认按时间倒序"}
     extracted_by: ai
     confidence: 0.75
@@ -247,7 +247,7 @@ rules:
     expected_value: ">0且≥1000且≤可用余额且≤50000"
     verifiable_pattern: '金额>0、≥¥1,000、≤可用余额、单笔≤¥50,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-提现申请弹窗交互, quote: "提交时前端校验：金额>0、≥¥1,000、≤可用余额、单笔≤¥50,000；校验失败时Toast提示具体原因并定位到错误字段"}
     extracted_by: ai
     confidence: 0.85

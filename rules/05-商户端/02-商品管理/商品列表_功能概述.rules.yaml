@@ -7,7 +7,7 @@ rules:
     expected_value: "基础信息+连接状态平台维护，对接配置商户维护"
     verifiable_pattern: '商品基础信息（名称、分类、API码、单价）由平台端维护，商户不可修改.{0,20}商品API连接状态由平台端控制，商户不可自行操作'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 3.1 商品数据范围, quote: "商品基础信息（名称、分类、API码、单价）由平台端维护，商户不可修改；商品API连接状态由平台端控制，商户不可自行操作；商户可编辑的配置项仅限商户侧对接参数（回调地址、API密钥、通知设置）"}
     extracted_by: ai
     confidence: 0.88
@@ -22,7 +22,7 @@ rules:
     expected_value: "disconnected|connecting|connected|failed"
     verifiable_pattern: 'disconnected.*connecting.*connected.*failed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 8 状态机定义-状态说明, quote: "待连接 | disconnected ... 连接中 | connecting ... 已连接 | connected ... 连接失败 | failed"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "见转换表"
     verifiable_pattern: '连接中 \| connecting.{0,30}已连接、连接失败、待连接'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 8 状态机定义-状态说明, quote: "连接中 | connecting | API正在建立连接 | 平台配置API后 | 已连接、连接失败、待连接"}
     extracted_by: ai
     confidence: 0.82
@@ -52,7 +52,7 @@ rules:
     expected_value: "3步检测，每步success|warning|error"
     verifiable_pattern: 'Step 1: 检查接口地址.{0,100}Step 2: 验证认证凭证.{0,100}Step 3: 测试请求响应'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 3.2 API连接测试流程, quote: "Step 1: 检查接口地址 ... Step 2: 验证认证凭证 ... Step 3: 测试请求响应 ... 结果：success ✅ / warning ⚠️ / error ❌"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "HTTP 200"
     verifiable_pattern: 'API端点URL可达，HTTP状态码200'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.4.4 API连接测试模态框, quote: "Step 1 | 检查接口地址 | API端点URL可达，HTTP状态码200"}
     extracted_by: ai
     confidence: 0.82
@@ -82,7 +82,7 @@ rules:
     expected_value: "充值卡|视频|游戏|音乐|礼品卡"
     verifiable_pattern: '全部/充值卡/视频/游戏/音乐/礼品卡'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.2 筛选查询区, quote: "分类 | 下拉选择 | 全部/充值卡/视频/游戏/音乐/礼品卡 | 精确匹配"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "回调地址URL 1-200；API密钥8-64；通知设置三选一默认全部通知"
     verifiable_pattern: '回调地址 \| 文本输入 \| 否 \| 空 \| URL格式，长度1-200.{0,50}API密钥 \| 文本输入 \| 否 \| 空 \| 长度8-64.{0,50}通知设置 \| 下拉选择 \| 否 \| 全部通知'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.4.3 编辑配置模态框, quote: "回调地址 | 文本输入 | 否 | 空 | URL格式，长度1-200 ... API密钥 | 文本输入 | 否 | 空 | 长度8-64 ... 通知设置 | 下拉选择 | 否 | 全部通知 | 全部通知/仅失败通知/不通知"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
@@ -127,7 +127,7 @@ rules:
     expected_value: "仅单价列可排序"
     verifiable_pattern: '仅单价列支持排序'
     priority: low
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.3 数据列表-交互说明, quote: "排序：点击表头排序图标，支持升序/降序切换（仅单价列支持排序）"}
     extracted_by: ai
     confidence: 0.78
@@ -142,7 +142,7 @@ rules:
     expected_value: "1-50字符"
     verifiable_pattern: '商品名称或API码模糊搜索，长度1-50'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/02-商品管理/商品列表_功能概述.md, section: 7.2 筛选查询区, quote: "搜索 | 文本输入 | 自由输入，商品名称或API码模糊搜索，长度1-50 | 模糊匹配"}
     extracted_by: ai
     confidence: 0.8

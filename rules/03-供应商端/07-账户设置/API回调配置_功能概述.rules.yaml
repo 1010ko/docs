@@ -7,7 +7,7 @@ rules:
     expected_value: "4个端点，方法分别为POST/GET/POST/PUT"
     verifiable_pattern: '库存同步回调 \| POST.{0,10}卡密获取接口 \| GET.{0,10}发货结果通知 \| POST.{0,10}退款回调通知 \| PUT'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.2 四个回调端点, quote: "库存同步回调 | POST | 上游→平台 ... 卡密获取接口 | GET | 平台→供应商 ... 发货结果通知 | POST | 供应商→平台 ... 退款回调通知 | PUT | 平台→供应商"}
     extracted_by: ai
     confidence: 0.88
@@ -22,7 +22,7 @@ rules:
     expected_value: "仅HTTPS"
     verifiable_pattern: '仅支持HTTPS协议，HTTP协议不被接受'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "URL格式 | 仅支持HTTPS协议，HTTP协议不被接受"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "退款端点默认禁用，其余默认启用"
     verifiable_pattern: '退款回调通知默认禁用，其余默认启用|状态 \| 默认禁用，按需启用'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 7.2.1 表单字段说明, quote: "启用状态 | 开关 | 是 | 退款回调通知默认禁用，其余默认启用"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "HMAC-SHA256(默认)|RSA-SHA256"
     verifiable_pattern: '签名算法 \| 二选一 \| HMAC-SHA256（默认）/ RSA-SHA256'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.3 认证与安全机制, quote: "签名算法 | 二选一 | HMAC-SHA256（默认）/ RSA-SHA256"}
     extracted_by: ai
     confidence: 0.88
@@ -67,7 +67,7 @@ rules:
     expected_value: "30分钟|2小时(默认)|24小时"
     verifiable_pattern: 'Token有效期 \| 三选一 \| 2小时（默认）/ 30分钟 / 24小时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.3 认证与安全机制, quote: "Token有效期 | 三选一 | 2小时（默认）/ 30分钟 / 24小时"}
     extracted_by: ai
     confidence: 0.88
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '重新生成密钥对后，旧密钥立即失效，需更新所有调用方'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "密钥重置 | 重新生成密钥对后，旧密钥立即失效，需更新所有调用方"}
     extracted_by: ai
     confidence: 0.88
@@ -97,7 +97,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'API调用必须携带签名，签名算法由配置决定'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "签名强制 | API调用必须携带签名，签名算法由配置决定"}
     extracted_by: ai
     confidence: 0.88
@@ -112,7 +112,7 @@ rules:
     expected_value: "401"
     verifiable_pattern: 'Token过期后API调用返回401.{0,10}需重新获取Token'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "Token过期 | Token过期后API调用返回401，需重新获取Token"}
     extracted_by: ai
     confidence: 0.88
@@ -127,7 +127,7 @@ rules:
     expected_value: "60秒，超时轮询补偿"
     verifiable_pattern: '回调超时 \| 默认60秒（API供货规则），超时后启动轮询补偿'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "回调超时 | 默认60秒（API供货规则），超时后启动轮询补偿"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '同一订单多次回调只处理第一次，后续返回已有结果'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "幂等校验 | 同一订单多次回调只处理第一次，后续返回已有结果"}
     extracted_by: ai
     confidence: 0.88
@@ -157,7 +157,7 @@ rules:
     expected_value: "主线路故障自动切换备用线路"
     verifiable_pattern: '支持主线路和备用线路，主线路故障时自动切换'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "主备线路 | 支持主线路和备用线路，主线路故障时自动切换"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "unconfigured|enabled|normal|abnormal|disabled"
     verifiable_pattern: 'unconfigured.*enabled.*normal.*abnormal.*disabled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 8 状态机定义-状态说明, quote: "未配置 | unconfigured ... 已启用 | enabled ... 正常 | normal ... 异常 | abnormal ... 已禁用 | disabled"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "见转换表"
     verifiable_pattern: '已启用 \| enabled.{0,30}正常、异常、已禁用'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 8 状态机定义-状态说明, quote: "已启用 | enabled | 端点已配置URL并开启启用开关 | 配置完成并启用 | 正常、异常、已禁用"}
     extracted_by: ai
     confidence: 0.82
@@ -202,7 +202,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 7.4.1 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
@@ -217,7 +217,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '支持点击复制AppSecret（需二次身份验证或密码确认）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 10.2 特殊交互, quote: "AppSecret复制：支持点击复制AppSecret（需二次身份验证或密码确认）"}
     extracted_by: ai
     confidence: 0.82

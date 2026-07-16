@@ -7,7 +7,7 @@ rules:
     expected_value: "可用余额+冻结金额"
     verifiable_pattern: '账户余额.*可用余额.*冻结金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.1 账户总览区, quote: "账户余额 | 反映账户总资金 | 可用余额+冻结金额"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "下单冻结→完成扣款/失败解冻"
     verifiable_pattern: '资金冻结：下单.*可用余额冻结.*履约完成扣款/失败解冻'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 3.1 账户资金模型, quote: "资金冻结：下单 → 可用余额冻结 → 履约完成扣款/失败解冻"}
     extracted_by: ai
     confidence: 0.8
@@ -37,7 +37,7 @@ rules:
     expected_value: "调用次数×单价"
     verifiable_pattern: '调用次数\s*×\s*单价\s*=\s*扣减金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 3.3 消耗明细计算, quote: "调用次数 × 单价 = 扣减金额"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "扣减前余额-扣减金额"
     verifiable_pattern: '扣减后余额\s*=\s*扣减前余额\s*-\s*扣减金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 3.3 消耗明细计算, quote: "扣减后余额 = 扣减前余额 - 扣减金额"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "10-100000"
     verifiable_pattern: '最低.*¥10.*最高.*¥100,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.6.2 充值模态框（限额规则）, quote: "**限额规则**（用户已确认决策）：\n- 最低充值金额：¥10\n- 最高充值金额：¥100,000"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "3项"
     verifiable_pattern: '银行转账.*支付宝.*微信支付'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.6.2 充值模态框, quote: "支付方式 | 下拉选择 | 是 | 无 | 必须选择 | 银行转账/支付宝/微信支付"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "8档"
     verifiable_pattern: '8档预设：¥500/¥1,000/¥2,000/¥5,000/¥10,000/¥20,000/¥50,000/¥100,000'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.6.2 充值模态框, quote: "8档预设：¥500/¥1,000/¥2,000/¥5,000/¥10,000/¥20,000/¥50,000/¥100,000（4列×2行网格布局）"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "见校验顺序表"
     verifiable_pattern: '金额为空或非数字.*amount\s*≤\s*0.*amount\s*<\s*10.*amount\s*>\s*100000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.6.2 充值模态框（校验规则）, quote: "1 | 金额为空或非数字 | \"请输入有效的充值金额\"\n2 | amount ≤ 0 | \"充值金额必须为正数\"\n3 | amount < 10 | \"充值金额不能低于¥10\"\n4 | amount > 100000 | \"单次充值金额不能超过¥100,000\""}
     extracted_by: ai
     confidence: 0.9
@@ -157,7 +157,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.4.2 消耗明细数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
@@ -172,7 +172,7 @@ rules:
     expected_value: "1-50"
     verifiable_pattern: '搜索商品名称.*长度1-50'
     priority: normal
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 7.4.1 筛选查询区, quote: "搜索 | 文本输入 | 自由输入，占位符\"搜索商品名称...\"，长度1-50 | 模糊匹配"}
     extracted_by: ai
     confidence: 0.8
@@ -187,7 +187,7 @@ rules:
     expected_value: "查看/编辑，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*编辑.*发起在线充值.*本商户数据'
     priority: critical
-    status: pending
+    status: active
     source: {file: 05-商户端/04-账号管理/账户总览_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看账户余额、查看消耗明细、查看充值记录、查看统计卡片 | 本商户数据\n编辑 | 发起在线充值 | 本商户数据"}
     extracted_by: ai
     confidence: 0.85

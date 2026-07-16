@@ -7,7 +7,7 @@ rules:
     expected_value: "completed状态订单"
     verifiable_pattern: 'status.*completed|已完成订单'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品销售_功能概述.md, section: 3.1 销售数据聚合逻辑, quote: "数据源：已完成订单（completed状态）"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "总销售额 / 总销量"
     verifiable_pattern: 'avgPrice.*totalAmount.*totalQty|平均售价'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品销售_功能概述.md, section: 3.1 销售数据聚合逻辑, quote: "平均售价 = 总销售额 / 总销量"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "按SPU行数计算"
     verifiable_pattern: 'pagination.*spu|分页.*SPU行数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品销售_功能概述.md, section: 7.3 分页, quote: "分页计算规则 | 仅按SPU行数计算分页，展开SKU子行不影响分页总数"}
     extracted_by: ai
     confidence: 0.85

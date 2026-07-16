@@ -7,7 +7,7 @@ rules:
     expected_value: "valid|expiring|urgent|expired|unconfigured"
     verifiable_pattern: '正常 \| valid.*即将过期 \| expiring.*紧急过期 \| urgent.*已过期 \| expired.*未配置 \| unconfigured'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 3.2 SSL证书状态规则, quote: "正常 | valid | SSL正常 | 证书有效且剩余有效期 > 30天\n即将过期 | expiring | SSL即将过期 | 证书剩余有效期 ≤ 30天 且 > 7天\n紧急过期 | urgent | SSL紧急过期 | 证书剩余有效期 ≤ 7天\n已过期 | expired | SSL已过期 | 证书已过期，域名不可用于新建链接\n未配置 | unconfigured | 未配置SSL | 域名未上传SSL证书"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: ">30天正常 / 7-30天即将过期 / ≤7天紧急过期 / 0天已过期"
     verifiable_pattern: '剩余有效期 ≤ 30天.*系统 SHALL 将SSL状态标记为"即将过期".*剩余有效期 ≤ 7天.*系统 SHALL 将SSL状态标记为"紧急过期"'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN SSL证书剩余有效期 ≤ 30天] 系统 SHALL 将SSL状态标记为\"即将过期\"并触发系统通知。\n[WHEN SSL证书剩余有效期 ≤ 7天] 系统 SHALL 将SSL状态标记为\"紧急过期\"并触发紧急通知。"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "已过期域名不可用于新建链接"
     verifiable_pattern: 'SSL证书已过期.*系统 SHALL 将SSL状态标记为"已过期"，域名不可用于新建投放链接'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN SSL证书已过期] 系统 SHALL 将SSL状态标记为\"已过期\"，域名不可用于新建投放链接。"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "已停用 或 SSL已过期/未配置 → 从新建链接可选列表排除"
     verifiable_pattern: '域名状态为"已停用"或SSL状态为"已过期"/"未配置SSL".*系统 SHALL 在新建投放链接时将该域名从可选列表中排除'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 域名状态为\"已停用\"或SSL状态为\"已过期\"/\"未配置SSL\"] 系统 SHALL 在新建投放链接时将该域名从可选列表中排除。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: '已启用 \| enabled.*已停用 \| disabled'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 8.1 域名启用状态机, quote: "已启用 | enabled | 域名正常可用（需SSL状态正常），新建链接时可选择 | 新建默认/管理员启用 | 已停用\n已停用 | disabled | 域名不可用，新建链接时不可选择，已有链接不受影响 | 管理员停用 | 已启用"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "绑定链接数=0才能删除"
     verifiable_pattern: '校验该域名绑定投放链接数，若 > 0 则禁止删除.*若 = 0 则弹出二次确认框'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击\"删除\"] 系统 SHALL 校验该域名绑定投放链接数，若 > 0 则禁止删除并提示\"该域名已绑定 {N} 条投放链接，请先解除绑定后再删除\"；若 = 0 则弹出二次确认框，确认后删除。"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "enabled"
     verifiable_pattern: '状态 \| 单选 \| 是 \| 已启用/已停用，默认"已启用"'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.3 新增/编辑域名弹窗, quote: "状态 | 单选 | 是 | 已启用/已停用，默认\"已启用\""}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "≤200字符"
     verifiable_pattern: '域名描述 \| 文本域 \| 否 \| 域名用途说明，最多200字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.3 新增/编辑域名弹窗, quote: "域名描述 | 文本域 | 否 | 域名用途说明，最多200字符"}
     extracted_by: ai
     confidence: 0.9
@@ -127,7 +127,7 @@ rules:
     expected_value: "PEM格式"
     verifiable_pattern: 'SSL证书文件 \| 文件上传 \| 是 \| PEM格式证书文件.*SSL私钥文件 \| 文件上传 \| 是 \| PEM格式私钥文件'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.3 新增/编辑域名弹窗, quote: "SSL证书文件 | 文件上传 | 是 | PEM格式证书文件，含证书链\nSSL私钥文件 | 文件上传 | 是 | PEM格式私钥文件"}
     extracted_by: ai
     confidence: 0.9
@@ -142,7 +142,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/域名配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员进入域名配置页面] 系统 SHALL 展示筛选栏、新增按钮和域名数据列表，默认每页10条。"}
     extracted_by: ai
     confidence: 0.9

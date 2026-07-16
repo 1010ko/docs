@@ -7,7 +7,7 @@ rules:
     expected_value: "3-50"
     verifiable_pattern: 'length.{0,10}(3|50)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "长度 3-50，仅字母/数字/下划线"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "仅字母/数字/下划线"
     verifiable_pattern: '[A-Za-z0-9_]\+'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "用户名非空且 ≥ 3 位，仅字母/数字/下划线"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "6"
     verifiable_pattern: 'password.{0,15}(>=|min).{0,5}6'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "长度至少 6 位"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "4"
     verifiable_pattern: 'captcha.{0,15}4'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "4 位字符，不区分大小写"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "false"
     verifiable_pattern: 'toLowerCase|toUpperCase|case.?insensitive'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 3.1 登录校验链路, quote: "验证码非空且匹配（不区分大小写）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "UNAUTH/LOADING/AUTHED"
     verifiable_pattern: 'UNAUTH.*LOADING.*AUTHED'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 9. 状态机定义, quote: "`未登录` | UNAUTH | 未通过身份验证 | 访问登录页 | Loading\n`Loading` | LOADING | 登录请求处理中 | 点击登录按钮且校验通过 | 已登录、未登录\n`已登录` | AUTHED | 已通过身份验证 | 登录接口返回成功 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "仅用户名"
     verifiable_pattern: '记住我.*本地存储用户名'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 7.1 登录表单字段, quote: "勾选后本地存储用户名"}
     extracted_by: ai
     confidence: 0.8
@@ -127,7 +127,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '未登录用户无法访问任何后台页面.*自动跳转登录页'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/00-登陆/登录_功能概述.md, section: 11.2 安全需求, quote: "权限控制 | 未登录用户无法访问任何后台页面，自动跳转登录页"}
     extracted_by: ai
     confidence: 0.8

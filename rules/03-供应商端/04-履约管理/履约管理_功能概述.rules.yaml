@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 8.1 订单状态机（7态）, quote: "待确认 ──30min超时──▶ 自动退回平台；待确认 ── 供应商确认接单 ──▶ 处理中 ── 拒绝接单 ──▶ 已取消；处理中 ──▶ 已发货 / 履约异常；已发货 ──▶ 待完成 ── 采购方确认 ──▶ 已完成；履约异常 ── 可重试发货或升级处理"}
     extracted_by: ai
     confidence: 0.8
@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 卡密生命周期四值枚举——可用(available)/已使用(used)/已删除(deleted)/已过期(expired)，比库存管理文档定义的三值（无expired独立态）多一态
+    description: 卡密生命周期四值枚举（权威）——可用(available)/已使用(used)/已删除(deleted)/已过期(expired 独立态，便于筛选统计)；库存管理『过期标记为不可用』表述对齐四值模型（expired 即该标记的状态化）
     formal_spec: {key: inventory.card.status.enum, allowed: [available, used, deleted, expired]}
     expected_value: "available/used/deleted/expired"
     verifiable_pattern: '可用 \| `available`.*已使用 \| `used`.*已删除 \| `deleted`.*已过期 \| `expired`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 8.2 卡密生命周期（4态）, quote: "可用 | `available` | 卡密已导入且未使用 | 导入/输入卡密\n已使用 | `used` | 卡密已被订单消耗 | 订单发货确认\n已删除 | `deleted` | 供应商手动删除 | 供应商删除操作\n已过期 | `expired` | 超过失效时间 | 系统自动标记（默认30天）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["03-供应商端/02-商品与库存/库存管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: 库存管理文档定义卡密状态为三值（可用/已用/已删，过期视为"标记为不可用"而非独立状态），本文档定义为四值独立枚举（含expired），需人工裁决卡密状态模型是否含独立过期态, cluster: 供应商卡密状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["03-供应商端/02-商品与库存/库存管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: 库存管理文档定义卡密状态为三值（可用/已用/已删，过期视为"标记为不可用"而非独立状态），本文档定义为四值独立枚举（含expired），需人工裁决卡密状态模型是否含独立过期态, cluster: 供应商卡密状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(五件套收尾)：四值为准（expired 独立态），库存管理三值表述对齐"}
 
   - id: R04
     rule_type: condition
@@ -67,28 +67,28 @@ rules:
     expected_value: "fulfillment_rate*40 + response_time*30 + sla_rate*30"
     verifiable_pattern: '履约成功率\(近30天\)×40.{0,5}\+.{0,5}平均响应时间\(近100次\)×30.{0,5}\+.{0,5}SLA达标率×30'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.5 健康评分机制, quote: "健康评分公式：`履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30`"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.allocation.supplier_health_score.formula)", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义完全一致，无冲突，属跨端复述与交叉验证, cluster: 供应商健康评分, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(五件套收尾)：三因子公式与全平台权威一致，改引用视图激活（非重复噪音）"}
 
   - id: R06
     rule_type: threshold
-    description: 健康评分阈值分级——正常(≥80分,正常分配)/警告(50-79分,降低权重50%)/熔断(<50分或连续失败≥3次,暂停分配30分钟)，与supplier_perf.status.*系列定义一致
+    description: 健康评分阈值分级（引用视图，权威=绩效评估80/50两线+平台熔断3.7）——正常(≥80,权重100%)/警告(50-79,基础权重×50%)/熔断(<50或连续失败≥5次,暂停4小时)
     formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 3, weight: "0%", pause_minutes: 30}
     expected_value: "正常>=80；警告50-79降权50%；熔断<50或连续失败>=3暂停30分钟"
     verifiable_pattern: '正常（≥80分）：正常分配.*警告（50-79分）：降低权重50%.*熔断（<50分或连续失败≥3次）：暂停分配30分钟'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.5 健康评分机制, quote: "正常（≥80分）：正常分配\n警告（50-79分）：降低权重50%\n熔断（<50分或连续失败≥3次）：暂停分配30分钟"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "03-供应商端/05-财务管理/绩效评估_功能概述.rules.yaml#(supplier_perf.status.break.trigger)", conflict_with: [], preset_violation: null, quality_issue: 与绩效评估文档定义完全一致，无冲突，属跨文档交叉验证, cluster: 供应商健康评分, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(五件套收尾)：80/50两线引用+熔断档已对齐5次/4h（PRD 3.5同步改）"}
 
   - id: R07
     rule_type: enum

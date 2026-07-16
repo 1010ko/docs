@@ -37,7 +37,7 @@ rules:
     expected_value: "必填"
     verifiable_pattern: '企业用户名称.*必填|请填写企业用户名称'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 企业用户名称为空时] 系统 SHALL 显示错误提示\"请填写企业用户名称\"。"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "11位手机号格式"
     verifiable_pattern: '联系电话.*11位手机号格式'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.3 表单校验交互, quote: "联系电话需为11位手机号格式。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "active"
     verifiable_pattern: '新增模式下状态默认为.已启用'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 10.2.2 状态开关交互, quote: "新增模式下状态默认为\"已启用\"。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "1秒"
     verifiable_pattern: '1秒后自动跳转'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户表单_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 保存成功后] 系统 SHALL 在1秒后自动跳转至企业用户管理列表页。"}
     extracted_by: ai
     confidence: 0.85

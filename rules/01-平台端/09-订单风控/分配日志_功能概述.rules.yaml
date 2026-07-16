@@ -7,7 +7,7 @@ rules:
     expected_value: "pending|success|failed|timeout"
     verifiable_pattern: 'pending|success|failed|timeout'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "待分配 | pending | 订单已支付，等待分配引擎执行 | 订单支付完成 | 分配成功、分配失败、分配超时"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "success->履约; failed/timeout->待重试"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "分配失败 | failed | 分配引擎执行失败 | 无匹配供应商/规则异常/供应商拒绝 | 待重试（手动重试后）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "成功=链路/详情/规则详情；失败/待重试=链路/详情/手动重试"
     verifiable_pattern: '隐藏\"手动重试\"按钮.*隐藏\"规则详情\"按钮'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.4 需求（EARS格式）, quote: "分配状态为成功时，系统 SHALL 在操作列展示\"查看链路\"、\"查看详情\"、\"规则详情\"三个按钮，隐藏\"手动重试\"按钮。"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "6步链路"
     verifiable_pattern: '① 订单支付完成.*② 分配引擎接收订单.*③ 规则链评估'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 3.3 核心业务链路, quote: "① 订单支付完成 ─▶ ② 分配引擎接收订单 ... ⑥ 成功→进入履约 / 失败→待重试"}
     extracted_by: ai
     confidence: 0.8
@@ -67,7 +67,7 @@ rules:
     expected_value: "至少选中1条"
     verifiable_pattern: '若未选中任何记录，系统 SHALL 弹出警告提示'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员勾选日志记录后点击导出选中] 系统 SHALL 导出已选中的分配日志数据；若未选中任何记录，系统 SHALL 弹出警告提示。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "5分钟"
     verifiable_pattern: '支持定时刷新（默认5分钟）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.1 统计卡片, quote: "卡片数据随页面加载自动请求并渲染，支持定时刷新（默认5分钟）。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.3 数据列表, quote: "分页组件：表格底部使用标准分页组件（`Pagination`），默认每页10条，支持页码切换、上一页/下一页。"}
     extracted_by: ai
     confidence: 0.85

@@ -7,7 +7,7 @@ rules:
     expected_value: "¥1,000"
     verifiable_pattern: '最低提现金额\s*¥1,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "¥50,000"
     verifiable_pattern: '单笔限额\s*¥50,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "≤¥200,000/日"
     verifiable_pattern: '单日累计提现不超过\s*¥200,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "单日限额 | 单日累计提现不超过 ¥200,000"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "总余额-冻结金额"
     verifiable_pattern: '可用余额\s*=\s*总余额\s*-\s*冻结金额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "冻结规则 | 冻结金额 ¥25,000 不可提现，可用余额 = 总余额 - 冻结金额"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "工作日9:00-17:00，节假日顺延"
     verifiable_pattern: '工作日\s*9:00-17:00\s*处理，节假日顺延'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "处理时间 | 工作日 9:00-17:00 处理，节假日顺延"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "销售|扣费|提现"
     verifiable_pattern: '销售（收入）.{0,10}扣费（支出）.{0,10}提现（支出）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 3.3 业务规则, quote: "交易类型 | 销售（收入）、扣费（支出）、提现（支出）"}
     extracted_by: ai
     confidence: 0.88
@@ -127,7 +127,7 @@ rules:
     expected_value: ">0且≥1000且≤可用余额且≤50000"
     verifiable_pattern: '金额必须\s*>\s*0.{0,10}最低\s*¥1,000.{0,10}不超过可用余额.{0,10}单笔不超过\s*¥50,000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.4.1 申请提现弹窗-校验规则, quote: "金额必须 > 0\n- 最低 ¥1,000\n- 不超过可用余额\n- 单笔不超过 ¥50,000"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "pending|processing|completed|rejected|cancelled"
     verifiable_pattern: 'pending.*processing.*completed.*rejected.*cancelled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "待申请 | pending ... 处理中 | processing ... 已到账 | completed ... 已拒绝 | rejected ... 已取消 | cancelled"}
     extracted_by: ai
     confidence: 0.88
@@ -157,7 +157,7 @@ rules:
     expected_value: "pending→processing→{completed,rejected}；rejected→cancelled"
     verifiable_pattern: '处理中.{0,10}已到账、已拒绝.{0,20}已拒绝.{0,10}已取消'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 8 状态机定义-状态说明, quote: "已拒绝 | rejected | 平台审核未通过或银行打款失败 | 审核拒绝 | 已取消"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '交易流水表格.{0,100}每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.3.1 交易流水表格-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.82
@@ -187,7 +187,7 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '提现记录表格.{0,100}每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.3.2 提现记录表格-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.82
@@ -202,7 +202,7 @@ rules:
     expected_value: "全部类型|销售|扣费|提现"
     verifiable_pattern: '全部类型/销售/扣费/提现'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.2 筛选查询区, quote: "交易类型 | 下拉选择 | 全部类型/销售/扣费/提现 | 精确匹配"}
     extracted_by: ai
     confidence: 0.8
@@ -217,7 +217,7 @@ rules:
     expected_value: "时间降序"
     verifiable_pattern: '默认按时间降序排列'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/结算管理_功能概述.md, section: 7.3.1 交易流水表格-交互说明, quote: "排序：默认按时间降序排列"}
     extracted_by: ai
     confidence: 0.75

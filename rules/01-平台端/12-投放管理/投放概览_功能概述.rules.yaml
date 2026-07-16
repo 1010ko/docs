@@ -7,7 +7,7 @@ rules:
     expected_value: "7天|30天，默认7天"
     verifiable_pattern: '时间范围 \| 支持7天/30天切换，默认7天'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.2 投放趋势图, quote: "时间范围 | 支持7天/30天切换，默认7天"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "转化价值/消耗金额"
     verifiable_pattern: 'ROI.*投资回报率 = 转化价值 / 消耗金额'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "ROI | `col-roi` | 投资回报率 = 转化价值 / 消耗金额，右对齐"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "转化次数/UV"
     verifiable_pattern: '今日转化率.*当日转化次数 / UV'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.1 统计卡片, quote: "今日转化率 | 3.85% | % | 当日转化次数 / UV | orange"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "默认按消耗金额降序"
     verifiable_pattern: '默认排序：按消耗金额降序排列'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "默认排序：按消耗金额降序排列"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '分页：默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "分页：默认每页10条，支持页码切换和每页条数调整"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "消耗上升=红色，下降=绿色（与常规指标相反）"
     verifiable_pattern: '投放消耗上升时使用红色箭头（提示成本增加），下降时使用绿色箭头'
     priority: low
-    status: pending
+    status: active
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.1 统计卡片, quote: "投放消耗上升时使用红色箭头（提示成本增加），下降时使用绿色箭头"}
     extracted_by: ai
     confidence: 0.85

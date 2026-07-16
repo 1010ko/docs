@@ -7,7 +7,7 @@ rules:
     expected_value: "available_stock < safety_stock_threshold"
     verifiable_pattern: 'available.*<.*safetyStock|stockStatus.*warning'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "预警触发条件 | 可用库存 < 安全库存阈值"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "normal/warning"
     verifiable_pattern: "alertStatus.*normal|alertStatus.*warning"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.3 预警状态机, quote: "预警中 | `warning` | 库存 < 安全库存阈值 | 库存消耗至阈值以下 | 正常（补货恢复）"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "0"
     verifiable_pattern: 'safetyStock.*default.*0'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "安全库存阈值 | 由运营为每个SKU设置，必须为非负整数，默认0（不预警）"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.5 安全库存设置弹窗, quote: "新安全库存阈值 | 数字输入 | 是 | 0~9,999,999的整数 | 0表示不预警"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "1~500"
     verifiable_pattern: 'card.*length.*500|1.*500.*card'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密格式 | 文本字符串，单条卡密长度1~500字符"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "unique per SKU"
     verifiable_pattern: 'duplicate.*card|card.*unique'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密唯一性 | 同一SKU下卡密不可重复，重复导入时跳过并提示"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "10MB"
     verifiable_pattern: '10\s*\*?\s*1024\s*\*?\s*1024|10MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "文件大小 | 单次上传文件 ≤ 10MB，卡密条数 ≤ 50000条"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "50000"
     verifiable_pattern: '50000|50,000'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.4.3 文件上传补货, quote: "卡密条数 ≤ 50000条，超出时提示\"单次补货不可超过50000条，请分批补货\""}
     extracted_by: ai
     confidence: 0.9
@@ -142,7 +142,7 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.6 库存盘点弹窗, quote: "实际库存 | 数字输入 | 是 | 0~9,999,999的整数 | 盘点录入的实际库存数量"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "processing/success/partial/failed"
     verifiable_pattern: "processing|success|partial|failed"
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.2 补货记录状态机, quote: "处理中 | `processing` | 卡密正在解析入库\n成功 | `success` | 所有卡密成功入库\n部分成功 | `partial` | 部分卡密成功入库，部分重复跳过\n失败 | `failed` | 补货失败，无卡密入库"}
     extracted_by: ai
     confidence: 0.85

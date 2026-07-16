@@ -7,7 +7,7 @@ rules:
     expected_value: "1-100字符"
     verifiable_pattern: '长度1-100字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.1 公司基本信息-公司名称, quote: "输入限制：文本输入，长度1-100字符"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "18位"
     verifiable_pattern: '18位统一社会信用代码|长度必须为18位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.1 公司基本信息-统一社会信用代码, quote: "校验规则：规则1：非空校验，规则2：长度必须为18位"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "中国大陆手机号格式"
     verifiable_pattern: '符合中国大陆手机号格式'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.2 联系人信息-联系电话, quote: "校验规则：规则1：非空校验，规则2：符合中国大陆手机号格式"}
     extracted_by: ai
     confidence: 0.8
@@ -52,7 +52,7 @@ rules:
     expected_value: "非空+邮箱格式"
     verifiable_pattern: '校验规则：规则1：非空校验，规则2：符合邮箱格式'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.2 联系人信息-电子邮箱, quote: "校验规则：规则1：非空校验，规则2：符合邮箱格式"}
     extracted_by: ai
     confidence: 0.82
@@ -67,7 +67,7 @@ rules:
     expected_value: "JPG/PNG/PDF，≤5MB"
     verifiable_pattern: '文件格式必须为jpg/jpeg/png/pdf.{0,20}文件大小不超过5MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.3 营业执照信息-营业执照上传, quote: "校验规则：规则2：文件格式必须为jpg/jpeg/png/pdf，规则3：文件大小不超过5MB"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '开户人姓名必须与公司名称一致'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.1.4 结算银行账户-开户人姓名, quote: "校验规则：规则1：非空校验，规则2：必须与公司名称一致"}
     extracted_by: ai
     confidence: 0.88
@@ -127,7 +127,7 @@ rules:
     expected_value: "incomplete|complete|activated|complete_updated|activated_updated"
     verifiable_pattern: 'incomplete.*complete.*activated.*complete_updated.*activated_updated'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 8 状态机定义-状态说明, quote: "待完善 | incomplete ... 已完善 | complete ... 已激活 | activated ... 已完善（更新后） | complete_updated ... 已激活（更新后） | activated_updated"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "incomplete→complete→activated；两态各自支持updated分支"
     verifiable_pattern: '已完善.{0,10}complete.{0,10}已填写全部9个必填项并上传营业执照.{0,10}填写完成并保存.{0,10}已激活、已完善（更新后）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 8 状态机定义-状态说明, quote: "已完善 | complete | 已填写全部9个必填项并上传营业执照 | 填写完成并保存 | 已激活、已完善（更新后）"}
     extracted_by: ai
     confidence: 0.82
@@ -157,7 +157,7 @@ rules:
     expected_value: "account_change，敏感标记"
     verifiable_pattern: '记录操作日志（account_change类型，敏感标记）'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 供应商确认保存] 系统 SHALL 提交数据并记录操作日志（account_change类型，敏感标记）"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "首次跳转dashboard，后续Toast"
     verifiable_pattern: '保存成功后跳转至\s*dashboard\.html|首次完善后显示成功消息并自动跳转工作台，后续修改仅显示成功Toast'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/07-账户设置/基本信息_功能概述.md, section: 3.3 业务规则, quote: "保存后跳转 | 保存成功后跳转至 dashboard.html"}
     extracted_by: ai
     confidence: 0.8

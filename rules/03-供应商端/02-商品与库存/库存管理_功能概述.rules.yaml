@@ -7,7 +7,7 @@ rules:
     expected_value: "manual/deduction/auto_deduction"
     verifiable_pattern: '手动供货 \| `manual`.*库存手动减扣 \| `deduction`.*库存自动减扣 \| `auto_deduction`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.2 供货模式与库存对应关系, quote: "手动供货 | `manual` | 直接输入卡密增加库存 | 50 件 | 履约时手动输入履约码\n库存手动减扣 | `deduction` | 导入卡密文件批量入库 | 无上限 | 履约时手动选择卡密删除\n库存自动减扣 | `auto_deduction` | 导入卡密文件批量入库 | 无上限 | 订单履约时系统自动删除卡密"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "50"
     verifiable_pattern: '手动供货模式库存上限为 50 件'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "手动供货上限 | 手动供货模式库存上限为 50 件，超出需更换供货模式"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.1 库存状态机, quote: "库存充足 | 库存预警 | 库存占比 < 50% 且 > 0 | 订单履约扣减\n库存预警 | 已售罄 | 可用库存 = 0 | 订单履约扣减\n已售罄 | 库存预警 | 可用库存 > 0 且 < 50% | 导入/输入卡密\n库存预警 | 库存充足 | 库存占比 >= 50% | 导入/输入卡密"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "available/used/deleted"
     verifiable_pattern: '可用 \| `available`.*已用 \| `used`.*已删 \| `deleted`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.5 卡密状态体系, quote: "可用 | `available` | 卡密正常可用，可被分配履约\n已用 | `used` | 卡密已被使用，已完成履约\n已删 | `deleted` | 卡密被手动删除，不再可用"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.2 卡密状态机, quote: "- | 可用 | 新卡密导入/输入 | 供应商操作\n可用 | 已用 | 卡密被用于履约 | 系统自动/手动操作\n可用 | 已删 | 供应商主动删除 | 供应商操作"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "同一商品内唯一"
     verifiable_pattern: '同一商品下的卡密内容不可重复'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "卡密唯一性 | 同一商品下的卡密内容不可重复"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '所有卡密必须设置失效时间，过期卡密自动标记为不可用'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "失效时间 | 所有卡密必须设置失效时间，过期卡密自动标记为不可用"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '默认值：当前时间 \+ 30天|默认30天后失效'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.2.5 失效时间, quote: "默认值：当前时间 + 30天\n说明文字：默认30天后失效，过期卡密将无法使用"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "JPG/PNG/WebP，≤10MB"
     verifiable_pattern: '支持 JPG/PNG/WebP 格式，单张不超过10MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.2.3 OCR识别区（可选）, quote: "上传区域：点击上传图片，支持 JPG/PNG/WebP 格式，单张不超过10MB"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "normal/api"
     verifiable_pattern: '正常商品 \| `normal`.*API 商品 \| `api`'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.3 商品类型与库存体系, quote: "正常商品 | `normal` | 实际卡密数量，精确到张 | 手动同步/导入时更新\nAPI 商品 | `api` | API接口返回的可用数量/无限库存 | 实时同步/定时同步"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "success/warning/error"
     verifiable_pattern: '已同步.*同步中.*同步失败'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 8.3 同步状态机, quote: "已同步 success ──▶ 同步中 warning ──同步成功──▶ 已同步 success；同步中 warning ──同步失败──▶ 同步失败 error"}
     extracted_by: ai
     confidence: 0.8
@@ -202,7 +202,7 @@ rules:
     expected_value: "5分钟/15分钟/30分钟/1小时"
     verifiable_pattern: '5分钟 / 15分钟 / 30分钟 / 1小时'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.6.2 配置表单, quote: "同步频率 | 下拉选择 | 是 | 5分钟 / 15分钟 / 30分钟 / 1小时"}
     extracted_by: ai
     confidence: 0.85
@@ -217,7 +217,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页 10 条数据'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.1.4 分页, quote: "每页 10 条数据"}
     extracted_by: ai
     confidence: 0.85

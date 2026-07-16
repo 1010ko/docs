@@ -22,7 +22,7 @@ rules:
     expected_value: "处理中|已到账|已驳回"
     verifiable_pattern: '处理中|已到账|已驳回'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.2 结算单状态, quote: "处理中 | 平台正在处理结算流程 | 已到账 | 供应商账户已收到结算款项 | 已驳回 | 结算申请被驳回，需重新提交"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '保留.{0,10}(数据状态|不.{0,5}刷新)'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 5.2 Tab切换, quote: "管理员切换Tab时，THEN 系统 SHALL 保留其他Tab的数据状态，不进行刷新"}
     extracted_by: ai
     confidence: 0.75
@@ -52,7 +52,7 @@ rules:
     expected_value: "supplier-form.html?id=..."
     verifiable_pattern: 'supplier-form\.html.{0,10}id'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 4.1 页面级操作, quote: "编辑信息 | 进入供应商信息编辑页 | 跳转至supplier-form.html并携带供应商ID参数"}
     extracted_by: ai
     confidence: 0.85

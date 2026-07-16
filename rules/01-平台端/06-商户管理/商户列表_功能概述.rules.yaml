@@ -7,7 +7,7 @@ rules:
     expected_value: "active/inactive"
     verifiable_pattern: 'active.*inactive'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "已启用 | `active` | 商户正常运营，可使用API下单 | 新建/启用操作 | 已禁用\n已禁用 | `inactive` | 商户被禁用，无法使用API | 禁用操作 | 已启用"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "active<->inactive"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 3.2 商户状态流转, quote: "新建商户 → 已启用(active) ──禁用──▶ 已禁用(inactive)\n                │◀──────启用────────────┘"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "CIDR格式，留空不限制"
     verifiable_pattern: 'CIDR格式.*留空表示不限制'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 3.4 IP白名单, quote: "支持CIDR格式（如 192.168.1.0/24）\n多个IP以换行符/逗号/分号分隔\n配置后仅允许白名单内IP访问API接口\n留空表示不限制IP访问"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "留空不修改"
     verifiable_pattern: '登录密码.*留空.*不修改'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 登录密码留空时编辑保存] 系统 SHALL 不修改原有密码。"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "fulo_sku{skuCode}_m{merchantId}_{hash}"
     verifiable_pattern: 'fulo_sku.*_m.*_.*hash'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 7.4 弹窗功能（添加授权商品弹窗）, quote: "API码格式：`fulo_sku{skuCode}_m{merchantId}_{hash}`"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "API码失效"
     verifiable_pattern: '解除授权.*API码失效'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 管理员点击解除授权] 系统 SHALL 弹出确认框，确认后API码失效。"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/06-商户管理/商户列表_功能概述.md, section: 7.3 数据列表（分页组件）, quote: "分页组件：默认每页10条"}
     extracted_by: ai
     confidence: 0.85

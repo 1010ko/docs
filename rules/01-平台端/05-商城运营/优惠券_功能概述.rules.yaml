@@ -7,7 +7,7 @@ rules:
     expected_value: "not_started/active/paused/ended"
     verifiable_pattern: 'not_started.*active.*paused.*ended'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 8.1 优惠券状态机（状态说明表）, quote: "未开始 | `not_started` | 优惠券已创建但尚未开始发放 | 创建优惠券 | 发放中\n发放中 | `active` | ... | 启动发放/从已暂停恢复 | 已暂停、已结束\n已暂停 | `paused` | ... | 发放中暂停 | 发放中、已结束\n已结束 | `ended` | ... | 到期自动结束/手动终止 | —（终态）"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 8.1 优惠券状态机, quote: "未开始 ─────▶ 发放中（启动发放）；发放中 ─暂停▶ 已暂停；已暂停 ─恢复发放▶ 发放中，已暂停 ─终止▶ 已结束；发放中 ─到期/终止▶ 已结束"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "满减券/折扣券/无门槛券/新人券"
     verifiable_pattern: '满减券.*折扣券.*无门槛券.*新人券'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.1 优惠券类型体系, quote: "按优惠方式：\n├── 满减券 — 满足门槛金额后减免固定金额\n├── 折扣券 — 满足门槛金额后享受折扣（X折）\n├── 无门槛券 — 无使用门槛，直接减免固定金额\n└── 新人券 — 专供新注册用户领取的优惠券"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "平台券≤1，企业用户券≤1"
     verifiable_pattern: '1张平台券.*1张企业用户券'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.1 叠加规则, quote: "同一订单最多使用1张平台券 + 1张企业用户券"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "50%"
     verifiable_pattern: '优惠金额.*订单金额.*50%'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.1 叠加规则, quote: "多张优惠券叠加时，总优惠金额不超过订单金额的50%"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "互斥"
     verifiable_pattern: '折扣券.*满减券.*互斥'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.2 互斥规则, quote: "折扣券与满减券 | 互斥，同一订单不可同时使用"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "新人券仅可单独使用"
     verifiable_pattern: '新人专享券.*互斥|新人券仅可单独使用'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.2 互斥规则, quote: "新人专享券与其他券 | 互斥，新人券仅可单独使用"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "100"
     verifiable_pattern: '最多可选择100个商品'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.4 适用范围（商品选择器交互）, quote: "已选商品数量限制：最多可选择100个商品"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "3级"
     verifiable_pattern: '最多支持三级'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.4 适用范围（分类选择器交互）, quote: "支持树形层级展示分类（一级分类 → 二级分类 → 三级分类），最多支持三级"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "到期前3天"
     verifiable_pattern: '到期前3天.*提醒'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.7 过期处理, quote: "已发放但未使用的优惠券，在到期前3天向持有用户发送到期提醒通知"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "固定有效期/领取后N天有效"
     verifiable_pattern: '固定有效期.*领取后N天有效'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.5 有效期模式, quote: "固定有效期 | 设置开始日期和结束日期，在此期间内有效\n领取后N天有效 | 从用户领取之日起计算N天内有效，到期自动失效"}
     extracted_by: ai
     confidence: 0.8
@@ -187,7 +187,7 @@ rules:
     expected_value: "作废"
     verifiable_pattern: '优惠券已过期.*作废'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.6 退款处理, quote: "若优惠券已过期：作废处理，消费者无法再次使用"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "退回账户，可续用"
     verifiable_pattern: '优惠券未过期.*退回'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.5.6 退款处理, quote: "若优惠券未过期：退回至消费者账户，可继续使用至有效期结束"}
     extracted_by: ai
     confidence: 0.85
@@ -217,7 +217,7 @@ rules:
     expected_value: "全部区域"
     verifiable_pattern: '未配置区域时默认适用全部区域'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.6.1 指定区域（国家/地区）配置, quote: "未配置区域时默认适用全部区域"}
     extracted_by: ai
     confidence: 0.85
@@ -247,7 +247,7 @@ rules:
     expected_value: "300ms"
     verifiable_pattern: '300ms.*防抖'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 7.2 筛选查询区, quote: "搜索优惠券名称 | 文本输入 | 自由输入 | 按优惠券名称模糊搜索，300ms 防抖触发"}
     extracted_by: ai
     confidence: 0.85
@@ -262,7 +262,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'pageSize.*10|默认每页 10 条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 10.1 全局交互, quote: "分页交互：表格底部展示分页组件，默认每页 10 条，支持翻页和条数切换。"}
     extracted_by: ai
     confidence: 0.85
@@ -277,7 +277,7 @@ rules:
     expected_value: "失效时间 > 生效时间"
     verifiable_pattern: '失效时间.*晚于.*生效时间'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 10.2.1 新建/编辑优惠券弹窗交互, quote: "日期校验：失效时间必须晚于生效时间，否则显示时间范围错误提示。"}
     extracted_by: ai
     confidence: 0.85
@@ -292,7 +292,7 @@ rules:
     expected_value: "not_started"
     verifiable_pattern: '未开始.*可删除|未开始.*删除'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 7.3 行操作按钮矩阵, quote: "未开始 (not_started) | ...；**删除**：红色文字按钮，点击后确认删除"}
     extracted_by: ai
     confidence: 0.8
@@ -307,7 +307,7 @@ rules:
     expected_value: "not_started/active/paused"
     verifiable_pattern: '编辑.*未开始.*发放中.*已暂停'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 1.2 功能清单, quote: "编辑 | 弹窗修改未开始/发放中/已暂停状态的优惠券信息"}
     extracted_by: ai
     confidence: 0.8

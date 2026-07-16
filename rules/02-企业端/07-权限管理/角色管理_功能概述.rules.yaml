@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 9. 状态机定义, quote: "[待创建 idle] → [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] │ └── 启用 ──▶ [启用 enabled] └── 删除 ──▶ [已删除 deleted]\n[系统内置 built-in] ── 不可禁用/删除"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "无关联操作员方可删除"
     verifiable_pattern: '有关联操作员时禁止删除.{0,10}请先移除关联操作员'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户管理员点击\"删除\"] 系统 SHALL 校验关联操作员数，有关联时禁止删除并提示\"请先移除关联操作员\"。"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "企业内唯一"
     verifiable_pattern: '角色名称.{0,10}企业内唯一.{0,20}角色编码.{0,10}企业内唯一'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 3.2 业务规则, quote: "角色名称 | 企业内唯一，1-20位 | —\n角色编码 | 企业内唯一，仅字母/数字/下划线 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "名称1-20位；编码2-20位格式约束+不可修改"
     verifiable_pattern: '1-20位，企业内唯一.{0,30}2-20位，仅字母/数字/下划线'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.3 新增/编辑角色弹窗, quote: "角色名称 | 文本输入 | 是 | — | 1-20位，企业内唯一 | 角色显示名称\n角色编码 | 文本输入 | 是 | — | 2-20位，仅字母/数字/下划线，企业内唯一 | 创建后不可修改"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "至少1个菜单，工作台强制勾选"
     verifiable_pattern: '至少勾选1个菜单.{0,20}工作台.{0,10}默认勾选且不可取消'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 3.3 权限配置规则 / 7.3 新增/编辑角色弹窗, quote: "基础权限：所有角色默认拥有\"工作台\"菜单的查看权限，不可取消\n菜单权限 | 权限树 | 是 | 工作台默认勾选 | 至少勾选1个菜单 | 树形勾选菜单和操作权限"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "父子联动勾选/取消"
     verifiable_pattern: '勾选父级菜单时，子级菜单默认全选.{0,20}取消父级菜单时，子级菜单全部取消'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 3.3 权限配置规则, quote: "权限继承：勾选父级菜单时，子级菜单默认全选；取消父级菜单时，子级菜单全部取消"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '即时更新所有关联操作员的权限范围，下次操作按新权限校验'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 角色权限配置变更] 系统 SHALL 即时更新所有关联操作员的权限范围，下次操作按新权限校验。"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "禁止新分配+已分配权限保留"
     verifiable_pattern: '禁用后角色不可分配给新操作员，已关联操作员权限保留'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户管理员切换角色启用/禁用状态] 系统 SHALL 弹出二次确认，禁用后角色不可分配给新操作员，已关联操作员权限保留。"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.2 数据列表, quote: "每页默认显示：10条"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "100"
     verifiable_pattern: '描述 \| 文本域 \| 否 \| — \| ≤100位'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/角色管理_功能概述.md, section: 7.3 新增/编辑角色弹窗, quote: "描述 | 文本域 | 否 | — | ≤100位 | 角色职责描述"}
     extracted_by: ai
     confidence: 0.85

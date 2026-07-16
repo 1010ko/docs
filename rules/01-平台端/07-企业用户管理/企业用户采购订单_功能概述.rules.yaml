@@ -37,7 +37,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.1 采购订单主状态机, quote: "待支付 ──支付成功+触发履约──► 已支付 ──履约完成──► 已完成；已支付 ──履约异常──► 履约失败 ──重试履约──► 已支付"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "card-key/activation/recharge"
     verifiable_pattern: 'card-key.*activation.*recharge'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 3.3 虚拟商品卡密类型, quote: "卡密 | `card-key` | 实体卡号+密码形式\n激活码 | `activation` | 一次性激活码形式\n充值额度 | `recharge` | 充值到账形式"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "round(stockQty/qty*100)"
     verifiable_pattern: 'Math\.round\(stockQty\s*/\s*qty\s*\*\s*100\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 3.4 入库进度条, quote: "进度百分比计算公式：`Math.round(stockQty / qty * 100)`，仅在 `status === 'paid'` 时渲染。"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "30分钟"
     verifiable_pattern: '30\s*分钟内未完成支付.*自动取消|30min超时'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.3 重试与超时说明, quote: "超时取消：待支付状态下，订单创建后 30 分钟内未完成支付，系统自动取消订单，状态变为\"已取消\"（无退款流程）。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "3次"
     verifiable_pattern: '重试次数上限为\s*3\s*次'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.3 重试与超时说明, quote: "失败重试：履约失败后可执行重试履约，订单回退为\"已支付\"。重试次数上限为 3 次，超过 3 次仍失败则需人工介入处理。"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "必填，无退款"
     verifiable_pattern: '取消原因.*非空|取消订单不涉及退款流程'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 8.3 重试与超时说明, quote: "取消不退款：v1.0 重构版取消订单不涉及退款流程，仅标记订单状态为\"已取消\"并记录取消原因。"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "stockQty=qty，status=completed"
     verifiable_pattern: 'stockQty\s*设为\s*qty|强制完成.*补齐'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 4. 业务场景（场景CG-03 强制完成）, quote: "stockQty 设为 qty（补齐） 4. 订单状态变为\"已完成\""}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "pending且已支付"
     verifiable_pattern: "status==='pending'\\s*&&\\s*payStatus==='paid'"
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 7.4.2 批量操作栏, quote: "批量触发履约 | 勾选 ≥1 项 | 仅对 `status==='pending' && payStatus==='paid'` 的项生效"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "见分状态列表"
     verifiable_pattern: 'pending.*unpaid.*催款|pending.*paid.*触发履约'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md, section: 7.3.6 行操作按钮矩阵, quote: "`pending` | `unpaid` | 查看 / 催款 / 取消\n`pending` | `paid` | 查看 / 触发履约 / 取消\n`paid` | 任意 | 查看 / 强制完成 / 取消\n`failed` | 任意 | 查看 / 重试履约 / 取消\n`completed` | 任意 | 查看\n`cancelled` | 任意 | 查看"}
     extracted_by: ai
     confidence: 0.85

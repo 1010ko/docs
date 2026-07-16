@@ -7,7 +7,7 @@ rules:
     expected_value: "unread/read/deleted/archived"
     verifiable_pattern: '未读.*`unread`.*已读.*`read`.*已删除.*`deleted`.*已归档.*`archived`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "未读 | `unread` | 新通知，未查看 | 系统推送通知 | 已读\n已读 | `read` | 已查看的通知 | 点击通知查看或标记已读 | 已删除、已归档\n已删除 | `deleted` | 用户手动删除 | 点击删除并确认 | —\n已归档 | `archived` | 系统自动归档 | 超过90天且已读 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 9. 状态机定义, quote: "[未读 unread] → [已读 read]；已读 └── 删除 ──▶ [已删除 deleted]；已读 └── 超过90天 ──▶ [已归档 archived]"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "90天"
     verifiable_pattern: '超过90天的已读通知自动归档'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 3.2 业务规则, quote: "自动归档 | 超过90天的已读通知自动归档"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "系统通知/业务通知/资金通知"
     verifiable_pattern: '系统通知.*业务通知.*资金通知'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 3.2 业务规则, quote: "系统通知 | 系统维护、版本更新、安全提醒 | 蓝色\n业务通知 | 订单状态变更、库存预警、活动提醒 | 橙色\n资金通知 | 充值到账、余额变动 | 绿色"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '批量删除.{0,10}弹出二次确认'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.2 数据列表, quote: "批量删除：删除选中的通知，弹出二次确认。"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '点击通知.{0,10}打开详情弹窗.{0,10}自动标记.{0,5}已读'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户点击通知] 系统 SHALL 打开详情弹窗，并将该通知标记为已读。"}
     extracted_by: ai
     confidence: 0.9
@@ -97,7 +97,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: '下拉展示最近5条未读通知|查看最近5条'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 场景 DS-NT-03, quote: "点击铃铛下拉展示最近5条未读通知，可快速标记已读或跳转查看全部"}
     extracted_by: ai
     confidence: 0.8
@@ -112,7 +112,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.2 数据列表, quote: "每页默认显示：10条"}
     extracted_by: ai
     confidence: 0.85

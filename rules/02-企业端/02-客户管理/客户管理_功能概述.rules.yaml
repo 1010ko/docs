@@ -7,7 +7,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '仅包含企业用户通过分享链接、二维码、直接创建或批量导入的福利对象，不含自然下单用户'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 3.2 业务规则, quote: "客户范围 | 仅包含企业用户通过分享链接、二维码、直接创建或批量导入的福利对象，不含自然下单用户"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "分享链接/二维码/直接创建/批量导入"
     verifiable_pattern: '分享链接.*二维码.*直接创建.*批量导入'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 1.2 功能清单, quote: "客户创建 | 分享链接创建 | 生成专属链接，客户点击后自动注册成为企业客户"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "138****5678"
     verifiable_pattern: '\d{3}\*{4}\d{4}'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 3.2 业务规则, quote: "手机号脱敏 | 138****5678"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '切换手机号可见性.*记录操作日志'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 企业用户切换手机号可见性] 系统 SHALL 在脱敏和完整显示间切换，并记录操作日志。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "20"
     verifiable_pattern: '每页默认显示.*20条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 7.2 数据列表, quote: "每页默认显示：20条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "姓名/手机号必填，邮箱选填"
     verifiable_pattern: '必填字段：姓名、手机号；可选字段：邮箱'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 10.3 创建客户交互（直接创建）, quote: "必填字段：姓名、手机号；可选字段：邮箱。"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '同一企业下手机号不可重复'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 10.3 创建客户交互（直接创建）, quote: "提交前进行手机号格式校验和重复校验（同一企业下手机号不可重复）。"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '链接支持设置有效期（默认30天），到期后自动失效'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 10.3 创建客户交互（分享链接创建）, quote: "链接支持设置有效期（默认30天），到期后自动失效。"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '二维码支持设置有效期（默认30天），到期后自动失效'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 10.3 创建客户交互（二维码创建）, quote: "二维码支持设置有效期（默认30天），到期后自动失效。"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "姓名/手机号/邮箱模糊匹配"
     verifiable_pattern: '客户姓名/手机号/邮箱.*模糊匹配'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 7.1 筛选查询区, quote: "关键词搜索 | 文本输入 | 客户姓名/手机号/邮箱 | 模糊匹配"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "成功数/失败数"
     verifiable_pattern: '返回导入结果统计（成功数/失败数）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/02-客户管理/客户管理_功能概述.md, section: 10.3 创建客户交互（批量导入）, quote: "校验通过后批量导入并返回导入结果统计（成功数/失败数）。"}
     extracted_by: ai
     confidence: 0.85

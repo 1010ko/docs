@@ -7,7 +7,7 @@ rules:
     expected_value: "available/used/expired/claimed"
     verifiable_pattern: 'available.*used.*expired.*claimed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 8. 状态机定义, quote: "available（可用）→ used（已使用）/ expired（已过期）/ claimed（已领取）"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "fulomax_selected_coupon"
     verifiable_pattern: 'fulomax_selected_coupon'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.5 优惠券使用逻辑, quote: "localStorage.setItem('fulomax_selected_coupon', couponId)……跳转 window.location.href = 'products.html?coupon=' + couponId"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: "classList\\.contains\\('got'\\)|classList\\.contains\\('claiming'\\)"
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.6 优惠券领取逻辑, quote: "校验 btn 状态 ├── btn 含 'got' 类 → 已领取/已抢光，return └── btn 含 'claiming' 类 → 领取中，return"}
     extracted_by: ai
     confidence: 0.85

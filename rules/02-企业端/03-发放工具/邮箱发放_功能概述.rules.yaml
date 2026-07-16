@@ -7,7 +7,7 @@ rules:
     expected_value: "drafting/pending/sending/failed/completed"
     verifiable_pattern: 'drafting.*pending.*sending.*completed'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 8. 状态机定义, quote: "草稿 | `drafting` | 企业用户正在编辑，未完成所有步骤 | 进入页面开始编辑 | 待发送\n发送中 | `sending` | 系统正在批量发送邮件 | 点击确认发送 | 已完成、发送失败"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 8. 状态机定义, quote: "已完成 | `completed` | 邮件全部发送成功（终态） | 批量发送成功 | —\n发送失败 | `failed` | 部分或全部发送失败 | 发送异常 | 发送中（重试）"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "已授权"
     verifiable_pattern: '所选商品必须处于「已授权」状态'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤1商品选择）, quote: "规则2：所选商品必须处于「已授权」状态"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '发放数量必须≥1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤1发放数量）, quote: "错误提示：「发放数量必须≥1」"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "<=100"
     verifiable_pattern: '邮件主题不能为空且不能超过100字符'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤2邮件主题）, quote: "错误提示：「邮件主题不能为空且不能超过100字符」"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "福禄科技官方"
     verifiable_pattern: '福禄科技官方'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤2发件人名称）, quote: "发件人名称 | 文本输入 | 是 | 福禄科技官方 | ≤50字符 | 发件人展示名称"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "须含{兑换码}"
     verifiable_pattern: '邮件正文不能为空，且须包含兑换码变量|至少包含\{兑换码\}变量'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤2邮件正文）, quote: "错误提示：「邮件正文不能为空，且须包含兑换码变量」"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "<=5MB"
     verifiable_pattern: '\.xlsx.*\.xls.*\.csv.*5\s*MB|≤5MB'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 7.1 表单字段说明（步骤3邮箱文件）, quote: "邮箱文件 | 文件上传 | 条件必填 | — | .xlsx/.xls/.csv，≤5MB | 邮箱导入模式A"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "16位"
     verifiable_pattern: '生成唯一16位兑换码'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 3.2 业务规则, quote: "兑换码生成 | 每个收件人生成唯一16位兑换码 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '发送后不可撤回'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/03-发放工具/邮箱发放_功能概述.md, section: 10.2 特殊交互, quote: "二次确认：确认发送时弹出确认框「确认向{X}个邮箱发送邮件？发送后不可撤回」，防止误操作。"}
     extracted_by: ai
     confidence: 0.85

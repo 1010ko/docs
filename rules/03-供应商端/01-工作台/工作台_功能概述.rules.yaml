@@ -22,7 +22,7 @@ rules:
     expected_value: "当天创建且状态属于待处理/处理中/已完成"
     verifiable_pattern: '当天.{0,5}created_at.{0,20}的订单总数.{0,10}含待处理、处理中、已完成'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日订单量 | 当天 `created_at ∈ [00:00, 23:59]` 的订单总数（含待处理、处理中、已完成） | 显示较昨日环比变化"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "当天已完成订单金额汇总"
     verifiable_pattern: '今日交易额 \| 当天已完成订单的交易金额汇总'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日交易额 | 当天已完成订单的交易金额汇总 | 显示较昨日环比变化"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "已完成且达到结算周期"
     verifiable_pattern: '可结算金额 \| 已完成且达到结算周期的金额汇总'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "可结算金额 | 已完成且达到结算周期的金额汇总 | 显示本周增长额"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '供应商仅可见自身数据，不可跨供应商查看'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.4 业务规则, quote: "数据隔离 | 供应商仅可见自身数据，不可跨供应商查看"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "T+1"
     verifiable_pattern: '结算 \| `settlement.balance` / `settlement.frozen` \| T\+1'
     priority: normal
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.3 数据联动规则, quote: "结算 | `settlement.balance` / `settlement.frozen` | T+1"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: '展示数量 \| 5 条，按紧急程度排序'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.4.1 待办事项列表, quote: "展示数量 | 5 条，按紧急程度排序"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: '商品销售 TOP5.{0,20}展示数量 \| 5 条'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.1 商品销售 TOP5, quote: "展示数量 | 5 条"}
     extracted_by: ai
     confidence: 0.8
@@ -142,7 +142,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: '库存预警.{0,20}展示数量 \| 5 条'
     priority: low
-    status: pending
+    status: active
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.2 库存预警, quote: "展示数量 | 5 条"}
     extracted_by: ai
     confidence: 0.8

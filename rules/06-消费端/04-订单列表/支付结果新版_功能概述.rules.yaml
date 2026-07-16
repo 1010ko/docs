@@ -7,7 +7,7 @@ rules:
     expected_value: "3秒/10次"
     verifiable_pattern: 'setInterval\(3000|maxPollingAttempts\s*=\s*10'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 3.3 轮询机制, quote: "每3秒检查 localStorage `fulomax_payment_result`……最多10次轮询（共30秒）……10次轮询后仍无结果 └── 切换至失败状态（超时）"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "VND/IDR/KRW/JPY 0位小数，其余2位小数"
     verifiable_pattern: 'VND.*IDR.*KRW.*无小数位|toFixed\(2\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.5 货币配置数据, quote: "formatAmount 逻辑：VND/IDR/KRW/JPY 使用 `Math.round().toLocaleString()` 无小数位；其他使用 `toFixed(2)`；country 未命中时 fallback 至 CN。"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "6种错误码"
     verifiable_pattern: 'TIMEOUT.*PASSWORD_ERROR.*INSUFFICIENT_BALANCE.*NETWORK_ERROR.*GATEWAY_ERROR.*USER_CANCELLED'
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 3.4 失败原因与错误码, quote: "TIMEOUT | 支付超时……PASSWORD_ERROR | 支付密码错误……INSUFFICIENT_BALANCE | 余额不足……NETWORK_ERROR | 网络连接异常……GATEWAY_ERROR | 支付网关异常……USER_CANCELLED | 已取消支付"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "二次确认+清理3个键"
     verifiable_pattern: "cancelOrder.*confirm.*fulomax_payment_result.*fulomax_pending_order.*fulomax_order_id"
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.7 JavaScript函数清单, quote: "`cancelOrder()` | confirm 确认后清理 `fulomax_payment_result`/`fulomax_pending_order`/`fulomax_order_id`，跳转 index.html"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "19"
     verifiable_pattern: "19\\s*个国家|currencyConfig.*19"
     priority: normal
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.5 货币配置数据, quote: '原型 `currencyConfig` 字典支持 19 个国家/地区……原型勘误：原 PRD 仅列 10 国且标记"18 个国家/地区"。原型实际支持 19 国。已按原型对齐。'}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: "onpageshow.*event\\.persisted.*reload"
     priority: low
-    status: pending
+    status: active
     source: {file: 06-消费端/04-订单列表/支付结果新版_功能概述.md, section: 7.7 JavaScript函数清单, quote: "`window.onpageshow` | event.persisted 时 location.reload() 防止缓存"}
     extracted_by: ai
     confidence: 0.85

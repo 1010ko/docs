@@ -22,7 +22,7 @@ rules:
     expected_value: "active/inactive"
     verifiable_pattern: "active|inactive"
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 8.2 运营状态机, quote: "正常运营 | active | 供应商正常参与订单分配 | 新建/恢复 | 已停用\n已停用 | inactive | 供应商不参与订单分配 | 管理员停用 | 正常运营"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "connection_status=normal AND operation_status=active"
     verifiable_pattern: 'connection.*normal.*&&.*active|dispatch.*eligib'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 8.2 运营状态机, quote: "约束：运营状态为\"已停用\"的供应商，即使连接状态为\"正常\"，也不参与订单分配。订单分配引擎需同时校验连接状态=正常 且 运营状态=正常运营。"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "5~300，默认30"
     verifiable_pattern: '30.*default|超时.*30秒'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 3.2 接口连接配置规则, quote: "超时时间 | 5-300秒，默认30秒"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "不重试/重试1次/重试2次/重试3次/指数退避重试"
     verifiable_pattern: '重试1次|重试2次|重试3次|指数退避'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 3.2 接口连接配置规则, quote: "重试策略 | 不重试/重试1次/重试2次/重试3次/指数退避重试"}
     extracted_by: ai
     confidence: 0.8
@@ -82,7 +82,7 @@ rules:
     expected_value: "关联商品数=0方可删除"
     verifiable_pattern: '关联.*商品.*无法删除|delete.*related.*product'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 3.4 删除约束, quote: "上游供应商存在关联上游商品时，不允许删除，需先解除关联或转移商品"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "连接状态非normal方可删除"
     verifiable_pattern: '正常.*不允许.*删除|delete.*connection.*normal'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 3.4 删除约束, quote: "连接状态为\"正常\"的供应商不允许直接删除，需先停用"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "大写字母+下划线，3-30字符，唯一"
     verifiable_pattern: '\[A-Z_\]|供应商编码.*唯一'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 7.4 新增/编辑供应商弹窗, quote: "供应商编码 | 输入框 | 是 | 大写字母+下划线，3-30字符，唯一 | 供应商唯一标识（如CMCC_OFFICIAL）"}
     extracted_by: ai
     confidence: 0.8
@@ -127,7 +127,7 @@ rules:
     expected_value: "ak-3f8d****c2a1"
     verifiable_pattern: '\*\*\*\*|脱敏'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/04-上游管理/上游供应商_功能概述.md, section: 10.5 字段脱敏规则, quote: "API Key | 展示前6位+****+后4位 | ak-3f8d****c2a1\nAPI Secret | 全程脱敏 | sk-****"}
     extracted_by: ai
     confidence: 0.8

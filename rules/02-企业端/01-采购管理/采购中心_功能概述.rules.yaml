@@ -7,7 +7,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '仅展示平台已授权给本企业用户的商品，未授权商品不可见'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "商品可见性 | 仅展示平台已授权给本企业用户的商品，未授权商品不可见"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "各企业用户独立定价"
     verifiable_pattern: '采购价\s*=\s*平台授权时设置的供货价.*各企业用户独立定价'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "采购价计算 | 采购价 = 平台授权时设置的供货价，各企业用户独立定价"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '结算下单前校验账户余额.*余额不足时阻止下单并提示差额'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "余额校验 | 结算下单前校验账户余额，余额不足时阻止下单并提示差额"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "localStorage"
     verifiable_pattern: 'localStorage'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "采购车持久化 | 采购车数据存储至 localStorage，刷新页面不丢失"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: ">500热销/>200畅销/≤200现货"
     verifiable_pattern: '>\s*500\s*热销.*>\s*200\s*畅销.*≤\s*200\s*现货'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "库存标签 | 销量 >500 热销 / >200 畅销 / ≤200 现货"}
     extracted_by: ai
     confidence: 0.85
@@ -82,7 +82,7 @@ rules:
     expected_value: "PO+年月日+6位时间戳"
     verifiable_pattern: 'PO\s*\+\s*年月日\s*\+\s*6\s*位时间戳'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "订单号 | PO + 年月日 + 6 位时间戳（如 PO260609123456）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "pending"
     verifiable_pattern: "状态\\s*(为|初始为)\\s*.?pending"
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "订单状态 | 初始为 `pending`（待支付）"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "Σ(采购单价×数量)"
     verifiable_pattern: 'Σ\s*\(\s*采购单价\s*×\s*数量\s*\)|sum\(.*price.*qty.*\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "总金额 | Σ(采购单价 × 数量)"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "1-999"
     verifiable_pattern: '最小值为\s*1.*最大值为\s*999'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.3 数据列表（数量加减规则）, quote: "最小值为 1，最大值为 999"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "available/locked/consumed/expired"
     verifiable_pattern: 'available.*locked.*consumed.*expired'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.4 已采购库存弹窗, quote: "可用 | 状态为 available 的卡密数\n锁定中 | 状态为 locked 的卡密数\n已发放 | 状态为 consumed 的卡密数\n已过期 | 状态为 expired 的卡密数"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: ">60%绿/20-60%黄/<20%红"
     verifiable_pattern: '>60%\s*绿色.*20%~60%\s*黄色.*<20%\s*红色'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 8.2 特殊交互, quote: "库存率进度条颜色：>60% 绿色 / 20%~60% 黄色 / <20% 红色。"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '剩余有效期\s*<30\s*天的商品显示红色剩余天数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.4 已采购库存弹窗（功能增强）, quote: "有效期预警：剩余有效期 <30 天的商品显示红色剩余天数"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "对公转账/支付宝"
     verifiable_pattern: '对公转账.*支付宝'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.1 统计卡片（充值流程）, quote: "选择支付方式（对公转账/支付宝）"}
     extracted_by: ai
     confidence: 0.85

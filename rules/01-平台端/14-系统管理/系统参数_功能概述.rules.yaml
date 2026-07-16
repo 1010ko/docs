@@ -7,7 +7,7 @@ rules:
     expected_value: "1000"
     verifiable_pattern: 'settlement\.min\.amount.*1000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "最低结算金额 | `settlement.min.amount` | 1000 | 供应商最低结算金额 (元)"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "7"
     verifiable_pattern: 'settlement\.cycle\.days.*7'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "结算周期(天) | `settlement.cycle.days` | 7 | 默认结算周期天数"}
     extracted_by: ai
     confidence: 0.8
@@ -37,7 +37,7 @@ rules:
     expected_value: "30"
     verifiable_pattern: 'order\.timeout\.minutes.*30'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "订单超时时间(分) | `order.timeout.minutes` | 30 | 订单未支付自动取消时间"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "3"
     verifiable_pattern: 'order\.max\.refund\.count.*3'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "最大退货次数 | `order.max.refund.count` | 3 | 单个商品最大允许退货次数"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "auto"
     verifiable_pattern: 'product\.auth\.mode.*auto'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "商品授权审批方式 | `product.auth.mode` | auto | auto: 自动, manual: 人工"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "1440"
     verifiable_pattern: 'session\.timeout\.minutes.*1440'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "会话超时时间 | `session.timeout.minutes` | 1440 | 用户会话超时时间 (分钟)"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "5"
     verifiable_pattern: 'auth\.password\.retry\.limit.*5'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "密码重试次数 | `auth.password.retry.limit` | 5 | 密码错误允许重试次数"}
     extracted_by: ai
     confidence: 0.85
@@ -127,7 +127,7 @@ rules:
     expected_value: "90"
     verifiable_pattern: 'log\.retention\.days.*90'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "日志保留天数 | `log.retention.days` | 90 | 操作日志保留天数"}
     extracted_by: ai
     confidence: 0.85
@@ -142,7 +142,7 @@ rules:
     expected_value: "10000"
     verifiable_pattern: 'api\.daily\.quota.*10000'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "每日API调用配额 | `api.daily.quota` | 10000 | 每个商户每日API调用上限"}
     extracted_by: ai
     confidence: 0.8
@@ -157,7 +157,7 @@ rules:
     expected_value: "3600"
     verifiable_pattern: 'cache\.expire\.seconds.*3600'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "缓存失效时间 | `cache.expire.seconds` | 3600 | 默认缓存失效时间 (秒)"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "10485760"
     verifiable_pattern: 'file\.upload\.max\.size.*10485760'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "文件上传大小限制 | `file.upload.max.size` | 10485760 | 文件上传最大字节数 (10MB)"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "300"
     verifiable_pattern: 'sms\.code\.expire\.seconds.*300'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.3 系统参数清单, quote: "短信验证码有效期 | `sms.code.expire.seconds` | 300 | 短信验证码有效期 (秒)"}
     extracted_by: ai
     confidence: 0.85
@@ -202,7 +202,7 @@ rules:
     expected_value: "参数名/参数键只读"
     verifiable_pattern: '参数名和参数键只读|参数名和参数键为只读状态'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击\"编辑\"] 系统 SHALL 打开编辑弹窗，参数名和参数键只读，仅参数值和描述可修改。"}
     extracted_by: ai
     confidence: 0.9
@@ -217,7 +217,7 @@ rules:
     expected_value: "参数名/参数键/参数值必填"
     verifiable_pattern: '参数名（必填）/参数键（必填）/参数值（必填）/描述（选填）'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员点击\"新增参数\"] 系统 SHALL 打开新增弹窗，支持填写参数名（必填）/参数键（必填）/参数值（必填）/描述（选填）。"}
     extracted_by: ai
     confidence: 0.9
@@ -232,7 +232,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '未勾选时提示.请先选择要导出的参数.'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 7.2 筛选查询区, quote: "导出选中 | 勾选参数后点击，导出选中参数数据；未勾选时提示\"请先选择要导出的参数\""}
     extracted_by: ai
     confidence: 0.85
@@ -247,7 +247,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '参数变更记录同步至操作日志'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员保存参数编辑] 系统 SHALL 校验参数值必填，保存成功后展示Toast并刷新列表，参数变更记录同步至操作日志。"}
     extracted_by: ai
     confidence: 0.85

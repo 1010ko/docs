@@ -7,7 +7,7 @@ rules:
     expected_value: "healthy|degraded|abnormal|offline"
     verifiable_pattern: 'healthy|degraded|abnormal|offline'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 3.2 渠道健康状态规则, quote: "健康 | `healthy` | HEALTHY 健康 | 渠道运行正常，成功率达标"}
     extracted_by: ai
     confidence: 0.9
@@ -22,7 +22,7 @@ rules:
     expected_value: "healthy<->degraded<->abnormal<->offline（单向恶化，逐级恢复）"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 8.1 渠道健康状态机, quote: "异常 | abnormal | 渠道有明显异常，需关注 | 持续恶化/触发告警阈值 | 降级、离线"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: 'enabled|disabled'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 8.2 渠道启用状态机, quote: "已停用 | disabled | 渠道不再接收新支付请求 | 管理员停用/系统自动熔断 | 已启用"}
     extracted_by: ai
     confidence: 0.9
@@ -52,7 +52,7 @@ rules:
     expected_value: "API连通性/签名正确性/回调可达性"
     verifiable_pattern: '验证API连通性、签名正确性、回调可达性'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 3.3 核心业务链路, quote: "渠道接入测试 —— 验证API连通性、签名正确性、回调可达性"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "渠道名称/编码/合作费率"
     verifiable_pattern: '渠道名称.*编码.*合作费率'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（渠道名称、编码、合作费率），校验通过后保存并显示 Toast 提示。"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "T+0|T+1|T+2|T+3|T+7"
     verifiable_pattern: 'T\+0.*T\+1.*T\+2.*T\+3.*T\+7'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.3 数据列表, quote: "结算 | `col-settlement` | 结算周期标签（T+0/T+1/T+2/T+3/T+7）"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "成功金额-手续费"
     verifiable_pattern: '净收入.*成功金额\s*-\s*手续费'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.4 渠道详情页, quote: "净收入：成功金额 - 手续费"}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '弹出二次确认框，确认后切换'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/08-支付管理/支付渠道_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 弹出二次确认框，确认后切换渠道启用/停用状态并即时更新列表中的状态徽章。"}
     extracted_by: ai
     confidence: 0.85

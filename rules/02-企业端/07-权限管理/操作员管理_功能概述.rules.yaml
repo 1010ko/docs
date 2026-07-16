@@ -7,7 +7,7 @@ rules:
     expected_value: "enabled/disabled/deleted"
     verifiable_pattern: '启用.*`enabled`.*禁用.*`disabled`.*已删除.*`deleted`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | `enabled` | 账号正常可用，可登录系统 | 新增操作员或启用禁用账号 | 禁用、已删除\n禁用 | `disabled` | 账号被暂停，无法登录，数据保留 | 管理员禁用 | 启用、已删除\n已删除 | `deleted` | 账号永久删除，不可恢复 | 管理员删除并确认 | —"}
     extracted_by: ai
     confidence: 0.85
@@ -22,7 +22,7 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 9. 状态机定义, quote: "[待创建 idle] → [启用 enabled] ├── 禁用 ──▶ [禁用 disabled] │ └── 启用 ──▶ [启用 enabled] └── 删除 ──▶ [已删除 deleted]"}
     extracted_by: ai
     confidence: 0.85
@@ -37,7 +37,7 @@ rules:
     expected_value: "50"
     verifiable_pattern: '操作员数量上限.{0,10}50人'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 3.2 业务规则, quote: "操作员数量上限 | 单个企业操作员数量上限50人（可配置） | —"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "企业内唯一+不可修改"
     verifiable_pattern: '创建后不可修改，企业内唯一'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 3.2 业务规则, quote: "用户名 | 创建后不可修改，企业内唯一 | —"}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "企业内唯一"
     verifiable_pattern: '手机号 \| 用于登录和通知，企业内唯一'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 3.2 业务规则, quote: "手机号 | 用于登录和通知，企业内唯一 | —"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "3-20位，仅字母/数字/下划线"
     verifiable_pattern: '3-20位，仅字母/数字/下划线'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 7.3 新增/编辑操作员弹窗, quote: "用户名 | 文本输入 | 是 | — | 3-20位，仅字母/数字/下划线，企业内唯一 | 创建后不可修改"}
     extracted_by: ai
     confidence: 0.85
@@ -97,7 +97,7 @@ rules:
     expected_value: "≥8位，含字母+数字"
     verifiable_pattern: '≥8位，含字母\+数字'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 7.3 新增/编辑操作员弹窗 / 7.4 重置密码弹窗, quote: "初始密码 | 密码输入 | 是（新增） | — | ≥8位，含字母+数字 | 仅新增时显示，编辑时不显示\n新密码 | 密码输入 | 是 | — | ≥8位，含字母+数字 | 支持显隐切换"}
     extracted_by: ai
     confidence: 0.85
@@ -112,7 +112,7 @@ rules:
     expected_value: "多对一，必选，仅启用角色可选"
     verifiable_pattern: '一个操作员仅可分配一个角色.{0,20}一个角色可关联多个操作员'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 3.3 角色分配规则, quote: "操作员与角色为多对一关系：一个操作员仅可分配一个角色，一个角色可关联多个操作员。\n角色来源于角色管理模块中已创建且状态为\"启用\"的角色"}
     extracted_by: ai
     confidence: 0.85
@@ -157,7 +157,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '权限即时生效，下次操作按新角色权限校验'
     priority: critical
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 操作员角色被修改] 系统 SHALL 即时更新该操作员权限范围，下次操作按新角色权限校验。"}
     extracted_by: ai
     confidence: 0.85
@@ -172,7 +172,7 @@ rules:
     expected_value: "true"
     verifiable_pattern: '首次登录强制修改'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户管理员点击\"重置密码\"] 系统 SHALL 弹出重置密码弹窗，设置新密码后操作员需首次登录强制修改。"}
     extracted_by: ai
     confidence: 0.85
@@ -187,7 +187,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/07-权限管理/操作员管理_功能概述.md, section: 7.2 数据列表, quote: "每页默认显示：10条"}
     extracted_by: ai
     confidence: 0.85

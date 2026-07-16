@@ -37,7 +37,7 @@ rules:
     expected_value: "微信支付/支付宝/对公转账"
     verifiable_pattern: '微信支付.*支付宝.*对公转账'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.1 筛选查询区 / 7.3 数据表格, quote: "支付方式 | 下拉选择（select） | 全部 / 微信支付 / 支付宝 / 对公转账"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "结束日期>=开始日期"
     verifiable_pattern: '结束日期必须大于等于开始日期'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.1 筛选查询区, quote: "结束日期必须大于等于开始日期，否则提示\"结束日期不能早于开始日期\""}
     extracted_by: ai
     confidence: 0.9
@@ -67,7 +67,7 @@ rules:
     expected_value: "30"
     verifiable_pattern: '默认展示近30天|默认近30天'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 企业用户进入充值订单页面] 系统 SHALL 默认展示近30天的充值订单列表。"}
     extracted_by: ai
     confidence: 0.9
@@ -82,7 +82,7 @@ rules:
     expected_value: "未勾选禁止导出"
     verifiable_pattern: '未勾选任何记录时.*请先选择需要导出的订单'
     priority: normal
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.2 操作栏（表格上方）, quote: "未勾选任何记录时，Toast提示\"请先选择需要导出的订单\""}
     extracted_by: ai
     confidence: 0.9
@@ -112,7 +112,7 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: low
-    status: pending
+    status: active
     source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 7.4 分页组件, quote: "使用统一分页组件，默认每页10条"}
     extracted_by: ai
     confidence: 0.9

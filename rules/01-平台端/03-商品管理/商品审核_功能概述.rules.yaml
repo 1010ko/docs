@@ -22,7 +22,7 @@ rules:
     expected_value: "必填"
     verifiable_pattern: 'rejectReason.*required|驳回原因.*必填'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 7.3.4 驳回原因弹窗, quote: "驳回原因 | 是 | 文本域，如\"商品信息不完整、价格异常、资质文件缺失等\"\n提示: 驳回原因将同步通知供应商。"}
     extracted_by: ai
     confidence: 0.9
@@ -37,7 +37,7 @@ rules:
     expected_value: "非待审核状态自动跳过"
     verifiable_pattern: 'batchAudit.*skip|跳过.*待审核'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的商品，并在提示中说明跳过数量。"}
     extracted_by: ai
     confidence: 0.85
@@ -52,7 +52,7 @@ rules:
     expected_value: "上下架切换无需重新审核"
     verifiable_pattern: '上下架.*无需.*审核|toggleStatus.*noReview'
     priority: critical
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "上下架双向切换：在售 ⇄ 已下架 可双向切换，无需重新审核。下架后企业用户即时失去该商品的采购/销售权限。"}
     extracted_by: ai
     confidence: 0.85
@@ -67,7 +67,7 @@ rules:
     expected_value: "无上限"
     verifiable_pattern: 'reject.*count|驳回.*次数'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改商品信息 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
     extracted_by: ai
     confidence: 0.75
