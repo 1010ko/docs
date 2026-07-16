@@ -19,8 +19,8 @@ rules:
     rule_type: enum
     description: 库存状态4态及判定条件（全平台统一安全库存法，与 inventory ComputeStatus 一致）——正常NORMAL(≥安全阈值)/偏低LOW(阈值÷2~阈值)/紧急CRITICAL(0<x<阈值÷2)/售罄OUT_OF_STOCK(=0)
     formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold}
-    expected_value: "sufficient/low/warning/empty"
-    verifiable_pattern: "sufficient|low|warning|empty"
+    expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK"
+    verifiable_pattern: "NORMAL|LOW|CRITICAL|OUT_OF_STOCK"
     priority: critical
     status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.5 库存状态定义, quote: "正常 | `NORMAL` | 可用库存 ≥ 安全库存阈值…偏低 | `LOW` | 安全库存阈值 ÷ 2 ≤ 可用库存 < 安全库存阈值…紧急 | `CRITICAL`…售罄 | `OUT_OF_STOCK` | 可用库存 = 0"}
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原×2倍数档位废弃，对齐 ComputeStatus 档位（safety 与 safety/2 两条线）"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原×2倍数档位废弃，对齐 ComputeStatus 档位（safety 与 safety/2 两条线）；扫描修复：expected_value/pattern 旧枚举同步为大写四态"}
 
   - id: R03
     rule_type: enum
