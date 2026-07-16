@@ -152,18 +152,18 @@ rules:
 
   - id: R11
     rule_type: condition
-    description: 验证码服务生成失败时降级使用固定验证码"1234"，验证码校验逻辑不变
-    formal_spec: {key: merchant.login_captcha.fallback_value, value: "1234"}
-    expected_value: "1234"
-    verifiable_pattern: '使用默认固定验证码\s*"1234"'
+    description: 验证码服务生成失败时降级为免验证码登录：跳过图形验证码校验，既有登录失败锁定（连续5次失败锁定30分钟）保持生效，降级期间追加 IP 限流，并触发运维告警
+    formal_spec: {key: merchant.login_captcha.fallback_policy, policy: skip_captcha, safeguards: [account_lockout_5fail_30min, ip_rate_limit, ops_alert]}
+    expected_value: "免验证码+既有失败锁定(5次/30分钟)+IP限流+告警"
+    verifiable_pattern: null
     priority: critical
-    status: pending
-    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.5 故障降级, quote: "验证码服务 | 生成失败 | 使用默认固定验证码 \"1234\" | 验证码校验逻辑不变"}
+    status: active
+    source: {file: 05-商户端/00-登陆/登录_功能概述.md, section: 8.5 故障降级, quote: "跳过图形验证码校验（免验证码登录），既有登录失败锁定（连续 5 次失败锁定 30 分钟）保持生效，降级期间追加 IP 限流，并触发运维告警"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R06;02-企业端/00-登陆/登录_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "与平台端/企业端登录文档同为硬编码固定验证码\"1234\"降级方案，三端一致但该硬编码本身是已知安全弱点（可预测验证码），建议统一评估是否改为更安全的降级策略", cluster: 验证码降级, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R06;02-企业端/00-登陆/登录_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 验证码降级, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical项禁用grep充数，需业务/安全测试用例验证降级路径"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：固定验证码1234改为免验证码+锁定+限流+告警（四端统一）；critical项需安全测试用例验证降级路径"}
 
   - id: R12
     rule_type: condition
