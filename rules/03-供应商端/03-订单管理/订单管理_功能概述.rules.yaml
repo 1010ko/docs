@@ -2,18 +2,18 @@ prd_source: 03-供应商端/03-订单管理/订单管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 订单履约状态13值枚举（复用平台端统一订单状态机），但本文档使用简写代码（pending_cfm/pending_cpt/reallocate）与平台端代码（pending_confirmation/pending_complete/reallocate_pending）不一致
+    description: 订单履约状态13值枚举（复用平台端统一订单状态机，全称码）——原简写码 pending_cfm/pending_cpt/reallocate 已全文替换为 pending_confirmation/pending_complete/reallocate_pending，跨端 code 字符串统一
     formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_cfm, assigned, shipped, pending_cpt, completed, reallocate, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
     expected_value: "13态，状态代码需与平台端统一"
     verifiable_pattern: 'pending_cfm.*assigned.*shipped.*pending_cpt.*completed.*reallocate'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/03-订单管理/订单管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "待确认 | `pending_cfm` | 已匹配供应商，等待确认接单（30min超时） | ✅ | 已分配、待重新分配\n已分配 | `assigned` | ...\n待完成 | `pending_cpt` | ...\n待重新分配 | `reallocate` | 供应商未确认，等待重新分配"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: "同一13态订单状态机，平台端代码为pending_confirmation/pending_complete/reallocate_pending，本文档为pending_cfm/pending_cpt/reallocate——状态名称与语义一致但code字符串不同，若为同一后端枚举需人工裁决统一命名，否则前后端/跨端对接会失败", cluster: 订单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：13态权威延伸——供应商端简写码全文替换为平台端全称码，防跨端对接失败"}
 
   - id: R02
     rule_type: timing

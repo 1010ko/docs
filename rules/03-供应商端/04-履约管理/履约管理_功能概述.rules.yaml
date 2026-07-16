@@ -2,18 +2,18 @@ prd_source: 03-供应商端/04-履约管理/履约管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供应商履约订单状态机7态——待确认(pending_cfm)/处理中(processing)/已发货(shipped)/待完成(completing)/已完成(completed)/履约异常(failed)/已取消(cancelled)，与订单管理文档、平台端订单管理文档均使用不同状态代码描述同一订单实体
-    formal_spec: {key: order.fulfillment_status.enum, allowed: [pending_cfm, processing, shipped, completing, completed, failed, cancelled]}
+    description: 供应商履约7态为平台13态的履约视角重命名子集（展示层），数据层与接口一律用13态全称码——映射：pending_cfm=pending_confirmation/processing=assigned/completing=pending_complete/failed=fulfill_failed，shipped/completed/cancelled 同名
+    formal_spec: {key: supplier.fulfillment_view.status_mapping, authority: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", mapping: {pending_cfm: pending_confirmation, processing: assigned, completing: pending_complete, failed: fulfill_failed, shipped: shipped, completed: completed, cancelled: cancelled}}
     expected_value: "第三套代码变体，需与平台端/订单管理文档统一"
     verifiable_pattern: '待确认 \| `pending_cfm`.*处理中 \| `processing`.*已发货 \| `shipped`.*待完成 \| `completing`.*已完成 \| `completed`.*履约异常 \| `failed`.*已取消 \| `cancelled`'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 8.1 订单状态机（7态）, quote: "待确认 | `pending_cfm` | 橙色 | 平台已分配订单，等待供应商确认接单\n处理中 | `processing` | 蓝色 | 供应商已确认，正在执行履约\n已发货 | `shipped` | 青色 | 卡密已交付，等待采购方确认\n待完成 | `completing` | 紫色 | 采购方确认中\n已完成 | `completed` | 绿色 | 采购方确认完成，履约闭环\n履约异常 | `failed` | 红色 | 履约过程中出现异常\n已取消 | `cancelled` | 灰色 | 供应商拒绝或超时取消"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", "03-供应商端/03-订单管理/订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "第三套订单状态代码——平台端为assigned/pending_confirmation/pending_complete/reallocate_pending，订单管理文档为assigned/pending_cfm/pending_cpt/reallocate，本文档为processing/pending_cfm/completing（无assigned/pending_cpt/reallocate概念，反而多出cancelled独立态）。三份文档对同一订单实体的状态代码/状态数量均不一致，需人工裁决唯一权威状态机", cluster: 订单状态机, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", "03-供应商端/03-订单管理/订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：第三套码消解为视角映射，本文简码仅作原型页面标识"}
 
   - id: R02
     rule_type: data_flow
