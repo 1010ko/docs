@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：sum口径受币种约束(#R11)"}
 
   - id: R04
     rule_type: formula
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：sum口径受币种约束(#R11)"}
 
   - id: R06
     rule_type: condition
@@ -149,3 +149,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R11
+    rule_type: condition
+    description: 供应商端金额类汇总（今日交易额/可结算金额/钱包余额构成）禁跨币种直接加总——按币种分组或按公示汇率换算并标注口径（铁律③实例化；R03/R05的sum口径受此约束）
+    formal_spec: {key: supplier_dashboard.amount_stats.currency_policy, cross_currency_sum: forbidden, allowed: [group_by_currency, convert_with_disclosed_rate]}
+    expected_value: "按币种分组或换算标注口径"
+    verifiable_pattern: '禁跨币种直接加总'
+    priority: critical
+    status: active
+    source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3. 业务逻辑（币种口径注记）, quote: "本页交易额/可结算金额/余额等金额类汇总禁跨币种直接加总——按币种分组展示，或按公示汇率换算并标注口径与时点"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13供应商端实例化；提现门槛/紧急通道¥5000等阈值币种口径另行裁决（金额批）"}
