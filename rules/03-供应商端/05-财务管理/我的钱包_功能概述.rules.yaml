@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: formula
-    description: 提现手续费——费率0.6%，最低¥1，最高¥200
-    formal_spec: {key: supplier_wallet.withdraw.fee_formula, rate: 0.006, min: 1, max: 200, unit: CNY}
+    description: 提现手续费走系统参数配置（supplier.withdraw.fee：rate/min/max，运营可调不硬编码）——初始默认 0.6%/最低¥1/最高¥200，两文档同一配置源（原¥200 vs ¥300 之争消解为配置项）
+    formal_spec: {key: supplier.withdraw.fee, mechanism: system_param, initial_default: {rate: 0.006, min: 1, max: 200}, shared_with: 结算管理}
     expected_value: "0.6%，最低¥1，最高¥200"
     verifiable_pattern: '0\.6%.{0,10}最低\s*¥1.{0,10}最高\s*¥200'
     priority: critical
-    status: pending
+    status: active
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "手续费 | 0.6%（最低 ¥1，最高 ¥200）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "同一\"提现手续费0.6%\"规则，本文档手续费上限¥200，结算管理_功能概述.rules.yaml#R03上限为¥300，同一供应商端财务体系两文档数值直接冲突，需人工裁决权威值", cluster: 提现规则, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: null提现手续费0.6%\"规则，本文档手续费上限¥200，结算管理_功能概述.rules.yaml#R03上限为¥300，同一供应商端财务体系两文档数值直接冲突，需人工裁决权威值", cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "手续费上限跨文档冲突且属资金相关critical，按硬原则4强制test_pass，需先裁决"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：手续费配置化（用户点名），上限之争消解"}
 
   - id: R04
     rule_type: threshold
