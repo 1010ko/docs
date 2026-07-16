@@ -17,33 +17,33 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 供应商合作状态二态：合作中↔已暂停
-    formal_spec: {key: supplier.link.partner_status, allowed: ["合作中", "已暂停"]}
-    expected_value: "合作中|已暂停"
-    verifiable_pattern: '合作中|已暂停'
+    description: 供应商关联资格映射运营状态（权威：供应商管理#R08 四态）——active可关联，pending/inactive/terminated不可关联；健康态不影响关联资格
+    formal_spec: {key: supplier.link.eligibility.mapping, eligible: [active], ineligible: [pending, inactive, terminated], basis: supplier.status.operation}
+    expected_value: "可关联=active，其余不可"
+    verifiable_pattern: '可关联.{0,15}active'
     priority: critical
     status: active
-    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "合作中 | 供应商正常合作，可关联"}
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商关联资格（映射运营状态）, quote: "active | 合作中 | 可关联"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(推导落地)：第三套二态词汇收敛为运营态投影——合作中=active、已暂停含inactive；pending/terminated补判不可关联；PRD 6.2同步改写"}
 
   - id: R03
     rule_type: condition
-    description: 供应商合作状态为已暂停时不可被关联
-    formal_spec: {key: supplier.link.paused_supplier.selectable, value: false}
+    description: 运营状态非 active（pending/inactive/terminated）的供应商不可被关联
+    formal_spec: {key: supplier.link.non_active.selectable, value: false, applies_to: [pending, inactive, terminated]}
     expected_value: "false"
-    verifiable_pattern: '已暂停.{0,10}不可关联'
+    verifiable_pattern: '不可关联'
     priority: critical
     status: active
-    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商合作状态, quote: "已暂停 | 供应商暂停合作，不可关联"}
+    source: {file: 01-平台端/02-供应商管理/供应商关联_功能概述.md, section: 6.2 供应商关联资格（映射运营状态）, quote: "inactive | 已暂停 | 不可关联"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品供应商关联状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "门禁规则影响关联正确性，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(推导落地)：已暂停单值门禁扩为非active门禁；门禁影响关联正确性，critical强制test_pass"}
 
   - id: R04
     rule_type: condition
