@@ -62,8 +62,8 @@ rules:
 
   - id: R05
     rule_type: enum
-    description: 通知筛选维度五值枚举——全部/未读/订单/库存/结算，无需点击查询按钮即时生效
-    formal_spec: {key: notification.supplier_inbox.filter.enum, allowed: [全部, 未读, 订单, 库存, 结算]}
+    description: 通知筛选维度七值枚举——全部/未读/订单/库存/结算/售后/系统，无需点击查询按钮即时生效（原漏售后/系统两类型筛选入口，与R01五类型枚举对齐）
+    formal_spec: {key: notification.supplier_inbox.filter.enum, allowed: [全部, 未读, 订单, 库存, 结算, 售后, 系统]}
     expected_value: "全部|未读|订单|库存|结算"
     verifiable_pattern: '全部/未读/订单/库存/结算'
     priority: normal
@@ -73,7 +73,7 @@ rules:
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: R01, conflict_with: [], preset_violation: null, quality_issue: "筛选枚举比R01多\"全部\"\"未读\"两个非类型维度，非纯重复", cluster: 通知分类, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：筛选枚举漏售后(alert)/系统(system)两类型，与R01类型枚举五值不完全覆盖"}
 
   - id: R06
     rule_type: condition

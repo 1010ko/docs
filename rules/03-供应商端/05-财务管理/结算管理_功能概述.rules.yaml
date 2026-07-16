@@ -3,7 +3,7 @@ rules:
   - id: R01
     rule_type: threshold
     description: 提现门槛——最低提现金额¥1,000
-    formal_spec: {key: supplier_wallet.withdraw.min_amount, value: 1000, unit: CNY}
+    formal_spec: {mechanism: per_currency_config, key: supplier_wallet.withdraw.min_amount, value: 1000, unit: CNY}
     expected_value: "¥1,000"
     verifiable_pattern: '最低提现金额\s*¥1,000'
     priority: critical
@@ -13,12 +13,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥1,000为CNY档初始值，与我的钱包#R01同批A，此前遗漏）"}
 
   - id: R02
     rule_type: threshold
     description: 提现门槛——单笔提现限额¥50,000
-    formal_spec: {key: supplier_wallet.withdraw.max_amount_single, value: 50000, unit: CNY}
+    formal_spec: {mechanism: per_currency_config, key: supplier_wallet.withdraw.max_amount_single, value: 50000, unit: CNY}
     expected_value: "¥50,000"
     verifiable_pattern: '单笔限额\s*¥50,000'
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥50,000为CNY档初始值，与我的钱包#R02同批A，此前遗漏）"}
 
   - id: R03
     rule_type: formula
@@ -48,7 +48,7 @@ rules:
   - id: R04
     rule_type: threshold
     description: 单日累计提现不超过¥200,000
-    formal_spec: {key: supplier_wallet.withdraw.daily_limit, operator: "<=", value: 200000, unit: CNY}
+    formal_spec: {mechanism: per_currency_config, key: supplier_wallet.withdraw.daily_limit, operator: "<=", value: 200000, unit: CNY}
     expected_value: "≤¥200,000/日"
     verifiable_pattern: '单日累计提现不超过\s*¥200,000'
     priority: critical
@@ -58,12 +58,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现限额属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现限额属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥200,000为CNY档初始值，与我的钱包#R04同批A）"}
 
   - id: R05
     rule_type: threshold
     description: 提现到账时效走系统参数配置（supplier.withdraw.arrival_policy，与我的钱包同源）——初始默认分档≥1万T+0/≥5千T+1/<5千T+3
-    formal_spec: {key: supplier_wallet.withdraw.arrival_time_tiers, tiers: [{min: 10000, arrival: "T+0"}, {min: 5000, arrival: "T+1"}, {max_exclusive: 5000, arrival: "T+3"}]}
+    formal_spec: {key: supplier.withdraw.arrival_policy, mechanism: system_param, initial_default: {gte_10000: "T+0", gte_5000: "T+1", below_5000: "T+3"}}
     expected_value: "≥1万T+0，≥5千T+1，<5千T+3"
     verifiable_pattern: 'T\+0.{0,10}¥10,000.{0,20}T\+1.{0,10}¥5,000.{0,20}T\+3.{0,10}¥5,000'
     priority: critical
@@ -73,7 +73,7 @@ rules:
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：到账时效配置化"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：到账时效配置化；2026-07-16 C复扫修复：key与我的钱包#R05统一为supplier.withdraw.arrival_policy（原supplier_wallet.withdraw.arrival_time_tiers跨文件grep互找不到），补mechanism:system_param"}
 
   - id: R06
     rule_type: formula
