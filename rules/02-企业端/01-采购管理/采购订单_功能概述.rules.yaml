@@ -3,9 +3,9 @@ rules:
   - id: R01
     rule_type: enum
     description: 企业用户视角采购订单可见状态三态——待付款(pending)/已支付(paid)/已完成(completed)，为平台端完整状态机的子集视图（履约失败态对企业用户不可见）
-    formal_spec: {key: enterprise_purchase_order.consumer_view.status.enum, allowed: [pending, paid, completed]}
+    formal_spec: {key: enterprise_purchase_order.consumer_view.status.enum, allowed: [pending_pay, paid, completed], projection_of: enterprise_purchase_order.status.enum, mapping: {pending_pay: 待付款, paid: 已支付, stocking: 已支付, completed: 已完成, failed: 已支付(不可见透明重试), cancelled: 已取消}}
     expected_value: "pending/paid/completed"
-    verifiable_pattern: "status\\s*===\\s*'pending'.*status\\s*===\\s*'paid'.*status\\s*===\\s*'completed'"
+    verifiable_pattern: "status\\s*===\\s*'pending_pay'.*status\\s*===\\s*'paid'.*status\\s*===\\s*'completed'"
     priority: critical
     status: active
     source: {file: 02-企业端/01-采购管理/采购订单_功能概述.md, section: 9. 状态机定义, quote: "注：平台端的\"履约失败\"状态对企业用户不可见，企业用户仅看到\"已支付\"等待履约完成。"}
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本状态集为01-平台端/07-企业用户管理/企业用户采购订单_功能概述.md中enterprise_purchase_order.status.enum（5态，含failed/cancelled）的企业用户可见子集，文档已自述为受限视图非独立状态机，非冲突", cluster: 采购订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：码名随裁决改pending_pay，补六态→企业视图投影映射(stocking合并入已支付/failed透明/cancelled展示已取消，投影推导待抽查)"}
 
   - id: R02
     rule_type: data_flow
@@ -48,7 +48,7 @@ rules:
   - id: R04
     rule_type: condition
     description: 仅"待付款"状态订单可执行支付操作（单笔或批量）
-    formal_spec: {key: enterprise_purchase_order.pay.eligible_status, allowed: [pending]}
+    formal_spec: {key: enterprise_purchase_order.pay.eligible_status, allowed: [pending_pay]}
     expected_value: "pending"
     verifiable_pattern: '仅.待付款.状态订单可支付|批量支付仅对.待付款.状态订单生效'
     priority: critical
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单支付, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：码名随裁决改pending_pay"}
 
   - id: R05
     rule_type: condition
@@ -183,7 +183,7 @@ rules:
   - id: R13
     rule_type: condition
     description: 操作按钮按订单状态动态渲染——待付款(详情/支付)、已支付(详情)、已完成(详情/发放)
-    formal_spec: {key: enterprise_purchase_order.consumer_view.list_action.by_status, pending: [detail, pay], paid: [detail], completed: [detail, grant]}
+    formal_spec: {key: enterprise_purchase_order.consumer_view.list_action.by_status, pending_pay: [detail, pay], paid: [detail], completed: [detail, grant]}
     expected_value: "见分状态列表"
     verifiable_pattern: '待付款.*详情.*支付|已完成.*详情.*发放'
     priority: normal
@@ -193,4 +193,4 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：码名随裁决改pending_pay"}

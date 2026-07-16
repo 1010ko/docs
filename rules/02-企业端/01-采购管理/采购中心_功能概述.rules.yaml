@@ -92,8 +92,8 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 采购车结算生成的订单初始状态为pending（待支付）
-    formal_spec: {key: enterprise_purchase_order.create.initial_status, value: pending}
+    description: 采购车结算生成的订单初始状态为pending_pay（待支付，2026-07-16 码名统一）
+    formal_spec: {key: enterprise_purchase_order.create.initial_status, value: pending_pay}
     expected_value: "pending"
     verifiable_pattern: "状态\\s*(为|初始为)\\s*.?pending"
     priority: critical
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/01-采购管理/采购订单_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "与采购订单_功能概述.rules.yaml#R01(consumer_view.status.enum含pending初态)概念重叠，建议模式C核实是否可合并为同一规则的两处引用", cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：码名随裁决改pending_pay"}
 
   - id: R08
     rule_type: formula
