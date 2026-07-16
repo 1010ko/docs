@@ -31,19 +31,19 @@ rules:
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：驳回后固定回待审核（状态表为准），EARS 多余分支已删"}
 
   - id: R03
-    rule_type: enum
-    description: 授权目标市场四分类——中国大陆/东南亚/欧美/全球
-    formal_spec: {key: merchant_product_auth.target_market.enum, allowed: [中国大陆, 东南亚, 欧美, 全球]}
-    expected_value: "中国大陆/东南亚/欧美/全球"
-    verifiable_pattern: '中国大陆.*东南亚.*欧美.*全球'
+    rule_type: condition
+    description: 授权范围=商品所属地区（继承只读，不可独立配置）——原目标市场四分类(含东南亚/欧美/全球跨区聚合值)随铁律①废弃
+    formal_spec: {key: merchant_product_auth.region.inherited, value: product.region, configurable: false}
+    expected_value: "继承商品Region，不可独立配置"
+    verifiable_pattern: '授权范围.*商品所属地区|region.*inherited'
     priority: normal
     status: active
-    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 3.3 状态与目标市场枚举, quote: "中国大陆 | 面向中国大陆市场 | tag-info\n东南亚 | 面向东南亚市场 | tag-info\n欧美 | 面向欧美市场 | tag-info\n全球 | 面向全球市场 | tag-info"}
+    source: {file: 01-平台端/06-商户管理/商品授权_功能概述.md, section: 3.3 状态与目标市场枚举, quote: "授权范围 = 商品所属地区（继承自商品，只读展示；地区集权威 = 全球化配置启用地区）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品授权目标市场, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律①)：跨区聚合枚举系旧多市场模型残留，授权范围收敛为商品单地区继承；PRD 3.3/选择器/列表/详情五处同步"}
 
   - id: R04
     rule_type: threshold
