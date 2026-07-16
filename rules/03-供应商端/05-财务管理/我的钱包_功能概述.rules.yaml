@@ -41,7 +41,7 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "手续费 | 0.6%（最低 ¥1，最高 ¥200）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: null提现手续费0.6%\"规则，本文档手续费上限¥200，结算管理_功能概述.rules.yaml#R03上限为¥300，同一供应商端财务体系两文档数值直接冲突，需人工裁决权威值", cluster: 提现规则, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：手续费配置化（用户点名），上限之争消解"}
 
@@ -131,7 +131,7 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 8 状态机定义-状态说明, quote: "待结算 | pending ... 已结算 | settled ... 冻结中 | frozen ... 已到账 | completed ... 已拒绝 | rejected ... 已解冻 | unfrozen"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: null待结算→提现到账\"全链路（6态），结算管理_功能概述.rules.yaml#R10仅覆盖提现子流程（5态：pending/processing/completed/rejected/cancelled），两者对\"处理中\"阶段命名不同（frozen vs processing）、拒绝后终态命名也不同（unfrozen vs cancelled），需人工确认是否为同一状态机的不同粒度描述", cluster: 资金状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: null, cluster: 资金状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分层各管各对象（资金条目 vs 提现单）"}
 
@@ -161,7 +161,7 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "类型 | 下拉选择 | 全部类型/收入/结算入账/提现/手续费 | 精准匹配 | 收支明细"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: null交易类型\"概念但取值集不同（本文档含收入/结算入账/手续费，无销售/扣费），疑为同一交易分类体系的两种不一致表述，需人工裁决统一口径", cluster: 收支明细, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: null, cluster: 收支明细, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：交易类型并集统一五类，两文档同表"}
 
@@ -176,7 +176,7 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/待结算/已结算/审核中 | 精准匹配 | 结算记录"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null审核中\"状态未在本文档8节资金状态机中定义（状态机仅有pending/settled/frozen/completed/rejected/unfrozen），存在筛选枚举与状态机定义不一致的潜在缺口", cluster: 结算记录, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算记录, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：『审核中』订正为 frozen 展示别名，筛选枚举与状态机对齐"}
 
@@ -191,7 +191,7 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/审核中/已通过/已拒绝/已到账 | 精准匹配 | 提现记录"}
     extracted_by: ai
     confidence: 0.78
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null审核中/已通过\"与本文档状态机的frozen/completed标识未建立显式映射关系，命名不一致", cluster: 提现记录, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现记录, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：筛选文案与提现五态建立显式映射（资金分层裁决延伸）"}
 
@@ -266,6 +266,6 @@ rules:
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-添加银行账户弹窗交互, quote: "开户银行下拉必填（枚举10家主流银行），开户名文本必填（需与实名一致），银行卡号文本必填，开户支行选填"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null枚举10家主流银行\"未列出具体银行名称清单，规格不完整", cluster: 银行账户管理, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 银行账户管理, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原『枚举10家主流银行』为原型演示数据，清单改由出款通道能力动态提供"}

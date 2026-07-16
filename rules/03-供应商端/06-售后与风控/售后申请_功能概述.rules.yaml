@@ -26,7 +26,7 @@ rules:
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.3 优先级体系, quote: "低 | low | 48小时内响应 ... 中 | medium | 24小时内响应 ... 高 | high | 12小时内响应 ... 紧急 | urgent | 4小时内响应"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: null供应商响应争议超时时限\"在本文档按优先级分档(48/24/12/4h)，在01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml中按商品类型分档(24/48/72h)且另有统一48h默认值，三套并存口径，需人工裁决唯一权威依据（优先级 vs 商品类型 vs 固定值）", cluster: 响应时限, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：优先级分档为供应商响应时限权威（48h为未定级默认），平台端商品类型分档废弃"}
 
@@ -56,7 +56,7 @@ rules:
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台核实响应时限 | 48小时内必须响应，否则默认确认责任"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null升级为待裁决\"，本文档为\"默认确认责任\"，需确认是否同一超时事件的两种后续描述", cluster: 响应时限, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两种表述合并为同一事件两面声明"}
 
@@ -101,7 +101,7 @@ rules:
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5业务规则 vs 5.业务目标, quote: "争议率目标 | 争议发生率目标≤0.23%（行业平均0.8%）  ——VS——  争议率(目标≤2.3%)"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null争议发生率目标≤0.23%\"与5节\"争议率(目标≤2.3%)\"数值相差10倍，疑为笔误，需人工确认权威值", cluster: 争议率目标, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null, cluster: 争议率目标, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：0.23%为准（目标优于行业平均0.8%的逻辑钉死），5节十倍笔误已改"}
 

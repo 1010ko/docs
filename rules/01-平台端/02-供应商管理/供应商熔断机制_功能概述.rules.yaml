@@ -11,7 +11,7 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.1 三重保护策略, quote: "第一层 - 降级（Degradation） 响应时间 > 3s → 降低分配权重至30%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: null一级熔断\"（响应≥5s触发，权重降至50%）为同类降权动作但阈值与幅度不同，两套并行的分级体系（三重保护策略 vs 熔断等级与阈值）需人工裁定是否为同一机制的两个版本", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R06"], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.1三重保护整节废弃，3.7分级体系为权威（连续失败≥5次暂停4小时）"}
 
@@ -26,7 +26,7 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.1 三重保护策略, quote: "第二层 - 熔断（Circuit Breaker） 连续失败 ≥ 5次 → 暂停分配24小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R08"], preset_violation: null, quality_issue: null二级熔断\"（失败率≥20%或连续失败≥5次触发，暂停分配4小时）触发条件相同（连续失败≥5次）但暂停时长不同（24小时 vs 4小时），属同文档内部数值冲突，需人工裁定以哪个时长为准", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R08"], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.1三重保护整节废弃，3.7分级体系为权威（连续失败≥5次暂停4小时）"}
 
@@ -116,7 +116,7 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.7.1 熔断等级与阈值, quote: "二级熔断 | 失败率 ≥ 20% 或 连续失败 ≥ 5次 | 暂停分配，已分配订单不召回 | 4小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R02"], preset_violation: null, quality_issue: null连续失败≥5次\"与3.1节第二层-熔断相同，但暂停时长本节为4小时、3.1节为24小时，需人工裁定", cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R02"], preset_violation: null, quality_issue: null, cluster: 熔断分级阈值双体系冲突, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：3.7分级体系确立为熔断触发权威（失败率10/20/30%三级+响应分级+≥5次/4h）"}
 

@@ -56,7 +56,7 @@ rules:
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "待处理订单 | 状态为「待确认」或「待发货」的订单数 | 橙色预警提示\"需及时处理\""}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: null状态为'待履约'的订单数\"，单值）口径不一致，需人工裁决统一", cluster: 供应商工作台指标口径, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两节口径统一（待履约=待确认+已分配）"}
 

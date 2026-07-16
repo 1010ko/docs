@@ -11,7 +11,7 @@ rules:
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 3.4 商品状态机（2态）, quote: "两状态双向互转（见 9.1 状态机图），均非终态；原表\"是否终态\"两行误标\"是\"，2026-07-16 修正。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null是否终态\"列两个状态都标\"是\"，但9.1节状态机图显示on-sale与off-shelf可双向互转，与'终态'定义矛盾（终态应不可再转换），疑似模板字段误填", cluster: 商品状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：终态列模板误填直接修正（流转图为准）"}
 

@@ -26,7 +26,7 @@ rules:
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 8.1 充值订单状态机, quote: "待支付 | `pending` | ... | 已完成、已取消\n已完成 | `completed` | ... | 已退款\n已取消 | `cancelled` | ...\n已退款 | `refunded` | 充值订单已退款 | 退款流程完成"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: null不存在已退款状态\"声明及3.2节3态定义）直接矛盾，疑似历史版本残留未清理，需人工裁决保留哪套状态定义并删除另一套", cluster: 充值订单状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R01"], preset_violation: null, quality_issue: null, cluster: 充值订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：残留四态图按文档自身『无退款』声明重写为三态"}
 
