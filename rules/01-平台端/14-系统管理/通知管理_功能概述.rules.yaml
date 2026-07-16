@@ -224,3 +224,31 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R16
+    rule_type: condition
+    description: 外部触达通知（接收对象含全体会员等外部用户或邮件外发）模板内容按语言库逐语言配置——默认语言必填缺失降级，按接收人语言偏好发送；内部通知可单语言（铁律②实例化）
+    formal_spec: {key: notification.template.i18n, external_audience: per_language_required, internal_audience: single_language_allowed, fallback: default_language, send_by: recipient_language_preference}
+    expected_value: "外部触达逐语言，内部单语言可"
+    verifiable_pattern: '逐语言配置.*语言偏好'
+    priority: normal
+    status: active
+    source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHERE 接收对象含外部用户（全体会员等）或邮件外发] 系统 SHALL 要求模板/内容按语言库逐语言配置（默认语言必填，缺失降级），发送时按接收人语言偏好选择语言版本（铁律②）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：受众分层——外部触达强制多语言，内部通知豁免"}
+  - id: R17
+    rule_type: enum
+    description: 系统通知可选公告标签三值——紧急/系统/更新（仅type=system，供工作台公告区展示；补齐工作台R06标签的数据流上游）
+    formal_spec: {key: notification.announcement_tag.enum, allowed: ["紧急", "系统", "更新"], applies_to: system_type_only, optional: true}
+    expected_value: "紧急|系统|更新（可选，仅系统通知）"
+    verifiable_pattern: '公告标签.*紧急/系统/更新'
+    priority: low
+    status: active
+    source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "类型为系统通知时另提供可选『公告标签』（紧急/系统/更新，供工作台公告区展示，2026-07-16 补齐与工作台标签的数据流闭环）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知公告标签, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：工作台公告标签(紧急/系统/更新)此前上游无产生源，通知侧补可选字段闭环"}

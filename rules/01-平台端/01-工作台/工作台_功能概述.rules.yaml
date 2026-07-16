@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：标签产生源=通知管理#R17公告标签字段(仅type=system)，数据流闭环"}
 
   - id: R07
     rule_type: threshold
@@ -134,3 +134,17 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
     stale_count: 0
     verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "刷新周期非精确可grep的字符串，需人工核实调度配置"}
+  - id: R10
+    rule_type: condition
+    description: 工作台金额类统计（本月交易额/TOP10销售金额）禁跨币种直接加总——按币种分组展示，或按公示汇率换算为本位币并标注换算口径（铁律③实例化）
+    formal_spec: {key: dashboard.amount_stats.currency_policy, cross_currency_sum: forbidden, allowed: [group_by_currency, convert_with_disclosed_rate]}
+    expected_value: "按币种分组或换算标注口径"
+    verifiable_pattern: '按币种分组.*换算.*口径'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.x 需求（EARS格式）, quote: "金额统计 SHALL 按币种分组或按公示汇率换算并标注换算口径，禁跨币种直接加总（铁律③）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13在工作台实例化；资金口径critical强制test_pass"}
