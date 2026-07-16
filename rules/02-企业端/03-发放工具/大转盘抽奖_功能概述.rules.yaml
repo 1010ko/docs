@@ -164,3 +164,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-活动管理, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R12
+    rule_type: threshold
+    description: 每个扇区奖品的发放数量必须≥1的整数（2026-07-16 补齐，与九宫格/盲盒/砸金蛋口径统一，约束扇区奖品库存）
+    formal_spec: {key: lottery.prize_quantity.min, operator: ">=", value: 1}
+    expected_value: "≥1，整数"
+    verifiable_pattern: '发放数量.*≥1，整数'
+    priority: normal
+    status: active
+    source: {file: 02-企业端/03-发放工具/大转盘抽奖_功能概述.md, section: 奖品发放配置, quote: "发放数量 | 数字输入 | 是 | 1 | ≥1，整数 | 每个扇区奖品的发放数量（约束扇区奖品库存）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/九宫格抽奖_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 抽奖奖品配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：大转盘PRD原无发放数量字段，扇区奖品库存无从约束——补字段+规则对齐族内三工具"}
