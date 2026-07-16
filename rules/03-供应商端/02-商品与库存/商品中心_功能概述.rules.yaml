@@ -164,3 +164,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品下架, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R12
+    rule_type: condition
+    description: 供应商商品发布单地区模型（铁律①④改写）——所属地区单选(启用地区集)、币种随地区推导、价格单一定价无跨市场差异化；多语言Tab=语言库启用语言与地区解耦（原目标市场多选+每市场差异化信息/价格+市场决定语言Tab联动废弃）
+    formal_spec: {key: supplier_product.publish.region_language_model, region: {selection: single, source: enabled_regions}, currency: derived_from_region, price: single_per_region_currency, i18n_tabs: {source: enabled_languages, coupled_to_region: false}}
+    expected_value: "单地区+语言解耦"
+    verifiable_pattern: '所属地区.*单选.*启用地区|语言与地区解耦'
+    priority: critical
+    status: active
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.3 发布商品向导（Step 1/Step 3）, quote: "所属地区 | 单选 | 是 | 从全球化配置启用地区中选择（铁律①：一个商品一个地区，币种随地区推导…）…Step 3 多语言 Tab = 语言库启用语言，与 Step 1 所属地区无关"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发布地区语言模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 复扫收口：供应商端发布链是铁律①最后一处多市场残留(六处改写)；状态机/对外契约critical强制test_pass"}
