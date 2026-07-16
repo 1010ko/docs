@@ -32,8 +32,8 @@ rules:
 
   - id: R03
     rule_type: data_flow
-    description: 账单状态转换——scheduled→completed(商户确认对账)；scheduled→pending(商户提起申诉)；pending→completed(平台审核通过)
-    formal_spec: {key: merchant_statement.status.transitions, edges: [{from: scheduled, to: completed, trigger: 商户确认对账}, {from: scheduled, to: pending, trigger: 商户提起申诉}, {from: pending, to: completed, trigger: 平台审核通过}]}
+    description: 账单状态转换——scheduled→completed(商户确认)；scheduled→pending(申诉)；pending→completed(审核通过或平台强制关闭按核定金额)；驳回必填理由，商户补充后重提回pending循环待审（2026-07-16 裁决驳回死态消解）
+    formal_spec: {key: merchant_statement.status.transitions, edges: [{from: scheduled, to: completed, trigger: 商户确认对账}, {from: scheduled, to: pending, trigger: 商户提起申诉}, {from: pending, to: completed, trigger: 平台审核通过}, {from: pending, to: pending, trigger: 审核驳回(必填理由)_商户补充后重提}, {from: pending, to: completed, trigger: 平台强制关闭_按核定金额}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
@@ -43,7 +43,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "10.业务流程图中'审核驳回'分支维持'有差异'状态未变更，但9节状态说明表未定义'审核驳回'触发条件及其对应转换，pending状态审核驳回后的去向在状态说明表中缺失（仅列'平台审核通过→completed'一条出边）", cluster: 商户对账状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(J)：驳回死态消解——驳回回pending循环待审+平台强制关闭出口防无限循环"}
 
   - id: R04
     rule_type: condition
