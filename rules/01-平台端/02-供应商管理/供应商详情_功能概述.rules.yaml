@@ -2,18 +2,18 @@ prd_source: 01-平台端/02-供应商管理/供应商详情_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供应商运营状态机四态：正常运营/暂停合作/终止合作/审核中
-    formal_spec: {key: supplier.detail.operation_status, allowed: ["正常运营", "暂停合作", "终止合作", "审核中"]}
-    expected_value: "正常运营|暂停合作|终止合作|审核中"
-    verifiable_pattern: '正常运营|暂停合作|终止合作|审核中'
+    description: 供应商运营状态四态引用视图——pending(待审核)/active(正常)/inactive(暂停)/terminated(已终止)，权威源=供应商管理 9.1；详情页信息卡片同时展示独立的健康态字段（normal/warning/breaker，见供应商管理 9.2）
+    formal_spec: {key: supplier.detail.operation_status, allowed: [pending, active, inactive, terminated], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", display_extra: health_status}
+    expected_value: "pending|active|inactive|terminated（引用视图）+健康态展示"
+    verifiable_pattern: 'pending|active|inactive|terminated'
     priority: critical
-    status: pending
-    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.1 供应商运营状态, quote: "正常运营 | 供应商正常在平台开展业务 | 暂停合作、终止合作"}
-    extracted_by: ai
-    confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: "与供应商管理_功能概述.md定义的六态状态机（待审核/正常/预警/熔断/暂停/已终止）不一致——本文档缺失\"预警\"\"熔断\"两态，且状态标识命名也不同（如\"正常运营\"vs\"正常\"），疑似同一实体（供应商运营状态）两文档各自维护、未同步，需人工裁定以哪份为权威源", cluster: 供应商状态机跨文档冲突, suggested_action: edit}
+    status: active
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.1 供应商运营状态, quote: "运营状态定义以供应商管理 9.1 为权威源（本表为引用视图，命名/标识与其对齐）；另有独立的健康态字段（正常/预警/熔断，熔断域系统驱动）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商状态机跨文档冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass，且与供应商管理文档冲突待裁定"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分两层——原四态（缺预警/熔断）之惑消解：预警/熔断本就不属于运营状态，是独立健康态字段"}
 
   - id: R02
     rule_type: enum
