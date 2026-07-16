@@ -1,0 +1,91 @@
+prd_source: 04-供应商端/通知管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商端通知类型限定五值：订单(order)/库存(inventory)/结算(payment)/售后(alert)/系统(system)
+    formal_spec: {key: suppliernotice.type, allowed: [order, inventory, payment, alert, system]}
+    expected_value: "5值"
+    verifiable_pattern: "order.*inventory.*payment.*alert.*system"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 2.1 通知类型体系, quote: "订单(order) / 库存(inventory) / 结算(payment) / 售后(alert) / 系统(system)"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 点击未读通知项自动标记为已读（移除unread类）
+    formal_spec: {key: suppliernotice.status, when: "点击未读通知项", then: "status unread→read"}
+    expected_value: "点击即已读"
+    verifiable_pattern: "点击未读通知项自动标记为已读"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 2.4 业务规则, quote: "点击已读 | 点击未读通知项自动标记为已读（移除 unread 类）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: “全部标为已读”按钮将所有未读通知批量标记为已读
+    formal_spec: {key: suppliernotice.markAllRead, when: "点击全部标为已读", then: "所有通知 unread→read"}
+    expected_value: "全部转已读"
+    verifiable_pattern: "全部标为已读.*所有未读通知标记为已读"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 2.4 业务规则/场景GYS-N04, quote: "全部已读 | \"全部标为已读\"按钮将所有未读通知标记为已读"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 通知筛选按钮限定五档：全部/未读/订单/库存/结算
+    formal_spec: {key: suppliernotice.filter, allowed: [all, unread, order, inventory, payment]}
+    expected_value: "5档"
+    verifiable_pattern: "全部.*未读.*订单.*库存.*结算"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 6.2 筛选按钮栏（5个）, quote: "全部 | 显示所有通知（无过滤） ... 结算 | 仅显示 `data-type=\"payment\"` 的通知"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "筛选档位缺『售后』和『系统』两类通知的专属筛选项，仅能靠『全部』查看这两类通知——覆盖不完整需 PM 确认是否为设计遗漏", cluster: 通知筛选, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 未读通知视觉标识为黄色左边框(4px solid #f59e0b)+米色背景(#fffbeb)，已读为白色背景无边框
+    formal_spec: {key: suppliernotice.style, unread: {border_left: "4px solid #f59e0b", background: "#fffbeb"}, read: {background: "#ffffff", border_left: none}}
+    expected_value: "未读黄边+米色 / 已读白色"
+    verifiable_pattern: "#f59e0b.*#fffbeb"
+    priority: low
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 6.3 通知项状态样式, quote: "未读 (unread) | #fffbeb（米色） | 4px solid #f59e0b（黄色） | 醒目标识未读 / 已读 | #ffffff（白色） | 无 | 默认样式"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI样式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: api_contract
+    description: 通知记录8字段契约（data-type/unread/icon/iconFA/title/message/time/tag）
+    formal_spec: {entity: suppliernotice.record, fields: ["data-type", unread, icon, iconFA, title, message, time, tag]}
+    expected_value: "8字段"
+    verifiable_pattern: "iconFA.*data-type|unread.*message"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/通知管理_功能概述.md, section: 6.7 数据记录结构·通知记录, quote: "`data-type` | string | 通知类型 ... `tag` | string | 类型标签（订单/库存/结算/售后/报告）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

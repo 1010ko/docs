@@ -1,0 +1,196 @@
+prd_source: 04-供应商端/履约管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商履约订单状态机限定七态：待确认(pending_cfm)/处理中(processing)/已发货(shipped)/待完成(completing)/已完成(completed)/履约异常(failed)/已取消(cancelled)
+    formal_spec: {key: supplierfulfill.order.status, allowed: [pending_cfm, processing, shipped, completing, completed, failed, cancelled]}
+    expected_value: "7态"
+    verifiable_pattern: "pending_cfm.*processing.*shipped.*completing.*completed.*failed.*cancelled"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.2 订单状态机（7态）, quote: "待确认 | `pending_cfm` ... 处理中 | `processing` ... 已发货 | `shipped` ... 待完成 | `completing` ... 已完成 | `completed` ... 履约异常 | `failed` ... 已取消 | `cancelled`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/订单管理_功能概述.md#R01(supplierorder.status，同名key场景下仅登记6态，缺completing)"], preset_violation: null, quality_issue: "本文档声明履约订单状态机为7态（含『待完成/completing』），而订单管理_功能概述.md#R01登记的供应商端订单状态为6态（无completing），两文档对同一供应商订单状态机的态数不一致，需人工核对确定权威版本", cluster: 订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 平台分配订单后供应商需30分钟内确认接单，超时自动退回平台重新分配
+    formal_spec: {event: order_assigned, within_minutes: 30, on_timeout: "自动退回平台重新分配"}
+    expected_value: "30分钟"
+    verifiable_pattern: "30分钟.*确认|确认.*30分钟"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.2 订单状态机/场景LY-08, quote: "待确认 | `pending_cfm` | 平台已分配订单，等待供应商确认接单 ... 30min超时──▶ 自动退回平台"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/订单管理_功能概述.md#R02(order_assigned within_minutes 30)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 三种供货模式限定值：手动供货(manual)/库存减扣(deduction)/自动减扣(auto_deduction)，各自对应不同履约流程
+    formal_spec: {key: supplierfulfill.supplyMode, allowed: [manual, deduction, auto_deduction]}
+    expected_value: "manual|deduction|auto_deduction"
+    verifiable_pattern: "manual.*deduction.*auto_deduction"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.4 三种供货模式, quote: "手动供货 | `manual` | 人工录入卡密→确认发货 ... 库存减扣 | `deduction` | 从库存池减扣→确认发货 ... 自动减扣 | `auto_deduction` | 系统自动减扣→自动发货"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/商品中心_功能概述.md#R02(supplierproduct.supplyMode)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货模式, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 三种履约模式限定值：全自动(AUTO)/半自动(SEMI)/纯手动(MAN)
+    formal_spec: {key: supplierfulfill.fulfillMode, allowed: [AUTO, SEMI, MAN]}
+    expected_value: "AUTO|SEMI|MAN"
+    verifiable_pattern: "AUTO.*SEMI.*MAN"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.5 三种履约模式, quote: "全自动 | `AUTO` | AI智能判断最优策略，自动完成履约 ... 半自动 | `SEMI` | 规则引擎匹配+人工确认 ... 纯手动 | `MAN` | 所有操作需人工处理"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/自动履约规则_功能概述.md#R01(supplierautofulfill.mode)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约模式, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: formula
+    description: 供应商健康评分公式 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30
+    formal_spec: {key: supplier.health_score, expr: "success_rate_30d*40 + avg_response_time_100*30 + sla_rate*30", weights: [40, 30, 30]}
+    expected_value: "40/30/30"
+    verifiable_pattern: "40.*30.*30"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.8 订单分配规则（供应商端感知）, quote: "健康评分公式：履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/订单熔断机制_功能概述.md#R07(supplier.health_score)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 健康评分, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 健康评分区间与分配权重映射：≥80正常分配；50-79降低权重50%；<50或连续失败≥3次暂停分配30分钟
+    formal_spec: {ranges: [{min: 80, status: normal, weight_pct: 100}, {min: 50, max: 79, status: warning, weight_pct: 50}, {max: 49, status: fused, weight_pct: 0, pause_minutes: 30, or: "consecutive_failures >= 3"}]}
+    expected_value: "≥80→100% / 50-79→50% / <50→0%暂停30分钟"
+    verifiable_pattern: "≥80.*正常|50-79.*降低权重50%|<50.*暂停分配30分钟"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.8 订单分配规则, quote: "正常（≥80分）：正常分配 / 警告（50-79分）：降低权重50% / 熔断（<50分或连续失败≥3次）：暂停分配30分钟"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/绩效评估_功能概述.md#R03(健康评分区间映射)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 健康评分, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 平台订单分配8条规则链（R001区域就近/R002权重分配/R003库存优先/R004商户等级/R005轮询/R006新品推广/R007销售额度/R008手动指定）
+    formal_spec: {key: allocrule.regular.id, allowed: [R001, R002, R003, R004, R005, R006, R007, R008], names: {R001: 区域就近, R002: 权重分配, R003: 库存优先, R004: 商户等级, R005: 轮询, R006: 新品推广, R007: 销售额度, R008: 手动指定}}
+    expected_value: "R001~R008，各对应规则名"
+    verifiable_pattern: "R001.*R002.*R003.*R004.*R005.*R006.*R007.*R008"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 2.8 订单分配规则（供应商端感知）, quote: "R001 | 区域就近 | 区域覆盖范围广的供应商获得更多分配 ... R008 | 手动指定 | 平台管理员手动指定供应商"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: "库内全局key allocrule.regular.id（已登记R001~R008枚举，无具体规则名）", conflict_with: [], preset_violation: null, quality_issue: "本条为已有全局key allocrule.regular.id 补充了各规则中文名称，与另一全局key allocrule.method（8个方法名：自动分配/手动指定/主备切换/权重分配/轮询分配/区域就近/库存优先/等级优先）命名口径不完全对应，是否为同一套规则的不同视角需人工核对", cluster: 分配规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: API回调配置4个端点契约：库存同步回调(POST)/卡密获取接口(GET)/发货结果通知(POST)/退款回调通知(PUT)
+    formal_spec: {entity: supplierfulfill.api_callback, endpoints: [{name: 库存同步回调, method: POST}, {name: 卡密获取接口, method: GET}, {name: 发货结果通知, method: POST}, {name: 退款回调通知, method: PUT}]}
+    expected_value: "4端点，各自方法固定"
+    verifiable_pattern: "库存同步回调.*POST|卡密获取接口.*GET|发货结果通知.*POST|退款回调通知.*PUT"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.8.2 回调端点配置（4个）, quote: "库存同步回调 | POST | `https://api.supplier-a.com/v1/inventory/sync/callback` ... 退款回调通知 | PUT | `https://platform.fulomax.com/api/v1/supplier/refund/handle` | 禁用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "示例URL域名不一致（api.supplier-a.com/api.game-supply.com为供应商侧域名示例，platform.fulomax.com为平台侧域名），文档未说明该4个端点URL是否均为供应商自行配置还是部分为平台固定回调地址——契约边界需 PM 明确", cluster: API契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: API回调签名算法二选一：HMAC-SHA256 / RSA-SHA256
+    formal_spec: {key: supplierfulfill.api_callback.sign_algo, allowed: [HMAC-SHA256, RSA-SHA256]}
+    expected_value: "HMAC-SHA256|RSA-SHA256"
+    verifiable_pattern: "HMAC-SHA256.*RSA-SHA256"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.8.3 认证配置, quote: "签名算法 | HMAC-SHA256 / RSA-SHA256 | 二选一"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: API回调Token有效期三选一：2小时/30分钟/24小时
+    formal_spec: {key: supplierfulfill.api_callback.token_ttl, allowed: ["2h", "30min", "24h"]}
+    expected_value: "2小时|30分钟|24小时"
+    verifiable_pattern: "2小时.*30分钟.*24小时"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.8.3 认证配置, quote: "Token有效期 | 2小时 / 30分钟 / 24小时 | 三选一"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 订单列表页批量操作触发条件：批量确认需选中≥1条待确认订单，批量发货需选中≥1条待发货订单，批量拒绝需选中≥1条待确认订单
+    formal_spec: {actions: [{name: batch_confirm, min_selected: 1, required_status: pending_cfm}, {name: batch_ship, min_selected: 1, required_status: processing}, {name: batch_reject, min_selected: 1, required_status: pending_cfm}]}
+    expected_value: "各≥1条对应状态订单"
+    verifiable_pattern: "选中.*1.*待确认|选中.*1.*待发货"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.6.4 批量操作, quote: "批量确认 | 选中 ≥1 条待确认订单 | 批量确认接单 / 批量发货 | 选中 ≥1 条待发货订单 | 批量确认发货 / 批量拒绝 | 选中 ≥1 条待确认订单 | 打开拒绝弹窗，统一拒绝"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: api_contract
+    description: 履约订单记录19字段契约（no/product/sku/type/mode/qty/buyer/time/urgency/status/amount/payMethod/contactName/contactPhone/deliveryMethod/cardKeys/rejectReason/fulfillTime/assignTime）
+    formal_spec: {entity: supplierfulfill.order, fields: [no, product, sku, type, mode, qty, buyer, time, urgency, status, amount, payMethod, contactName, contactPhone, deliveryMethod, cardKeys, rejectReason, fulfillTime, assignTime]}
+    expected_value: "19字段"
+    verifiable_pattern: "assignTime.*fulfillTime|cardKeys"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.9 数据记录结构, quote: "`no` | string | 订单编号 ... `assignTime` | string/null | 分配时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 自动履约规则相关内容（现有规则体系/新增规则弹窗/全局开关）与自动履约规则_功能概述.md为同一功能的不同详略描述
+    formal_spec: {key: supplierfulfill.auto_rules_ref, ref: "04-供应商端/自动履约规则_功能概述.md"}
+    expected_value: "同一功能，另有专文档"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/履约管理_功能概述.md, section: 6.7 自动履约规则页/6.8 API回调配置页, quote: "数字商品即时发货规则 | 启用 | 视频会员·音乐订阅·电子书 | 响应超时30秒，重试3次，失败策略(自动升级客服)"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: "04-供应商端/自动履约规则_功能概述.md（现有规则体系/新增规则弹窗/全局自动履约开关，内容更详尽）", conflict_with: [], preset_violation: null, quality_issue: "本节内容与自动履约规则_功能概述.md高度重复（同一原型页面auto-fulfillment-rules.html），参数细节（如失败策略默认值、优先级范围）在两文档间一致，建议以自动履约规则_功能概述.md为权威，本文档该节仅作导航性重复", cluster: 自动履约规则重复, suggested_action: reject}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

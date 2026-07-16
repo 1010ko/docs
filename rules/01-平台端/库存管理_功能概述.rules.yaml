@@ -1,0 +1,196 @@
+prd_source: 01-平台端/库存管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 库存状态限定四值：库存正常(normal)/库存偏低(low)/紧急缺货(critical)/已售罄(out)
+    formal_spec: {key: inventory.status, allowed: [normal, low, critical, out]}
+    expected_value: "normal|low|critical|out"
+    verifiable_pattern: "normal.*low.*critical.*out"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.2 库存状态体系, quote: "库存正常 | `normal` ... 库存偏低 | `low` ... 紧急缺货 | `critical` ... 已售罄 | `out`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 库存正常判定——实际库存 ≥ 安全库存
+    formal_spec: {key: inventory.status.normal, when: "actualStock >= safetyStock"}
+    expected_value: "实际≥安全"
+    verifiable_pattern: "actualStock.*safetyStock"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.2 库存状态体系, quote: "库存正常 | `normal` | 实际库存 ≥ 安全库存"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 库存偏低判定——实际库存 < 安全库存 且 > 0
+    formal_spec: {key: inventory.status.low, when: "actualStock < safetyStock AND actualStock > 0"}
+    expected_value: "0<实际<安全"
+    verifiable_pattern: "actualStock.*safetyStock"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.2 库存状态体系, quote: "库存偏低 | `low` | 实际库存 < 安全库存 且 > 0"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与《订单熔断机制》R13(库存<安全库存即触发stock类熔断)口径粗细不同——本文档定义4级分类，熔断机制仅二值触发，需确认熔断以哪个阈值(low还是critical)为触发点", cluster: 库存状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 紧急缺货判定——实际库存 < 安全库存 × 50%
+    formal_spec: {key: inventory.status.critical, when: "actualStock < safetyStock * 0.5"}
+    expected_value: "安全库存×0.5"
+    verifiable_pattern: "safetyStock.*0\\.5|安全库存.*50%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.2 库存状态体系, quote: "紧急缺货 | `critical` | 实际库存 < 安全库存×50%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 已售罄判定——实际库存 = 0
+    formal_spec: {key: inventory.status.out, when: "actualStock == 0"}
+    expected_value: "实际=0"
+    verifiable_pattern: "actualStock.*==.*0"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.2 库存状态体系, quote: "已售罄 | `out` | 实际库存 = 0"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: formula
+    description: 可用库存 = 实际库存 - 锁定库存
+    formal_spec: {key: inventory.available_stock, expr: "actualStock - lockedStock"}
+    expected_value: "actualStock - lockedStock"
+    verifiable_pattern: "availableStock.*actualStock.*lockedStock"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.4 库存数据模型, quote: "可用库存：实际库存 - 锁定库存"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存数据模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 订单分配时库存不足则跳过该供应商匹配其他供应商；全部供应商库存不足则订单分配失败进入待重试
+    formal_spec: {when: "分配规则R003校验供应商库存", then: "库存充足→正常分配; 不足→跳过匹配其他; 全部不足→分配失败待重试"}
+    expected_value: "跳过/待重试"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 2.5 与分配规则的关系, quote: "库存不足：跳过该供应商，匹配其他供应商 / 全部供应商库存不足：订单分配失败，进入待重试"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『待重试』的重试次数上限、重试间隔全文未定义，需关联《分配规则管理》文档补齐", cluster: 库存分配联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 库存调整类型限定三值：增加库存/减少库存/修正库存(直接设值)
+    formal_spec: {key: inventory.adjust.type, allowed: [increase, decrease, correct]}
+    expected_value: "增加|减少|修正"
+    verifiable_pattern: "增加库存.*减少库存.*修正库存"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.5.2 库存调整弹窗, quote: "调整类型 | 下拉选择 | 是 | 增加库存/减少库存/修正库存（直接设值）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 库存调整原因限定五值：盘点差异/供应商补货/系统错误修正/退货入库/其他
+    formal_spec: {key: inventory.adjust.reason, allowed: [盘点差异, 供应商补货, 系统错误修正, 退货入库, 其他]}
+    expected_value: "5种原因"
+    verifiable_pattern: "盘点差异.*供应商补货.*系统错误修正"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.5.2 库存调整弹窗, quote: "调整原因 | 下拉选择 | 是 | 盘点差异/供应商补货/系统错误修正/退货入库/其他"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 补货目标库存水位限定四值：补至安全库存/1.5倍/2倍/自定义
+    formal_spec: {key: inventory.restock.target_level, allowed: ["安全库存", "1.5倍", "2倍", "自定义"]}
+    expected_value: "4种水位选项"
+    verifiable_pattern: "补至安全库存.*1\\.5倍.*2倍"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.5.3 补货弹窗, quote: "目标库存水位 | 下拉选择 | 是 | 补至安全库存/1.5倍/2倍/自定义"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: enum
+    description: 紧急补货优先级限定三值：P0最高/P1高/P2普通
+    formal_spec: {key: inventory.urgent_restock.priority, allowed: [P0, P1, P2]}
+    expected_value: "P0|P1|P2"
+    verifiable_pattern: "P0最高.*P1高.*P2普通"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.5.4 紧急补货弹窗, quote: "补货优先级 | 下拉选择 | 是 | P0最高/P1高/P2普通"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 紧急补货弹窗——紧急备注为必填字段（含紧急原因和期望到货时间）
+    formal_spec: {key: inventory.urgent_restock.remark, required: true}
+    expected_value: "必填"
+    verifiable_pattern: "紧急备注.*是"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.5.4 紧急补货弹窗, quote: "紧急备注 | 文本域 | 是 | 紧急原因和期望到货时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: api_contract
+    description: 库存数据记录结构字段契约（inventoryId/productName/sku/actualStock/availableStock/lockedStock/safetyStock/status/supplierId/supplierName/supplierContact/supplierPhone/supplierEmail/updateTime）
+    formal_spec: {entity: inventory, fields: [inventoryId, productName, sku, actualStock, availableStock, lockedStock, safetyStock, status, supplierId, supplierName, supplierContact, supplierPhone, supplierEmail, updateTime]}
+    expected_value: "14 字段"
+    verifiable_pattern: "actualStock.*availableStock.*lockedStock.*safetyStock"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/库存管理_功能概述.md, section: 6.7 数据记录结构, quote: "`inventoryId` | string | 库存记录ID ... `safetyStock` | number | 安全库存"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

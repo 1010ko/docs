@@ -1,0 +1,181 @@
+prd_source: 01-平台端/投放链接_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 投放链接状态限定三值：活跃/暂停/过期
+    formal_spec: {key: adlink.status, allowed: [活跃, 暂停, 过期]}
+    expected_value: "3值"
+    verifiable_pattern: "活跃.*暂停.*过期"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 3. 筛选条件/4. 表格列定义, quote: "状态 | 下拉 | 活跃/暂停/过期"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 投放渠道限定六值：Facebook/Google Ads/TikTok/Apple Search Ads/Unity Ads/AppLovin
+    formal_spec: {key: adlink.channel, allowed: [Facebook, "Google Ads", TikTok, "Apple Search Ads", "Unity Ads", AppLovin]}
+    expected_value: "6渠道"
+    verifiable_pattern: "Facebook.*Google Ads.*TikTok.*Apple Search Ads"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 3. 筛选条件, quote: "渠道 | 下拉 | Facebook/Google Ads/TikTok/Apple Search Ads/Unity Ads/AppLovin"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 应用类型限定二值：网站/App
+    formal_spec: {key: adlink.app_type, allowed: [网站, App]}
+    expected_value: "网站|App"
+    verifiable_pattern: "网站.*App"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 3. 筛选条件, quote: "应用类型 | 下拉 | 网站/App"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 选择Apple Search Ads渠道时强制App类型，自动切换并禁用网站选项
+    formal_spec: {when: "channel == 'Apple Search Ads'", then: "app_type强制为App，禁用网站选项"}
+    expected_value: "强制App类型"
+    verifiable_pattern: "Apple Search Ads.*强制App"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 8. 业务规则/9. 需求, quote: "Apple Search Ads | 强制App类型，自动切换并禁用网站选项"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单联动, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 过期链接不可编辑，需先续期后方可编辑
+    formal_spec: {when: "status == '过期'", then: "禁止编辑，需先续期"}
+    expected_value: "过期禁编辑"
+    verifiable_pattern: "过期链接不可编辑"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 8. 业务规则, quote: "过期链接不可编辑 | 需先续期后方可编辑"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态门控, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 续期操作不重置startDate，保持原始开始日期
+    formal_spec: {when: "续期操作", then: "startDate不变，仅更新endDate"}
+    expected_value: "startDate不变"
+    verifiable_pattern: "续期不重置startDate"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 8. 业务规则, quote: "续期不重置startDate | 保持原始开始日期"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据完整性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 续期后链接状态恢复为活跃
+    formal_spec: {when: "过期链接完成续期", then: "status → 活跃"}
+    expected_value: "续期后转活跃"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 9. 需求, quote: "[WHEN 过期链接需续期] 系统 SHALL 弹出续期弹窗，输入新结束日期后恢复链接为活跃状态"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态门控, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 平台点击ID参数（fbclid/gclid/ttclid）不与UTM参数冲突，二者并存
+    formal_spec: {key: adlink.click_id, params: [fbclid, gclid, ttclid], conflict_with_utm: false}
+    expected_value: "click ID与UTM不冲突"
+    verifiable_pattern: "fbclid.*gclid.*ttclid"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 8. 业务规则, quote: "平台click ID | fbclid/gclid/ttclid不与UTM冲突"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『不冲突』的具体处理逻辑（同时附加还是优先级覆盖）未定义", cluster: URL组装, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: UTM参数中utm_source/utm_medium/utm_campaign为必填，utm_content/utm_term为选填
+    formal_spec: {required_fields: [utm_source, utm_medium, utm_campaign], optional_fields: [utm_content, utm_term]}
+    expected_value: "3必填2选填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 5. 创建链接弹窗 步骤3, quote: "utm_source | ✅ | ... utm_medium | ✅ | ... utm_campaign | ✅ | ... utm_content | ❌ | ... utm_term | ❌"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 原始URL为必填字段（落地页配置步骤）
+    formal_spec: {key: adlink.original_url, required: true}
+    expected_value: "必填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 5. 创建链接弹窗 步骤2, quote: "原始URL | ✅ | 落地页原始地址"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 创建投放链接为4步向导流程，每步须校验必填字段通过后方可进入下一步
+    formal_spec: {key: adlink.create_wizard, steps: 4, step_gate: "必填校验通过才可下一步"}
+    expected_value: "4步向导逐步校验"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 9. 需求, quote: "[WHEN 管理员创建投放链接] 系统 SHALL 提供4步向导流程，每步校验必填字段后方可进入下一步"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交互契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 操作按钮矩阵按状态动态变化：活跃可暂停/复制/编辑/删除；暂停可恢复/复制/编辑/删除；过期可续期/复制/删除（无编辑）
+    formal_spec: {actions_by_status: {活跃: [暂停, 复制, 编辑, 删除], 暂停: [恢复, 复制, 编辑, 删除], 过期: [续期, 复制, 删除]}}
+    expected_value: "3态×差异化操作"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/投放链接_功能概述.md, section: 4. 表格列定义, quote: "操作 | 活跃→暂停/复制/编辑/删除；暂停→恢复/复制/编辑/删除；过期→续期/复制/删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "过期状态操作列表缺少『编辑』，与 R05『过期链接不可编辑』一致，非冲突，互为印证", cluster: 状态门控, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

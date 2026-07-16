@@ -1,0 +1,166 @@
+prd_source: 04-供应商端/自动履约规则_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 全局履约模式限定三值：全自动(AUTO)/半自动(SEMI)/纯手动(MAN)
+    formal_spec: {key: supplierautofulfill.mode, allowed: [AUTO, SEMI, MAN]}
+    expected_value: "AUTO|SEMI|MAN"
+    verifiable_pattern: "AUTO.*SEMI.*MAN"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.1 三种履约模式, quote: "全自动 | `AUTO` | 所有符合条件的订单自动完成履约 ... 半自动 | `SEMI` | 系统自动匹配规则 ... 纯手动 | `MAN` | 所有订单需人工逐笔确认履约"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约模式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 履约模式切换即时生效且不影响已进入履约流程的订单；从纯手动切换到全自动前必须至少1条有效规则；模式变更需记录审计日志（操作人/时间/切换前后模式）
+    formal_spec: {key: supplierautofulfill.mode_switch, effective: immediate, affects_in_flight_orders: false, switch_to_AUTO_requires: "at_least_1_active_rule", audit_log_fields: [操作人, 时间, 切换前模式, 切换后模式]}
+    expected_value: "即时生效，切AUTO需≥1条有效规则，留痕"
+    verifiable_pattern: "切换即时生效.*不影响已进入履约流程|至少1条有效规则"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.1 模式切换约束, quote: "切换即时生效，不影响已进入履约流程的订单 / 从纯手动切换到全自动前，必须完成规则验证（至少1条有效规则） / 模式变更记录审计日志（操作人/时间/切换前后模式）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『半自动(SEMI)切换前提』也标注『至少1条有效规则』(2.1表格)，但文字说明仅提到『纯手动切换到全自动』的前提，两处对SEMI是否同样需要前置规则校验表述不完全一致", cluster: 模式切换, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 规则引擎匹配优先级：精确SKU匹配 > 分类匹配 > 默认全局规则（兜底）
+    formal_spec: {priority_order: ["精确SKU匹配", "分类匹配", "默认全局规则"]}
+    expected_value: "SKU匹配>分类匹配>全局兜底"
+    verifiable_pattern: "精确SKU匹配.*分类匹配.*默认全局规则"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.2 规则引擎执行流程, quote: "规则匹配优先级：1. 精确SKU匹配（规则指定具体SKU）— 最高优先级 2. 分类匹配（规则指定商品分类）— 次优先级 3. 默认全局规则（兜底规则）— 最低优先级"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则引擎, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 数字商品即时发货规则默认参数：响应超时30秒，超时未响应计入失败触发重试；重试次数3次；失败策略默认自动升级客服
+    formal_spec: {key: supplierautofulfill.rule.digital_instant, timeout_sec: 30, retry_count: 3, fail_strategy_default: 自动升级客服}
+    expected_value: "30秒/3次/自动升级客服"
+    verifiable_pattern: "响应超时.*30秒|重试次数.*3次"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.3 规则1：数字商品即时发货规则, quote: "响应超时 | 30秒 | 超时未响应则计入失败，触发重试 / 重试次数 | 3次 | 失败后自动重试次数 / 失败策略 | 自动升级客服 | 可选：转人工处理 / 自动升级客服 / 标记异常"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则参数, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 卡密商品分批发货规则默认参数：预检库存开启，库存不足时排队等待补货，卡密保留时间10分钟
+    formal_spec: {key: supplierautofulfill.rule.cardkey_batch, precheck_stock: true, on_insufficient: "排队等待补货", cardkey_hold_minutes: 10}
+    expected_value: "预检开启/排队等待补货/保留10分钟"
+    verifiable_pattern: "预检库存.*开启|卡密保留时间.*10分钟"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.3 规则2：卡密商品分批发货规则, quote: "预检库存 | 开启 | 发货前检查库存是否充足 / 库存不足时 | 排队等待补货 | 可选：排队等待补货 / 部分发货 / 拒绝订单 / 卡密保留时间 | 10分钟 | 分配卡密后的保留时间窗口"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则参数, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 高峰期限流规则默认状态为禁用，需手动启用
+    formal_spec: {key: supplierautofulfill.rule.peak_throttle.enabled_default, value: false}
+    expected_value: "默认禁用"
+    verifiable_pattern: "高峰期限流规则.*默认禁用|状态.*禁用.*需手动启用"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.3 规则3：高峰期限流规则（默认禁用）, quote: "状态 | 禁用 | 需手动启用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则参数, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 紧急订单强制规则：加急优先通道(EXPRESS)适用价格≤¥5,000订单；高级优先通道(PRIORITY)适用大额订单(>¥5,000)无上限，需专属客服确认
+    formal_spec: {tiers: [{code: EXPRESS, price_max: 5000}, {code: PRIORITY, price_min: 5000.01, price_max: null, requires: "专属客服确认"}]}
+    expected_value: "≤¥5,000走EXPRESS，>¥5,000走PRIORITY"
+    verifiable_pattern: "EXPRESS.*≤¥5,000|PRIORITY.*>¥5,000"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.3 规则4：紧急订单强制规则, quote: "加急优先通道 | `EXPRESS` | 高付费客户自动进入加急队列 | ≤¥5,000 | 高优先级处理 / 高级优先通道 | `PRIORITY` | 大额订单(>¥5,000)专属 | 无上限 | 专属客服确认"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 紧急订单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 规则优先级取值范围1-99，数值越小优先级越高
+    formal_spec: {key: supplierautofulfill.rule.priority, min: 1, max: 99, order: "asc_is_higher"}
+    expected_value: "1-99，越小越高"
+    verifiable_pattern: "1-99.*数值越小优先级越高"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.4 业务规则/6.4 新增规则弹窗, quote: "规则优先级 | 数值1-99，越小优先级越高。精确SKU匹配 > 分类匹配 > 默认全局规则"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则参数, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 履约失败策略限定四值：转人工处理(默认)/自动升级客服/标记异常/切换备选供应商
+    formal_spec: {key: supplierautofulfill.rule.fail_strategy, allowed: [转人工处理, 自动升级客服, 标记异常, 切换备选供应商], default: 转人工处理}
+    expected_value: "4值，默认转人工处理"
+    verifiable_pattern: "转人工处理.*自动升级客服.*标记异常.*切换备选供应商"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.4 业务规则, quote: "失败策略 | 可选：转人工处理（默认）/ 自动升级客服 / 标记异常 / 切换备选供应商"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "规则1(数字商品即时发货)的失败策略默认值为『自动升级客服』(R04)，与本条业务规则总述的默认值『转人工处理』不一致，需 PM 确认默认值口径（可能是不同规则各自可覆盖默认值，需说明层级关系）", cluster: 失败策略, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 备选供应商池为平台预定义，仅平台运营可维护，供应商端只读
+    formal_spec: {key: supplierautofulfill.backup_supplier_pool, editable_by: platform_only, supplier_access: read_only}
+    expected_value: "供应商只读"
+    verifiable_pattern: "备选供应商.*仅平台运营可维护.*供应商只读"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 2.4 业务规则, quote: "备选供应商 | 平台预定义的备选供应商池，仅平台运营可维护，供应商只读"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: api_contract
+    description: 自动履约规则数据8字段契约（ruleId/ruleName/applicableCategories/triggerCondition/fulfillMethod/priority/enabled/params）
+    formal_spec: {entity: supplierautofulfill.rule, fields: [ruleId, ruleName, applicableCategories, triggerCondition, fulfillMethod, priority, enabled, params]}
+    expected_value: "8字段"
+    verifiable_pattern: "applicableCategories.*fulfillMethod|triggerCondition.*priority"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/自动履约规则_功能概述.md, section: 6.7 数据记录结构·规则数据, quote: "`ruleId` | string | 规则唯一ID ... `params` | object | 规则参数（超时/重试/失败策略等）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

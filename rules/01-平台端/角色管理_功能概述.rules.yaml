@@ -1,0 +1,136 @@
+prd_source: 01-平台端/角色管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 平台角色限定7种：超级管理员/商务管理员/商城运营管理员/供应商务管理员/财务管理员/风控管理员/支付渠道管理员
+    formal_spec: {key: role.code, allowed: [super_admin, biz_admin, mall_admin, supply_admin, finance_admin, risk_admin, payment_admin]}
+    expected_value: "7种角色"
+    verifiable_pattern: "super_admin.*biz_admin.*mall_admin"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 2.2 平台角色定义, quote: "超级管理员 | `super_admin` ... 商务管理员 | `biz_admin` ... 支付渠道管理员 | `payment_admin`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 角色定义, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 超级管理员角色拥有所有权限且不可编辑
+    formal_spec: {when: "role.code == super_admin", then: "拥有全部权限; UI 禁止编辑该角色"}
+    expected_value: "全权限且不可编辑"
+    verifiable_pattern: "不可编辑|super_admin.*disabled"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 2.2 平台角色定义, quote: "超级管理员 | `super_admin` | #EF4444 | crown | 拥有所有权限，不可编辑"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 功能权限操作类型限定7种编码：仅看盘/查看/编辑/添加/删除/分配权限/分配用户
+    formal_spec: {key: role.permission.functional.code, allowed: [C_dashboard, R, U_update, C_create, D, A, U_assign]}
+    expected_value: "7种操作"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 2.3 功能权限矩阵, quote: "仅看盘 | C (Dashboard) ... 编辑 | U (Update) ... 添加 | C (Create) ... 分配用户 | U (Assign User)"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "编码存在真实歧义——『仅看盘』与『添加』同用编码C，『编辑』与『分配用户』同用编码U，权限矩阵存储/比对若按单字母编码会互相覆盖，需 PM 改用不冲突编码或明确区分维度", cluster: 权限, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 「仅看盘」与其他操作互斥，选择「仅看盘」后其他操作自动取消
+    formal_spec: {when: "选中『仅看盘』", then: "其余6种操作自动取消勾选"}
+    expected_value: "互斥自动取消"
+    verifiable_pattern: "互斥"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 2.3 功能权限矩阵, quote: "「仅看盘」与其他操作互斥，选择「仅看盘」后其他操作自动取消"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 字段权限限定4个敏感字段：商户结算账户/商户手机号/用户手机号或邮箱/交易流水明细
+    formal_spec: {key: role.permission.field, allowed: [商户结算账户, 商户手机号, 用户手机号/邮箱, 交易流水明细]}
+    expected_value: "4个敏感字段"
+    verifiable_pattern: "商户结算账户.*商户手机号.*交易流水明细"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 2.4 字段权限, quote: "商户结算账户 ... 商户手机号 ... 用户手机号/邮箱 ... 交易流水明细"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 字段权限选项限定三值：可见/不可见/仅录入人可见
+    formal_spec: {key: role.permission.field.value, allowed: [visible, hidden, own_only]}
+    expected_value: "可见|不可见|仅录入人可见"
+    verifiable_pattern: "visible.*hidden.*own_only"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 6.8 角色数据结构, quote: "\"商户结算账户\": \"visible\", \"商户手机号\": \"hidden\", \"用户手机号/邮箱\": \"own_only\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 新增角色弹窗：角色名称、角色编码必填，角色编码须为英文
+    formal_spec: {required_fields: [name, code], code_format: english}
+    expected_value: "2 必填, 编码=英文"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 3 场景 JS-02/6.7 弹窗功能, quote: "角色名称（必填）、角色编码（必填，英文）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 数据权限模块当前未实现，展示"平台端数据权限配置功能开发中..."空状态
+    formal_spec: {key: role.permission.data, status: not_implemented}
+    expected_value: "开发中占位"
+    verifiable_pattern: "开发中"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 6.6 Tab：数据权限, quote: "当前状态：开发中（显示\"平台端数据权限配置功能开发中...\"空状态提示）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 功能缺口, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: api_contract
+    description: 角色数据结构字段契约（code/name/updateTime/icon/color/desc/users/permissions{functional,field,data}）
+    formal_spec: {entity: role, fields: [code, name, updateTime, icon, color, desc, users, permissions]}
+    expected_value: "8 字段"
+    verifiable_pattern: "permissions.*functional.*field"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/角色管理_功能概述.md, section: 6.8 角色数据结构, quote: "\"code\": \"finance_admin\", \"name\": \"财务管理员\", ... \"permissions\": {\"functional\": {...}"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

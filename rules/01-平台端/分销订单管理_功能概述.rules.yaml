@@ -1,0 +1,196 @@
+prd_source: 01-平台端/分销订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销订单状态限定五值：pending(待支付)/processing(处理中)/completed(已完成)/failed(履约失败)/cancelled(已取消)
+    formal_spec: {key: distribution.order.status, allowed: [pending, processing, completed, failed, cancelled]}
+    expected_value: "pending|processing|completed|failed|cancelled"
+    verifiable_pattern: "pending.*processing.*completed.*failed.*cancelled"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 2.1 订单状态机, quote: "待支付 pending / 处理中 processing / 已完成 completed / 履约失败 failed / 已取消 cancelled"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与分销商采购订单_功能概述.md 的订单状态机完全同构（同五态同代码），疑似同一业务对象两处独立建模，建议核实是否应归并为同一实体的两个视角", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 支付状态限定四值：unpaid(未支付)/paid(已支付)/refunding(退款中)/refunded(已退款)
+    formal_spec: {key: distribution.order.payStatus, allowed: [unpaid, paid, refunding, refunded]}
+    expected_value: "unpaid|paid|refunding|refunded"
+    verifiable_pattern: "unpaid.*paid.*refunding.*refunded"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 2.2 支付状态, quote: "未支付 unpaid / 已支付 paid / 退款中 refunding / 已退款 refunded"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 虚拟商品卡密类型限定三值：card-key(卡密)/activation(激活码)/recharge(充值额度)
+    formal_spec: {key: distribution.order.cardType, allowed: [card-key, activation, recharge]}
+    expected_value: "card-key|activation|recharge"
+    verifiable_pattern: "card-key.*activation.*recharge"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 2.3 虚拟商品卡密类型, quote: "卡密 card-key / 激活码 activation / 充值额度 recharge"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 履约方式限定二值：api_callback(API自动回调)/manual(手动发放)
+    formal_spec: {key: distribution.order.fulfillMethod, allowed: [api_callback, manual]}
+    expected_value: "api_callback|manual"
+    verifiable_pattern: "api_callback.*manual"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 2.4 履约方式, quote: "API自动回调 api_callback / 手动发放 manual"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 处理中订单点击"强制完成"后，剩余卡密补齐入库（stockQty = qty），订单状态变为已完成
+    formal_spec: {when: "action == forceComplete AND status == processing", then: "stockQty = qty; status = completed"}
+    expected_value: "stockQty = qty"
+    verifiable_pattern: "stockQty\\s*=\\s*qty|forceComplete"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 场景FX-03/6.10, quote: "系统将剩余卡密补齐入库（stockQty = qty） 4. 订单状态变为\"已完成\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 取消已支付订单时，支付状态自动变更为"退款中"，触发退款流程
+    formal_spec: {when: "action == cancel AND payStatus == paid", then: "payStatus = refunding"}
+    expected_value: "已支付订单取消→退款中"
+    verifiable_pattern: "refunding"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 场景FX-05, quote: "订单状态变为\"已取消\"，已支付订单支付状态变更为\"退款中\" … 已支付订单触发退款流程"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 资金流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 分配供应商弹窗确认分配后，订单状态从待支付变为处理中，入库进度初始化为60%
+    formal_spec: {when: "action == assignSupplier", then: "status = processing; stockProgress_init = 0.6"}
+    expected_value: "初始化60%"
+    verifiable_pattern: "60%|入库进度.*初始化"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 场景FX-02, quote: "确认分配 5. 订单状态变为\"处理中\"，入库进度初始化为60%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "入库进度初始化为固定60%的业务含义未解释（为何不是0%或按实际入库数计算），且与分销商采购订单_功能概述.md『triggerProcess: stockQty→qty×60%』表述一致但字段语义（进度百分比 vs 数量）需确认是否等价", cluster: 库存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 取消订单必须填写取消原因（必填），该原因同步通知分销商
+    formal_spec: {required_fields: [cancelReason], notify: distributor}
+    expected_value: "取消原因必填"
+    verifiable_pattern: "取消原因|cancelReason"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 6.8.2 取消订单弹窗, quote: "取消原因 textarea 是 多行文本域…该原因将同步通知分销商"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 批量分配操作仅对状态为 pending 且支付状态为 paid 的订单生效
+    formal_spec: {when: "action == batchAssign", scope: "status == pending AND payStatus == paid"}
+    expected_value: "pending+paid 才生效"
+    verifiable_pattern: "pending.*paid|批量分配"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 6.5.2 操作栏, quote: "批量分配 … 对 pending+paid 状态的订单执行批量分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 履约失败订单点击"重试履约"后，订单状态回退为处理中，重新向供应商发送履约指令
+    formal_spec: {when: "action == retryFulfill AND status == failed", then: "status = processing"}
+    expected_value: "failed→processing"
+    verifiable_pattern: "重试履约|retryFulfill"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 场景FX-04, quote: "订单状态回退为\"处理中\" 4. 系统重新向供应商发送履约指令"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 取消订单操作仅允许在订单状态为待支付/处理中/履约失败三态之一时执行
+    formal_spec: {when: "action == cancel", allowed_status: [pending, processing, failed]}
+    expected_value: "pending|processing|failed 可取消"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 场景FX-05 前置条件, quote: "订单状态为\"待支付\"/\"处理中\"/\"履约失败\"之一"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: enum
+    description: 分销商等级标签限定三值：铂金/黄金/银牌
+    formal_spec: {key: distribution.order.distributorLevel, allowed: [铂金, 黄金, 银牌]}
+    expected_value: "铂金|黄金|银牌"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 6.6 数据表格列定义, quote: "分销商名称 + 等级标签（铂金/黄金/银牌）"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与分销商管理_功能概述.md（铂金/金牌/黄金/银牌，4值）、分销商等级设置_功能概述.md（普通/铜牌/银牌/金牌/钻石，5值）均不一致——分销商等级体系存在至少3套互不相同的枚举定义，跨文档冲突，需 PM 统一口径", cluster: 分销商等级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: api_contract
+    description: 订单详情弹窗 Footer 按钮组合按订单状态×支付状态动态渲染（6种状态组合对应不同按钮集）
+    formal_spec: {entity: order_detail_footer, dispatch_by: [status, payStatus]}
+    expected_value: "6种状态组合"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/分销订单管理_功能概述.md, section: 6.8.1 订单详情弹窗, quote: "Footer 动态按钮（根据订单状态渲染）：pending+unpaid…pending+paid…processing…failed…completed/cancelled"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI行为, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

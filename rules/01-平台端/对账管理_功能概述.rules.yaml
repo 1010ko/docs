@@ -1,0 +1,256 @@
+prd_source: 01-平台端/对账管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 对账状态限定7态（pending/reconciling/completed/processing/suspended/adjusting/error）
+    formal_spec: {key: recon.status, allowed: [pending, reconciling, completed, processing, suspended, adjusting, error]}
+    expected_value: "7态"
+    verifiable_pattern: "pending.*reconciling.*completed.*processing"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.3.1 完整状态定义, quote: "待对账 | `pending` | 对账周期已到期，对账单已生成，等待进行对账比对"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 对账记录唯一性约束——同一供应商+同一币种+同一周期只能生成一条对账记录，不可重复生成
+    formal_spec: {unique_key: [supplier_id, currency, period], constraint: "不可重复生成"}
+    expected_value: "供应商×币种×周期唯一"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.2.2 对账粒度, quote: "同一供应商 + 同一币种 + 同一周期 = 一条对账记录，不可重复生成。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账粒度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: CNY同币种对账容差阈值 ±0.01%（每¥10,000容许±¥1）
+    formal_spec: {key: recon.tolerance.cny, operator: "<=", value: 0.0001}
+    expected_value: "0.01%"
+    verifiable_pattern: "0\\.01%|容差"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.3 容差阈值规则, quote: "CNY 容差阈值 | 同币种无汇率转换场景 | ±0.01%（即每 ¥10,000 容许 ±¥1）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 容差规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 涉及汇率转换的外币对账容差阈值 ±0.05%
+    formal_spec: {key: recon.tolerance.foreign, operator: "<=", value: 0.0005}
+    expected_value: "0.05%"
+    verifiable_pattern: "0\\.05%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.3 容差阈值规则, quote: "外币容差阈值 | 涉及汇率转换的场景 | ±0.05%（放宽汇率波动空间）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 容差规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 零差异判定——差异笔数=0且差异金额绝对值小于容差阈值时，视为无差异，自动标记已完成
+    formal_spec: {when: "diff_count == 0 AND abs(diff_amount) < tolerance", then: "status = completed（自动）"}
+    expected_value: "自动completed"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.3 容差阈值规则, quote: "零差异判定 | 差异笔数=0 且 |差异金额| < 容差阈值 | 视为无差异，自动标记已完成"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账判定, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 小额差异自动冲销——单笔差异金额小于¥50或等值$5时，自动归类为可冲销差异并标记待确认
+    formal_spec: {key: recon.auto_writeoff.threshold, cny: 50, usd: 5, action: "自动归类为可冲销差异，标记待确认"}
+    expected_value: "¥50/$5"
+    verifiable_pattern: "50.*5|可冲销差异"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.3 容差阈值规则, quote: "小额差异自动冲销 | 单笔差异金额 < ¥50 或 < 等值 $5 | 自动归类为\"可冲销差异\"，标记待确认"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『标记待确认』说明并非全自动冲销，仍需人工确认——与R05『零差异自动完成』的自动化程度不同，需实现区分两种自动化路径", cluster: 对账判定, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 对账金额精度统一保留小数点后2位（DECIMAL(18,2)）
+    formal_spec: {key: recon.amount.precision, type: "DECIMAL(18,2)"}
+    expected_value: "DECIMAL(18,2)"
+    verifiable_pattern: "DECIMAL\\(18,\\s*2\\)"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.3 容差阈值规则, quote: "金额精度 | 统一保留小数点后 2 位 | DECIMAL(18,2)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 仅API对接型供应商支持定时自动触发对账；文件提交型需事件触发（供应商上传后）；手动录入型不支持自动对账
+    formal_spec: {mapping: {api: "定时自动触发", file_upload: "事件触发（上传后）", manual_input: "不支持自动对账"}}
+    expected_value: "3种数据获取方式×触发方式"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.1 自动对账触发条件, quote: "仅 API对接型供应商**支持定时自动触发；文件提交型需等待供应商上传文件后事件触发；手动录入型不支持自动对账。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账触发, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: timing
+    description: 定时对账触发时间点——日度T+1 06:00、周度每周一08:00、月度每月2号08:00
+    formal_spec: {daily: "T+1 06:00", weekly: "周一 08:00", monthly: "每月2号 08:00"}
+    expected_value: "T+1 06:00 / 周一08:00 / 2号08:00"
+    verifiable_pattern: "06:00.*08:00|T\\+1"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.4.1 自动对账触发条件, quote: "系统在对账周期到期后自动执行（日度 T+1 06:00、周度每周一 08:00、月度每月 2 号 08:00）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账触发, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: timing
+    description: 挂账状态超过30天自动提醒管理员
+    formal_spec: {event: suspended, within_days: 30, then: "自动提醒管理员"}
+    expected_value: "30天"
+    verifiable_pattern: "30\\s*天"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.6.2 差异处理闭环说明, quote: "挂账超过 30 天自动提醒管理员"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "提醒渠道（站内信/邮件/短信）未定义", cluster: 超时提醒, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: timing
+    description: 手动调整审批超过7天自动提醒财务主管
+    formal_spec: {event: adjusting, within_days: 7, then: "自动提醒财务主管"}
+    expected_value: "7天"
+    verifiable_pattern: "7\\s*天"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.6.2 差异处理闭环说明, quote: "审批超过 7 天自动提醒财务主管"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "提醒渠道未定义", cluster: 超时提醒, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 手动对账/手动匹配需财务_操作员以上权限；手动调整金额需财务_主管以上权限并二级审批
+    formal_spec: {permissions: {manual_recon: "财务_操作员+", manual_match: "财务_操作员+", manual_adjust: "财务_主管+（需二级审批）"}}
+    expected_value: "操作员/主管分级权限"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.5.3 手动对账权限要求, quote: "手动对账 | 财务_操作员 以上 | 必须填写数据来源说明，写入操作日志 / 手动调整金额 | 财务_主管 以上 | 需二级审批"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『财务_操作员』『财务_主管』是否为角色管理模块中的正式角色码需对照权限配置模块确认", cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 差异处理中状态可执行操作与目标状态：确认冲销→已完成/挂账→挂账中/手动调整→待审批/回退到待对账→待对账
+    formal_spec: {when: "status == processing", allowed_actions: {确认冲销: completed, 挂账: suspended, 手动调整: adjusting, 回退到待对账: pending}}
+    expected_value: "4条流转路径"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.3.3 状态流转规则, quote: "差异处理中（processing） | 确认冲销 | 已完成 | 管理员确认差异可冲销"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 闭环原则——每条对账单必须最终到达completed状态，不允许差异永久悬停
+    formal_spec: {invariant: "所有对账单最终 status 必须收敛至 completed"}
+    expected_value: "最终必达completed"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.7 核心业务链路, quote: "每条对账单必须最终到达 `completed` 状态。任何中间状态（processing / suspended / adjusting / error）都有超时提醒机制和明确的下一步操作指引，不允许差异\"永久悬停\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『不允许永久悬停』是设计原则，缺乏强制机制描述（如超时后是否会被系统强制流转），仅有『提醒』无『强制』手段，核验需依赖长期数据观测而非单次测试", cluster: 对账状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: enum
+    description: 差异类型限定四值：amount_mismatch(金额差异)/missing(缺失记录)/time_deviation(时间偏差)/supplier_data_missing(供应商数据缺失)
+    formal_spec: {key: recon.diff_type, allowed: [amount_mismatch, missing, time_deviation, supplier_data_missing]}
+    expected_value: "4值"
+    verifiable_pattern: "amount_mismatch.*missing.*time_deviation"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.6.1 差异分类, quote: "金额差异 | `amount_mismatch` | 平台应付金额与供应商应收金额不一致"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 差异分类枚举, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: condition
+    description: 手动对账弹窗必填字段：供应商交易笔数/供应商结算总金额/数据来源说明（备注选填）
+    formal_spec: {required_fields: [tx_count, total_amount, data_source]}
+    expected_value: "3必填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 2.5.2 手动对账操作流程, quote: "供应商交易笔数（必填） / 供应商结算总金额（必填） / 数据来源说明（必填）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: api_contract
+    description: 对账单数据记录结构契约（reconciliation_no/supplier_id/currency/cycle_start/cycle_end/period_type/recon_mode/platform_amount/platform_tx_count/counterpart_amount/counterpart_tx_count/counterpart_data_source/diff_amount/diff_count/status/diff_details[]/process_log[]）
+    formal_spec: {entity: reconciliation, fields: [reconciliation_no, supplier_id, currency, cycle_start, cycle_end, period_type, recon_mode, platform_amount, platform_tx_count, counterpart_amount, counterpart_tx_count, counterpart_data_source, diff_amount, diff_count, status, diff_details, process_log]}
+    expected_value: "17字段（含2数组）"
+    verifiable_pattern: "reconciliation_no.*recon_mode|counterpart_data_source"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/对账管理_功能概述.md, section: 6.7 数据记录结构, quote: "\"reconciliation_no\": \"REC-202604-001\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

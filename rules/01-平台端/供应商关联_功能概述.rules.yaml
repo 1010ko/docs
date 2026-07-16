@@ -1,0 +1,91 @@
+prd_source: 01-平台端/供应商关联_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商品供应商关联状态限定二值：生效(已关联)/待配置(未关联)
+    formal_spec: {key: supplier.link.status, allowed: [已关联, 未关联]}
+    expected_value: "已关联|未关联"
+    verifiable_pattern: "已关联.*未关联|生效.*待配置"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 2.2 关联状态, quote: "生效（已关联） 商品已关联供应商，可参与订单分配 / 待配置（未关联） 商品未关联供应商，不可参与订单分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 供应商关联角色限定二值：primary(主供应商)/backup(备选供应商)
+    formal_spec: {key: supplier.link.role, allowed: [primary, backup]}
+    expected_value: "primary|backup"
+    verifiable_pattern: "primary.*backup"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 2.3 关联角色, quote: "主供应商 优先分配订单，标识为primary / 备选供应商 主选不可用时接管，标识为backup"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 商品未关联任何供应商时不可参与订单分配，只有正确配置了供应商关联的商品才能参与分配
+    formal_spec: {when: "product.supplierLink == null", then: "product excluded from order allocation"}
+    expected_value: "未关联不可分配"
+    verifiable_pattern: "不可参与订单分配|未关联供应商"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 1 概述/2.2 关联状态, quote: "只有正确配置了供应商关联关系的商品才能参与订单分配 … 待配置（未关联） 商品未关联供应商，不可参与订单分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配前置条件, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 主选供应商异常（熔断）时，订单自动切换至备选供应商接管
+    formal_spec: {when: "primary_supplier.fuse_state == triggered", then: "order routed to backup_supplier"}
+    expected_value: "熔断自动切换备选"
+    verifiable_pattern: "熔断触发时自动切换到备选"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 2.1 主备供应商机制, quote: "主选供应商不可用时接管订单 / 熔断触发时自动切换到备选"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『熔断触发』的判定依据（供应商管理健康评分 or 供应商熔断机制三重保护策略）本文档未指明，需与订单熔断机制_功能概述.md/供应商熔断机制_功能概述.md 对齐触发口径", cluster: 主备切换, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 取消商品与供应商的关联关系后，该供应商不再参与该商品的订单分配
+    formal_spec: {when: "action == removeLink", then: "supplier excluded from that product's allocation"}
+    expected_value: "取消关联后不再参与分配"
+    verifiable_pattern: "不再参与该商品的订单分配"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 场景3 取消供应商关联, quote: "取消后该供应商不再参与该商品的订单分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 主备切换, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 每个商品SKU需关联至少一个主选供应商和可选的备选供应商；备选供应商可配置多个并按优先级排序
+    formal_spec: {min_primary: 1, max_primary: 1, backup: "0..n ordered by priority"}
+    expected_value: "1主N备"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商关联_功能概述.md, section: 1 概述/2.1 主备供应商机制, quote: "每个商品（SKU级别）需要关联至少一个主选供应商和可选的备选供应商 … 可配置多个备选供应商（优先级排序）"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『需要关联至少一个主选供应商』与 6.4 关联数据示例中 SKU10009 状态为『未关联』（供应商（主）=未配置）并存——PRD 既要求强制关联又展示了未关联的合法数据行，需 PM 澄清『未关联』是否为允许的过渡态", cluster: 主备完备性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

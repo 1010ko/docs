@@ -1,0 +1,151 @@
+prd_source: 06-消费端/商品详情_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 加入购物车前校验3项——规格已选择/数量>0/库存充足，未通过则不写入
+    formal_spec: {key: productdetail.addtocart.validate, requires: ["规格已选择", "数量>0", "库存充足"]}
+    expected_value: "3项校验通过才写入"
+    verifiable_pattern: "校验：规格是否已选择|校验：库存是否充足"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 2.4 加购逻辑, quote: "校验：规格是否已选择 校验：数量是否 > 0 校验：库存是否充足 通过 → 写入 localStorage `fulomax_cart`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 加购校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 加购去重逻辑——同id+spec商品累加qty，否则新增记录（与购物车模块一致）
+    formal_spec: {key: cart.dedup.rule, when: "已有同id+spec商品", then: "qty += 当前数量", else: "新商品新增一条记录"}
+    expected_value: "同id+spec累加"
+    verifiable_pattern: "已有同id\\+spec商品|qty \\+= 当前数量"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 2.4 加购逻辑, quote: "已有同id+spec商品 → qty += 当前数量 新商品 → 新增一条记录"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "06-消费端/购物车_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 加购校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 立即购买前校验3项（同加购），通过后写入sessionStorage checkout_items并跳转order-confirm.html
+    formal_spec: {key: productdetail.buynow.validate, requires: ["规格已选择", "数量>0", "库存充足"], then: "写入checkout_items，跳转order-confirm.html"}
+    expected_value: "3项校验通过才跳转"
+    verifiable_pattern: "写入 sessionStorage `checkout_items`"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 2.5 立即购买逻辑, quote: "校验：规格是否已选择 校验：数量是否 > 0 校验：库存是否充足 通过 → 写入 sessionStorage `checkout_items` 跳转至 order-confirm.html"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 立即购买, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 规格选择规则——每个规格组必须选择一个选项，库存为0的规格选项显示"缺货"且不可选
+    formal_spec: {key: productdetail.spec.selection_rule, requires_one_per_group: true, out_of_stock: "显示'缺货'，不可选"}
+    expected_value: "每组必选1；缺货不可选"
+    verifiable_pattern: "每个规格组必须选择一个选项|缺货.*不可选"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 2.2 SKU选择逻辑, quote: "每个规格组必须选择一个选项 选择后动态更新价格和库存信息 库存为0的规格选项显示\"缺货\"并不可选"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规格选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 购买数量选择范围——减少按钮最小为1，增加按钮最大不超过库存
+    formal_spec: {key: productdetail.qty.range, min: 1, max: "sku.stock"}
+    expected_value: "1 ~ 库存上限"
+    verifiable_pattern: "最小为1|最大不超过库存"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 6.4.6 数量选择, quote: "减少按钮 数量-1，最小为1 增加按钮 数量+1，最大不超过库存"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数量选择, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: api_contract
+    description: 商品详情数据模型契约——productsDB含22字段（id/nameZh/nameEn/subtitle/category/images[]/price/originalPrice/discount/soldCount/rating/deliveryTime/specs[]/accountType/descIntro/usageGuide/suitableFor/specsTable[]/relatedProducts[]等）
+    formal_spec: {key: productdetail.entity.fields, entity: productsDB, fields: [id, nameZh, nameEn, subtitle, category, "images[]", price, originalPrice, discount, soldCount, rating, deliveryTime, "specs[]", accountType, descIntro, usageGuide, suitableFor, "specsTable[]", "relatedProducts[]"]}
+    expected_value: "22字段"
+    verifiable_pattern: "productsDB"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 2.6 商品数据模型, quote: "商品详情页使用 `productsDB` 数据结构 ... `relatedProducts[]` Array 关联商品ID列表"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 商品收藏功能前置条件——消费者需已登录
+    formal_spec: {key: productdetail.favorite.requires_login, when: "点击收藏按钮", requires: "消费者已登录"}
+    expected_value: "需登录"
+    verifiable_pattern: "前置条件.*已登录"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 3.1 场景SD-04, quote: "前置条件 消费者已登录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "未登录时点击收藏按钮的具体行为（弹出登录引导/按钮禁用）未说明", cluster: 收藏, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 关联商品区固定展示4个卡片，来自relatedProducts[]
+    formal_spec: {key: productdetail.related.count, value: 4}
+    expected_value: "4"
+    verifiable_pattern: "4个关联商品卡片"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 6.6 关联商品区, quote: "关联商品卡片 4个卡片 来自 `relatedProducts[]`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 关联推荐, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 面包屑导航限定3级——首页/分类名/商品名称，第3级（当前页）不可点击
+    formal_spec: {key: productdetail.breadcrumb.levels, levels: [首页, 分类名, 商品名称], clickable: [首页, 分类名]}
+    expected_value: "3级，末级不可点"
+    verifiable_pattern: "当前页，不可点击"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 6.2 面包屑导航, quote: "第3级 商品名称（当前页，不可点击）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导航, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 服务标签固定5项：授权/即时到账/安全充值/奖励加成/24-7客服
+    formal_spec: {key: productdetail.service_tags, allowed: [授权, 即时到账, 安全充值, 奖励加成, 24-7客服]}
+    expected_value: "5项"
+    verifiable_pattern: "授权.*即时到账.*安全充值.*奖励加成"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/商品详情_功能概述.md, section: 6.4.8 服务标签, quote: "✓ 授权 官方授权商品 / ⚡ 即时到账 虚拟商品即时交付 / 🛡 安全充值 充值安全保障 / 🎁 奖励加成 购买有额外奖励 / 🕐 24/7客服 全天候客服支持"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 服务标签, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

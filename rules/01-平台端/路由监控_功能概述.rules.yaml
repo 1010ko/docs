@@ -1,0 +1,106 @@
+prd_source: 01-平台端/路由监控_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 路由健康状态限定四值：优秀(excellent)/良好(good)/一般(normal)/异常(error)
+    formal_spec: {key: routemonitor.health, allowed: [excellent, good, normal, error]}
+    expected_value: "excellent|good|normal|error"
+    verifiable_pattern: "excellent.*good.*normal.*error"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 1.2 路由健康状态机, quote: "优秀 | `excellent` ... 良好 | `good` ... 一般 | `normal` ... 异常 | `error`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 健康状态判定按成功率分级：优秀≥99%/良好95~99%/一般90~95%/异常<90%
+    formal_spec: {key: routemonitor.health.thresholds, mapping: {excellent: ">=99%", good: "95%~99%", normal: "90%~95%", error: "<90%"}}
+    expected_value: "99/95/90 三条分界线"
+    verifiable_pattern: "99%.*95%.*90%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 1.2 路由健康状态机, quote: "优秀 | `excellent` | 路由运行极佳 | ≥ 99% ... 异常 | `error` | 路由严重异常 | < 90%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由健康状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 路由运行状态限定三值：活跃(active)/已暂停(paused)/失败(failed)
+    formal_spec: {key: routemonitor.status, allowed: [active, paused, failed]}
+    expected_value: "active|paused|failed"
+    verifiable_pattern: "active.*paused.*failed"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 1.3 路由运行状态（3态）, quote: "活跃 | `active` ... 已暂停 | `paused` ... 失败 | `failed`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由运行状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 暂停的路由不参与匹配；恢复的路由重新参与匹配
+    formal_spec: {when: "route.status == paused", then: "不参与路由匹配"}
+    expected_value: "暂停不参与匹配"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 2.1 场景 ZF-Mon-03, quote: "暂停的路由不参与匹配；恢复的路由重新参与匹配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由运行状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 路由优先级限定五档：P1~P5
+    formal_spec: {key: routemonitor.priority, allowed: [P1, P2, P3, P4, P5]}
+    expected_value: "P1~P5"
+    verifiable_pattern: "P1.*P2.*P3.*P4.*P5"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 5.4 数据表格, quote: "优先级 | `col-priority` | 路由优先级（P1-P5）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 操作按钮矩阵——活跃路由可查看详情/暂停；已暂停可查看详情/恢复；失败路由可查看详情/恢复/删除
+    formal_spec: {actions_by_status: {active: [详情, 暂停], paused: [详情, 恢复], failed: [详情, 恢复, 删除]}}
+    expected_value: "按状态区分操作"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 5.4 操作按钮矩阵, quote: "活跃 | 查看详情、暂停 / 已暂停 | 查看详情、恢复 / 失败 | 查看详情、恢复、删除"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 路由运行状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 路由规则数据记录结构字段契约（id/name/code/priority/triggerCondition/targetChannel/successRate/avgResponseTime/healthStatus/status/todayTxCount/todayTxAmount/degradationChain/lastErrorTime/createdAt/updatedAt）
+    formal_spec: {entity: routemonitor.rule, fields: [id, name, code, priority, triggerCondition, targetChannel, successRate, avgResponseTime, healthStatus, status, todayTxCount, todayTxAmount, degradationChain, lastErrorTime, createdAt, updatedAt]}
+    expected_value: "16 字段"
+    verifiable_pattern: "healthStatus.*successRate.*avgResponseTime"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由监控_功能概述.md, section: 5.6 数据记录结构, quote: "`id` | string | 规则唯一标识 ... `updatedAt` | string | 最后更新时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

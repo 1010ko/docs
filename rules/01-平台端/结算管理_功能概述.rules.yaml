@@ -1,0 +1,151 @@
+prd_source: 01-平台端/结算管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商结算单状态限定8值：待提交申请/已接收/财务审核中/待支付/已支付/已作废/争议中/支付失败
+    formal_spec: {key: settlementbill.status, allowed: [pending_submit, received, financial_review, pending_payment, paid, voided, disputed, payment_failed]}
+    expected_value: "8态"
+    verifiable_pattern: "pending_submit.*received.*financial_review"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机, quote: "待提交申请 | `pending_submit` ... 支付失败 | `payment_failed` | 付款执行失败"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 财务审核驳回后，结算单回到"待提交申请"状态
+    formal_spec: {when: "state == financial_review AND 驳回", then: "state → pending_submit"}
+    expected_value: "驳回回到待提交申请"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机, quote: "驳回后回到「待提交申请」状态"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算审核_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "《结算审核》文档描述审核环节承接『已接收(received)』状态直接审核通过/驳回，未经过本文档定义的中间态『财务审核中(financial_review)』——两份文档对同一审核流程的状态机描述不一致，需模式C裁决", cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 财务审核通过后，结算单从"财务审核中"进入"待支付"
+    formal_spec: {when: "state == financial_review AND 审核通过", then: "state → pending_payment"}
+    expected_value: "financial_review→pending_payment"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机/场景JS-02, quote: "点击\"审核通过\" 4. 结算单状态变为\"待支付\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算审核_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "同R02，与《结算审核》直接 received→pending_payment 的流程存在中间态差异", cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 确认支付成功后，结算单从"待支付"变为"已支付"（终态）
+    formal_spec: {when: "state == pending_payment AND 支付成功", then: "state → paid (终态)"}
+    expected_value: "pending_payment→paid"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机, quote: "已支付 | `paid` | 付款已完成 | 发起争议 | **是**（终态）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 已支付结算单可发起争议，进入"争议中"状态，需人工处理
+    formal_spec: {when: "state == paid", then: "可发起争议 → state disputed（需人工处理）"}
+    expected_value: "paid→disputed"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机, quote: "已支付后可发起争议，争议需人工处理"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 支付失败后可重新支付（回到待支付）或作废（终态），不可保持支付失败状态无限期
+    formal_spec: {when: "state == payment_failed", then: "可执行 重新支付→pending_payment 或 作废→voided"}
+    expected_value: "重新支付|作废"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 6.3 状态特定操作, quote: "支付失败 | 重新支付 | 待支付 / 支付失败 | 作废 | 已作废"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 作废为终态，不可恢复
+    formal_spec: {when: "state == voided", then: "无后续可执行操作，终态"}
+    expected_value: "终态不可恢复"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 2.2 结算状态机, quote: "作废为终态，不可恢复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 仅"待提交申请"/"已接收"/"财务审核中"三状态可执行作废操作
+    formal_spec: {when: "state IN [pending_submit, received, financial_review]", then: "允许作废"}
+    expected_value: "3态可作废"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 3 场景JS-06 作废结算单, quote: "结算单状态为\"待提交申请\"/\"已接收\"/\"财务审核中\"之一"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 驳回弹窗驳回原因为必填，最少4个字符
+    formal_spec: {key: settlementbill.reject_reason, required: true, min_length: 4}
+    expected_value: "最少4字符"
+    verifiable_pattern: "最少4|最少4个字符"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 6.4 驳回弹窗, quote: "驳回原因 | textarea | 是 | 最少4个字符"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: api_contract
+    description: 结算单数据记录结构字段契约（settlement_no/settlement_type/target_id/target_name/cycle_start/cycle_end/order_count/total_amount/refund_amount/commission_amount/fee_amount/settlement_amount/status/submit_time/audit_time/pay_time/pay_method/commission_list）
+    formal_spec: {entity: settlementbill, fields: [settlement_no, settlement_type, target_id, target_name, cycle_start, cycle_end, order_count, total_amount, refund_amount, commission_amount, fee_amount, settlement_amount, status, submit_time, audit_time, pay_time, pay_method, commission_list]}
+    expected_value: "18 字段"
+    verifiable_pattern: "settlement_amount.*commission_amount.*fee_amount"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算管理_功能概述.md, section: 6.5 数据记录结构, quote: "\"settlement_no\": \"SETTLE-202605-001\", ... \"settlement_amount\": 3362000"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "settlement_amount = total_amount - refund_amount - commission_amount - fee_amount 的计算公式全文未显式写出，仅可从示例数值反推，建议PRD显式给出公式", cluster: 数据契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

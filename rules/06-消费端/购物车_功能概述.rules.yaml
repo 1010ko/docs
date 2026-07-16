@@ -1,0 +1,166 @@
+prd_source: 06-消费端/购物车_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 购物车单品数量上限999件
+    formal_spec: {key: cart.item.qty.max, operator: "<=", value: 999}
+    expected_value: "999"
+    verifiable_pattern: "999"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.2 购物车数据存储/6.5 数量控制, quote: "数量上限 单品最大 qty = 999 / 点击 [+] 数量+1，最大为999或当前库存"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数量控制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 购物车单品数量下限1件，点击[-]数量最小为1
+    formal_spec: {key: cart.item.qty.min, operator: ">=", value: 1}
+    expected_value: "1"
+    verifiable_pattern: "最小为1"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 6.5 数量控制, quote: "点击 [−] 数量-1，最小为1"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数量控制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 加购去重逻辑——同id+spec商品合并qty（数量累加），否则新增记录
+    formal_spec: {key: cart.dedup.rule, when: "写入相同 id+spec 商品", then: "qty累加合并", else: "新增一条记录"}
+    expected_value: "同id+spec累加"
+    verifiable_pattern: "同 ?id ?\\+ ?spec.*合并|去重逻辑"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.2 购物车数据存储, quote: "去重逻辑 同 id + spec 合并 qty（数量累加）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 购物车数据, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: api_contract
+    description: 购物车localStorage数据契约——存储键fulomax_cart，单条结构含7字段（id/name/price/image/qty/spec/category）
+    formal_spec: {key: cart.storage.schema, storage_key: fulomax_cart, storage_type: localStorage, fields: [id, name, price, image, qty, spec, category]}
+    expected_value: "7字段"
+    verifiable_pattern: "fulomax_cart"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.2 购物车数据存储/6.8 购物车数据字段, quote: "存储键 `fulomax_cart`（localStorage） 单条结构 `{ id, name, price, image, qty, spec, category }`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 购物车数据, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: data_flow
+    description: 去结算将勾选商品写入sessionStorage键checkout_items，供订单确认页读取消费
+    formal_spec: {key: cart.checkout.storage_key, source: cart.selected_items, sink: "sessionStorage.checkout_items", consumer: order-confirm.html}
+    expected_value: "checkout_items → order-confirm.html"
+    verifiable_pattern: "checkout_items"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.3 结算数据传递, quote: "存储键 `checkout_items`（sessionStorage） 写入时机 点击\"去结算\"时，将勾选的商品列表写入 读取方 订单确认页（`order-confirm.html`）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算流转, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 库存不足（qty > stock）时红色边框提示"库存不足"，并自动将数量调整为库存数量
+    formal_spec: {key: cart.item.stock_insufficient.auto_adjust, when: "qty > stock", then: "自动调整qty=stock，红色边框提示'库存不足'"}
+    expected_value: "自动调整为库存数量"
+    verifiable_pattern: "库存不足.*自动.*调整|自动将数量调整为库存数量"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.4 商品状态校验逻辑, quote: "库存不足（qty > stock）→ 红色边框提示\"库存不足\" 自动将数量调整为库存数量"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "库存状态检查的触发时机（进入页面时/实时轮询/结算时）未明确说明", cluster: 库存校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 商品已下架时红色边框提示"商品已下架"，建议删除（非强制）
+    formal_spec: {key: cart.item.offshelf.flag, when: "商品状态 == 已下架", then: "红色边框提示'商品已下架'"}
+    expected_value: "标记提示"
+    verifiable_pattern: "商品已下架"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.4 商品状态校验逻辑, quote: "商品已下架 → 红色边框提示\"商品已下架\" 建议删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 去结算前校验——无勾选商品时提示"请选择要结算的商品"并阻止跳转
+    formal_spec: {key: cart.checkout.validate.selection_required, when: "勾选商品数量 == 0", then: "提示'请选择要结算的商品'，阻止跳转"}
+    expected_value: "阻止跳转"
+    verifiable_pattern: "请选择要结算的商品"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.5 结算校验逻辑, quote: "检查是否有勾选商品 无勾选 → 提示\"请选择要结算的商品\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 去结算前校验——勾选商品含异常（库存不足/已下架）时提示并阻止跳转
+    formal_spec: {key: cart.checkout.validate.no_abnormal_items, when: "勾选商品存在库存不足或已下架", then: "提示'存在库存不足或已下架商品，请调整'，阻止跳转"}
+    expected_value: "阻止跳转"
+    verifiable_pattern: "存在库存不足或已下架商品"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 2.5 结算校验逻辑, quote: "检查勾选商品是否有异常 有异常商品 → 提示\"存在库存不足或已下架商品，请调整\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 空购物车判定——fulomax_cart为空或不存在时展示空状态页
+    formal_spec: {key: cart.empty.condition, when: "fulomax_cart为空或不存在", then: "展示空状态页"}
+    expected_value: "空状态"
+    verifiable_pattern: "购物车空空如也"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 3.1 场景CG-05, quote: "前置条件 `fulomax_cart` 为空或不存在"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 空状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 点击"清除选中"需二次确认后才删除已勾选商品
+    formal_spec: {key: cart.clear_selected.confirm, when: "点击'清除选中'", then: "弹出确认，确认后删除勾选商品"}
+    expected_value: "需二次确认"
+    verifiable_pattern: "确认删除"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/购物车_功能概述.md, section: 3.1 场景CG-04, quote: "基本流程 1. 勾选要删除的商品 2. 点击工具栏\"清除选中\" 3. 确认删除 4. 选中商品从购物车移除"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 购物车管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

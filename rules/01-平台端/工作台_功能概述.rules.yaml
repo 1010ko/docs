@@ -1,0 +1,151 @@
+prd_source: 01-平台端/工作台_功能概述.md
+rules:
+  - id: R01
+    rule_type: data_flow
+    description: 统计卡片与供应商健康度图表数据在页面加载时刷新
+    formal_spec: {source: [供应商管理, 订单管理, 财务结算, 熔断机制], sink: dashboard.统计卡片/供应商健康度, refresh: on_page_load}
+    expected_value: "页面加载时刷新"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 2.2 数据流向, quote: "统计卡片 | 供应商管理/订单管理/财务结算 | 页面加载时刷新"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据流向, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: data_flow
+    description: 待办事项、系统公告、最近活动三个区域数据采用实时推送刷新
+    formal_spec: {source: [各模块待办聚合, 通知中心, 操作日志], sink: dashboard.待办/公告/活动, refresh: realtime_push}
+    expected_value: "实时推送"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 2.2 数据流向, quote: "待办事项 | 各模块待办聚合 | 实时推送 / 系统公告 | 通知中心 | 实时推送 / 最近活动 | 操作日志 | 实时推送"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『实时推送』的技术实现（WebSocket/轮询）与延迟上限未定义", cluster: 数据流向, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: data_flow
+    description: 商品销售TOP5数据每日更新一次
+    formal_spec: {source: 商品销售模块, sink: dashboard.商品销售TOP5, refresh: daily}
+    expected_value: "每日更新"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 2.2 数据流向, quote: "商品销售TOP5 | 商品销售模块 | 每日更新"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据流向, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 商品销售TOP5按月销量降序排序
+    formal_spec: {key: dashboard.top5.sort, order_by: month_sales, direction: desc}
+    expected_value: "月销量降序"
+    verifiable_pattern: "sort.*desc|月销量.*降序"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.7 商品销售TOP5, quote: "排序规则 | 按月销量降序"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 排序规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 待办事项紧急程度标签限定三值：紧急(红)/一般(橙)/低(灰)
+    formal_spec: {key: dashboard.todo.urgency, allowed: [紧急, 一般, 低]}
+    expected_value: "紧急|一般|低"
+    verifiable_pattern: "紧急.*一般.*低|urgency"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.5 待办事项, quote: "紧急程度标签 | 紧急（红色）、一般（橙色）、低（灰色）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 订单趋势图时间范围限定三值：7天/30天/90天
+    formal_spec: {key: dashboard.trend.range, allowed: [7d, 30d, 90d]}
+    expected_value: "7d|30d|90d"
+    verifiable_pattern: "7d.*30d.*90d|7天.*30天.*90天"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.3 订单趋势图, quote: "时间范围 | 支持7天/30天/90天切换"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 待办事项展示数量上限5条，按紧急程度排序
+    formal_spec: {key: dashboard.todo.limit, operator: "==", value: 5}
+    expected_value: "5"
+    verifiable_pattern: "todo.*5|待办.*5条"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.5 待办事项, quote: "展示数量 | 5条（按紧急程度排序）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 展示上限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 系统公告展示数量上限4条
+    formal_spec: {key: dashboard.announcement.limit, operator: "==", value: 4}
+    expected_value: "4"
+    verifiable_pattern: "announcement.*4|公告.*4条"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.8 系统公告, quote: "展示数量 | 4条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 展示上限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 最近活动展示数量上限5条，以时间线形式展示
+    formal_spec: {key: dashboard.recent_activity.limit, operator: "==", value: 5}
+    expected_value: "5"
+    verifiable_pattern: "activity.*5|最近活动.*5条"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.9 最近活动, quote: "展示数量 | 5条"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 展示上限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: api_contract
+    description: 快捷操作固定8项入口（新增供应商/创建商品/订单查询/对账管理/支付路由/商户管理/权限配置/通知中心）
+    formal_spec: {entity: dashboard.quick_actions, count: 8, items: [新增供应商, 创建商品, 订单查询, 对账管理, 支付路由, 商户管理, 权限配置, 通知中心]}
+    expected_value: "8项"
+    verifiable_pattern: "新增供应商.*创建商品.*订单查询"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/工作台_功能概述.md, section: 6.6 快捷操作（8项）, quote: "新增供应商 | supplier-form.html | fa-user-plus"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导航配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

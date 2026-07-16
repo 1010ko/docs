@@ -1,0 +1,166 @@
+prd_source: 01-平台端/路由总台_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 支付渠道状态限定四值：正常(normal)/异常(error)/已停用(disabled)/待配置(unconfigured)
+    formal_spec: {key: routehub.channel.status, allowed: [normal, error, disabled, unconfigured]}
+    expected_value: "normal|error|disabled|unconfigured"
+    verifiable_pattern: "normal.*error.*disabled.*unconfigured"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 1.2 路由状态机（渠道状态机4态）, quote: "正常 | `normal` ... 异常 | `error` ... 已停用 | `disabled` ... 待配置 | `unconfigured`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "状态机图显示『待配置(unconfigured)』是从『已停用(disabled)』经『长期未用』转入，但『待配置』语义上更像新增渠道的初始态（尚未完成参数配置），此转移方向与直觉相反；场景ZF-05『新增渠道尚未完成配置』暗示unconfigured应是创建后的初始态而非停用后的归宿态，图示与场景描述存在建模矛盾", cluster: 渠道状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 降级触发条件——主渠道响应时间超过3秒（默认阈值）触发降级
+    formal_spec: {key: routehub.degrade.timeout_threshold, operator: ">", value: 3, unit: seconds}
+    expected_value: "3秒"
+    verifiable_pattern: "> ?3s|超时.*3"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.4 降级链配置, quote: "降级条件-超时阈值 | 响应时间超过此值触发降级 | > 3s"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 降级触发条件——失败率超过5%（默认阈值）触发降级
+    formal_spec: {key: routehub.degrade.fail_rate_threshold, operator: ">", value: 0.05}
+    expected_value: "5%"
+    verifiable_pattern: "> ?5%|失败率.*5%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.4 降级链配置, quote: "降级条件-失败率阈值 | 失败率超过此值触发降级 | > 5%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 主渠道运行判定——响应时间≤3秒且失败率≤5%时流量全部走主渠道
+    formal_spec: {when: "channel.response_time <= 3 AND channel.fail_rate <= 0.05", then: "流量100%走主渠道"}
+    expected_value: "≤3s且≤5%"
+    verifiable_pattern: "响应时间.*3s.*失败率.*5%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 1.2 降级链状态, quote: "主渠道运行 | 流量全部走主渠道 | 主渠道响应时间 ≤ 3s 且失败率 ≤ 5%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 降级链顺序——主渠道失败依次降级到备用渠道1，备用1同样失败再降级到备用渠道2
+    formal_spec: {chain: [primary, backup1, backup2], transition: "上一级失败则切换到下一级"}
+    expected_value: "主→备1→备2"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 1.2 降级链状态, quote: "降级到备用1 | 流量切换到备用渠道1 | 主渠道响应时间 > 3s 或失败率 > 5% / 降级到备用2 | 流量切换到备用渠道2 | 备用1同样超时或失败"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 全链路降级——主渠道+备用1+备用2均异常时，所有渠道不可用，需人工介入
+    formal_spec: {when: "primary AND backup1 AND backup2 均异常", then: "全链路降级，需人工介入（无自动降级路径）"}
+    expected_value: "需人工介入"
+    verifiable_pattern: "全链路降级|需人工介入"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 1.2 降级链状态, quote: "全链路降级 | 所有渠道不可用 | 主+备1+备2均异常，需人工介入"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 筛选Tab限定四值：全部/正常(normal)/异常(error)/待配置(unconfigured)
+    formal_spec: {key: routehub.filter_tab, allowed: [全部, normal, error, unconfigured]}
+    expected_value: "4个Tab"
+    verifiable_pattern: "全部.*正常.*异常.*待配置"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.2 搜索与筛选, quote: "全部 | 无状态过滤 ... 正常 | 渠道状态为 normal ... 异常 | 渠道状态为 error ... 待配置 | 渠道状态为 unconfigured"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 支付方式类型限定8值（新增支付方式弹窗）：支付宝/微信支付/银联/PayPal/信用卡/网银转账/转数快/Apple Pay
+    formal_spec: {key: routehub.method.type, allowed: [支付宝, 微信支付, 银联, PayPal, 信用卡, 网银转账, 转数快, Apple Pay]}
+    expected_value: "8种支付方式类型"
+    verifiable_pattern: "支付宝.*微信支付.*银联.*PayPal"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.6.1 添加支付方式弹窗（methodModal）, quote: "支付方式类型 | 下拉选择 | 是 | 支付宝/微信支付/银联/PayPal/信用卡/网银转账/转数快/Apple Pay"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 渠道类型限定三值：主渠道(primary)/备用渠道1(backup1)/备用渠道2(backup2)
+    formal_spec: {key: routehub.channel.type, allowed: [primary, backup1, backup2]}
+    expected_value: "primary|backup1|backup2"
+    verifiable_pattern: "primary.*backup1.*backup2"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.7 数据记录结构, quote: "`channelType` | string | 渠道类型（primary/backup1/backup2）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 权重分配默认——无降级发生时主渠道承担100%流量权重
+    formal_spec: {key: routehub.weight.default, primary: "100%"}
+    expected_value: "主渠道100%"
+    verifiable_pattern: "主渠道100%"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.4 降级链配置, quote: "权重分配 | 多渠道同时可用时的流量分配 | 主渠道100%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『多渠道同时可用』时权重分配是否可自定义（非100/0）全文未给出具体分配算法或档位，仅给出默认值", cluster: 降级链, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: api_contract
+    description: 渠道数据记录结构字段契约（id/name/countryCode/countryName/currency/methodName/channelType/platformRate/supplierRate/supportedCurrencies/avgResponseTime/successRate/status/degradationChain/degradationConditions/weight/createdAt/updatedAt）
+    formal_spec: {entity: routehub.channel, fields: [id, name, countryCode, countryName, currency, methodName, channelType, platformRate, supplierRate, supportedCurrencies, avgResponseTime, successRate, status, degradationChain, degradationConditions, weight, createdAt, updatedAt]}
+    expected_value: "18 字段"
+    verifiable_pattern: "platformRate.*supplierRate.*degradationChain"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/路由总台_功能概述.md, section: 5.7 数据记录结构, quote: "`id` | string | 渠道唯一标识 ... `updatedAt` | string | 最后更新时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

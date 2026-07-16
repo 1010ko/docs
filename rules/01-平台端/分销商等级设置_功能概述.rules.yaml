@@ -1,0 +1,91 @@
+prd_source: 01-平台端/分销商等级设置_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销商等级体系限定五级：LV1(普通,<¥1万,T+7)/LV2(铜牌,¥1万~5万,T+7)/LV3(银牌,¥5万~20万,T+5)/LV4(金牌,¥20万~50万,T+3)/LV5(钻石,>¥50万,T+1)
+    formal_spec: {key: distributor.level.tier, allowed: [LV1, LV2, LV3, LV4, LV5], thresholds: {LV1: "<10000", LV2: "10000-50000", LV3: "50001-200000", LV4: "200001-500000", LV5: ">500000"}, settlement_cycle: {LV1: T+7, LV2: T+7, LV3: T+5, LV4: T+3, LV5: T+1}}
+    expected_value: "LV1..LV5 五级"
+    verifiable_pattern: "LV1.*LV2.*LV3.*LV4.*LV5"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 2.1 分销商等级体系（5级）, quote: "普通分销商 LV1 Lv.1 < ¥10,000 T+7 … 钻石分销商 LV5 Lv.5 > ¥500,000 T+1"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与分销商管理_功能概述.md（铂金/金牌/黄金/银牌四级，不同命名与门槛）、分销规则管理_功能概述.md（钻石/白金/黄金/银铜/普通/新入驻六类）均不一致——分销商等级体系存在至少3套互不相同的定义，本文档标注为『等级体系配置』权威源但未与其他文档对齐，需 PM 统一并回填", cluster: 分销商等级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 系统每月1号自动根据上月销售数据评估分销商等级
+    formal_spec: {key: distributor.level.evaluateSchedule, event: monthly, day: 1, action: "自动评估等级"}
+    expected_value: "每月1号"
+    verifiable_pattern: "每月1号|每月.*1.*日"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 2.3 升级规则/6.5.3, quote: "系统将在每月1号自动根据上月销售数据评估分销商等级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 等级升级需同时满足月销售额门槛、连续达标月数、订单量三项条件（普通→铜牌：≥1万/1月/≥50单；铜牌→银牌：≥5万/连续2月/≥200单；银牌→金牌：≥20万/连续3月/≥800单；金牌→钻石：≥50万/连续6月/≥2000单，此条规则当前状态为已停用）
+    formal_spec: {key: distributor.level.upgradeRule, rules: [{from: LV1, to: LV2, sales: 10000, months: 1, orders: 50, status: active}, {from: LV2, to: LV3, sales: 50000, months: 2, orders: 200, status: active}, {from: LV3, to: LV4, sales: 200000, months: 3, orders: 800, status: active}, {from: LV4, to: LV5, sales: 500000, months: 6, orders: 2000, status: disabled}]}
+    expected_value: "4条升级规则，其中LV4→LV5已停用"
+    verifiable_pattern: "50单|200单|800单|2000单"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 2.3 升级规则, quote: "普通分销商 铜牌分销商 ≥ ¥10,000 1个月 ≥ 50单 生效中 … 金牌分销商 钻石分销商 ≥ ¥500,000 连续6个月 ≥ 2000单 已停用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『金牌→钻石』规则标注为已停用，但未说明停用后钻石等级是否仍可通过其他途径（如人工指定）达成——升级路径存在断点，需 PM 说明钻石等级的实际达成方式", cluster: 升级规则, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 停用某等级后，该等级下的分销商自动降级到最低等级
+    formal_spec: {when: "level.status → disabled", then: "所有该等级分销商 level = LV1(最低等级)"}
+    expected_value: "自动降级到最低等级"
+    verifiable_pattern: "自动降级到最低等级"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 场景DJ-03 后置条件/6.5.2, quote: "停用后该等级下的分销商将自动降级到最低等级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 等级状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 新增/编辑等级弹窗必填字段：等级名称、等级级别
+    formal_spec: {required_fields: [levelName, rank]}
+    expected_value: "2 必填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 6.5.1 新增/编辑等级弹窗, quote: "等级名称 文本输入 是 … 等级级别 下拉选择 是 Lv.1 ~ Lv.5"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 佣金率标签样式按区间分色：≥15%黄色(high)/8%~14%蓝色(mid)/<8%灰色(low)
+    formal_spec: {key: distributor.level.commissionRateLabel, ranges: [{min: 15, style: high}, {min: 8, max: 14, style: mid}, {max: 8, style: low}]}
+    expected_value: "3档配色"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/分销商等级设置_功能概述.md, section: 6.4 佣金率标签样式, quote: "≥ 15% 黄色（high）/ 8% ~ 14% 蓝色（mid）/ < 8% 灰色（low）"}
+    extracted_by: ai
+    confidence: 0.6
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档头部明确声明『v2.0：佣金率不再与分销商等级绑定，改为在商品授权时按商品维度配置』（见1节警示与2.1节两处重申），但6.4节仍保留基于等级的佣金率标签样式定义——本文档内部自相矛盾，6.4节疑似v1.0残留未清理，建议连同6.3表格中『权益说明』字段一并核实是否仍含佣金相关表述", cluster: 版本一致性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,151 @@
+prd_source: 01-平台端/商城订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商城订单状态限定七值：待支付(pending)/已支付(paid)/发放中(processing)/已完成(completed)/已取消(cancelled)/争议中(disputing)/已退款(refunded)
+    formal_spec: {key: mallorder.status, allowed: [pending, paid, processing, completed, cancelled, disputing, refunded]}
+    expected_value: "7态"
+    verifiable_pattern: "pending.*paid.*processing.*completed.*cancelled.*disputing.*refunded"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 2.2 订单状态机（7态）, quote: "待支付 pending / 已支付 paid / 发放中 processing / 已完成 completed / 已取消 cancelled / 争议中 disputing / 已退款 refunded"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "订单管理文档 order.fulfillment_status 定义13态全局订单状态，本文档另定义7态商城订单状态，两套状态名不同——需 PM 明确商城订单状态是否为13态状态机在商城场景下的子集映射", cluster: 订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 售后状态限定四值：争议中(disputing)/退款中(refunding)/待审核(pending)/已退款(refunded)
+    formal_spec: {key: mallorder.aftersale.status, allowed: [disputing, refunding, pending, refunded]}
+    expected_value: "disputing|refunding|pending|refunded"
+    verifiable_pattern: "disputing.*refunding.*pending.*refunded"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 2.3 售后状态与类型, quote: "争议中 disputing / 退款中 refunding / 待审核 pending / 已退款 refunded"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 售后类型限定六值：充值失败/金额不符/重复扣款/商户服务异常/用户主动申请/其他原因
+    formal_spec: {key: mallorder.aftersale.type, allowed: ["充值失败", "金额不符", "重复扣款", "商户服务异常", "用户主动申请", "其他原因"]}
+    expected_value: "6值"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 2.3 售后状态与类型, quote: "充值失败/金额不符/重复扣款/商户服务异常/用户主动申请/其他原因"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 支付方式限定三值：微信支付/支付宝/银联支付
+    formal_spec: {key: mallorder.payment.method, allowed: ["微信支付", "支付宝", "银联支付"]}
+    expected_value: "3值"
+    verifiable_pattern: "微信支付.*支付宝.*银联支付"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 2.4 支付方式, quote: "微信支付 通过微信支付完成付款 / 支付宝 通过支付宝完成付款 / 银联支付 通过银联支付完成付款"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 仅"待支付"状态订单可执行取消订单操作
+    formal_spec: {when: "order.status == pending", then: "cancel action available"}
+    expected_value: "仅待支付可取消"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.6 订单详情页操作按钮, quote: "待支付 取消订单"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 仅"争议中"状态订单可执行退款处理操作
+    formal_spec: {when: "order.status == disputing", then: "refund action available"}
+    expected_value: "仅争议中可退款"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.6 订单详情页操作按钮, quote: "争议中 退款处理"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: formula
+    description: 应付金额 = 商品总额 - 优惠金额
+    formal_spec: {key: mallorder.amount.payable, expr: "productTotal - discountAmount"}
+    expected_value: "商品总额-优惠金额"
+    verifiable_pattern: "应付金额.*商品总额.*优惠金额"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.6 订单详情页·金额汇总, quote: "应付金额 商品总额 - 优惠金额（红色加粗大字）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 计费公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 取消订单弹窗中取消原因为必填字段，将通知消费者
+    formal_spec: {required_fields: [cancelReason], notify: consumer}
+    expected_value: "必填并通知"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.7.2 取消订单弹窗, quote: "取消原因 文本域 是 取消原因将通知消费者"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 退款处理弹窗中退款金额默认为订单金额，可修改；退款原因必填
+    formal_spec: {refundAmount: {default: "order.amount", editable: true}, refundReason: {required: true}}
+    expected_value: "默认订单金额，可改"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.7.3 退款处理弹窗, quote: "退款金额 数字输入 是 默认为订单金额，可修改 / 退款原因 文本域 是 退款原因记录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "退款金额可修改且无上限校验描述——是否允许超过订单金额退款未定义，存在资金风险，建议补充『退款金额 ≤ 订单金额』的校验规则", cluster: 表单约束, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: api_contract
+    description: 全部订单记录8字段契约（orderId/user/productName/type/amount/payMethod/status/orderTime）
+    formal_spec: {entity: mallorder_record, fields: [orderId, user, productName, type, amount, payMethod, status, orderTime]}
+    expected_value: "8 字段"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城订单管理_功能概述.md, section: 6.8 数据记录结构·全部订单记录, quote: "orderId string 订单号（MALL前缀，如 MALL-20260506-001）…orderTime string 下单时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

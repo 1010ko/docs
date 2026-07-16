@@ -1,0 +1,211 @@
+prd_source: 07-官网/官网_功能概述.md
+rules:
+  - id: R01
+    rule_type: timing
+    description: 页面滚动超过50px后导航栏收缩（padding减小、背景加深）
+    formal_spec: {key: officialsite.navbar.scroll_shrink_threshold_px, operator: ">", value: 50}
+    expected_value: "50px"
+    verifiable_pattern: "滚动超过 ?50px"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/6.2 导航栏, quote: "滚动收缩 滚动超过 50px 后导航栏 padding 缩小、背景加深"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导航栏, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 回到顶部按钮——页面滚动超过600px时显示
+    formal_spec: {key: officialsite.backtotop.show_threshold_px, operator: ">", value: 600}
+    expected_value: "600px"
+    verifiable_pattern: "滚动超过 ?600px"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.11 全局交互功能, quote: "触发条件 页面滚动超过 600px 时显示"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 页面内锚点导航采用平滑滚动，锚点偏移80px避免固定导航栏遮挡
+    formal_spec: {key: officialsite.anchor.scroll_offset_px, value: 80}
+    expected_value: "80px"
+    verifiable_pattern: "锚点偏移 ?80px"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则, quote: "导航行为 页面内导航采用平滑滚动（smooth scroll），锚点偏移 80px 避免固定导航栏遮挡"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导航栏, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 语言切换——中/英双语，切换偏好保存至localStorage，下次访问自动恢复上次选择的语言
+    formal_spec: {key: officialsite.language.persistence, allowed: [zh, en], storage: localStorage, restore_on_revisit: true}
+    expected_value: "zh|en，持久化"
+    verifiable_pattern: "语言偏好保存至 localStorage|下次访问自动恢复"
+    priority: normal
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/场景GW-07, quote: "语言偏好保存至 localStorage ... 下次访问自动恢复上次选择的语言"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 语言切换, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: timing
+    description: 统计卡片数字滚动动画1.2秒缓动，进入视口时触发，仅触发一次
+    formal_spec: {key: officialsite.stats.animation_duration_s, value: 1.2, trigger: "进入视口", once: true}
+    expected_value: "1.2s，仅一次"
+    verifiable_pattern: "1\\.2s.*缓动|仅触发一次"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/6.4 Stats Section, quote: "数字动画 统计卡片数字在进入视口时触发滚动动画（1.2s 缓动），仅触发一次"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 动效, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: timing
+    description: 合作伙伴Logo无限循环滚动，30秒/轮，页面滚动时暂停动画（停止滚动200ms后恢复）
+    formal_spec: {key: officialsite.partners.carousel_duration_s, value: 30, pause_on_scroll: true, resume_delay_ms: 200}
+    expected_value: "30s/轮"
+    verifiable_pattern: "30s.*线性无限循环|30s/轮"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/6.6 Partners Section, quote: "合作伙伴轮播 14个合作伙伴 Logo 无限循环滚动（30s/轮），滚动时暂停动画以优化性能 ... 停止滚动200ms后恢复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 动效, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 商户登陆下拉菜单固定5个后台系统入口及跳转链接：平台端/供应商/分销商/区域代理/商户端
+    formal_spec: {key: officialsite.login_dropdown.entries, entries: [admin, supplier, distributor, agent, merchant], links: ["login/admin.html", "login/supplier.html", "login/distributor.html", "login/agent.html", "login/merchant.html"]}
+    expected_value: "5系统入口"
+    verifiable_pattern: "login/admin\\.html.*login/supplier\\.html.*login/distributor\\.html.*login/agent\\.html.*login/merchant\\.html"
+    priority: critical
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.2 导航栏·商户登陆下拉菜单, quote: "平台端 `login/admin.html` ... 供应商后台 `login/supplier.html` ... 分销商后台 `login/distributor.html` ... 区域代理后台 `login/agent.html` ... 商户端后台 `login/merchant.html`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统导航, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 移动端菜单断点768px——以下隐藏桌面导航链接改用汉堡菜单，侧滑面板打开时禁止页面滚动
+    formal_spec: {key: officialsite.mobile_menu.breakpoint_px, value: 768, scroll_lock_on_open: true}
+    expected_value: "768px"
+    verifiable_pattern: "768px 以下"
+    priority: normal
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/6.2 移动端菜单, quote: "移动端适配 768px 以下隐藏桌面端导航链接，显示汉堡菜单按钮 ... 滚动锁定 菜单打开时禁止页面滚动"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 移动端侧滑菜单关闭方式限定3种：点击关闭按钮/点击菜单外部区域/按Escape键
+    formal_spec: {key: officialsite.mobile_menu.close_methods, allowed: [关闭按钮, 外部点击, Escape键]}
+    expected_value: "3种"
+    verifiable_pattern: "点击关闭按钮.*点击菜单外部区域.*按 ?Escape ?键"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.2 移动端菜单, quote: "关闭方式 点击关闭按钮 / 点击菜单外部区域 / 按 Escape 键"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 移动端菜单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 商户登陆下拉菜单——点击外部区域自动关闭，支持Escape键关闭
+    formal_spec: {key: officialsite.login_dropdown.close_behavior, close_on: [外部点击, Escape键]}
+    expected_value: "外部点击/Escape关闭"
+    verifiable_pattern: "点击外部区域自动关闭|支持 ?Escape ?键关闭"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则, quote: "商户登陆下拉 点击\"商户登陆\"按钮展开下拉菜单，点击外部区域自动关闭；支持 Escape 键关闭"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统导航, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: timing
+    description: Toast通知3秒后自动滑出消失，限定4种类型：success/error/warning/info
+    formal_spec: {key: officialsite.toast.duration_s, value: 3, types: [success, error, warning, info]}
+    expected_value: "3s，4类型"
+    verifiable_pattern: "3s 后自动滑出消失"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.11 Toast 通知系统, quote: "类型 success / error / warning / info（4种） ... 动画 从右侧滑入，3s 后自动滑出消失"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/个人中心新版_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: "个人中心新版页Toast持续时长为2.5s，本页为3s，跨端Toast组件时长未统一（低优先级UI不一致）", cluster: Toast, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: api_contract
+    description: 资源预加载页面限定4个：consumer/index.html、login/admin.html、login/supplier.html、login/merchant.html
+    formal_spec: {key: officialsite.prefetch.pages, pages: ["consumer/index.html", "login/admin.html", "login/supplier.html", "login/merchant.html"]}
+    expected_value: "4个页面"
+    verifiable_pattern: "prefetch"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.11 资源预加载, quote: "`consumer/index.html` 消费者商城首页 / `login/admin.html` 平台端登录 / `login/supplier.html` 供应商登录 / `login/merchant.html` 商户端登录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "预加载清单缺 login/distributor.html 与 login/agent.html（商户登陆下拉共5个入口，本清单仅4个页面且不含这2个），是否为遗漏需PM确认", cluster: 性能优化, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: CTA按钮"下载白皮书"当前仅触发Toast提示"即将上线"，功能尚未实现但已展示在页面
+    formal_spec: {key: officialsite.cta.whitepaper_placeholder, when: "点击'下载白皮书'", then: "Toast提示'白皮书下载功能即将上线'"}
+    expected_value: "占位未实现"
+    verifiable_pattern: "白皮书下载功能即将上线"
+    priority: normal
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 2.2 业务规则/6.9 CTA Section, quote: "下载白皮书 → 资料下载（即将上线） ... 次CTA按钮 交互 \"下载白皮书\" → 触发 Toast 提示\"白皮书下载功能即将上线\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'下载白皮书'为未完工功能占位，建议明确上线计划或考虑暂时隐藏该入口避免访客点击后体验断层", cluster: 待上线功能, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 响应式断点2档：≤768px（导航隐藏/汉堡菜单/Stats 2列/Products等1列）、≤480px（Stats 1列，进一步缩小）
+    formal_spec: {key: officialsite.responsive.breakpoints, breakpoints: [768, 480]}
+    expected_value: "768/480断点"
+    verifiable_pattern: "≤768px|≤480px"
+    priority: low
+    status: pending
+    source: {file: 07-官网/官网_功能概述.md, section: 6.12 响应式断点, quote: "≤768px 导航链接隐藏 → 汉堡菜单显示；Stats 2列 ... ≤480px Stats 1列；Hero 标题进一步缩小"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

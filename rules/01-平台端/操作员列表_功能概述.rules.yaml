@@ -1,0 +1,91 @@
+prd_source: 01-平台端/操作员列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 操作员状态限定二值：已启用/已禁用
+    formal_spec: {key: operator.status, allowed: [enabled, disabled]}
+    expected_value: "enabled|disabled"
+    verifiable_pattern: "enabled.*disabled|已启用.*已禁用"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 2.2 操作员状态, quote: "已启用 | 操作员可正常登录和操作系统"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作员状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 已禁用操作员无法登录系统
+    formal_spec: {when: "operator.status == disabled", then: "禁止登录"}
+    expected_value: "禁用即不可登录"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 2.2 操作员状态, quote: "已禁用 | 操作员无法登录系统"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 访问控制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 操作员角色限定三值：管理员(高级权限)/运营专员(运营权限)/查看者(只读权限)
+    formal_spec: {key: operator.role, allowed: [管理员, 运营专员, 查看者]}
+    expected_value: "管理员|运营专员|查看者"
+    verifiable_pattern: "管理员.*运营专员.*查看者"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 2.3 操作员角色, quote: "管理员 | 高级权限，可管理所有模块"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "三角色的具体权限点未在本文档定义，需与角色管理/权限配置模块对照", cluster: 操作员角色, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 编辑操作员弹窗中账号和密码不可修改
+    formal_spec: {when: "edit operator", then: "account AND password 只读"}
+    expected_value: "账号/密码只读"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 6.6 弹窗功能, quote: "注意：编辑弹窗中账号和密码不可修改。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 新增操作员必填字段：姓名/手机号/账号/密码/角色/状态（邮箱选填）
+    formal_spec: {required_fields: [name, phone, account, password, role, status]}
+    expected_value: "6必填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 6.6 新增操作员弹窗, quote: "姓名 | input | 是 | 操作员姓名"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: api_contract
+    description: 操作员数据记录结构契约（id/name/phone/email/account/role/status/create_time）
+    formal_spec: {entity: operator, fields: [id, name, phone, email, account, role, status, create_time]}
+    expected_value: "8字段"
+    verifiable_pattern: "\"account\".*\"role\"|\"role\".*\"status\""
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/操作员列表_功能概述.md, section: 6.7 数据记录结构, quote: "\"id\": \"OP001\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

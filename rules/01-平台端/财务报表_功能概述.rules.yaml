@@ -1,0 +1,46 @@
+prd_source: 01-平台端/财务报表_功能概述.md
+rules:
+  - id: R01
+    rule_type: data_flow
+    description: 财务报表四类汇总视图的数据来源分别对应对账/结算/佣金/支付四个模块
+    formal_spec: {source: [对账管理, 结算管理, 佣金管理, 支付管理], sink: [结算汇总, 佣金汇总, 支付流水, 商家账单], invariant: "各汇总数据必须可溯源至对应来源模块"}
+    expected_value: "对账→结算汇总/结算→结算汇总/佣金→佣金汇总/支付→支付流水"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/财务报表_功能概述.md, section: 2.3 与其他模块的关系, quote: "对账完成数据汇总至结算汇总 / 结算单数据汇总至结算汇总 / 佣金数据汇总至佣金汇总 / 支付流水数据汇总至支付流水"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『对账完成数据』与『结算单数据』同时汇总至『结算汇总』，两者是否有重复计入风险未说明——结算总额=对账确认金额 还是=结算单金额，二者理论应一致但未写明校验关系", cluster: 数据聚合, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 财务报表数据延迟不超过5分钟（实时性目标）
+    formal_spec: {key: finreport.data_delay_minutes, operator: "<=", value: 5}
+    expected_value: "5"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/财务报表_功能概述.md, section: 4.1 核心业务目标 G4, quote: "数据延迟 ≤ 5分钟"}
+    extracted_by: ai
+    confidence: 0.6
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "全文未说明该延迟如何产生/监测（同步机制、触发时机均缺失），是业务目标衡量指标而非明确系统约束，核验口径需 PM 或架构补充", cluster: 实时性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: api_contract
+    description: 财务报表数据记录结构字段契约（report_type/period/total_income/total_expense/commission_total/settlement_total/settlement_details[]/commission_details[]）
+    formal_spec: {entity: financial_report, fields: [report_type, period, total_income, total_expense, commission_total, settlement_total, settlement_details, commission_details]}
+    expected_value: "8字段（含2数组）"
+    verifiable_pattern: "settlement_details.*commission_details"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/财务报表_功能概述.md, section: 6.7 数据记录结构, quote: "\"report_type\": \"settlement_summary\"…\"commission_details\": ["}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "settlement_details/commission_details 数组内字段（如 commission_rate 为字符串"6.8%"）结构化程度低，机器比对阈值时需先解析百分号，建议拆结构化数值字段", cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

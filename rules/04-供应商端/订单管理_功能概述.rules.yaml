@@ -1,0 +1,151 @@
+prd_source: 04-供应商端/订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商端订单状态限定六值：待确认(pending_cfm)/待发货(processing)/待完成(shipped)/已完成(completed)/异常(failed)/已取消(cancelled)
+    formal_spec: {key: supplierorder.status, allowed: [pending_cfm, processing, shipped, completed, failed, cancelled]}
+    expected_value: "pending_cfm|processing|shipped|completed|failed|cancelled"
+    verifiable_pattern: "pending_cfm.*processing.*shipped.*completed.*failed.*cancelled"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.1 订单状态机（6态）, quote: "待确认 | `pending_cfm` ... / 待发货 | `processing` ... / 待完成 | `shipped` ... / 已完成 | `completed` ... / 异常 | `failed` ... / 已取消 | `cancelled`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/履约监控_功能概述.md#R01(fulfillment.order.status)"], preset_violation: null, quality_issue: "本文档声明『与履约管理模块的状态机一致』，但库内可比对到的 fulfillment.order.status（履约监控模块）为5态(pending/processing/completed/failed/timeout)，缺 shipped/cancelled 且状态码前缀不同（pending_cfm vs pending）——若『履约管理』另有独立文档定义与本文一致的6态，则本冲突实为『履约监控』与『履约管理』两份平台文档的粒度差异，需人工核对履约管理_功能概述.md原文并裁决", cluster: 订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 待确认订单30分钟内必须确认接单，超时自动退回平台重新分配
+    formal_spec: {event: order_assigned, within_minutes: 30, on_timeout: "自动退回平台重新分配"}
+    expected_value: "30分钟"
+    verifiable_pattern: "30分钟.*确认|确认.*30分钟"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则/2.1 订单状态机, quote: "确认时限 | 30分钟内必须确认接单，超时自动退回平台重新分配"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: timing
+    description: 确认接单后24小时内必须完成发货（提交卡密）
+    formal_spec: {event: order_confirmed, within_hours: 24, action: "提交卡密完成发货"}
+    expected_value: "24小时"
+    verifiable_pattern: "24小时.*发货|发货.*24小时"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则, quote: "发货SLA | 确认接单后24小时内必须完成发货（提交卡密）"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 供应商每次拒单，健康评分约下降5分
+    formal_spec: {key: supplier.health_score.penalty_per_reject, operator: "~=", value: -5}
+    expected_value: "约-5分"
+    verifiable_pattern: "拒单.*-5分|-5分.*拒单"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.2 核心业务链路/2.3 业务规则, quote: "健康评分下降（每次拒单约-5分）/ 拒绝约束 | 频繁拒绝将降低健康评分（每次-5分），影响后续订单分配权重"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档一处用『约-5分』一处用『-5分』，措辞不一致——是否为精确固定值需 PM 确认（若为近似值则不可作为精确核验标准）", cluster: 健康评分, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 拒单原因限定六值：库存不足/价格异常/地区限制/商品已下架/系统故障/其他
+    formal_spec: {key: supplierorder.reject_reason, allowed: [库存不足, 价格异常, 地区限制, 商品已下架, 系统故障, 其他]}
+    expected_value: "6值"
+    verifiable_pattern: "库存不足.*价格异常.*地区限制.*商品已下架.*系统故障.*其他"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则/6.9 拒绝确认弹窗, quote: "拒单原因 | 必须选择拒单原因（库存不足/价格异常/地区限制/商品已下架/系统故障/其他），记录审计日志"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 拒单流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 发货提交卡密需通过格式验证：卡号≥8位、密码≥6位
+    formal_spec: {fields: {card_no: {min_length: 8}, password: {min_length: 6}}}
+    expected_value: "卡号>=8位, 密码>=6位"
+    verifiable_pattern: "卡号.*8位|密码.*6位"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则/6.8 发货确认弹窗, quote: "卡密交付 | 每次确认发货提交的卡密需通过格式验证（卡号≥8位、密码≥6位）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发货流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 批量确认/批量发货/批量拒绝仅对当前Tab筛选的相应状态订单生效
+    formal_spec: {when: "执行批量操作", then: "作用范围限定为当前Tab筛选结果中匹配状态的订单"}
+    expected_value: "仅作用于当前Tab同状态订单"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则, quote: "批量操作 | 批量确认/批量发货/批量拒绝仅对当前Tab筛选的相应状态订单生效"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: formula
+    description: 确认接单弹窗预计收入 = 商品总额 × 95%（供应商净收入）
+    formal_spec: {key: supplierorder.estimated_income, expr: "total_amount * 0.95"}
+    expected_value: "总额×95%"
+    verifiable_pattern: "预计收入.*95%|95%.*净收入"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 6.7 确认接单弹窗, quote: "预计收入 | 总额×95%（供应商净收入）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『95%』暗示平台抽取5%手续费/佣金，但未见对应的平台侧佣金比例参数key登记，若与商户订单等其他模块的费率定义不一致需人工核对", cluster: 结算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 已完成订单进入T+7结算周期
+    formal_spec: {key: settlement.cycle.days, operator: "==", value: 7}
+    expected_value: "7"
+    verifiable_pattern: "T\\+7"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.2 核心业务链路, quote: "状态变为\"已完成\" ── 进入T+7结算周期"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/参数管理_功能概述.md#R04(settlement.cycle.days)", conflict_with: [], preset_violation: null, quality_issue: "与平台端参数管理已登记的 settlement.cycle.days=7（T+7）数值一致，属重复引用同一全局参数，非独立规则", cluster: 结算, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 订单优先级限定三值：紧急(高)/普通/低，紧急订单优先处理
+    formal_spec: {key: supplierorder.priority, allowed: [high, normal, low], priority_order: [high, normal, low]}
+    expected_value: "high|normal|low"
+    verifiable_pattern: "紧急.*普通.*低|high.*normal.*low"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/订单管理_功能概述.md, section: 2.3 业务规则/6.11 数据记录结构, quote: "优先级别 | 紧急(红) > 普通(蓝) > 低(灰)，紧急订单优先处理 / `priority` | string | 优先级（high/normal/low）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优先级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

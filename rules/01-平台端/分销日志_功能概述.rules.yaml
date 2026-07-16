@@ -1,0 +1,106 @@
+prd_source: 01-平台端/分销日志_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 结算状态限定四值：pending(待结算)/settled(已结算)/frozen(已冻结)/cancelled(已取消)
+    formal_spec: {key: distribution.settlement.status, allowed: [pending, settled, frozen, cancelled]}
+    expected_value: "pending|settled|frozen|cancelled"
+    verifiable_pattern: "pending.*settled.*frozen.*cancelled"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 2.2 结算状态机, quote: "待结算 pending / 已结算 settled / 已冻结 frozen / 已取消 cancelled"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 订单完成后佣金进入待结算状态，经过7天争议防护期后自动结算入账（无争议时）
+    formal_spec: {key: distribution.settlement.disputePeriod, event: order_completed, within: "7 天", then: "status pending→settled"}
+    expected_value: "7天"
+    verifiable_pattern: "7天|7\\s*days|争议防护期"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 2.2 结算状态机/2.3 核心业务链路, quote: "订单完成 → 待结算 pending … 7天争议防护期结束 … ⑥ 佣金冻结 ── 7天争议防护期"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 分销商实际佣金 = 订单金额 × 基础佣金比例 × (1 + 差异化加成) - 区域代理分成
+    formal_spec: {key: distribution.commission.actual, expr: "order_amount * base_rate * (1 + bonus_rate) - agent_share"}
+    expected_value: "订单金额×基础比例×(1+加成)-代理分成"
+    verifiable_pattern: "基础佣金比例.*差异化加成.*区域代理分成"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 2.5 佣金计算模型, quote: "分销商实际佣金 = 订单金额 × 基础佣金比例 × (1 + 差异化加成) - 区域代理分成"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/分销规则管理_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: "与分销规则管理_功能概述.md R04 完全同公式同 key，两文档各自独立陈述同一计算模型，建议以分销规则管理为权威源，本文档改为引用", cluster: 佣金计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 区域代理分成 = 分销商佣金 × 10%（固定比例）
+    formal_spec: {key: distribution.agent.shareRate, expr: "distributor_commission * agent_share_rate", agent_share_rate: 0.1}
+    expected_value: "10%"
+    verifiable_pattern: "区域代理分成.*10%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 2.3 核心业务链路/2.5 佣金计算模型, quote: "区域代理分成 = 分销商佣金 × 10%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/分销规则管理_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与分销规则管理_功能概述.md R03 重复，同 key 同值", cluster: 佣金计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 分销层级限定四代码：L0(平台)/L1(区域代理)/L2、L3(分销商)
+    formal_spec: {key: distribution.log.tier, allowed: [L0, L1, L2, L3]}
+    expected_value: "L0|L1|L2|L3"
+    verifiable_pattern: "L0.*L1.*L2.*L3|区域代理.*L1"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 2.4 分销层级体系, quote: "平台 L0 / 区域代理 L1 / 分销商 L2/L3"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "6.3 筛选条件与 6.6 数据字段 distributionLevel 仅列 L1/L2/L3（不含L0），与本节四层级定义不完全一致——L0 是否应可筛选需 PM 确认（也可能是合理设计：平台自留部分不体现为可查询的分销记录）", cluster: 分销层级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 已冻结佣金需确认争议已解决后，管理员执行解冻操作，佣金进入结算流程
+    formal_spec: {when: "status == frozen AND dispute_resolved == true AND action == unfreeze", then: "status → settled_pipeline"}
+    expected_value: "人工解冻后进入结算"
+    verifiable_pattern: "解冻"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 场景FXR-05, quote: "确认争议已解决 4. 执行解冻操作 … 冻结佣金解冻并进入结算流程"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 分销日志记录实体 13 字段契约（logId/orderId/productName/distributorName/distributorLevel/commissionAmount/settlementStatus/distributionLevel/baseRate/bonusRate/agentShare/actualCommission/settleTime）
+    formal_spec: {entity: distribution_log, fields: [logId, orderId, productName, distributorName, distributorLevel, commissionAmount, settlementStatus, distributionLevel, baseRate, bonusRate, agentShare, actualCommission, settleTime]}
+    expected_value: "13 字段"
+    verifiable_pattern: "agentShare.*actualCommission"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销日志_功能概述.md, section: 6.6 数据记录结构, quote: "logId string 分销日志ID … settleTime string 结算时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "distributorLevel 字段说明写 diamond/platinum/gold/silver 四值，与 R02（分销规则管理，钻石/白金/黄金/银铜四级同名）一致但与分销商管理_功能概述.md/分销商等级设置_功能概述.md 的等级枚举不一致，见分销规则管理_功能概述.rules.yaml#R02", cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

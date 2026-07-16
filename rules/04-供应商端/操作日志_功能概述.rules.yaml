@@ -1,0 +1,121 @@
+prd_source: 04-供应商端/操作日志_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商端操作类型限定九值：login/logout/product_update/order_fulfill/inventory_deduct/withdraw_apply/account_change/refund_handle/other
+    formal_spec: {key: supplierlog.type, allowed: [login, logout, product_update, order_fulfill, inventory_deduct, withdraw_apply, account_change, refund_handle, other]}
+    expected_value: "9类型"
+    verifiable_pattern: "login.*logout.*product_update.*order_fulfill.*inventory_deduct.*withdraw_apply.*account_change.*refund_handle.*other"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.2 敏感操作定义, quote: "结算提现 | `withdraw_apply` ... / 账户设置 | `account_change` ... / 登录 | `login` ... / 登出 | `logout` ... / 商品管理 | `product_update` ... / 订单履约 | `order_fulfill` ... / 库存变更 | `inventory_deduct` ... / 售后处理 | `refund_handle` ... / 其他 | `other`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "6.8数据记录结构的Mock统计额外出现『上传图片(upload_image)』类型，未在2.2的9类型正式清单中定义——枚举与实现字段疑似不一致，需核对", cluster: 操作类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 敏感操作类型限定二值：结算提现(withdraw_apply)/账户设置(account_change)，自动标记为敏感操作
+    formal_spec: {key: supplierlog.sensitive.types, allowed: [withdraw_apply, account_change]}
+    expected_value: "withdraw_apply|account_change"
+    verifiable_pattern: "withdraw_apply.*account_change.*敏感|敏感.*withdraw_apply"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则, quote: "敏感标记 | withdraw_apply 和 account_change 类型自动标记为敏感操作"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 敏感操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: data_flow
+    description: 涉及数据修改的操作需记录变更前(beforeData)与变更后(afterData)数据
+    formal_spec: {source: 数据修改操作, sink: supplierlog.record, fields: [beforeData, afterData], invariant: "有数据修改必留 before/after"}
+    expected_value: "before/after 均留痕"
+    verifiable_pattern: "beforeData.*afterData"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则, quote: "变更对比 | 涉及数据修改的操作记录 beforeData 和 afterData"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 操作日志不可删除、不可修改（不可篡改）
+    formal_spec: {key: supplierlog.immutable, value: true}
+    expected_value: "true"
+    verifiable_pattern: "不可删除.*不可修改|不可篡改"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则, quote: "日志记录 | 所有操作自动记录，不可删除、不可修改"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 操作日志列表每页显示15条记录
+    formal_spec: {key: supplierlog.page_size, operator: "==", value: 15}
+    expected_value: "15"
+    verifiable_pattern: "每页.*15|15条"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则/6.5 分页, quote: "分页 | 每页15条记录 / 每页条数 | 15"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: timing
+    description: 操作日志搜索框按操作人/操作内容关键词搜索，400ms防抖
+    formal_spec: {key: supplierlog.search.debounce_ms, operator: "==", value: 400}
+    expected_value: "400ms"
+    verifiable_pattern: "400ms"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则, quote: "搜索 | 支持按操作人、操作内容关键词搜索（400ms防抖）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 筛选, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 导出日志支持当前筛选条件下的日志导出为Excel(.xlsx)
+    formal_spec: {key: supplierlog.export.format, value: xlsx, scope: "当前筛选条件下的日志"}
+    expected_value: "xlsx, 按当前筛选范围"
+    verifiable_pattern: "\\.xlsx"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 2.4 业务规则, quote: "导出 | 支持导出当前筛选条件下的日志为 Excel (.xlsx)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导出, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: 操作日志记录实体16字段契约（id/time/operator/type/typeName/content/target/ip/result/duration/sensitive/userAgent/device/detailData/beforeData/afterData/relatedInfo）
+    formal_spec: {entity: supplierlog.record, fields: [id, time, operator, type, typeName, content, target, ip, result, duration, sensitive, userAgent, device, detailData, beforeData, afterData, relatedInfo]}
+    expected_value: "17 字段（含id）"
+    verifiable_pattern: "detailData.*relatedInfo|relatedInfo"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/操作日志_功能概述.md, section: 6.8 数据记录结构, quote: "`id` | number | 日志ID ... `relatedInfo` | array/null | 关联信息列表（[{type, label, url}]）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

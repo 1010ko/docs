@@ -1,0 +1,46 @@
+prd_source: 02-分销商端/通知列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销商端通知收件箱类型限定三值：系统通知(system)/业务通知(business)/财务通知(finance)
+    formal_spec: {key: distributor.notification.type, allowed: [system, business, finance]}
+    expected_value: "system|business|finance"
+    verifiable_pattern: "system.*business.*finance"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/通知列表_功能概述.md, section: 2.1 通知类型, quote: "系统通知 | `system` / 业务通知 | `business` / 财务通知 | `finance`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/通知管理_功能概述.md#R01(notification.type)"], preset_violation: null, quality_issue: "同名概念『通知类型』在平台端通知管理定义为四值(系统通知/订单通知/风控告警/营销通知)，本文档为分销商收件箱视角的三值(system/business/finance)分类——粒度/主体不同（发送侧分类 vs 收件箱分类），已用独立 key 区分，非直接冲突，建议对账确认是否需要统一映射关系", cluster: 通知分类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 新通知自动标记为未读状态并加粗显示
+    formal_spec: {when: "通知创建", then: "distributor.notification.read_status = 未读", display: "加粗"}
+    expected_value: "新通知默认未读"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/通知列表_功能概述.md, section: 2.2 业务规则, quote: "未读标记 | 新通知自动标记为未读，加粗显示"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 超过90天的已读通知自动归档
+    formal_spec: {key: distributor.notification.archive_days, operator: "==", value: 90}
+    expected_value: "90"
+    verifiable_pattern: "90.*天.*归档|归档.*90"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/通知列表_功能概述.md, section: 2.2 业务规则, quote: "自动清理 | 超过90天的已读通知自动归档"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

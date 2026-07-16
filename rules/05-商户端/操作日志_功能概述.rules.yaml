@@ -1,0 +1,106 @@
+prd_source: 05-商户端/操作日志_功能概述.md
+rules:
+  - id: R01
+    rule_type: timing
+    description: 操作日志保留最近90天，超期自动归档/删除
+    formal_spec: {key: merchantlog.retention_days, operator: "==", value: 90, on_expire: "自动归档/删除"}
+    expected_value: "90"
+    verifiable_pattern: "90天|90 ?days"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 2.3 日志保留策略, quote: "保留周期 最近90天 / 超期处理 自动归档/删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 留痕, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 连续密码错误5次以上判定为异常登录行为
+    formal_spec: {key: auth.password.retry.limit, operator: ">=", value: 5, then: "标记异常登录"}
+    expected_value: "5"
+    verifiable_pattern: "连续密码错误.*5|5次以上"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 2.4 异常行为检测, quote: "连续密码错误（5次以上）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/参数管理_功能概述.rules.yaml#R10", conflict_with: [], preset_violation: null, quality_issue: "与全局参数 auth.password.retry.limit（账号锁定阈值=5）数值相同，但用途不同——参数管理定义的是锁定触发阈值，本文档是异常行为标记阈值。是同一参数两处引用还是巧合同值需PM确认", cluster: 异常检测, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 系统自动检测境外IP登录、非常规时间登录、高风险操作（如批量删除、权限变更）为异常行为
+    formal_spec: {key: merchantlog.abnormal.triggers, allowed: ["境外IP登录", "非常规时间登录", "高风险操作"]}
+    expected_value: "3类附加异常触发条件"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 2.4 异常行为检测, quote: "境外IP登录 / 非常规时间登录 / 高风险操作（如批量删除、权限变更）"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『非常规时间』『高风险操作』范围均未量化定义（无具体时间段/操作清单），无法机器判定，需PM补充具体判定规则", cluster: 异常检测, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 操作类型限定9分类：登录/登出、新增、修改、删除、导出、充值、权限变更、定时任务、异常登录
+    formal_spec: {key: merchantlog.type, allowed: [login_logout, create, edit, delete, export, recharge, permission_change, scheduled_task, abnormal_login]}
+    expected_value: "9类"
+    verifiable_pattern: "登录.*新增.*修改.*删除.*导出.*充值.*权限变更"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 2.1 操作类型分类, quote: "登录/登出…新增…修改…删除…导出…充值…权限变更…定时任务…异常登录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "6.2筛选条件『操作类型』下拉仅7选（全部/登录登出/新增/修改/删除/导出/充值/权限变更），缺『定时任务』『异常登录』两类——无法通过筛选定位这两类日志，与2.1的9分类不一致", cluster: 枚举契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 日志状态限定二值：成功/失败
+    formal_spec: {key: merchantlog.status, allowed: [success, failed]}
+    expected_value: "success|failed"
+    verifiable_pattern: "成功.*失败|success.*failed"
+    priority: low
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 2.2 日志状态, quote: "成功 绿色标签 操作成功完成 / 失败 红色标签 操作执行失败"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 所属模块筛选限定6值：商品管理/订单管理/账号管理/对账管理/权限管理/系统设置
+    formal_spec: {key: merchantlog.module, allowed: ["商品管理", "订单管理", "账号管理", "对账管理", "权限管理", "系统设置"]}
+    expected_value: "6值"
+    verifiable_pattern: "商品管理.*订单管理.*账号管理.*对账管理.*权限管理.*系统设置"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 6.2 筛选条件, quote: "所属模块 下拉选择 全部/商品管理/订单管理/账号管理/对账管理/权限管理/系统设置"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 操作日志数据实体13字段契约（time/operator/operatorRole/ip/userAgent/actionType/module/content/detail/request/response/status/duration）
+    formal_spec: {entity: merchantlog_data, fields: [time, operator, operatorRole, ip, userAgent, actionType, module, content, detail, request, response, status, duration]}
+    expected_value: "13字段"
+    verifiable_pattern: "operatorRole"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/操作日志_功能概述.md, section: 6.7 数据记录结构, quote: "time string 操作时间（含毫秒）…duration string 耗时"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

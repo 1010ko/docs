@@ -1,0 +1,136 @@
+prd_source: 02-分销商端/限时促销_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 秒杀活动状态限定六值：待审核/未开始/进行中/已售罄/已结束/审核拒绝
+    formal_spec: {key: flashsale.status, allowed: [待审核, 未开始, 进行中, 已售罄, 已结束, 审核拒绝]}
+    expected_value: "待审核|未开始|进行中|已售罄|已结束|审核拒绝"
+    verifiable_pattern: "未开始.*进行中.*已售罄.*已结束"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.2 秒杀状态流转, quote: "待审核 → 审核通过 → 未开始 → 进行中 → 已售罄/已结束 / 审核拒绝（驳回修改）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『审核通过』是否为独立可见状态还是内部瞬时态（直接落到『未开始』）未明确", cluster: 秒杀状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 活动开始时间之前不可购买
+    formal_spec: {when: "now < flashsale.start_time", then: "禁止下单"}
+    expected_value: "开始前禁止购买"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.3 业务规则, quote: "活动时间 | 精确到分钟，活动开始前不可购买"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 秒杀状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 秒杀价格最低不低于成本价的95%
+    formal_spec: {key: flashsale.price.min_ratio_of_cost, operator: ">=", value: 0.95}
+    expected_value: "0.95"
+    verifiable_pattern: "95%.*成本价|成本价.*95%"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.1 核心业务链路/2.3 业务规则, quote: "折扣约束：不低于成本价的95% / 秒杀价格 | 低于正常售价，最低不低于成本价的95%"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 定价约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 秒杀库存独立于常规库存管理，从常规库存中预扣锁定
+    formal_spec: {when: "秒杀活动创建", then: "常规库存 -= 秒杀库存(预扣锁定)", scope: "秒杀库存独立计数"}
+    expected_value: "预扣锁定，独立计数"
+    verifiable_pattern: "预扣|库存锁定"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.3 业务规则, quote: "库存锁定 | 秒杀库存从常规库存中预扣锁定"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存锁定, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 秒杀库存售罄后活动自动结束（状态转为已售罄）
+    formal_spec: {when: "flashsale.remaining_stock == 0", then: "flashsale.status = 已售罄, 活动自动结束"}
+    expected_value: "库存为0自动结束"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.3 业务规则, quote: "秒杀库存 | 独立于常规库存，售罄后活动自动结束"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 秒杀状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 每人限购数量默认1件
+    formal_spec: {key: flashsale.buy_limit.default, operator: "==", value: 1}
+    expected_value: "1"
+    verifiable_pattern: "限购.*默认.*1|默认1"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 6.3 步骤3：时间与库存, quote: "每人限购 | 数字输入，默认1"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 秒杀价不可与其他优惠券叠加使用
+    formal_spec: {when: "flashsale 下单", then: "不允许叠加优惠券抵扣"}
+    expected_value: "不可叠加优惠券"
+    verifiable_pattern: "不可.*叠加|叠加.*优惠券"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.3 业务规则, quote: "叠加规则 | 秒杀价不可与其他优惠券叠加使用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 定价约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 秒杀活动结束时间必须晚于开始时间（表单校验）
+    formal_spec: {when: "end_time <= start_time", then: "校验拒绝"}
+    expected_value: "end_time > start_time"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 6.3 步骤3：时间与库存, quote: "时间校验 | 结束时间必须晚于开始时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 秒杀活动创建后需经平台审核，通过后方可生成H5秒杀页面
+    formal_spec: {when: "秒杀活动提交", then: "进入待审核，审核通过后生成H5页面"}
+    expected_value: "创建后需平台审核"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/限时促销_功能概述.md, section: 2.3 业务规则/2.1 核心业务链路, quote: "审核机制 | 创建后需经平台审核 / 提交审核 / 审核通过后生成H5秒杀页面"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 秒杀状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

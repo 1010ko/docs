@@ -1,0 +1,76 @@
+prd_source: 05-商户端/工作台_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 账户余额预警分级——余额>¥10,000无预警；≤¥10,000黄色低余额预警；≤¥1,000红色紧急预警
+    formal_spec: {key: merchantdashboard.balance.warning_threshold, levels: [{when: "> 10000", level: normal}, {when: "<= 10000", level: low, style: yellow}, {when: "<= 1000", level: critical, style: red}]}
+    expected_value: "10000/1000"
+    verifiable_pattern: "10,?000|1,?000"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/工作台_功能概述.md, section: 2.2 余额预警机制, quote: "正常 余额 > ¥10,000 无预警提示 / 低余额 余额 ≤ ¥10,000 黄色预警提示 / 极低 余额 ≤ ¥1,000 红色紧急提示"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 预警机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 待办事项优先级限定3值：紧急(红色)/一般(黄色)/低(蓝色)
+    formal_spec: {key: merchantdashboard.todo.priority, allowed: [urgent, normal, low]}
+    expected_value: "urgent|normal|low"
+    verifiable_pattern: "紧急.*一般.*低"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/工作台_功能概述.md, section: 2.3 待办事项优先级, quote: "紧急 红色…一般 黄色…低 蓝色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: data_flow
+    description: 快捷操作6入口固定跳转目标（商品管理→products.html、订单列表→orders.html、账户充值→account.html、对账单→reconciliation.html、角色管理→roles.html、操作日志→operations-log.html）
+    formal_spec: {key: merchantdashboard.quicklink, mapping: {商品管理: products.html, 订单列表: orders.html, 账户充值: account.html, 对账单: reconciliation.html, 角色管理: roles.html, 操作日志: operations-log.html}}
+    expected_value: "6入口固定映射"
+    verifiable_pattern: "products\\.html|orders\\.html"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/工作台_功能概述.md, section: 6.6 快捷操作（6个入口）, quote: "商品管理 商品图标 products.html / 订单列表 订单图标 orders.html…操作日志 日志图标 operations-log.html"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导航契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: API调用趋势图时间维度限定二选一：近7天/近30天
+    formal_spec: {key: merchantdashboard.trend.range, allowed: ["7d", "30d"]}
+    expected_value: "7d|30d"
+    verifiable_pattern: "近7天.*近30天"
+    priority: low
+    status: pending
+    source: {file: 05-商户端/工作台_功能概述.md, section: 6.3 API调用趋势图, quote: "时间维度 近7天 / 近30天（Tab切换）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: api_contract
+    description: 工作台数据实体10字段契约（merchantName/accountBalance/availableBalance/todayApiCalls/monthExpense/pendingOrders/apiTrendData/productConsumption/todoItems/recentOrders）
+    formal_spec: {entity: merchantdashboard_data, fields: [merchantName, accountBalance, availableBalance, todayApiCalls, monthExpense, pendingOrders, apiTrendData, productConsumption, todoItems, recentOrders]}
+    expected_value: "10字段"
+    verifiable_pattern: "productConsumption"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/工作台_功能概述.md, section: 6.8 数据记录结构, quote: "merchantName string 商户名称…recentOrders array 最近订单列表"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

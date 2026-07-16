@@ -1,0 +1,121 @@
+prd_source: 05-商户端/对账单_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户账单状态限定3值：待对账(pending)/已对账(confirmed)/有差异(disputed)
+    formal_spec: {key: merchantbill.status, allowed: [pending, confirmed, disputed]}
+    expected_value: "pending|confirmed|disputed"
+    verifiable_pattern: "pending.*confirmed.*disputed"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 2.2 账单状态, quote: "待对账 pending / 已对账 confirmed / 有差异 disputed"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 差异金额 = 账单金额 - 实付金额；=0一致，>0实付少于账单，<0实付多于账单
+    formal_spec: {key: merchantbill.diffAmount, expr: "billAmount - paidAmount", zero: 一致, positive: "实付少于账单", negative: "实付多于账单"}
+    expected_value: "billAmount - paidAmount"
+    verifiable_pattern: "差异金额.*=.*账单金额.*实付金额"
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 2.3 差异金额计算, quote: "差异金额 = 账单金额 - 实付金额"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 资金计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 商户提交申诉后账单状态由"待对账"变为"有差异"
+    formal_spec: {when: "bill.status == pending AND action == dispute_submit", then: "status → disputed"}
+    expected_value: "申诉→disputed"
+    verifiable_pattern: "账单状态变为.*有差异"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 场景 MC-REC-03 差异申诉, quote: "提交申诉 7. 账单状态变为\"有差异\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 待对账状态账单核对无差异后，商户点击"确认对账"，状态变为"已对账"
+    formal_spec: {when: "bill.status == pending AND action == confirm", then: "status → confirmed"}
+    expected_value: "确认对账→confirmed"
+    verifiable_pattern: "账单状态变为.*已对账"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 场景 MC-REC-04 确认对账, quote: "点击\"确认对账\" 5. 账单状态变为\"已对账\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 确认对账操作仅在账单状态为"待对账"时可执行
+    formal_spec: {when: "action == confirm", requires: "bill.status == pending"}
+    expected_value: "前置条件：待对账"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 场景 MC-REC-04 前置条件, quote: "账单状态为\"待对账\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "已对账(confirmed)状态商户可执行操作仅『查看详情』，未明确『有差异』状态是否可再次确认对账——需PM补充disputed状态的后续闭环路径", cluster: 对账流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 差异申诉原因限定4选一：金额不一致/调用次数不符/商品未消费/其他
+    formal_spec: {key: merchantbill.dispute.reason, allowed: ["金额不一致", "调用次数不符", "商品未消费", "其他"]}
+    expected_value: "4值"
+    verifiable_pattern: "金额不一致.*调用次数不符.*商品未消费"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 6.5 差异申诉模态框, quote: "申诉原因 单选（4选） 是 金额不一致/调用次数不符/商品未消费/其他"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 差异申诉模态框中申诉原因必填，补充说明选填
+    formal_spec: {required_fields: [disputeReason], optional_fields: [remark]}
+    expected_value: "原因必填/说明选填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 6.5 差异申诉模态框, quote: "申诉原因 单选（4选） 是 / 补充说明 文本域 否"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: 商户账单数据实体9字段契约（billId/period/productCount/apiCallCount/billAmount/paidAmount/diffAmount/status/productDetails）
+    formal_spec: {entity: merchantbill_data, fields: [billId, period, productCount, apiCallCount, billAmount, paidAmount, diffAmount, status, productDetails]}
+    expected_value: "9字段"
+    verifiable_pattern: "productDetails"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/对账单_功能概述.md, section: 6.6 数据记录结构, quote: "billId string 账单编号（BILL前缀）…productDetails array 商品消费明细列表"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

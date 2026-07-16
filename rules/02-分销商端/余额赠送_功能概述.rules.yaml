@@ -1,0 +1,106 @@
+prd_source: 02-分销商端/余额赠送_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 每位客户赠送金额范围为1.00~9999.99元
+    formal_spec: {key: balancegift.amount_per_person, min: 1.00, max: 9999.99}
+    expected_value: "1.00~9999.99"
+    verifiable_pattern: "1\\.00.*9999\\.99|9999\\.99"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.2 业务规则/6.1 步骤1：设置客户金额, quote: "金额范围 | 每人1.00~9999.99元 / 客户金额输入 | 每行客户右侧输入金额（1.00~9999.99）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额赠送, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 赠送总额不能超过分销商账户可用余额
+    formal_spec: {when: "sum(赠送金额) > distributor.wallet.sales_balance", then: "校验拒绝，禁止提交"}
+    expected_value: "赠送总额 <= 可用余额"
+    verifiable_pattern: "赠送总额.*不能超过.*余额"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.2 业务规则, quote: "余额校验 | 赠送总额不能超过账户可用余额"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额赠送, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 生成H5页面时系统从分销商余额中预扣赠送总额
+    formal_spec: {when: "余额赠送任务确认创建", then: "distributor.wallet.sales_balance -= sum(赠送金额)（预扣）"}
+    expected_value: "创建时预扣总额"
+    verifiable_pattern: "预扣"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.1 核心业务链路, quote: "系统从分销商余额中预扣总额"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额赠送, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 至少选择1位客户才能进入下一步
+    formal_spec: {when: "已选客户数 == 0", then: "禁止进入步骤2"}
+    expected_value: "客户数 >= 1"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.2 业务规则, quote: "客户必选 | 至少选择1位客户才能进入下一步"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 客户导入文件格式限定三种：.xlsx/.xls/.csv
+    formal_spec: {key: balancegift.import.format, allowed: [.xlsx, .xls, .csv]}
+    expected_value: ".xlsx|.xls|.csv"
+    verifiable_pattern: "\\.xlsx.*\\.xls.*\\.csv"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.2 业务规则, quote: "导入格式 | 支持.xlsx、.xls、.csv格式"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 客户通过H5链接领取余额无需登录
+    formal_spec: {when: "客户访问余额赠送H5链接", then: "无需登录即可领取"}
+    expected_value: "免登录领取"
+    verifiable_pattern: "无需登录"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.2 业务规则, quote: "H5链接 | 每个赠送任务生成唯一H5链接，客户无需登录即可领取"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额赠送, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 未领取余额超期回收（具体回收触发期限本文档未定义）
+    formal_spec: {when: "有效期到期 AND 未领取(期限未定义)", then: "余额回收"}
+    expected_value: "回收期限未定义"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/余额赠送_功能概述.md, section: 2.1 核心业务链路, quote: "未领取余额超期回收（如有有效期设置）"}
+    extracted_by: ai
+    confidence: 0.55
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『如有有效期设置』为条件性表述，未给出默认有效期天数与是否强制设置——需 PM 明确", cluster: 余额赠送, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

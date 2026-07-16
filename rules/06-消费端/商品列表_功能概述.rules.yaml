@@ -1,0 +1,136 @@
+prd_source: 06-消费端/商品列表_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 消费端商品列表筛选条件——status同时等于'approved'且等于'onshelf'才展示
+    formal_spec: {key: productlist.filter.status, when: "status == 'approved' AND status == 'onshelf'", then: "商品进入消费端列表"}
+    expected_value: "approved AND onshelf"
+    verifiable_pattern: "approved.*onshelf"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 2.2 商品数据来源, quote: "筛选条件：status = 'approved' 且 status = 'onshelf'"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: ["01-平台端/商品列表_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "同一 status 字段被要求同时='approved'且='onshelf'，若为单值枚举字段则逻辑矛盾（应为审核状态与上架状态两个独立字段）；且与平台端 product.status 四值中文枚举(待审核/待上架/已上架/已下架)命名体系不一致，需PM/技术澄清消费端商品数据模型", cluster: 商品筛选, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 商品列表排序方式限定5种：综合排序/销量优先/价格升序/价格降序/最新上架，默认综合排序
+    formal_spec: {key: productlist.sort.type, allowed: [综合排序, 销量优先, 价格升序, 价格降序, 最新上架], default: 综合排序}
+    expected_value: "5种，默认综合排序"
+    verifiable_pattern: "综合排序.*销量优先.*价格升序.*价格降序.*最新上架"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 2.3 排序逻辑/6.3 工具栏, quote: "排序选择 下拉 综合排序/销量优先/价格升序/价格降序/最新上架 默认\"综合排序\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 排序, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 商品标签触发条件——Hot(销量超阈值)/New(最近N天)/Sale(有折扣价)/Discount(折扣率超阈值)，阈值均未定义
+    formal_spec: {key: productlist.tag.rule, Hot: "salesCount > 阈值（未定义）", New: "createdAt 在最近N天内（N未定义）", Sale: "存在折扣价", Discount: "折扣率超过阈值（未定义）"}
+    expected_value: "阈值未定义"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 2.4 商品标签逻辑, quote: "Hot `salesCount` > 阈值 红色标签 / New `createdAt` 在最近N天内 绿色标签 / Discount 折扣率超过阈值 紫色标签"}
+    extracted_by: ai
+    confidence: 0.6
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "Hot销量阈值、New天数N、Discount折扣率阈值均未给出具体数值，无法核验标签触发的准确性，需PM补充", cluster: 商品标签, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 售罄判定——商品所有SKU库存为0时显示售罄遮罩且加购按钮置灰不可点击；任一SKU库存>0则正常展示可加购
+    formal_spec: {key: productlist.soldout.condition, when: "all(sku.stock == 0)", then: "显示售罄遮罩，禁用加购按钮", else: "正常展示，可加购"}
+    expected_value: "全SKU库存0→售罄"
+    verifiable_pattern: "已售罄|所有SKU stock ?= ?0"
+    priority: critical
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 2.5 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩 \"加入购物车\"按钮置灰不可点击 / 任一SKU stock > 0 → 正常展示，可加购"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存判定, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 搜索匹配字段限定4个：nameZh/nameEn/categoryZh/categoryEn
+    formal_spec: {key: productlist.search.fields, allowed: [nameZh, nameEn, categoryZh, categoryEn]}
+    expected_value: "4字段"
+    verifiable_pattern: "nameZh.*nameEn.*categoryZh.*categoryEn"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 6.2 搜索栏, quote: "搜索范围 匹配字段 匹配 `nameZh`、`nameEn`、`categoryZh`、`categoryEn`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 搜索, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 列表页快速加购写入fulomax_cart时使用"默认SKU"（默认SKU选取规则未定义）
+    formal_spec: {key: productlist.addtocart.default_sku, when: "列表页点击加购", then: "写入fulomax_cart，使用默认SKU（选取规则未定义）"}
+    expected_value: "默认SKU（规则未定义）"
+    verifiable_pattern: "默认SKU"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 3.1 场景SP-03, quote: "系统将商品（默认SKU）写入 `fulomax_cart`"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "'默认SKU'如何选取（首个SKU/最低价SKU/运营指定）未定义，多规格商品在列表页快速加购的行为存在歧义", cluster: 加购, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 商品列表数据字段契约——13字段（pCode/spuCode/nameZh/nameEn/categoryZh/categoryEn/targetMarket/skus[]/skus[].skuCode/skus[].price/skus[].stock/status/salesCount/createdAt）
+    formal_spec: {key: productlist.entity.fields, entity: mall_product_list_item, fields: [pCode, spuCode, nameZh, nameEn, categoryZh, categoryEn, targetMarket, "skus[].skuCode", "skus[].price", "skus[].stock", status, salesCount, createdAt]}
+    expected_value: "13字段"
+    verifiable_pattern: "pCode.*spuCode.*nameZh"
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 6.6 商品数据字段, quote: "`pCode` String 消费端商品编码 ... `createdAt` String 创建时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 分页控件——当前页>1时上一页按钮可点击，当前页<总页数时下一页按钮可点击
+    formal_spec: {key: productlist.pagination.button_state, prev_enabled: "当前页 > 1", next_enabled: "当前页 < 总页数"}
+    expected_value: "边界不可点"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 6.7 分页控件, quote: "上一页按钮 当前页>1时可点击 / 下一页按钮 当前页<总页数时可点击"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 空状态触发条件——搜索无结果或筛选后无匹配商品
+    formal_spec: {key: productlist.empty.condition, when: "搜索无结果 OR 筛选后无匹配商品", then: "显示空状态"}
+    expected_value: "空状态"
+    verifiable_pattern: "未找到相关商品"
+    priority: low
+    status: pending
+    source: {file: 06-消费端/商品列表_功能概述.md, section: 6.8 空状态, quote: "触发条件 搜索无结果或筛选后无匹配商品"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 空状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

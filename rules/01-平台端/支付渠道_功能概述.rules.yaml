@@ -1,0 +1,151 @@
+prd_source: 01-平台端/支付渠道_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 渠道健康状态限定四值：优秀(excellent)/良好(good)/一般(normal)/异常(error)
+    formal_spec: {key: paymentchannel.health.status, allowed: [excellent, good, normal, error]}
+    expected_value: "excellent|good|normal|error"
+    verifiable_pattern: "excellent.*good.*normal.*error"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 1.2 渠道健康状态机（4态）, quote: "优秀 `excellent` … 良好 `good` … 一般 `normal` … 异常 `error`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 渠道健康状态判定阈值：优秀(成功率≥99.5%,响应≤200ms)/良好(95%~99.5%,200~500ms)/一般(90%~95%,500ms~1s)/异常(<90%,>1s)
+    formal_spec: {key: paymentchannel.health.thresholds, excellent: {success_rate: ">=99.5%", latency: "<=200ms"}, good: {success_rate: "95%~99.5%", latency: "200ms~500ms"}, normal: {success_rate: "90%~95%", latency: "500ms~1s"}, error: {success_rate: "<90%", latency: ">1s"}}
+    expected_value: "99.5/95/90 分档"
+    verifiable_pattern: "99\\.5%|95%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 1.2 渠道健康状态机, quote: "优秀 … ≥ 99.5% … ≤ 200ms / 良好 … 95% ~ 99.5% … 200ms ~ 500ms / 一般 … 90% ~ 95% … 500ms ~ 1s / 异常 … < 90% … > 1s"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/路由监控_功能概述.rules.yaml#routemonitor.health.thresholds — 该处 excellent 阈值为 >=99%（本文档为 >=99.5%），且路由监控未定义响应时间维度——两处对同一『渠道/路由健康』概念的分档定义不一致，需 PM 裁定统一口径"], preset_violation: null, quality_issue: null, cluster: 健康分级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 渠道健康状态沿优秀→良好→一般→异常单向恶化，异常检测到后逐级降级
+    formal_spec: {transitions: [{from: excellent, to: good, on: "成功率下降/响应变慢"}, {from: good, to: normal, on: "持续恶化"}, {from: normal, to: error, on: "严重异常"}]}
+    expected_value: "逐级恶化链"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 1.2 渠道健康状态机, quote: "优秀 │ 成功率下降/响应变慢 ▼ 良好 │ 持续恶化 ▼ 一般 │ 严重异常 ▼ 异常"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 渠道健康状态各级均可"恢复"回退一级：良好→优秀/一般→良好/异常→一般
+    formal_spec: {transitions: [{from: good, to: excellent, on: 恢复}, {from: normal, to: good, on: 恢复}, {from: error, to: normal, on: 恢复}]}
+    expected_value: "逐级恢复链"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 1.2 渠道健康状态机, quote: "良好 ──恢复──▶ 优秀 / 一般 ──恢复──▶ 良好 / 异常 ──恢复──▶ 一般"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "恢复触发条件（阈值回升多久算恢复）未定义，存在贴线抖动风险", cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 渠道类型限定五值：第三方支付/国际支付/银行转账/数字货币/预付钱包
+    formal_spec: {key: paymentchannel.type, allowed: [第三方支付, 国际支付, 银行转账, 数字货币, 预付钱包]}
+    expected_value: "5 类型"
+    verifiable_pattern: "第三方支付.*国际支付.*银行转账.*数字货币.*预付钱包"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.3 筛选条件/5.6.1 新增渠道弹窗, quote: "渠道类型 下拉选择 是 第三方支付/国际支付/银行转账/数字货币/预付钱包"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与支付方式模块的『类型』枚举同值同名，两模块各自独立定义——实现建议共享同一码表避免后续分叉", cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 新增渠道弹窗必填字段：渠道名称/渠道类型/支付方式/支持币种/平台费率/供应商费率/API密钥/回调地址；告警规则选填
+    formal_spec: {required_fields: [name, type, method, currencies, platformRate, supplierRate, apiKey, callbackUrl], optional_fields: [alertRules]}
+    expected_value: "8 必填 1 选填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.6.1 新增渠道弹窗, quote: "渠道名称…是 / … API密钥…是 / 回调地址…是 / 告警规则…否"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 渠道状态与健康状态组合决定可用操作矩阵：已启用+优秀/良好(详情/编辑)，已启用+一般(+查看告警)，已启用+异常(+停用)，已停用(详情/编辑/启用/删除)
+    formal_spec: {actions_by_state: {"enabled+excellent_good": [detail, edit], "enabled+normal": [detail, edit, view_alert], "enabled+error": [detail, edit, view_alert, disable], disabled: [detail, edit, enable, delete]}}
+    expected_value: "状态×健康 矩阵"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.4 操作按钮矩阵, quote: "已启用 优秀/良好 详情、编辑 / 已启用 一般 详情、编辑、查看告警 / 已启用 异常 详情、编辑、查看告警、停用 / 已停用 — 详情、编辑、启用、删除"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 业务规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 渠道健康评分范围为0-100的综合评分
+    formal_spec: {key: paymentchannel.health.score, range: [0, 100]}
+    expected_value: "0-100"
+    verifiable_pattern: "健康评分"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.5.3 健康监控, quote: "健康评分 综合健康评分（0-100）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "0-100 综合评分的计算公式（各维度权重）全文未定义，仅给出范围", cluster: 健康分级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: api_contract
+    description: 渠道记录实体20字段契约（id/name/type/typeLabel/methodName/supportedCurrencies/platformRate/supplierRate/avgResponseTime/successRate/txCount/txAmount/healthStatus/healthLabel/status/lastCheckTime/apiConfig/alertRules/createdAt/updatedAt）
+    formal_spec: {entity: payment_channel, fields: [id, name, type, typeLabel, methodName, supportedCurrencies, platformRate, supplierRate, avgResponseTime, successRate, txCount, txAmount, healthStatus, healthLabel, status, lastCheckTime, apiConfig, alertRules, createdAt, updatedAt]}
+    expected_value: "20 字段"
+    verifiable_pattern: "healthStatus"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.7 数据记录结构, quote: "`id` string 渠道唯一标识 … `updatedAt` string 最后更新时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 渠道状态限定二值：已启用(enabled)/已停用(disabled)
+    formal_spec: {key: paymentchannel.status, allowed: [enabled, disabled]}
+    expected_value: "enabled|disabled"
+    verifiable_pattern: "enabled.*disabled"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道_功能概述.md, section: 5.7 数据记录结构, quote: "`status` string 状态（enabled/disabled）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

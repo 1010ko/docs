@@ -1,0 +1,106 @@
+prd_source: 01-平台端/渠道管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: Apple Search Ads渠道强制仅支持App类型，禁用网站选项
+    formal_spec: {when: "channel.name == 'Apple Search Ads'", then: "appType forced to App only, website option disabled"}
+    expected_value: "仅App"
+    verifiable_pattern: "Apple Search Ads"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 6. 业务规则, quote: "Apple Search Ads限制 强制仅支持App类型（禁用网站选项）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 内置渠道不可删除，仅可停用；名称和编码不可修改
+    formal_spec: {when: "channel.type == 'built-in'", then: "delete disabled; name/code readonly"}
+    expected_value: "仅可停用"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 6. 业务规则, quote: "内置渠道不可删除 仅可停用，名称编码不可修改"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 第三方渠道删除前必须校验无关联链接，否则不可删除
+    formal_spec: {when: "channel.type == 'third-party' AND delete requested", then: "require linkedLinkCount == 0"}
+    expected_value: "无关联链接方可删除"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 6. 业务规则/7. 需求, quote: "第三方渠道删除条件 无关联链接时方可删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 渠道编码创建时需校验唯一性，不可重复
+    formal_spec: {key: adchannel.code, unique: true, checked_at: create}
+    expected_value: "唯一"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 6. 业务规则, quote: "渠道编码唯一性 创建时校验，不可重复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 渠道名称必填，长度1-50字符；渠道编码必填，长度1-30字符（小写+下划线），创建后不可修改
+    formal_spec: {name: {required: true, minlength: 1, maxlength: 50}, code: {required: true, minlength: 1, maxlength: 30, pattern: "lowercase+underscore", immutable_after_create: true}}
+    expected_value: "1-50 / 1-30"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 5.1 添加/编辑渠道弹窗, quote: "渠道名称 ✅ 1-50字符 / 渠道编码 ✅ 1-30字符，小写+下划线，唯一编码，创建后不可修改"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 支持广告类型和支持应用类型均至少选择1种，为必填多选
+    formal_spec: {adType: {required: true, min_select: 1}, appType: {required: true, min_select: 1}}
+    expected_value: "至少1种"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 5.1 添加/编辑渠道弹窗, quote: "支持广告类型 ✅ 15种checkbox多选 至少选择1种 / 支持应用类型 ✅ 网站/App checkbox 至少选择1种"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 停用渠道操作需弹出确认框，确认后才更新状态为"已停用"
+    formal_spec: {when: "disable channel clicked", then: "show confirm modal before status update"}
+    expected_value: "二次确认"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/渠道管理_功能概述.md, section: 7. 需求, quote: "[WHEN 管理员停用渠道] 系统 SHALL 弹出确认框，确认后更新状态为\"已停用\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI行为, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

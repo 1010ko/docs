@@ -1,0 +1,226 @@
+prd_source: 01-平台端/商城装修_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 装修方案状态限定四值：草稿(draft)/待发布(pending)/已发布(online)/已下线(offline)
+    formal_spec: {key: decoration.scheme.status, allowed: [draft, pending, online, offline]}
+    expected_value: "draft|pending|online|offline"
+    verifiable_pattern: "draft.*pending.*online.*offline"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 2.3 装修方案状态流转, quote: "草稿 draft…待发布 pending…已发布 online…已下线 offline"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 同一时刻仅一套方案处于"已发布"状态；发布新方案时，原已发布方案自动下线
+    formal_spec: {when: "scheme.publish requested", then: "current online scheme auto → offline; new scheme → online", invariant: "count(status==online) <= 1"}
+    expected_value: "同时仅1套已发布"
+    verifiable_pattern: "同一时刻仅一套方案"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.10 发布上线·业务规则, quote: "同一时刻仅一套方案处于\"已发布\"状态 / 发布新方案时，原已发布方案自动下线"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 发布操作必须经过预览验证，未预览则强制跳转预览页；发布必须从预览页面点击"确认发布"发起
+    formal_spec: {when: "publish requested AND not previewed", then: "redirect to preview page; publish blocked until confirm from preview"}
+    expected_value: "强制预览"
+    verifiable_pattern: "强制预览验证|请先预览验证后再发布"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.3 发布约束, quote: "强制预览 发布前必须预览验证 \"请先预览验证后再发布\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发布约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: timing
+    description: 定时发布时间需晚于当前时间至少10分钟
+    formal_spec: {key: decoration.scheduledTime.min_lead_minutes, operator: ">=", value: 10}
+    expected_value: "10分钟"
+    verifiable_pattern: "至少.*10.*分钟|10.*分钟.*定时"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.10 发布上线·业务规则, quote: "定时发布时间需晚于当前时间至少 10 分钟"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发布约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: 单个装修方案组件总数上限20个，达到上限后组件库全部禁用
+    formal_spec: {key: decoration.components.max, operator: "<=", value: 20}
+    expected_value: "20"
+    verifiable_pattern: "组件数量已达上限（20个）|组件总数上限 20"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.1 组件数量约束, quote: "组件总数上限 单个方案组件数量上限 20 个 \"组件数量已达上限（20个），无法继续添加\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 组件约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 8类组件（搜索栏/轮播Banner/分类导航/商品推荐/限时秒杀/优惠券/图片魔方/公告）不可重复添加；2类组件（富文本/自定义按钮）可重复添加，单类型上限5个
+    formal_spec: {unique_once: [search-bar, banner, category-nav, product-recommend, flash-sale, coupon, image-cube, notice], repeatable: {types: [rich-text, custom-button], max_each: 5}}
+    expected_value: "8唯一 + 2可重复(各上限5)"
+    verifiable_pattern: "该组件已添加，不可重复添加|该组件已达添加上限（5个）"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.1 组件数量约束/7.1 组件类型代码表, quote: "不可重复添加：搜索栏、轮播Banner、分类导航、商品推荐、限时秒杀、优惠券、图片魔方、公告 不可重复添加 / 可重复添加：富文本、自定义按钮 可重复添加，单类型上限 5 个"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 组件约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 装修组件相关图片单张最大2MB，支持JPG/PNG/WebP格式
+    formal_spec: {key: decoration.image.max_size_mb, operator: "<=", value: 2, formats: [JPG, PNG, WebP]}
+    expected_value: "2MB"
+    verifiable_pattern: "图片大小超过 2MB|最大 2MB"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.2 图片上传约束, quote: "图片大小 单张图片最大 2MB \"图片大小超过 2MB，请压缩后上传\" / 图片格式 支持 JPG/PNG/WebP"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 组件约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: threshold
+    description: 每个方案最多保留20个草稿版本，超出自动清理最早的
+    formal_spec: {key: decoration.draftVersion.max, operator: "<=", value: 20, on_exceed: "清理最早"}
+    expected_value: "20"
+    verifiable_pattern: "草稿版本上限：每个方案最多保留 20 个"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.8 保存草稿·业务规则, quote: "草稿版本上限：每个方案最多保留 20 个草稿版本，超出自动清理最早的"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 装修方案总数上限20套
+    formal_spec: {key: decoration.scheme.max, operator: "<=", value: 20}
+    expected_value: "20"
+    verifiable_pattern: "方案数量已达上限（20套）|方案总数上限 20 套"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.4 方案管理约束, quote: "方案总数上限 方案总数上限 20 套 \"方案数量已达上限（20套），请先删除不需要的方案\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 已发布方案不可直接删除，需先下线
+    formal_spec: {when: "scheme.status == online AND delete requested", then: "rejected, require offline first"}
+    expected_value: "先下线再删除"
+    verifiable_pattern: "已发布方案不可直接删除，请先下线"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.4 方案管理约束, quote: "已发布方案不可删除 已发布方案需先下线再删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 默认方案不可删除，需先取消默认设置
+    formal_spec: {when: "scheme.isDefault == true AND delete requested", then: "rejected, require unset default first"}
+    expected_value: "先取消默认再删除"
+    verifiable_pattern: "默认方案不可删除，请先取消默认设置"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.4 方案管理约束, quote: "默认方案不可删除 默认方案需先取消默认再删除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 方案名称不可重复，需唯一
+    formal_spec: {key: decoration.scheme.name, unique: true}
+    expected_value: "唯一"
+    verifiable_pattern: "方案名称已存在，请修改"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.12.4 方案管理约束, quote: "方案名称唯一 方案名称不可重复 \"方案名称已存在，请修改\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 方案管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: timing
+    description: 编辑草稿自动保存间隔30秒
+    formal_spec: {key: decoration.autosave.interval_seconds, operator: "==", value: 30}
+    expected_value: "30秒"
+    verifiable_pattern: "自动保存间隔 30 秒|每 30 秒自动保存"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 6.8 保存草稿·业务规则, quote: "自动保存：每 30 秒自动保存一次（如有变更）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: api_contract
+    description: 装修方案实体15字段契约（id/name/description/templateType/status/components/publishType/scheduledTime/publishTime/offlineTime/version/createdBy/createdAt/updatedBy/updatedAt）
+    formal_spec: {entity: decoration_scheme, fields: [id, name, description, templateType, status, components, publishType, scheduledTime, publishTime, offlineTime, version, createdBy, createdAt, updatedBy, updatedAt]}
+    expected_value: "15字段"
+    verifiable_pattern: "templateType.*publishType"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 2.5.1 装修方案（DecorationScheme）, quote: "id string 是 方案ID（DEC-001）…updatedAt datetime 是 最后修改时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 版本回滚操作生成新草稿版本，标记来源版本；回滚后原方案状态变为草稿态，需再次发布才生效
+    formal_spec: {when: "rollback executed", then: "new draft version created (marks source version); scheme.status → draft"}
+    expected_value: "回滚生成新草稿"
+    verifiable_pattern: "回滚操作生成新草稿版本"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/商城装修_功能概述.md, section: 2.4 版本管理机制/6.11 历史版本回滚, quote: "回滚操作生成新的草稿版本，需再次发布才生效 / 回滚后原方案状态变为\"草稿态\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

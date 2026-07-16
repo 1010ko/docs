@@ -1,0 +1,106 @@
+prd_source: 02-分销商端/客户导入_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 客户批量导入单次最多1000条数据
+    formal_spec: {key: distributor.customer.import.maxRows, operator: "<=", value: 1000}
+    expected_value: "1000"
+    verifiable_pattern: "单次最多1000条"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 5 业务规则/2 步骤流程, quote: "单次上限 最多1000条数据"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入限制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 导入文件大小不超过5MB
+    formal_spec: {key: distributor.customer.import.maxFileSizeMB, operator: "<=", value: 5}
+    expected_value: "5MB"
+    verifiable_pattern: "文件不超过5MB"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 5 业务规则, quote: "文件大小 不超过5MB"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入限制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 导入文件格式限定三值：.xlsx/.xls/.csv
+    formal_spec: {key: distributor.customer.import.fileFormats, allowed: [xlsx, xls, csv]}
+    expected_value: "xlsx|xls|csv"
+    verifiable_pattern: "\\.xlsx.*\\.xls.*\\.csv"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 5 业务规则, quote: "文件格式 仅支持 .xlsx/.xls/.csv"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入限制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 重复数据处理策略限定三值：跳过(默认，保留旧数据)/覆盖(替换旧数据)/追加(新记录)
+    formal_spec: {key: distributor.customer.import.duplicateStrategy, allowed: [skip, overwrite, append], default: skip}
+    expected_value: "skip(默认)|overwrite|append"
+    verifiable_pattern: "跳过重复.*默认|跳过.*覆盖.*追加"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 2 步骤流程/5 业务规则, quote: "重复策略 跳过重复(默认)/覆盖已有/追加为新记录 … 跳过(保留旧数据)/覆盖(替换旧数据)/追加(新记录)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 重复处理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 手机号列校验规则为11位数字格式
+    formal_spec: {key: distributor.customer.phone.format, pattern: "11位数字"}
+    expected_value: "11位数字"
+    verifiable_pattern: "11位数字校验|11位数字格式"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 3 表格列定义/5 业务规则, quote: "手机 — ✅ D列 11位数字校验 … 手机号校验 11位数字格式"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 字段校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 存在校验错误数据时禁止确认导入，修正后自动解锁
+    formal_spec: {key: distributor.customer.import.errorBlock, when: "存在校验失败行", then: "确认导入按钮 disabled", on_fix: "自动解锁"}
+    expected_value: "有错误禁止导入"
+    verifiable_pattern: "有错误数据时禁止导入|确认导入.*有错误时disabled"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 4 步骤操作按钮/5 业务规则, quote: "确认导入(有错误时disabled) … 错误阻断 有错误数据时禁止导入，修正后自动解锁"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 导入表头映射5列契约：A=客户ID(必填)/B=昵称(必填)/C=名称(选填)/D=手机(必填)/E=邮箱(选填)
+    formal_spec: {entity: customer_import_row, columns: [{col: A, field: 客户ID, required: true}, {col: B, field: 昵称, required: true}, {col: C, field: 名称, required: false}, {col: D, field: 手机, required: true}, {col: E, field: 邮箱, required: false}]}
+    expected_value: "A/B/D必填,C/E选填"
+    verifiable_pattern: "A=客户ID.*B=昵称.*D=手机"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户导入_功能概述.md, section: 2 步骤流程·表头映射/3 表格列定义, quote: "表头映射 A=客户ID*, B=昵称*, C=名称, D=手机*, E=邮箱"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "第3节表格列定义中第5列列名写作『集邮』而非『邮箱』（E列），5业务规则表也写『集邮校验 集邮格式校验』——PRD原文疑似笔误(应为『邮箱』/邮箱格式校验)，建议PM核实并订正原文，避免误导实现", cluster: 数据契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

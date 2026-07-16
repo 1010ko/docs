@@ -1,0 +1,136 @@
+prd_source: 02-分销商端/单张优惠券_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销商单张优惠券类型限定三值：满减券/折扣券/直减券
+    formal_spec: {key: coupon.type, allowed: [满减券, 折扣券, 直减券]}
+    expected_value: "满减券|折扣券|直减券"
+    verifiable_pattern: "满减券.*折扣券.*直减券"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 2.2 业务规则/6.2 步骤2优惠设置, quote: "优惠券类型 满减券（满X减Y）、折扣券（X折）、直减券（直接减X元）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/优惠券_功能概述.rules.yaml#R07"], preset_violation: null, quality_issue: "同 key(coupon.type) 在平台端《优惠券》文档为 [满减券,折扣券,无门槛券,新人券]（无『直减券』，含『无门槛券/新人券』），本文档为 [满减券,折扣券,直减券]（无『无门槛券/新人券』，含『直减券』）——两端优惠券类型枚举不一致，需 PM 裁定是否为分销商端独有类型集或需合并", cluster: 跨文档一致性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 优惠券活动状态限定四值：未开始/进行中/已暂停/已结束
+    formal_spec: {key: coupon.status, allowed: [not_started, active, paused, ended]}
+    expected_value: "未开始|进行中|已暂停|已结束"
+    verifiable_pattern: "未开始.*进行中.*已暂停.*已结束"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 6.5 发布后管理, quote: "优惠券管理列表 券码/类型/状态（未开始/进行中/已暂停/已结束）/领取/使用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/优惠券_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "四态中文名与平台端 coupon.status 的英文码(not_started/active/paused/ended)语义对应一致，非冲突，为同一枚举的两侧展现", cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 每订单限用一张优惠券，不可叠加使用
+    formal_spec: {key: coupon.usage.singlePerOrder, when: "订单结算", then: "最多应用1张优惠券"}
+    expected_value: "限用1张不可叠加"
+    verifiable_pattern: "每订单限用一张|不可叠加"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 2.2 业务规则, quote: "使用规则 每订单限用一张优惠券，不可叠加"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 使用规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 已使用优惠券在订单退款时不退还
+    formal_spec: {key: coupon.refund.noReturn, when: "订单退款 AND coupon.used == true", then: "优惠券不退还"}
+    expected_value: "不退还"
+    verifiable_pattern: "已使用优惠券.*退款.*不退还"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 2.2 业务规则, quote: "退款规则 已使用优惠券在订单退款时不退还"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 过期优惠券自动失效，不可恢复
+    formal_spec: {key: coupon.expire.autoInvalidate, when: "now > expireAt", then: "coupon.status → invalid（不可逆）"}
+    expected_value: "过期自动失效不可恢复"
+    verifiable_pattern: "过期优惠券自动失效|不可恢复"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 2.2 业务规则, quote: "过期处理 过期优惠券自动失效，不可恢复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 过期处理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 优惠券创建后需经平台审核，审核通过后生成H5领取链接
+    formal_spec: {key: coupon.activity.review.required, when: "创建优惠券并提交", then: "status == pending_review", on_approve: "生成H5领取链接"}
+    expected_value: "需审核通过"
+    verifiable_pattern: "需经平台审核|审核通过后生成H5"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 2.2 业务规则/2.1 核心业务链路, quote: "审核机制 创建后需经平台审核 … 提交审核 → 审核通过后生成H5领取链接"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "审核人角色/审核标准/审核时效未定义", cluster: 审核流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: threshold
+    description: 每人限领数量默认值为1
+    formal_spec: {key: coupon.create.default, per_user_limit_default: 1}
+    expected_value: "1"
+    verifiable_pattern: "每人限领.*默认1"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 6.3 步骤3投放设置, quote: "每人限领 数字输入，默认1"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/优惠券_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "复用平台端同 key，per_user_limit_default 值一致(1)；发放总量默认值本文档未提供(平台端默认1000)，本文档仅有场景示例(500/1000张)非明确默认值故不并入本规则", cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: 使用门槛限定二值：无门槛/满X元可用（0表示无门槛）
+    formal_spec: {key: coupon.threshold, semantics: "0=无门槛"}
+    expected_value: "0=无门槛"
+    verifiable_pattern: "无门槛|满X元可用"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 6.3 步骤3投放设置, quote: "使用门槛 可选：无门槛/满X元可用"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/优惠券_功能概述.rules.yaml#R13", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 有效期类型限定二值：固定日期/领取后N天
+    formal_spec: {key: coupon.validity.type, allowed: [固定日期, 领取后N天]}
+    expected_value: "固定日期|领取后N天"
+    verifiable_pattern: "固定日期.*领取后N天"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/单张优惠券_功能概述.md, section: 6.3 步骤3投放设置, quote: "有效期类型 固定日期/领取后N天"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

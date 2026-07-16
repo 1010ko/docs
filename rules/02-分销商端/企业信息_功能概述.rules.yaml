@@ -1,0 +1,256 @@
+prd_source: 02-分销商端/企业信息_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 统一社会信用代码/营业执照/法人姓名及身份证号不可编辑，变更需联系平台客服
+    formal_spec: {key: distributor.profile.field.immutable, fields: [统一社会信用代码, 营业执照, 法人姓名, 法人身份证号], change_channel: "联系平台客服"}
+    expected_value: "不可编辑，需联系平台"
+    verifiable_pattern: "不可修改.*需联系平台客服|仅可预览，变更需联系平台"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.2 字段可编辑性矩阵, quote: "统一社会信用代码 ❌ 不可修改，需联系平台客服变更 … 营业执照 ❌ 仅可预览，变更需联系平台 … 法人姓名/身份证号 ❌ 脱敏展示，不可编辑"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 身份合规, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 企业类型限定三值：经销商/代理商/其他
+    formal_spec: {key: distributor.profile.companyType, allowed: [经销商, 代理商, 其他]}
+    expected_value: "经销商|代理商|其他"
+    verifiable_pattern: "经销商.*代理商.*其他"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.2 企业基本信息区块, quote: "企业类型选项：经销商、代理商、其他"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 所属行业限定六值：互联网/电子商务、零售/批发、制造业、教育/培训、金融/保险、其他
+    formal_spec: {key: distributor.profile.industry, allowed: ["互联网/电子商务", "零售/批发", 制造业, "教育/培训", "金融/保险", 其他]}
+    expected_value: "6值"
+    verifiable_pattern: "互联网.电子商务.*零售.批发.*制造业.*教育.培训.*金融.保险"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.2 企业基本信息区块, quote: "所属行业选项：互联网/电子商务、零售/批发、制造业、教育/培训、金融/保险、其他"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 登录账号创建后不可修改
+    formal_spec: {key: distributor.account.loginId.immutable, value: true}
+    expected_value: "不可修改"
+    verifiable_pattern: "创建后不可修改"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.2 字段可编辑性矩阵/6.1.4 账户安全区块, quote: "登录账号 ❌ 创建后不可修改"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 账户安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 更换绑定手机/邮箱前需先验证当前绑定的手机/邮箱
+    formal_spec: {key: distributor.account.rebind.requireVerification, when: "更换绑定手机或邮箱", then: "先向当前绑定手机/邮箱发送验证码/验证链接，验证通过后完成更换"}
+    expected_value: "需先验证当前绑定"
+    verifiable_pattern: "需验证当前手机后更换|需验证当前邮箱后更换"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.2 字段可编辑性矩阵/场景EI-04, quote: "绑定手机 ✅ 需验证当前手机后更换 … 绑定邮箱 ✅ 需验证当前邮箱后更换"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 账户安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 新密码校验规则：长度≥8位、须含字母和数字、不得与旧密码相同、两次输入须一致，任一不满足则拒绝
+    formal_spec: {key: distributor.account.password.policy, rules: [{rule: "length>=8", on_fail: reject}, {rule: "contains letter and digit", on_fail: reject}, {rule: "new != old", on_fail: reject}, {rule: "confirm == new", on_fail: reject}]}
+    expected_value: "4项校验全部通过"
+    verifiable_pattern: "长度.*8位.*拒绝|新密码不能与旧密码相同"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.3 密码安全策略, quote: "长度 < 8位 ──拒绝 … 不含字母+数字 ──拒绝 … 与旧密码相同 ──拒绝 … 两次输入不一致 ──拒绝"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 账户安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: formula
+    description: 密码强度评分5项指标各+1分（长度≥8/长度≥12/大小写混合/含数字/含特殊字符），按总分映射4级强度（≤1弱/2较弱/3中等/≥4强）
+    formal_spec: {key: distributor.account.password.strengthScore, items: [len8, len12, mixedCase, digit, special], score_per_item: 1, mapping: [{max: 1, level: 弱}, {value: 2, level: 较弱}, {value: 3, level: 中等}, {min: 4, level: 强}]}
+    expected_value: "5项各+1，≤1弱/2较弱/3中等/≥4强"
+    verifiable_pattern: "≤1.*弱|≥4.*强"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.3 密码安全策略, quote: "长度 ≥ 8 +1 … 长度 ≥ 12 +1 … 大小写混合 +1 … 包含数字 +1 … 包含特殊字符 +1 … ≤1 弱 … 2 较弱 … 3 中等 … ≥4 强"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "6.1.4节称强度指示器为『4段进度条』，但评分表定义4个强度等级（弱/较弱/中等/强），2.3节流程图只画3档（弱/中等/强，各1/3/4段）——『较弱』档在流程图中缺失，4段进度条与4级强度的对应关系（哪级对应几段）未明确定义", cluster: 密码强度, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: timing
+    description: 佣金产生后进入T+7冻结保护期，冻结期内佣金不可提现
+    formal_spec: {key: distribution.settlement.disputePeriod, event: order_completed, within: "7 天", then: "冻结期内不可提现"}
+    expected_value: "T+7"
+    verifiable_pattern: "T\\+7.*冻结.*不可提现"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.4 风险金冻结/争议预留逻辑, quote: "T+7 冻结保护期 … 当前冻结金额 … T+7内不可提现"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/分销日志_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: "与平台端分销日志的 T+7 争议防护期(7天)一致，非冲突，为同一资金冻结机制在分销商端的只读展现", cluster: 风险金, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 争议扣回优先级4级递进：冻结中(frozen)→待发放(releasable)→钱包余额(wallet_balance)→平台垫付(platform_advance)，前三级不足时平台垫付后续从佣金持续扣除
+    formal_spec: {key: distributor.riskfund.clawback.priority, order: [frozen, releasable, wallet_balance, platform_advance], fallback: "平台垫付后续从佣金持续扣除"}
+    expected_value: "frozen>releasable>wallet_balance>platform_advance"
+    verifiable_pattern: "冻结中.*待发放.*钱包余额.*平台垫付"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.4 风险金冻结/争议预留逻辑, quote: "① 冻结中(frozen) → ② 待发放(releasable) → ③ 钱包余额 → ④ 平台垫付 … 前三级不足时平台先行垫付，后续从佣金持续扣除"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风险金, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: threshold
+    description: 佣金结算周期T+7，最低结算金额¥100
+    formal_spec: {key: settlement.min.amount, operator: "==", value: 100}
+    expected_value: "100"
+    verifiable_pattern: "最低结算金额.*100"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.5 分销资质区块, quote: "佣金结算规则 T+7 结算，最低结算金额 ¥100.00"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/参数管理_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与平台端全局参数 settlement.min.amount=100 完全一致，交叉验证通过", cluster: 结算规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 佣金结算周期为T+7天
+    formal_spec: {key: settlement.cycle.days, operator: "==", value: 7}
+    expected_value: "7"
+    verifiable_pattern: "T\\+7 结算"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.5 分销资质区块, quote: "佣金结算规则 T+7 结算，最低结算金额 ¥100.00"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/参数管理_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: "与平台端全局参数 settlement.cycle.days=7 完全一致，交叉验证通过", cluster: 结算规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: timing
+    description: 合同到期日距今≤30天时触发到期预警提示
+    formal_spec: {key: distributor.contract.expiryWarning.days, operator: "<=", value: 30}
+    expected_value: "30天内预警"
+    verifiable_pattern: "合同到期日距今.*30天|将于.*30天后到期"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.5 分销资质区块·合同到期预警, quote: "触发条件：合同到期日距今 ≤ 30天"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 合同管理, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: enum
+    description: 操作日志操作类型限定16种代码（login/logout/link_create/link_update/coupon_issue/purchase_order/commission_view/wallet_recharge/withdraw_apply/team_view/invite_member/report_view/profile_update/password_change/account_security/other）
+    formal_spec: {key: distributor.oplog.type, allowed: [login, logout, link_create, link_update, coupon_issue, purchase_order, commission_view, wallet_recharge, withdraw_apply, team_view, invite_member, report_view, profile_update, password_change, account_security, other]}
+    expected_value: "16 类型"
+    verifiable_pattern: "link_create.*link_update.*coupon_issue"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.5 操作日志类型体系·操作类型分类, quote: "login 登录系统 … logout 登出系统 … link_create 创建推广链接 … account_security 账户安全设置 … other 其他操作"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-分销商端/操作日志_功能概述.rules.yaml#R06"], preset_violation: null, quality_issue: "同 key(distributor.oplog.type) 在已入库《操作日志》文档为14类中文标签[登录,登出,推广链接,营销活动,采购管理,佣金,充值,提现,团队,报表,资料修改,密码,安全,其他]，本文档为16个英文代码——本文档把『推广链接/营销活动』拆为link_create/link_update/coupon_issue三类，『团队』拆为team_view/invite_member两类，且新增独立account_security类型；两份PRD对同一操作日志实体的类型枚举粒度不一致，需 PM 裁定统一分类体系（中英文代码映射也需补齐）", cluster: 跨文档一致性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: enum
+    description: 操作日志操作模块限定7种代码：promo(推广中心)/marketing(营销工具)/purchase(采购中心)/commission(佣金系统)/wallet(钱包)/team(团队)/setting(设置)
+    formal_spec: {key: distributor.oplog.category, allowed: [promo, marketing, purchase, commission, wallet, team, setting]}
+    expected_value: "7 模块"
+    verifiable_pattern: "mod-promo.*mod-marketing.*mod-purchase"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 2.5 操作日志类型体系·操作模块分类, quote: "promo 推广中心 … marketing 营销工具 … purchase 采购中心 … commission 佣金系统 … wallet 钱包 … team 团队 … setting 设置"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-分销商端/操作日志_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: "同 key(distributor.oplog.category) 在已入库《操作日志》文档为6分类[推广营销,采购钱包,佣金结算,团队管理,安全敏感,设置其他]（『采购』与『钱包』合并为一类，另设『安全敏感』独立类），本文档为7分类（采购/钱包拆开，且无独立『安全敏感』模块，安全归入 password_change/account_security 的『类型』而非『模块』）——两份PRD分类体系不一致，需 PM 裁定统一口径", cluster: 跨文档一致性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: threshold
+    description: 企业信息主页内嵌操作日志折叠面板固定展示最近20条记录
+    formal_spec: {key: distributor.oplog.panelLimit, operator: "==", value: 20}
+    expected_value: "20"
+    verifiable_pattern: "最近20条"
+    priority: low
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.7 操作日志折叠面板, quote: "数据范围 最近20条操作记录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: threshold
+    description: 操作日志独立页每页展示15条记录(PAGE_SIZE=15)
+    formal_spec: {key: distributor.oplog.pageSize, operator: "==", value: 15}
+    expected_value: "15"
+    verifiable_pattern: "PAGE_SIZE\\s*=\\s*15|每页15条"
+    priority: low
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.2.4 操作记录表格·分页, quote: "每页15条（`PAGE_SIZE = 15`）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: condition
+    description: 更换绑定邮箱时验证邮件24小时内需完成验证
+    formal_spec: {key: distributor.account.email.verifyWindow, within: 24, unit: hours}
+    expected_value: "24小时"
+    verifiable_pattern: "24小时内完成验证"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/企业信息_功能概述.md, section: 6.1.4 账户安全区块·更换邮箱流程, quote: "验证邮件已发送，请在24小时内完成验证"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "24小时未验证后的处理（验证链接失效/需重新发起）未定义；同为更换绑定，更换手机流程未提供类似的验证码有效期时限，两者时限定义不对称", cluster: 账户安全, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

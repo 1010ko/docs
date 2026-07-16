@@ -1,0 +1,121 @@
+prd_source: 04-供应商端/基本信息_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 供应商账户信息完善（9个必填项+营业执照）后解锁发布商品/接收订单/查看结算等平台功能
+    formal_spec: {key: supplierprofile.status, when: "9个必填项+营业执照均已填写并保存", then: "status incomplete→complete→activated，解锁发布商品/接收订单/查看结算"}
+    expected_value: "完善后解锁"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 2.1 信息完善状态机, quote: "填写9个必填项 + 上传营业执照 → 已完善(complete) → 解锁平台功能 → 已激活(activated)──可发布商品/接收订单/查看结算"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "状态机三态(incomplete/complete/activated)的触发方（系统自动激活 or 需平台审核）未明确说明，与1.3节『信息影响』提到的『平台审核供应商入驻信息』是否为激活前置条件存在歧义，需 PM 确认", cluster: 状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 账户设置必填字段限定9项：公司名称/统一社会信用代码/公司地址/联系人姓名/联系电话/电子邮箱/开户银行/银行账号/开户人姓名
+    formal_spec: {required_fields: [companyName, creditCode, companyAddress, contactName, contactPhone, contactEmail, bankName, bankAccount, accountName]}
+    expected_value: "9必填"
+    verifiable_pattern: "companyName.*creditCode.*companyAddress.*contactName.*contactPhone.*contactEmail.*bankName.*bankAccount.*accountName"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.6 表单校验, quote: "1 | 公司名称 | `companyName` | 非空 ... 9 | 开户人姓名 | `accountName` | 非空"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 营业执照上传支持JPG/PNG/PDF格式，文件大小不超过5MB
+    formal_spec: {key: supplierprofile.license, formats: [jpg, jpeg, png, pdf], max_size_mb: 5}
+    expected_value: "JPG/PNG/PDF, ≤5MB"
+    verifiable_pattern: "5MB.*营业执照|营业执照.*5MB"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.4 表单区块3：营业执照信息, quote: "限制文件格式：.jpg, .jpeg, .png, .pdf / 限制文件大小：≤5MB，超出时弹出错误提示"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 文件上传, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 结算银行账户开户人姓名必须与公司名称一致
+    formal_spec: {key: supplierprofile.bank.accountName, when: "保存结算银行账户", then: "accountName == companyName"}
+    expected_value: "开户人=公司名称"
+    verifiable_pattern: "开户人.*与公司名称一致|与公司名称一致.*开户人"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.5 表单区块4：结算银行账户, quote: "开户人姓名 | 文本输入 | 是 | `accountName` | 示例科技有限公司 | 开户人必须与公司名称一致"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『一致』的校验方式（前端字符串比对 or 后端与工商信息核验）未定义，仅有表单说明文字，无强制校验规则描述——存在被绕过风险，需补充是否为强制校验", cluster: 银行账户, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 开户银行下拉选项限定6值：中国工商银行(icbc)/中国建设银行(ccb)/中国农业银行(abc)/中国银行(boc)/招商银行(cmb)/其他银行(other)
+    formal_spec: {key: supplierprofile.bankName, allowed: [icbc, ccb, abc, boc, cmb, other]}
+    expected_value: "6值"
+    verifiable_pattern: "icbc.*ccb.*abc.*boc.*cmb.*other"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.5 表单区块4：结算银行账户, quote: "中国工商银行（icbc）/ 中国建设银行（ccb）/ 中国农业银行（abc）/ 中国银行（boc）/ 招商银行（cmb）/ 其他银行（other）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 银行账户, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 校验不通过时不执行保存操作，定位到第一个未填写的必填项并Toast提示
+    formal_spec: {key: supplierprofile.save, when: "存在必填项为空", then: "阻止保存并Toast提示『请填写必填项：{字段名}』"}
+    expected_value: "校验失败阻断保存"
+    verifiable_pattern: "校验不通过.*不执行保存"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.6 表单校验, quote: "校验不通过时不执行保存操作"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 修改结算银行账户为敏感操作，会记录到操作日志
+    formal_spec: {source: "结算银行账户修改", sink: "操作日志（supplierlog.sensitive.types）", invariant: "每次修改必留痕"}
+    expected_value: "留痕"
+    verifiable_pattern: "敏感操作.*记录到操作日志"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 场景GYS-P05, quote: "风险提示 | 修改银行账户为敏感操作，会记录到操作日志"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "04-供应商端/操作日志_功能概述.md#R02(supplierlog.sensitive.types，含account_change)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 留痕, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: 供应商账户信息记录14字段契约（companyName/creditCode/companyAddress/companyWebsite/contactName/contactPosition/contactPhone/contactEmail/licenseFile/licenseExpiry/bankName/bankAccount/accountName/bankBranch）
+    formal_spec: {entity: supplierprofile, fields: [companyName, creditCode, companyAddress, companyWebsite, contactName, contactPosition, contactPhone, contactEmail, licenseFile, licenseExpiry, bankName, bankAccount, accountName, bankBranch]}
+    expected_value: "14字段"
+    verifiable_pattern: "licenseExpiry.*bankAccount|bankBranch"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/基本信息_功能概述.md, section: 6.10 数据记录结构, quote: "`companyName` | string | 公司名称（必填） ... `bankBranch` | string | 开户支行（选填）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

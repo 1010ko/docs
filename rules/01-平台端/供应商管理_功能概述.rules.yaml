@@ -1,0 +1,196 @@
+prd_source: 01-平台端/供应商管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供应商状态限定四值：正常(正常运营)/预警(健康度低于阈值)/熔断(完全停止分配)/暂停(人工暂停)
+    formal_spec: {key: supplier.status, allowed: [normal, warning, fused, paused]}
+    expected_value: "正常|预警|熔断|暂停"
+    verifiable_pattern: "正常.*预警.*熔断.*暂停"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 2.2 供应商状态流转, quote: "正常：供应商健康度达标 … 预警：健康度低于阈值但未触发熔断 … 熔断：连续异常触发熔断 … 暂停：人工暂停供应商合作"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 供应商评级体系限定五级：S(≥90分,40%权重)/A(≥75分,30%)/B(≥60分,20%)/C(≥45分,8%)/D(<45分,2%)
+    formal_spec: {key: supplier.rating.grade5, allowed: [S, A, B, C, D], thresholds: {S: 90, A: 75, B: 60, C: 45, D: 0}, allocation_weight: {S: 0.4, A: 0.3, B: 0.2, C: 0.08, D: 0.02}}
+    expected_value: "S/A/B/C/D 五级"
+    verifiable_pattern: "S级.*90分.*40%|A级.*75分"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 2.3 评级体系与分配权重, quote: "S级 ≥ 90分 40% / A级 ≥ 75分 30% / B级 ≥ 60分 20% / C级 ≥ 45分 8% / D级 < 45分 2%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["R07"], preset_violation: null, quality_issue: "本文档同时存在两套供应商等级体系：2.3节『业务逻辑』总述的五级(S/A/B/C/D)体系，与6.7节『供应商等级配置』详述的九级(S+/S/A+/A/A-/B+/B/C/D)体系——分配权重数值也不同（如S级40% vs S+级25%），两者均自称是分配引擎使用的等级权重，需 PM 裁决哪套为准，另一套应删除或明确标注为历史/简化摘要", cluster: 供应商评级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 供应商健康评分公式 = 履约成功率×40% + 响应时间×30% + 库存充足率×20% + 投诉率×10%
+    formal_spec: {key: supplier.health_score, expr: "fulfillment_score*0.4 + response_score*0.3 + stock_score*0.2 + complaint_score*0.1", weights: [40, 30, 20, 10]}
+    expected_value: "40/30/20/10 权重"
+    verifiable_pattern: "40%.*30%.*20%.*10%|履约.*响应.*库存.*投诉"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 2.4 健康评分计算公式, quote: "总分 = 履约率得分 × 40% + 响应时间得分 × 30% + 库存充足率得分 × 20% + 投诉率得分 × 10%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/订单熔断机制_功能概述.rules.yaml#R07"], preset_violation: null, quality_issue: "关键冲突：同 key `supplier.health_score` 在已入库的 01-平台端/订单熔断机制_功能概述.rules.yaml#R07（pending）中定义为『履约成功率×40 + 响应时间×30 + SLA达标率×30』，第三项与权重均与本条不同（SLA达标率30% vs 库存充足率20%+投诉率10%）——两份 PRD 对『供应商健康分数』给出了不同公式，且本条公式与供应商熔断机制_功能概述.md§2.7 完全一致（互相印证，判断后者可能是权威版本），需 PM 裁决并同步改正订单熔断机制_功能概述.md", cluster: 健康评分, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 健康评分四项指标满分/零分边界：履约成功率≥98%满分<90%零分；响应时间≤1s满分>5s零分；库存充足率≥95%满分<80%零分；投诉率0%满分>5%零分
+    formal_spec: {key: supplier.health_score.bounds, fulfillment: {full: 98, zero: 90}, response: {full: 1, zero: 5}, stock: {full: 95, zero: 80}, complaint: {full: 0, zero: 5}}
+    expected_value: "4项边界值"
+    verifiable_pattern: "98%.*90%|≤1s.*>5s"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 2.4/6.3.1 健康评分规则, quote: "履约成功率 40% ≥98% <90% / 响应时间 30% ≤1s >5s / 库存充足率 20% ≥95% <80% / 投诉率 10% 0% >5%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "满分/零分之间的插值算法（线性?阶梯?）未定义，影响健康分实际计算结果的可核验性", cluster: 健康评分, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 供应商类型多维分类：合作类型(自主操作/平台运营)、实体运营(企业/个人)、供货方式(API商品/正常商品)、供货模式(直连API/卡密导入/混合)
+    formal_spec: {key: supplier.classification, cooperation: [self_operated, platform_operated], entity: [company, individual], supply_mode: [direct_api, card_import, mixed], product_mode: [api_product, normal_product]}
+    expected_value: "4个维度多值枚举"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 2.1 供应商分类体系, quote: "自主操作/平台运营 … 企业/个人 … API商品/正常商品 … 直连API/卡密导入/混合"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商分类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: API供应商无独立入驻入口，与普通供应商共用"新增供应商"流程，在创建表单中通过"供应商类型"字段区分
+    formal_spec: {when: "supplier.type == api_supplier", then: "展开API配置区域，复用同一新增供应商表单"}
+    expected_value: "共用表单，条件展开"
+    verifiable_pattern: "无独立入驻入口"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.1.3 操作按钮, quote: "API供应商无独立入驻入口，与普通供应商共用「新增供应商」流程，在创建表单中通过「供应商类型」字段区分"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商准入, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 供应商等级配置（等级设置Tab）限定九级：S+/S/A+/A/A-/B+/B/C/D，权重合计须为100%（15/12/10/8/6/5/4/3/2%），结算比例（100/95/90/85/80/75/70/60/50%），订单分配权重（25/20/15/12/8/6/4/2/1%）
+    formal_spec: {key: supplier.rating.grade9, allowed: [S+, S, A+, A, A-, B+, B, C, D], weight: [15, 12, 10, 8, 6, 5, 4, 3, 2], settlement_rate: [100, 95, 90, 85, 80, 75, 70, 60, 50], allocation_weight: [25, 20, 15, 12, 8, 6, 4, 2, 1]}
+    expected_value: "九级，权重合计100%"
+    verifiable_pattern: "S\\+.*A\\+.*A-.*B\\+"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.7 供应商等级配置, quote: "S+ / S / A+ / A / A- / B+ / B / C / D … 权重(%) 15%/12%/10%/8%/6%/5%/4%/3%/2%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/供应商评分配置_功能概述.rules.yaml#R01", conflict_with: ["R02"], preset_violation: null, quality_issue: "与本文档 2.3 节五级评级体系冲突（见 R02）；数值与供应商评分配置_功能概述.md 的九级体系完全一致，判断为同一规则的重复维护，建议以供应商评分配置_功能概述.md 为唯一权威源", cluster: 供应商评级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 供应商等级新增/编辑时，所有等级权重合计必须为100%
+    formal_spec: {when: "action in [create_rating, update_rating]", then: "sum(all_ratings.weight) == 100"}
+    expected_value: "权重合计=100%"
+    verifiable_pattern: "权重合计.*100%"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.7.1 统计卡片, quote: "权重合计 100% 所有等级权重之和必须为100%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 三重保护策略：第一层降级（响应时间>阈值如3s→降低分配权重至30%）；第二层熔断（连续失败>阈值如5次→完全停止分配）；第三层切换（第二层触发时→切换至备选供应商）
+    formal_spec: {key: supplier.fuse.threeLayer, layer1: {condition: "response_time > threshold(3s)", action: "allocation_weight = 30%"}, layer2: {condition: "consecutive_failures > threshold(5)", action: "stop_allocation"}, layer3: {condition: "layer2_triggered", action: "switch_to_backup"}}
+    expected_value: "三层递进策略"
+    verifiable_pattern: "降级.*熔断.*切换"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.6.3 三重保护策略, quote: "第一层：降级 响应时间 > 阈值（如3s） 降低分配权重（如降至30%） / 第二层：熔断 连续失败 > 阈值（如5次） 完全停止订单分配 / 第三层：切换 第二层触发时 切换至备选供应商"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/供应商熔断机制_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "『如3s』『如5次』使用『如』字表述，是否为可配置默认值还是示例存疑；与供应商熔断机制_功能概述.md 的三重保护策略数值一致（响应时间阈值3s、连续失败5次、降级权重30%），判断为同一规则重复维护", cluster: 供应商熔断, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 健康检查配置默认值：检测间隔默认30秒，超时阈值默认5秒，连续失败次数阈值默认3次
+    formal_spec: {key: supplier.healthCheck.defaults, interval_sec: 30, timeout_sec: 5, failThreshold: 3}
+    expected_value: "30s/5s/3次"
+    verifiable_pattern: "默认30秒|默认5秒|默认3次"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.6.7 健康检查配置弹窗, quote: "检测间隔 秒数，默认30秒 / 超时阈值 秒数，默认5秒 / 连续失败阈值 次数，默认3次"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/供应商熔断机制_功能概述.rules.yaml#R09"], preset_violation: null, quality_issue: "与供应商熔断机制_功能概述.md 6.5.5/2.6 节对同一『健康检查配置弹窗』（同属 supplier-circuit-breaker.html 页面）给出的默认值不同：该文档写检测间隔默认60秒/超时阈值默认10秒/连续失败次数阈值默认5次——三个默认值全部不一致，需 PM 确认唯一权威默认值集合", cluster: 健康检查, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 新增供应商表单中，供应商密码与确认密码字段在"创建"场景下必填
+    formal_spec: {when: "form == createSupplier", required_fields: [password, confirmPassword]}
+    expected_value: "创建时必填"
+    verifiable_pattern: "创建时必填"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.5.1 表单分区·账户信息, quote: "供应商密码 创建时必填 登录密码 / 确认密码 创建时必填 密码确认"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 自动切换规则：主供应商履约率低于80%时自动切换至备选供应商
+    formal_spec: {key: supplier.autoSwitch.threshold, when: "primary.fulfillmentRate < 0.8", then: "switch to backup"}
+    expected_value: "<80%自动切换"
+    verifiable_pattern: "80%.*自动切换"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.9.3 关联配置规则, quote: "主供应商履约率低于80%时自动切换至备选供应商"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与供应商关联_功能概述.md 的主备切换描述（触发条件为『主选供应商不可用/熔断触发』，未提及履约率<80%数值阈值）不完全对齐，需确认切换触发条件的完整口径是否包含本条", cluster: 主备切换, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 负载均衡规则：主供应商分配70%订单量，备选供应商分配30%
+    formal_spec: {key: supplier.loadBalance.split, primary: 0.7, backup: 0.3}
+    expected_value: "70%/30%"
+    verifiable_pattern: "70%.*30%"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/供应商管理_功能概述.md, section: 6.9.3 关联配置规则, quote: "主供应商分配70%订单量，备选供应商分配30%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/分配日志_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: "与分配日志_功能概述.md『主供70%+备供30%』数值一致，疑似重复维护同一规则", cluster: 分配权重, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

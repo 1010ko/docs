@@ -1,0 +1,121 @@
+prd_source: 02-分销商端/抽奖盲盒_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 盲盒数量可配置范围6~12个（滑块控制）
+    formal_spec: {key: lotterybox.count.range, min: 6, max: 12}
+    expected_value: "6~12"
+    verifiable_pattern: "6.?12|6~12"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 6.2 盲盒数量配置, quote: "滑块控制 拖动滑块调整盲盒数量（6~12个）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 抽奖配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 盲盒外观限定三值：普通(蓝色渐变)/金色(金色渐变)/钻石(紫色渐变)
+    formal_spec: {key: lotterybox.style, allowed: [普通, 金色, 钻石]}
+    expected_value: "普通|金色|钻石"
+    verifiable_pattern: "普通.*金色.*钻石"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则/6.1 盲盒外观选择, quote: "盲盒外观 普通/金色/钻石三种外观可选"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 所有奖品中奖概率之和必须为100%
+    formal_spec: {key: lottery.prob.sum, operator: "==", value: 100}
+    expected_value: "100%"
+    verifiable_pattern: "概率.*100%|总和100%"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则, quote: "概率总和 所有奖品中奖概率之和必须为100%"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 概率校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 每项奖品独立库存，库存为0后不再中出
+    formal_spec: {key: lottery.prize.stock.zeroExclude, when: "stock == 0", then: "该奖品不再参与中奖判定"}
+    expected_value: "库存0则不再中出"
+    verifiable_pattern: "为0后不再中出"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则, quote: "库存控制 每项奖品独立库存，为0后不再中出"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 盲盒活动创建后需经平台审核，通过后生成H5链接
+    formal_spec: {key: lottery.activity.review.required, when: "创建活动", then: "status == pending_review", on_approve: "生成H5链接"}
+    expected_value: "需审核通过"
+    verifiable_pattern: "需经平台审核"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则/2.1 核心业务链路, quote: "审核机制 创建后需经平台审核 … 提交审核 → 审核通过后生成H5链接"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "审核人角色/审核标准未定义（与九宫格文档同样的缺口）", cluster: 审核流程, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 奖品类型限定四值：优惠券/商品/余额/谢谢参与
+    formal_spec: {key: lottery.prize.type, allowed: [优惠券, 商品, 余额, 谢谢参与]}
+    expected_value: "4 类型"
+    verifiable_pattern: "优惠券.*商品.*余额.*谢谢参与"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则/6.3 奖品配置, quote: "奖品类型 优惠券/商品/余额/谢谢参与"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 防刷规则：同IP+设备指纹每日参与次数限制
+    formal_spec: {key: lotterybox.antiCheat, dimension: "IP+device_fingerprint", scope: "daily"}
+    expected_value: "IP+设备指纹限流"
+    verifiable_pattern: "同IP.*设备指纹"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 2.2 业务规则, quote: "防刷规则 同IP+设备指纹每日参与次数限制"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "具体限流次数阈值全文未定义", cluster: 防刷, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 封面图上传格式JPG/PNG，尺寸750×420px
+    formal_spec: {key: lotterybox.cover.spec, formats: [JPG, PNG], size: "750x420px"}
+    expected_value: "JPG/PNG 750x420"
+    verifiable_pattern: "750.*420"
+    priority: low
+    status: pending
+    source: {file: 02-分销商端/抽奖盲盒_功能概述.md, section: 6.4 活动参数, quote: "封面图上传 JPG/PNG，750×420px"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

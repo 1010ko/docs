@@ -1,0 +1,91 @@
+prd_source: 01-平台端/属性字典_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 属性字典体系固定8个业务字典：会员等级/订单状态/会员来源/供应商类型/商品分类/风险等级/支付方式/通知渠道
+    formal_spec: {key: attrdict.dict.code, allowed: [member_level, order_status, member_source, supplier_type, product_category, risk_level, payment_method, notice_channel]}
+    expected_value: "8个字典"
+    verifiable_pattern: "member_level.*order_status.*notice_channel"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 2.2 字典清单, quote: "会员等级 | `member_level` | 5 | 启用 ... 通知渠道 | `notice_channel` | 3 | 已停用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『会员等级』字典项(NORMAL/SILVER/GOLD/DIAMOND/PLATINUM，5项)与用户管理_功能概述.md（普通/银卡/金卡/钻石/至尊5级）、会员等级_功能概述.md（体验/普通/黄金/铂金/钻石/至尊6级）三方枚举值/等级数均不一致——同一『会员等级』概念三处定义打架，需 PM 收敛为单一权威源", cluster: 字典体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 会员等级字典（member_level）字典项5值：NORMAL/SILVER/GOLD/DIAMOND(禁用)/PLATINUM
+    formal_spec: {key: attrdict.member_level.value, allowed: [NORMAL, SILVER, GOLD, DIAMOND, PLATINUM]}
+    expected_value: "NORMAL|SILVER|GOLD|DIAMOND|PLATINUM"
+    verifiable_pattern: "NORMAL.*SILVER.*GOLD.*DIAMOND.*PLATINUM"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 2.3 字典项详情, quote: "1 | 普通会员 | NORMAL ... 5 | 至尊会员 | PLATINUM | 累计消费达到100,000 | 启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/用户管理_功能概述.rules.yaml#R02", "01-平台端/会员等级_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "会员等级判定门槛为『累计积分』(3000/8000/20000)，但用户管理_功能概述.md用『累计消费金额』(¥5000/20000/50000/100000)、会员等级_功能概述.md也用积分——积分与消费金额是否同一量纲/换算关系未定义", cluster: 字典体系, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 订单状态字典（order_status）字典项8值：PENDING_PAY/PENDING_SHIP/SHIPPED/COMPLETED/CANCELED(禁用)/REFUNDING/REFUNDED/PENDING_REVIEW(禁用)
+    formal_spec: {key: attrdict.order_status.value, allowed: [PENDING_PAY, PENDING_SHIP, SHIPPED, COMPLETED, CANCELED, REFUNDING, REFUNDED, PENDING_REVIEW]}
+    expected_value: "8值"
+    verifiable_pattern: "PENDING_PAY.*PENDING_SHIP.*SHIPPED.*COMPLETED"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 2.3 字典项详情, quote: "1 | 待支付 | PENDING_PAY ... 8 | 待评价 | PENDING_REVIEW | 交易完成等待评价 | 禁用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "该订单状态枚举（8值，电商通用模型）与本库其他订单类文档（交易订单管理/商城订单管理/分销订单管理等）各自定义的订单状态机是否为同一实体存在待核实的重叠——需模式C全库对账确认是否重复/冲突", cluster: 字典体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 字典项排序默认值1，状态默认启用
+    formal_spec: {key: attrdict.item.default, sort_default: 1, status_default: "启用"}
+    expected_value: "排序1/启用"
+    verifiable_pattern: "排序.*默认1|状态.*默认启用"
+    priority: low
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 6.6 弹窗功能·新增字典项弹窗, quote: "排序 | number | 否 | 排序序号（默认1） ... 状态 | switch | 否 | 启用/禁用（默认启用）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 字典项名称、项值为必填字段
+    formal_spec: {key: attrdict.item.required, required_fields: [name, value]}
+    expected_value: "2必填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 6.6 新增字典项弹窗, quote: "项名称 | input | 是 | 字典项名称 / 项值 | input | 是 | 字典项值"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: data_flow
+    description: 各业务模块通过字典编码引用字典，属性字典是全平台枚举值的标准化来源
+    formal_spec: {source: attrdict.dict, sink: 所有业务模块枚举字段, invariant: "枚举值以字典为准"}
+    expected_value: "字典为权威源"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/属性字典_功能概述.md, section: 2.4 与其他模块的关系, quote: "所有业务模块 | 字典引用 | 各业务模块通过字典编码引用标准化的枚举值"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『字典为权威源』与本库大量业务文档各自内联定义枚举值（未引用字典编码）的现状明显不一致——本库尚无任何文档表述『引用属性字典的xxx字典』，字典与各文档内联枚举的一致性目前无机制保障，属于全库性缺口，建议模式C核对", cluster: 数据契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,76 @@
+prd_source: 01-平台端/数字报表_功能概述.md
+rules:
+  - id: R01
+    rule_type: formula
+    description: 净利润 = 总收入 - 总支出
+    formal_spec: {key: digitalreport.kpi.net_profit, expr: "total_income - total_expense"}
+    expected_value: "总收入-总支出"
+    verifiable_pattern: "净利润.*总收入.*总支出|net_profit"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/数字报表_功能概述.md, section: 2.2 KPI指标卡片, quote: "净利润 | ¥3,621,800 | ↑ +28.6% | 总收入 - 总支出"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "该公式为纯展示层计算，具体『总收入』『总支出』的统计口径（是否含税/是否含未结算金额）本文档未定义，需关联结算管理/财务报表文档核实口径一致性", cluster: 财务公式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 维度筛选限定四值：按供应商/按渠道/按品类/按地区
+    formal_spec: {key: digitalreport.filter.dimension, allowed: [供应商, 渠道, 品类, 地区]}
+    expected_value: "4维度"
+    verifiable_pattern: "按供应商.*按渠道.*按品类.*按地区"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/数字报表_功能概述.md, section: 2.4 筛选条件, quote: "维度筛选 | 下拉选择 | 全部维度 / 按供应商 / 按渠道 / 按品类 / 按地区"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 周期筛选限定四值：日报/周报/月报/季报
+    formal_spec: {key: digitalreport.filter.period, allowed: [日报, 周报, 月报, 季报]}
+    expected_value: "4周期"
+    verifiable_pattern: "日报.*周报.*月报.*季报"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/数字报表_功能概述.md, section: 2.4 筛选条件, quote: "周期筛选 | 下拉选择 | 全部周期 / 日报 / 周报 / 月报 / 季报"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 支付流水号格式固定前缀PAY-YYYYMMDD-NNN
+    formal_spec: {key: digitalreport.payment_flow.flow_no.format, pattern: "PAY-YYYYMMDD-NNN"}
+    expected_value: "PAY-YYYYMMDD-NNN"
+    verifiable_pattern: "PAY-YYYYMMDD-NNN|PAY-\\d{8}-\\d{3}"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/数字报表_功能概述.md, section: 6.6 Tab：支付流水, quote: "流水号 | 唯一流水标识（PAY-YYYYMMDD-NNN）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 编号格式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: threshold
+    description: G5实时监控目标：关键指标数据延迟 ≤ 5分钟
+    formal_spec: {key: digitalreport.kpi.data_delay_minutes, operator: "<=", value: 5}
+    expected_value: "5分钟"
+    verifiable_pattern: "数据延迟.*5分钟"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/数字报表_功能概述.md, section: 4.1 核心业务目标 G5, quote: "G5 | 实时监控 | 关键指标实时更新 | 数据延迟 ≤ 5分钟"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "该延迟目标是业务目标衡量指标而非明确的系统SLA规格，且本文档未说明数据刷新的具体触发机制（定时任务/实时计算），核验需要额外埋点，manual_required", cluster: 目标指标, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

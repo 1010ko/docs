@@ -1,0 +1,151 @@
+prd_source: 01-平台端/订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 订单履约状态限定13态（wait_pay/unassigned/pending_confirmation/reallocate_pending/assigned/shipped/pending_complete/completed/fulfill_failed/completed_abnormal/cancelled/refunding/refunded）
+    formal_spec: {key: order.fulfillment_status, allowed: [wait_pay, unassigned, pending_confirmation, reallocate_pending, assigned, shipped, pending_complete, completed, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    expected_value: "13态"
+    verifiable_pattern: "wait_pay.*unassigned.*pending_confirmation"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.1 订单全生命周期状态机, quote: "待支付(wait_pay)"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["订单监控_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "《订单监控》文档的订单状态机为7态(pending-pay/paid/allocated/fulfilling/completed/cancelled/refunding)，与本文档13态在命名与粒度上均不一致——需模式C核对是否为同一状态机在不同页面的简化视图（如监控页合并了unassigned/pending_confirmation/reallocate_pending/assigned为『allocated』）还是设计层面的真实分歧", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: timing
+    description: 待确认(pending_confirmation)状态30分钟超时未确认，自动转为待重新分配(reallocate_pending)
+    formal_spec: {event: pending_confirmation, within_minutes: 30, then: "state → reallocate_pending"}
+    expected_value: "30分钟"
+    verifiable_pattern: "30\\s*min|pending_confirmation.*reallocate"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.1 订单全生命周期状态机/场景3, quote: "待确认(pending_confirmation) ──30min超时──→ 待重新分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: timing
+    description: 待完成(pending_complete)状态T+1自动确认，转为已完成(completed)
+    formal_spec: {event: pending_complete, within: "T+1", then: "state → completed"}
+    expected_value: "T+1"
+    verifiable_pattern: "T\\+1.*completed|pending_complete.*completed"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.1 订单全生命周期状态机/场景1, quote: "待完成(pending_complete) ──T+1自动确认──→ 已完成(completed)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 三种订单类型的付款方与履约对象不同：商城订单-消费者个人支付/消费者本人；分销订单-消费者或分销商支付/消费者或区域；采购订单-分销商销售账户余额支付/分销商库存池
+    formal_spec: {entity: order_type, mapping: {商城订单: {payer: 消费者个人支付, fulfill_target: 消费者本人}, 分销订单: {payer: "消费者/分销商", fulfill_target: "消费者/区域"}, 采购订单: {payer: 分销商销售账户余额, fulfill_target: 分销商库存池}}}
+    expected_value: "3类型×2维映射"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.2 三种订单类型与来源, quote: "商城订单 | 普通 | 消费者在商城直接购买 | 消费者个人支付 | 消费者本人"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单类型契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 分配引擎8条匹配规则：商品分类匹配/供应商健康度/库存充足度/历史履约率/价格竞争力/地域偏好/响应时效/熔断状态
+    formal_spec: {rules: [商品分类匹配, 供应商健康度, 库存充足度, 历史履约率, 价格竞争力, 地域偏好, 响应时效, 熔断状态]}
+    expected_value: "8条规则"
+    verifiable_pattern: "商品分类匹配.*供应商健康度.*库存充足度"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.4 分配引擎决策流程, quote: "分配引擎8条匹配规则：商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "分配规则管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "《分配规则管理》文档给出的常规规则是R001-R008『区域就近/权重/库存/商户等级/轮询/新品/销售额/手动』，与本处『商品分类匹配/供应商健康度/库存充足度/历史履约率/价格竞争力/地域偏好/响应时效/熔断状态』命名完全不同——同为『8条规则』但内容不一致，需模式C核对是否为同一套规则的不同措辞还是两套并存的规则体系", cluster: 分配引擎, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 三重保护检查按顺序执行：降级检查→熔断检查→切换检查
+    formal_spec: {sequence: [降级检查, 熔断检查, 切换检查]}
+    expected_value: "降级→熔断→切换"
+    verifiable_pattern: "降级.*熔断.*切换"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.4 分配引擎决策流程, quote: "三重保护检查（降级→熔断→切换）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "三重保护的具体判定条件（降级触发条件/切换触发条件）未在本文档定义，仅熔断检查在《订单熔断机制》有详细规则", cluster: 分配引擎, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 取消分配后订单变为"未分配"状态，可重新分配
+    formal_spec: {when: "取消供应商绑定", then: "order.allocation_status → 未分配（可重新分配）"}
+    expected_value: "未分配"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 6.8 取消分配弹窗, quote: "提示：取消分配后订单变为\"未分配\"状态，可重新分配"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 创建订单弹窗必填字段：商品名称/商品分类/数量/客户名称/手机号（SPU编码与订单金额自动生成，邮箱/备注选填）
+    formal_spec: {required_fields: [product_name, category, quantity, customer_name, phone], auto_fields: [spu_code, order_amount]}
+    expected_value: "5必填+2自动"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 6.9 创建订单弹窗, quote: "商品信息**：商品名称*、商品分类*、SPU编码（自动）、数量* / **客户信息**：客户名称*、手机号*、邮箱、订单金额（自动计算）、备注"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 订单来源限定三值：商城用户/经营方(分销商)/经营方(区域代理)
+    formal_spec: {key: order.source, allowed: [商城用户, "经营方（分销商）", "经营方（区域代理）"]}
+    expected_value: "3值"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 2.3 订单来源分类, quote: "商城用户 | 消费者通过平台商城直接下单"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单类型契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 订单类型标签限定四值：普通(灰色)/API(蓝色)/分销(紫色)/商户(橙色)
+    formal_spec: {key: order.type_tag, allowed: [普通, API, 分销, 商户]}
+    expected_value: "普通|API|分销|商户"
+    verifiable_pattern: "普通.*API.*分销.*商户"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单管理_功能概述.md, section: 6.4 订单列表, quote: "订单类型 | 标签样式：普通（灰色）/API（蓝色）/分销（紫色）/商户（橙色）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单类型契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

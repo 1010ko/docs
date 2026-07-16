@@ -1,0 +1,76 @@
+prd_source: 02-分销商端/邮件分发_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 邮件主题必填，最多100字符
+    formal_spec: {key: emaildist.subject.max_length, required: true, operator: "<=", value: 100}
+    expected_value: "必填, <=100"
+    verifiable_pattern: "邮件主题.*100|主题.*100字符"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/邮件分发_功能概述.md, section: 步骤2 - 编辑邮件模板, quote: "邮件主题 | ✅ | 100字符 | 邮件标题"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "原文『雨件主题』疑似『邮件主题』的OCR/录入笔误，抽取时按语义纠正为邮件", cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 发件人名称必填，默认值为"福禄科技官方"
+    formal_spec: {key: emaildist.sender_name.default, required: true, value: "福禄科技官方"}
+    expected_value: "福禄科技官方"
+    verifiable_pattern: "福禄科技官方"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/邮件分发_功能概述.md, section: 步骤2 - 编辑邮件模板, quote: "发件人名称 | ✅ | 默认\"福禄科技官方\" | 发件人标识"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 邮箱导入文件大小不超过5MB
+    formal_spec: {key: emaildist.import.max_size_mb, operator: "<=", value: 5}
+    expected_value: "5"
+    verifiable_pattern: "5MB"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/邮件分发_功能概述.md, section: 步骤3 - 导入邮箱, quote: "上传文件 | CSV/Excel，不超过5MB，解析后显示有效/无效统计"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 邮箱导入模式限定二值：上传文件/从客户管理选择
+    formal_spec: {key: emaildist.import.mode, allowed: [上传文件, 从客户管理选择]}
+    expected_value: "上传文件|从客户管理选择"
+    verifiable_pattern: "上传文件.*从客户管理选择"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/邮件分发_功能概述.md, section: 步骤3 - 导入邮箱, quote: "双模式Tab：上传文件 | ... / 从客户管理选择 | ..."}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 邮件模板可插入变量限定四种：{客户昵称}/{兑换码}/{权益名称}/{有效期}
+    formal_spec: {key: emaildist.template.variables, allowed: ["{客户昵称}", "{兑换码}", "{权益名称}", "{有效期}"]}
+    expected_value: "客户昵称|兑换码|权益名称|有效期"
+    verifiable_pattern: "客户昵称.*兑换码.*权益名称.*有效期"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/邮件分发_功能概述.md, section: 步骤2 - 编辑邮件模板, quote: "可插入变量：{客户昵称} / {兑换码} / {权益名称} / {有效期}"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 邮件模板, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

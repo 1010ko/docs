@@ -1,0 +1,271 @@
+prd_source: 01-平台端/会员等级_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 会员等级体系限定6级：体验(Lv.0)/普通(Lv.1)/黄金(Lv.2)/铂金(Lv.3)/钻石(Lv.4)/至尊(Lv.5)
+    formal_spec: {key: memberlevel.level_no, allowed: [0, 1, 2, 3, 4, 5]}
+    expected_value: "Lv.0~Lv.5"
+    verifiable_pattern: "Lv\\.5.*Lv\\.4.*Lv\\.3|至尊会员.*钻石会员.*铂金会员"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.2 等级体系定义, quote: "平台支持 6 级会员体系"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 等级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 各等级门槛积分：体验会员无门槛(新用户专享)/普通0/黄金1000/铂金5000/钻石20000/至尊50000
+    formal_spec: {key: memberlevel.points_threshold, mapping: {普通会员: 0, 黄金会员: 1000, 铂金会员: 5000, 钻石会员: 20000, 至尊会员: 50000}}
+    expected_value: "0/1000/5000/20000/50000"
+    verifiable_pattern: "50000.*20000.*5000.*1000|points_threshold"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.2 等级体系定义, quote: "至尊会员 | Lv.5 | 50,000 | ... / 钻石会员 | Lv.4 | 20,000 | ... / 铂金会员 | Lv.3 | 5,000"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 等级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: formula
+    description: 各等级折扣率：普通无折扣/黄金9.5折/铂金9折/钻石8.5折/至尊8折
+    formal_spec: {key: memberlevel.discount_rate, mapping: {普通会员: 10, 黄金会员: 9.5, 铂金会员: 9, 钻石会员: 8.5, 至尊会员: 8}}
+    expected_value: "10/9.5/9/8.5/8"
+    verifiable_pattern: "8折.*8\\.5折.*9折|discount_rate"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.2 等级体系定义, quote: "至尊会员 | Lv.5 | 50,000 | 8折 | ... / 黄金会员 | Lv.2 | 1,000 | 9.5折"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 等级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: formula
+    description: 各等级升级奖励积分：黄金100/铂金300/钻石800/至尊2000
+    formal_spec: {key: memberlevel.upgrade_bonus, mapping: {黄金会员: 100, 铂金会员: 300, 钻石会员: 800, 至尊会员: 2000}}
+    expected_value: "100/300/800/2000"
+    verifiable_pattern: "upgrade_bonus|升级奖励积分"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.2 等级体系定义, quote: "至尊会员 | Lv.5 | 50,000 | 8折 | 2,000 | ... / 钻石会员 | Lv.4 | 20,000 | 8.5折 | 800"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 等级体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: LR-01 自动升级——会员当前积分达到更高等级门槛时，系统自动升级并发放升级奖励积分
+    formal_spec: {when: "member.points >= level.points_threshold(higher)", then: "自动升级 + 发放 upgrade_bonus"}
+    expected_value: "达标自动升级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-01, quote: "会员当前积分达到更高等级门槛时，系统自动升级并发放升级奖励积分"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升降级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: LR-02 保级规则——会员有效期内积分需维持在当前等级门槛以上，否则到期后触发降级
+    formal_spec: {when: "member.expire_time reached AND member.points < current_level.points_threshold", then: "触发降级"}
+    expected_value: "到期未保级则降级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-02, quote: "会员有效期内积分需维持在当前等级门槛以上，否则到期后触发降级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升降级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: LR-03 降级规则——会员到期时积分不足当前等级门槛，自动降至积分匹配的最高等级
+    formal_spec: {when: "member.expire_time reached AND member.points < current_level.points_threshold", then: "降至 max(level where points_threshold <= member.points)"}
+    expected_value: "降至积分匹配最高等级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-03, quote: "会员到期时积分不足当前等级门槛，自动降至积分匹配的最高等级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升降级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: LR-04 跳级升级——积分一次性达到更高等级门槛时，可跨越多级直接升级
+    formal_spec: {when: "member.points >= level.points_threshold(N+k)", then: "直接升至最高匹配等级，允许跨级"}
+    expected_value: "允许跨级"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-04, quote: "积分一次性达到更高等级门槛时，可跨越多级直接升级"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升降级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: LR-05 等级不可逆——已被停用的等级不可分配新会员，已有会员保留当前等级
+    formal_spec: {when: "level.status == inactive", then: "不可分配新会员; 已有会员不受影响"}
+    expected_value: "停用后不新增分配"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-05, quote: "已被停用的等级不可分配新会员，已有会员保留当前等级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 升降级规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: LR-06 折扣互斥——会员折扣与活动折扣取较低价格，不叠加
+    formal_spec: {when: "member_discount AND activity_discount both apply", then: "final_price = min(member_price, activity_price)"}
+    expected_value: "取较低价，不叠加"
+    verifiable_pattern: "折扣.*不叠加|取较低"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.3 升级与降级规则 LR-06, quote: "会员折扣与活动折扣取较低价格，不叠加"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 计价规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: LR-A01 等级名称全局唯一，不可重名
+    formal_spec: {when: "新增/编辑等级", then: "level.name 全局唯一"}
+    expected_value: "全局唯一"
+    verifiable_pattern: "全局唯一|不可重名"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.5 业务规则表 LR-A01, quote: "等级名称全局唯一，不可重名"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: LR-A02 门槛积分必须递增——高级别的门槛积分须大于低级别
+    formal_spec: {when: "新增/编辑等级", then: "level_no 越大 points_threshold 越大（严格递增）"}
+    expected_value: "严格递增"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.5 业务规则表 LR-A02, quote: "门槛积分必须递增（高级别 > 低级别）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: threshold
+    description: LR-A03 折扣率取值范围 0~10（折），0 表示无折扣
+    formal_spec: {key: memberlevel.discount_rate.range, min: 0, max: 10}
+    expected_value: "0~10"
+    verifiable_pattern: "0.*10.*折|discount.*0~10"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.5 业务规则表 LR-A03, quote: "折扣率范围 0~10（折），0表示无折扣"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: LR-A04 停用/删除等级时须至少保留一个启用等级作为默认等级
+    formal_spec: {when: "停用/删除等级", then: "至少保留1个 status==active 的等级"}
+    expected_value: "至少保留1个启用等级"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.5 业务规则表 LR-A04, quote: "至少保留一个启用等级作为默认等级"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: LR-A05 删除等级时，关联用户降级至默认等级（普通会员）
+    formal_spec: {when: "删除 level", then: "关联会员 level → 普通会员（默认等级）"}
+    expected_value: "降级至普通会员"
+    verifiable_pattern: "降级到默认等级|普通会员"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.5 业务规则表 LR-A05, quote: "删除等级时关联用户降级至默认等级（普通会员）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与场景DJ-04(删除确认弹窗)及2.4等级状态流转图的『已删除』终态描述一致，非重复——同一规则的三处互证", cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: condition
+    description: 新增/编辑等级弹窗：所需积分必须为 ≥0 的整数
+    formal_spec: {key: memberlevel.points_threshold.input, min: 0, type: integer}
+    expected_value: ">=0 整数"
+    verifiable_pattern: "min=0|所需积分.*整数"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 6.5 新增/编辑等级弹窗, quote: "所需积分：必须为 ≥ 0 的整数"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: condition
+    description: 等级状态机——启用⇄停用可互转；删除为终态，关联用户降级到默认等级
+    formal_spec: {states: [active, inactive, deleted], transitions: {active: [inactive], inactive: [active, deleted]}, terminal: [deleted]}
+    expected_value: "启用⇄停用；删除终态"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 2.4 等级状态流转, quote: "停用 ◀──────▶ 启用 ── 删除（需确认）──▶ 已删除 ── 关联用户降级到默认等级"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 R09(LR-05)/R15(LR-A05) 描述同一状态机的不同侧面，非重复——本条是完整状态图，R09/R15 是具体业务后果", cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R18
+    rule_type: api_contract
+    description: 会员等级数据结构 11 字段契约（level_id/name/level_no/icon/points_threshold/discount_rate/upgrade_bonus/status/benefits/created_at/updated_at）
+    formal_spec: {entity: memberlevel, fields: [level_id, name, level_no, icon, points_threshold, discount_rate, upgrade_bonus, status, benefits, created_at, updated_at]}
+    expected_value: "11 字段"
+    verifiable_pattern: "points_threshold.*discount_rate.*upgrade_bonus"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员等级_功能概述.md, section: 6.8 数据记录结构, quote: "\"level_id\": \"LV5\", \"name\": \"至尊会员\", \"level_no\": 5, ... \"points_threshold\": 50000"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

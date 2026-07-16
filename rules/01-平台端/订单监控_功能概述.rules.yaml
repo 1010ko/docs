@@ -1,0 +1,91 @@
+prd_source: 01-平台端/订单监控_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 订单监控大盘的订单状态限定7态（pending-pay/paid/allocated/fulfilling/completed/cancelled/refunding）
+    formal_spec: {key: ordermonitor.status, allowed: [pending-pay, paid, allocated, fulfilling, completed, cancelled, refunding]}
+    expected_value: "7态"
+    verifiable_pattern: "pending-pay.*paid.*allocated"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 2.2 订单状态机, quote: "待支付 | `pending-pay` | 琥珀色 | 订单已创建但未支付 | 支付→已支付 / 超时→已取消"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "与《订单管理（供应链）》文档13态状态机（wait_pay/unassigned/pending_confirmation/reallocate_pending/assigned/shipped/pending_complete/completed/fulfill_failed/completed_abnormal/cancelled/refunding/refunded）命名和粒度均不一致，需模式C核对映射关系或确认是否为设计分歧", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: threshold
+    description: 完成率低于50%触发告警
+    formal_spec: {key: ordermonitor.completion_rate, operator: "<", value: 0.5, action: "告警"}
+    expected_value: "0.5"
+    verifiable_pattern: "completion_rate.*0\\.5|50%"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 2.4 统计指标体系, quote: "完成率 | 已完成订单 / 总订单 | 按日统计 | < 50%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "告警触发后的具体动作（通知谁、什么渠道）全文未定义", cluster: 统计告警, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 分配状态限定三值：已分配(allocated)/未分配(unallocated)/部分分配(partial)
+    formal_spec: {key: ordermonitor.allocation_status, allowed: [allocated, unallocated, partial]}
+    expected_value: "allocated|unallocated|partial"
+    verifiable_pattern: "allocated.*unallocated.*partial"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 2.3 分配状态体系, quote: "已分配 | `allocated` | 绿色 | 订单已匹配到供应商"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配状态枚举, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 履约中超时、退款中订单需高亮提醒
+    formal_spec: {when: "order.status IN (fulfilling超时, refunding)", then: "高亮提醒"}
+    expected_value: "高亮提醒"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 2.5 订单监控核心规则 OM-05, quote: "履约中超时、退款中订单需高亮提醒"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『履约中超时』的具体超时阈值（多少分钟/小时算超时）全文未定义，无法核验何时触发高亮", cluster: 异常标记, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: timing
+    description: 订单监控大盘数据刷新延迟不超过10秒
+    formal_spec: {key: ordermonitor.refresh_delay_seconds, operator: "<=", value: 10}
+    expected_value: "10"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 4.1 核心业务目标 G1, quote: "数据刷新延迟 ≤ 10s"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "刷新机制（轮询/推送）与延迟测量口径全文未说明", cluster: 实时性, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 所有订单状态变更记录在订单时间线中（状态流转审计）
+    formal_spec: {when: "order.status 变更", then: "写入订单时间线"}
+    expected_value: "全量记录"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/订单监控_功能概述.md, section: 2.5 订单监控核心规则 OM-06, quote: "所有状态变更记录在订单时间线中"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 留痕, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

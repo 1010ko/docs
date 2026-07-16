@@ -1,0 +1,286 @@
+prd_source: 01-平台端/支付渠道对账_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 对账记录状态限定五值：待对账(pending)/对账中(reconciling)/已完成(completed)/有差异(discrepancy)/调整中(adjusting)
+    formal_spec: {key: paymentrecon.status, allowed: [pending, reconciling, completed, discrepancy, adjusting]}
+    expected_value: "5 态"
+    verifiable_pattern: "pending.*reconciling.*completed.*discrepancy.*adjusting"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.1 对账记录状态机（5态）, quote: "待对账 `pending` … 对账中 `reconciling` … 已完成 `completed` … 有差异 `discrepancy` … 调整中 `adjusting`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与『对账管理』模块的 recon.status 枚举（pending/reconciling/completed/processing/suspended/adjusting/error）同名不同值——两模块对账对象不同（渠道级 vs 经营方级），PRD 1.2节已明确区分，非重复但需在实现层避免混用同一状态码表", cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 待对账记录点击"开始对账"后进入对账中
+    formal_spec: {when: "status == pending AND action == 开始对账", then: "status → reconciling"}
+    expected_value: "pending→reconciling"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.1 对账记录状态机, quote: "待对账 (pending) │ 点击\"开始对账\" ▼ 对账中 (reconciling)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 对账中记录逐笔匹配后，无差异转为已完成，存在差异转为有差异
+    formal_spec: {when: "status == reconciling", then: "no_diff → completed; has_diff → discrepancy"}
+    expected_value: "无差异→已完成/有差异→discrepancy"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.1 对账记录状态机, quote: "对账中(reconciling) ┌───┴───┐ ▼ ▼ 已完成 有差异"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 有差异记录经"标记已核实"后转为已完成
+    formal_spec: {when: "status == discrepancy AND action == 标记已核实", then: "status → completed"}
+    expected_value: "discrepancy→completed"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.1 对账记录状态机, quote: "[标记已核实] │ ▼ 已完成"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 有差异记录经"调整金额"进入调整中，财务审核通过后转为已完成
+    formal_spec: {when: "status == discrepancy AND action == 调整金额", then: "status → adjusting", on_approve: "status → completed"}
+    expected_value: "discrepancy→adjusting→completed(审核通过)"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.1 对账记录状态机, quote: "[调整金额] │ ▼ 调整中(adjusting) │ 财务审核通过 ▼ 已完成"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 差异处理状态限定四值：未处理(unhandled)/已核实(verified)/调整中(adjusting)/已调整(adjusted-final)
+    formal_spec: {key: paymentrecon.diffStatus, allowed: [unhandled, verified, adjusting, adjusted-final]}
+    expected_value: "4 态"
+    verifiable_pattern: "unhandled.*verified.*adjusting.*adjusted-final"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.2 差异处理状态机（4态）, quote: "未处理 `unhandled` … 已核实 `verified` … 调整中 `adjusting` … 已调整 `adjusted-final`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 未处理差异经"标记核实"转为已核实
+    formal_spec: {when: "diffStatus == unhandled AND action == 标记核实", then: "diffStatus → verified"}
+    expected_value: "unhandled→verified"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.7.3 差异行操作按钮, quote: "标记核实 … 打开备注输入区，确认后标记为\"已核实\" … 未处理状态可用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 未处理差异经"调整"进入调整中，审批通过后转为已调整
+    formal_spec: {when: "diffStatus == unhandled AND action == 调整", then: "diffStatus → adjusting", on_approve: "diffStatus → adjusted-final"}
+    expected_value: "unhandled→adjusting→adjusted-final"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.7.3 调整审批进度条, quote: "已提交 … 财务审核中 … 已通过"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "审批拒绝路径未定义（拒绝后 diffStatus 回到哪个状态未写）", cluster: 状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: enum
+    description: 对账周期限定三类型：日对账(daily)/周对账(weekly)/月对账(monthly)，各自执行时机不同
+    formal_spec: {key: paymentrecon.period.type, allowed: [daily, weekly, monthly]}
+    expected_value: "3 周期"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.1 对账时效规则, quote: "日对账 … 周对账 … 月对账"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: timing
+    description: 日对账默认在T+1上午06:00-09:00执行，覆盖前一日00:00-23:59的交易
+    formal_spec: {event: daily_recon, offset: "T+1", window: "06:00-09:00", data_range: "前一日 00:00-23:59"}
+    expected_value: "T+1 06:00-09:00"
+    verifiable_pattern: "06:00.*09:00|T\\+1"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.1 对账时效规则, quote: "日对账 T+1 上午（默认 06:00-09:00） 前一日 00:00-23:59 的交易"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 金额精度统一保留小数点后2位（DECIMAL(18,2)）
+    formal_spec: {key: paymentrecon.amount.precision, type: "DECIMAL(18,2)"}
+    expected_value: "DECIMAL(18,2)"
+    verifiable_pattern: "DECIMAL\\(18,2\\)"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.2 金额精度与容差规则, quote: "金额精度 统一保留小数点后 2 位（DECIMAL(18,2)）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 金额精度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: threshold
+    description: 容差阈值默认±0.01%（每10,000元容许±1元误差）
+    formal_spec: {key: paymentrecon.tolerance.default, operator: "<=", value: 0.0001}
+    expected_value: "0.01%"
+    verifiable_pattern: "0\\.01%|±1元"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.2 金额精度与容差规则, quote: "容差阈值 默认 ±0.01%（即每 10,000 元容许 ±1 元误差）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 金额精度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: threshold
+    description: 涉及汇率转换的外币容差放宽至±0.05%
+    formal_spec: {key: paymentrecon.tolerance.foreign, operator: "<=", value: 0.0005}
+    expected_value: "0.05%"
+    verifiable_pattern: "0\\.05%"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.2 金额精度与容差规则, quote: "外币容差 涉及汇率转换时放宽至 ±0.05%（汇率波动空间）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 金额精度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 零差异判定：diff_count=0 且 |diff_amount|<容差阈值 时视为无差异
+    formal_spec: {when: "diff_count == 0 AND abs(diff_amount) < tolerance", then: "视为无差异"}
+    expected_value: "count=0且金额<容差"
+    verifiable_pattern: "diff_count.*0"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.2 金额精度与容差规则, quote: "零差异判定 diff_count = 0 且 |diff_amount| < 容差阈值 → 视为无差异"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 金额精度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 权限与审计矩阵：查看列表(财务_只读+，不留痕)/开始对账单条(财务_操作员+，留痕)/批量对账(财务_主管+，留痕)/标记已核实(财务_操作员+，留痕)/调整金额(财务_主管+，留痕+二级审批)/导出报告(财务_只读+，留痕)
+    formal_spec: {permissions: {view: "财务_只读", start_single: "财务_操作员", batch_recon: "财务_主管", verify: "财务_操作员", adjust: "财务_主管+二级审批", export: "财务_只读"}}
+    expected_value: "6 操作×权限矩阵"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 2.4.3 权限与审计规则, quote: "调整金额 财务_主管 以上 是（且需二级审批）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『二级审批』的具体审批人/审批链未定义", cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: enum
+    description: 差异类型限定三值：缺失(missing)/金额不匹配(amount_mismatch)/时间偏差(time_deviation)
+    formal_spec: {key: paymentrecon.diffType, allowed: [missing, amount_mismatch, time_deviation]}
+    expected_value: "3 类型"
+    verifiable_pattern: "missing.*amount_mismatch.*time_deviation"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.10 数据记录结构·差异明细记录, quote: "`diff_type` ENUM 差异类型（missing/amount_mismatch/time_deviation）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/对账管理_功能概述.rules.yaml#recon.diff_type（值集不同：多一个 supplier_data_missing）", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: condition
+    description: 对账主记录唯一索引：(channel_code, currency, recon_date, period_type) 组合不可重复
+    formal_spec: {unique_key: [channel_code, currency, recon_date, period_type], constraint: "不可重复生成"}
+    expected_value: "四元组唯一"
+    verifiable_pattern: "channel_code.*currency.*recon_date.*period_type"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.10 数据记录结构·对账主记录, quote: "唯一索引：(channel_code, currency, recon_date, period_type)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R18
+    rule_type: api_contract
+    description: 对账主记录实体17字段契约（id/channel_code/channel_name/currency/recon_date/period_type/status/platform_tx_count/platform_total_amount/channel_tx_count/channel_total_amount/diff_count/diff_amount/started_at/completed_at/created_by/created_at/updated_at）
+    formal_spec: {entity: payment_reconciliation, fields: [id, channel_code, channel_name, currency, recon_date, period_type, status, platform_tx_count, platform_total_amount, channel_tx_count, channel_total_amount, diff_count, diff_amount, started_at, completed_at, created_by, created_at, updated_at]}
+    expected_value: "18 字段"
+    verifiable_pattern: "diff_amount"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.10 数据记录结构·对账主记录, quote: "`id` BIGINT 主键 … `updated_at` DATETIME 更新时间"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R19
+    rule_type: condition
+    description: 差异行"标记核实""调整"操作按钮仅在未处理(unhandled)状态可用
+    formal_spec: {when: "diffStatus == unhandled", then: "显示标记核实/调整按钮", else: "隐藏"}
+    expected_value: "仅unhandled可操作"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/支付渠道对账_功能概述.md, section: 6.7.3 差异行操作按钮, quote: "标记核实 … 未处理状态可用 / 调整 … 未处理状态可用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI行为, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,76 @@
+prd_source: 02-分销商端/客户管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 客户标签限定四值：VIP(高价值)/新客户(近30天新增)/活跃(近7天有消费)/沉默(超30天无消费)
+    formal_spec: {key: distributor.customer.tag, allowed: [VIP, 新客户, 活跃, 沉默], definitions: {新客户: "近30天新增客户", 活跃: "近7天有消费客户", 沉默: "超30天无消费客户"}}
+    expected_value: "VIP|新客户|活跃|沉默"
+    verifiable_pattern: "VIP.*新客户.*活跃.*沉默"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户管理_功能概述.md, section: 6.2 标签云侧边栏, quote: "VIP 黄色 高价值客户 / 新客户 绿色 近30天新增客户 / 活跃 蓝色 近7天有消费客户 / 沉默 灰色 超30天无消费客户"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "该『标签』与既有 key customer.status(active/inactive/frozen，账户状态)语义不同轴，未复用；『活跃/沉默』标签为营销分群标签而非账户状态", cluster: 客户分群, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 客户手机号默认脱敏显示（138****5678），可点击切换为完整显示
+    formal_spec: {key: distributor.customer.phone.maskDefault, default: masked, toggle: full}
+    expected_value: "默认脱敏，可切换完整"
+    verifiable_pattern: "默认脱敏显示|可切换完整显示"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户管理_功能概述.md, section: 2.2 业务规则/6.5 手机号可见性切换, quote: "手机号可见性 手机号默认脱敏显示，可切换完整显示"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 隐私保护, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: data_flow
+    description: 切换手机号为完整显示时需记录操作日志
+    formal_spec: {key: distributor.customer.phone.toggleLog, source: "切换完整显示操作", sink: 操作日志, invariant: "每次切换留痕"}
+    expected_value: "切换留痕"
+    verifiable_pattern: "需点击切换.*记录操作日志"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户管理_功能概述.md, section: 6.5 手机号可见性切换, quote: "完整显示 13812345678 需点击切换，记录操作日志"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "记录到哪个操作日志模块（本文档无独立操作日志表）未指明，需核对与《操作日志》模块的字段契约", cluster: 留痕, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 客户详情面板"最近订单"与"发放记录"均展示近5条
+    formal_spec: {key: distributor.customer.detail.recentLimit, orders: 5, deliveries: 5}
+    expected_value: "各5条"
+    verifiable_pattern: "近5笔订单|近5次发放记录"
+    priority: low
+    status: pending
+    source: {file: 02-分销商端/客户管理_功能概述.md, section: 6.4 客户详情滑出面板, quote: "最近订单 近5笔订单列表 / 发放记录 近5次发放记录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI展示, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: data_flow
+    description: 用户通过分销链接下单后自动归入该分销商客户列表
+    formal_spec: {key: distributor.customer.autoCreateOnOrder, source: "分销链接下单", sink: 客户列表, invariant: "首次下单自动创建客户记录"}
+    expected_value: "下单自动成客户"
+    verifiable_pattern: "用户通过分销链接下单后自动成为客户"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/客户管理_功能概述.md, section: 2.1 核心业务链路, quote: "自然下单：用户通过分销链接下单后自动成为客户"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户来源, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

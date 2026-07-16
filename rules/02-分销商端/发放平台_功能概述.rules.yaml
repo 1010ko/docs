@@ -1,0 +1,196 @@
+prd_source: 02-分销商端/发放平台_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销商采购库存状态限定四值：available(可用)/locked(已锁定)/consumed(已消耗)/expired(已过期)
+    formal_spec: {key: distributor.stock.status, allowed: [available, locked, consumed, expired]}
+    expected_value: "available|locked|consumed|expired"
+    verifiable_pattern: "available.*locked.*consumed.*expired"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.8 数据记录结构·库存记录/2.3 库存状态流转, quote: "status ENUM 状态（available/locked/consumed/expired）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 发放工具仅可使用"可用"(available)状态的已采购库存
+    formal_spec: {key: distributor.stock.source.availableOnly, when: "发放工具调用库存", then: "distributor_stock.status == available"}
+    expected_value: "仅可用available库存"
+    verifiable_pattern: "仅可使用.*可用.*状态的已采购库存"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.4 业务规则, quote: "库存来源 仅可使用\"可用\"状态的已采购库存（distributor_stock.status = available）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 发放前先锁定库存，防止并发超发
+    formal_spec: {key: distributor.stock.lockBeforeDeliver, when: "发起发放", then: "先锁定库存(available→locked)再执行发放"}
+    expected_value: "先锁定后发放"
+    verifiable_pattern: "发放前先锁定库存|防止并发超发"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.4 业务规则, quote: "锁定机制 发放前先锁定库存，防止并发超发"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: timing
+    description: 库存锁定超过15分钟未消耗自动释放回available（2.4节全局表述）
+    formal_spec: {key: distributor.stock.lockTimeout.default, event: locked, within: 15, unit: minutes, then: "released to available"}
+    expected_value: "15分钟"
+    verifiable_pattern: "锁定超过15分钟未消耗"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.4 业务规则, quote: "超时释放 锁定超过15分钟未消耗的库存自动释放回\"可用\"状态"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与本文档 2.2 节『库存调用协议』表冲突：该表列出7种工具各自不同的超时时长——余额赠礼『无（即时完成）』、邮箱发放15分钟、权益包24小时、四种抽奖工具『活动结束后释放』，唯独邮箱发放与本条15分钟一致，其余3类均不同；2.4节的『统一15分钟』表述与2.2节的工具级差异化超时自相矛盾，需 PM 澄清是否2.4节仅指邮箱发放场景或为过时表述", cluster: 库存状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 权益包类工具库存超时释放时长为24小时（与2.4节15分钟全局表述不同）
+    formal_spec: {key: distributor.stock.tool.benefitPack.lockTimeout, value: 24, unit: hours}
+    expected_value: "24小时"
+    verifiable_pattern: "权益包.*24小时"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.2 库存调用协议, quote: "权益包 | 按需锁定+按需消耗 | 创建权益包时 | 兑换时逐个消耗 | 24小时"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-分销商端/发放平台_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 抽奖类工具（九宫格/盲盒/大转盘/砸金蛋）库存预锁定于活动开始前，中奖时消耗，活动结束后释放未中奖锁定库存
+    formal_spec: {key: distributor.stock.tool.lottery.lockMode, lock_at: "活动开始前", consume_at: "中奖时", release_at: "活动结束后"}
+    expected_value: "预锁定+中奖消耗+活动结束释放"
+    verifiable_pattern: "预锁定.*中奖消耗|活动结束后释放"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.2 库存调用协议, quote: "九宫格抽奖/开盲盒抽奖/大转盘抽奖/砸金蛋抽奖 | 预锁定+中奖消耗 | 活动开始前 | 中奖时消耗 | 活动结束后释放"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["02-分销商端/发放平台_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 余额赠礼从分销商销售账户扣款，而非从库存池扣减卡密
+    formal_spec: {key: distributor.balanceGift.deduct.source, when: "余额赠礼提交", then: "扣款来源 = 分销商销售账户余额，非 distributor_stock"}
+    expected_value: "扣销售账户余额"
+    verifiable_pattern: "从分销商销售账户扣款|非从库存池扣卡密"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 2.4 业务规则, quote: "余额赠礼扣款 余额赠礼从分销商销售账户扣款，非从库存池扣卡密"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 资金规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 余额赠礼单次赠送金额不得超过分销商账户余额
+    formal_spec: {key: distributor.balanceGift.amount.maxBalance, when: "提交赠送金额", then: "amount <= 分销商账户余额"}
+    expected_value: "不超过账户余额"
+    verifiable_pattern: "单次赠送金额.*不超过账户余额"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.4 余额赠礼·核心字段, quote: "赠送金额 数字输入 是 单次赠送金额，不超过账户余额"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 资金规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: threshold
+    description: 抽奖类发放工具（九宫格/盲盒/大转盘/砸金蛋）配置奖品中奖概率总和≤100%
+    formal_spec: {key: lottery.prob.sum, operator: "<=", value: 100}
+    expected_value: "<=100%"
+    verifiable_pattern: "中奖概率.*总和.?100%|总和≤100%"
+    priority: critical
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.7 抽奖类工具·核心字段, quote: "中奖概率 百分比 是 每个奖品的中奖概率，总和≤100%"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["02-分销商端/抽奖九宫格_功能概述.rules.yaml#R03", "02-分销商端/抽奖盲盒_功能概述.rules.yaml#R03", "02-分销商端/抽奖砸金蛋_功能概述.rules.yaml#R03", "02-分销商端/抽奖转盘_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: "同 key(lottery.prob.sum) 在四份抽奖模板专项文档（九宫格/盲盒/砸金蛋/转盘）均要求『总和必须=100%』，本文档（发放平台，作为四种抽奖工具的统一入口）却写『总和≤100%』——运算符不同（<= vs ==），是否允许<100%时剩余概率归为『谢谢参与』隐含选项，还是文档表述口径不一致，需 PM 裁定权威口径", cluster: 概率校验, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: enum
+    description: 发放记录(delivery_log)状态限定三值：delivered(已交付)/failed(失败)/expired(已过期)
+    formal_spec: {key: distributor.delivery_log.status, allowed: [delivered, failed, expired]}
+    expected_value: "delivered|failed|expired"
+    verifiable_pattern: "delivered.*failed.*expired"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.8 数据记录结构·发放记录, quote: "status string 状态（delivered/failed/expired）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: api_contract
+    description: 发放记录(delivery_log)实体10字段契约
+    formal_spec: {entity: delivery_log, fields: [id, distributor_id, tool_type, product_sku, quantity, target_type, target_info, status, created_at, delivered_at]}
+    expected_value: "10 字段"
+    verifiable_pattern: "delivery_log|target_info"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.8 数据记录结构·发放记录, quote: "id BIGINT 发放记录ID … delivered_at datetime 交付时间"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: api_contract
+    description: 分销商库存记录(distributor_stock)实体7字段契约
+    formal_spec: {entity: distributor_stock, fields: [id, distributor_id, purchase_order_id, product_sku, status, locked_at, consumed_at, valid_until]}
+    expected_value: "7 字段"
+    verifiable_pattern: "distributor_stock|valid_until"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.8 数据记录结构·库存记录, quote: "id BIGINT 库存记录ID … valid_until DATETIME 有效期截止"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: enum
+    description: 权益包发放方式限定二值：兑换码/赠送链接
+    formal_spec: {key: distributor.benefitPack.deliveryMethod, allowed: [兑换码, 赠送链接]}
+    expected_value: "兑换码|赠送链接"
+    verifiable_pattern: "兑换码.*赠送链接"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/发放平台_功能概述.md, section: 6.6 权益包·核心字段, quote: "发放方式 单选 是 兑换码 / 赠送链接"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "需与本批《权益包_功能概述.md》文档交叉核对是否同一实体/同一枚举定义", cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,136 @@
+prd_source: 01-平台端/客户管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 客户类型限定二值：会员(member)/游客(visitor)
+    formal_spec: {key: customer.type, allowed: [member, visitor]}
+    expected_value: "member|visitor"
+    verifiable_pattern: "member.*visitor"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 2.1 客户类型体系, quote: "会员 | `member` | 已注册并具有会员等级的客户 ... 游客 | `visitor` | 未注册或未成为会员的客户"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 客户所属会员等级限定四值：钻石(diamond)/金卡(gold)/银卡(silver)/普通(normal)
+    formal_spec: {key: customer.member_level, allowed: [diamond, gold, silver, normal]}
+    expected_value: "diamond|gold|silver|normal"
+    verifiable_pattern: "钻石会员.*金卡会员.*银卡会员"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 2.2 会员等级体系, quote: "钻石会员 | `diamond` ... 金卡会员 | `gold` ... 银卡会员 | `silver` ... 普通会员 | `normal`"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["会员等级_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "同名术语『会员等级』在本文档为4级(钻石/金卡/银卡/普通)，在《会员等级》《会员管理》两文档为6级(至尊/钻石/铂金/黄金/普通/体验)——即便本文档1.1节已声明『客户』是分销体系终端用户、与商城『会员』是不同体系，但复用完全相同的等级名称『钻石/普通』且级别数不同，极易被误认为同一等级体系，属同名异义典型案例，需模式C裁决措辞或改名区分", cluster: 同名异义, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 客户注册来源限定四值：分销商导入(distributor_import)/分销活动(distribution_activity)/自然流量(direct_traffic)/手动添加(manual_add)
+    formal_spec: {key: customer.source, allowed: [distributor_import, distribution_activity, direct_traffic, manual_add]}
+    expected_value: "4种来源"
+    verifiable_pattern: "distributor_import.*distribution_activity.*direct_traffic"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 2.3 注册来源分类, quote: "分销商导入 | `distributor_import` ... 分销活动 | `distribution_activity` ... 自然流量 | `direct_traffic` ... 手动添加 | `manual_add`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 客户账号状态限定三值：活跃(active)/流失(inactive)/封禁(frozen)
+    formal_spec: {key: customer.status, allowed: [active, inactive, frozen]}
+    expected_value: "active|inactive|frozen"
+    verifiable_pattern: "active.*inactive.*frozen"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 2.4 客户状态机, quote: "活跃 | `active` ... 流失 | `inactive` ... 封禁 | `frozen`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 封禁操作(active→frozen)与解封操作(frozen→active)构成可逆转换，但确认弹窗提示"此操作不可逆"
+    formal_spec: {when: "state == active AND 封禁", then: "state → frozen"}
+    expected_value: "active→frozen"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 6.12 状态切换确认, quote: "封禁 | \"确定要封禁客户 {ID} 吗？此操作不可逆！\" | 活跃→封禁（提示不可逆）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "封禁确认文案宣称『此操作不可逆』，但2.4节状态机图与6.9行操作按钮均显示封禁(frozen)状态存在『解封』操作可回到活跃(active)——文案与实际状态机相互矛盾，需PM澄清封禁是否真正不可逆（若可逆需改文案，若不可逆需去掉解封按钮）", cluster: 客户状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 解封操作——封禁(frozen)状态客户可执行解封变为活跃(active)
+    formal_spec: {when: "state == frozen AND 解封", then: "state → active"}
+    expected_value: "frozen→active"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 6.9 行操作按钮（按状态动态显示）, quote: "封禁 | 查看 / 编辑 / 解封"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 每个客户必须归属于一个分销商（1:N关系，不允许无归属客户）
+    formal_spec: {when: "客户创建/导入", then: "customer.distributor_id 必填且指向已存在分销商"}
+    expected_value: "必归属分销商"
+    verifiable_pattern: "所属分销商.*必填|必须归属"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 2.5 客户与分销商的关系, quote: "每个客户必须归属于一个分销商"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据完整性, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 新增客户校验——用户名必填，手机号必填且为11位格式，所属分销商必填
+    formal_spec: {required_fields: [username, phone], phone_length: 11, distributor_required: true}
+    expected_value: "3项必填+11位手机号"
+    verifiable_pattern: "maxlength=11|11位手机号"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 6.10.1 新增客户弹窗, quote: "用户名：必填 / 手机号：必填，11位手机号格式 / 所属分销商：必填，必须选择一个分销商"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 批量启用/禁用操作需先勾选至少1个客户方可执行
+    formal_spec: {when: "批量启用/批量禁用", then: "至少勾选1项，否则不可执行"}
+    expected_value: "至少勾选1项"
+    verifiable_pattern: "勾选至少1"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/客户管理_功能概述.md, section: 6.4 操作按钮, quote: "批量启用 | 勾选至少1项（非活跃状态） | 批量启用客户，弹出确认框"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

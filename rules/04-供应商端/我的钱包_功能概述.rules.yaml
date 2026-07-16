@@ -1,0 +1,121 @@
+prd_source: 04-供应商端/我的钱包_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 钱包提现门槛：最低提现金额¥1,000，单笔限额¥50,000
+    formal_spec: {key: supplierwallet.withdraw.min, operator: ">=", value: 1000, max_key: supplierwallet.withdraw.max, max_value: 50000}
+    expected_value: "≥¥1,000, ≤¥50,000"
+    verifiable_pattern: "最低.*1,?000|单笔.*50,?000"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/结算管理_功能概述.md#R01(suppliersettle.withdraw.min/max，数值一致)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 钱包提现手续费率0.1%（最低¥1，最高¥200）
+    formal_spec: {key: supplierwallet.withdraw.fee_rate, operator: "==", value: 0.001, min_fee: 1, max_fee: 200}
+    expected_value: "0.1%，¥1~¥200"
+    verifiable_pattern: "0\\.1%.*最低.*1.*最高.*200"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.3 业务规则, quote: "手续费 | 0.1%（最低 ¥1，最高 ¥200）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/结算管理_功能概述.md#R02(suppliersettle.withdraw.fee_rate=0.006，最高¥300)"], preset_violation: null, quality_issue: "PRD原文已自陈两页费率不一致（我的钱包0.1%/最高¥200 vs 结算管理0.6%/最高¥300），需 PM 裁定唯一权威费率并同步代改两份文档", cluster: 提现手续费, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 钱包提现到账时效为工作日9:00-17:00处理，预计1-3个工作日审核并到账
+    formal_spec: {key: supplierwallet.withdraw.eta, weekday_only: true, start: "09:00", end: "17:00", eta_days: "1-3"}
+    expected_value: "1-3个工作日"
+    verifiable_pattern: "1-3.*工作日.*审核并到账"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.3 业务规则, quote: "到账时效 | 工作日 9:00-17:00 处理，预计 1-3 个工作日审核并到账"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/结算管理_功能概述.md#R03(suppliersettle.withdraw.eta，金额分档T+0/T+1/T+3)"], preset_violation: null, quality_issue: "本条为扁平化『1-3个工作日』，结算管理页对同一到账时效按提现金额分档为T+0/T+1/T+3，两文档颗粒度不一致，需 PM 确认唯一权威规则", cluster: 提现时效, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 钱包单日累计提现不超过¥200,000
+    formal_spec: {key: supplierwallet.withdraw.daily_limit, operator: "<=", value: 200000}
+    expected_value: "≤¥200,000/日"
+    verifiable_pattern: "单日.*200,?000"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.3 业务规则, quote: "单日限额 | 单日累计提现不超过 ¥200,000"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "04-供应商端/结算管理_功能概述.md#R04(suppliersettle.withdraw.daily_limit，数值一致)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 钱包资金状态机六态：待结算(pending)→已结算(settled)→冻结中(frozen)→已到账(completed)/已拒绝(rejected)→已解冻(unfrozen)
+    formal_spec: {key: supplierwallet.fund.status, allowed: [pending, settled, frozen, completed, rejected, unfrozen]}
+    expected_value: "6态"
+    verifiable_pattern: "pending.*settled.*frozen.*completed.*rejected.*unfrozen"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.1 资金状态机, quote: "待结算(pending) → 已结算(settled) → 冻结中(frozen) → 已到账(completed) / 已拒绝(rejected) → 已解冻(unfrozen)"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/结算管理_功能概述.md（交易流水状态仅二态：已完成/处理中，颗粒度远小于本条6态资金状态机）"], preset_violation: null, quality_issue: "钱包页资金状态机(6态，含frozen/unfrozen细分)与结算管理页交易流水状态(仅2态：已完成/处理中)对同一资金流转过程的建模颗粒度差异很大，若为同一底层状态机的不同展示层级需说明映射关系，否则视为两套并行未对齐的状态定义", cluster: 资金状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: threshold
+    description: 结算周期按平台与供应商约定执行，通常为T+7~T+15
+    formal_spec: {key: supplierwallet.settlement_cycle_days, min: 7, max: 15}
+    expected_value: "T+7~T+15"
+    verifiable_pattern: "T\\+7.*T\\+15|结算周期.*7.*15"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 2.3 业务规则, quote: "结算周期 | 按平台与供应商约定的结算周期执行（通常为 T+7 ~ T+15）"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["04-供应商端/工作台_功能概述.md#R04(settlement.cycle.days=7，扁平T+7)", "04-供应商端/订单管理_功能概述.md#R09(settlement.cycle.days=7)"], preset_violation: null, quality_issue: "本条为区间(T+7~T+15，按约定浮动)，工作台/订单管理/平台参数管理登记的均为固定值T+7，同一『结算周期』概念在库内存在『固定值』与『区间且可约定』两种口径，需 PM 统一权威定义", cluster: 结算周期, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 结算记录7字段契约（period/cycle/income/fee/actual/status/detailCount），实际到账=收入-手续费
+    formal_spec: {entity: supplierwallet.settlement, fields: [period, cycle, income, fee, actual, status, detailCount], expr: "actual = income - fee"}
+    expected_value: "7字段，actual=income-fee"
+    verifiable_pattern: "实际到账.*收入.*手续费|actual.*income.*fee"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 6.9 数据记录结构·结算记录/6.6 结算记录表格, quote: "实际到账 | 收入 - 手续费，绿色加粗 / `actual` | number | 实际到账"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: 提现记录9字段契约（id/applyTime/amount/fee/actual/bank/bankCode/status/note）
+    formal_spec: {entity: supplierwallet.withdraw_record, fields: [id, applyTime, amount, fee, actual, bank, bankCode, status, note]}
+    expected_value: "9字段"
+    verifiable_pattern: "bankCode.*status.*note|applyTime.*bankCode"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/我的钱包_功能概述.md, section: 6.9 数据记录结构·提现记录, quote: "`id` | string | 申请编号（WD-20260511001） ... `note` | string | 备注（拒绝原因等）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

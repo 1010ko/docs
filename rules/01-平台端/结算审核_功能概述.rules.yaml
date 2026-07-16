@@ -1,0 +1,76 @@
+prd_source: 01-平台端/结算审核_功能概述.md
+rules:
+  - id: R01
+    rule_type: condition
+    description: 审核通过——已接收状态结算单直接进入待支付(pending_payment)状态
+    formal_spec: {when: "结算单状态==已接收 AND 审核通过", then: "state → pending_payment"}
+    expected_value: "已接收→待支付"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算审核_功能概述.md, section: 2.1 定义与定位, quote: "承接「已接收」状态的结算单...审核通过的结算单进入「待支付」状态"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R02", "结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: "《结算管理》定义结算单审核需经过『已接收(received)→财务审核中(financial_review)→待支付(pending_payment)』两步跃迁，本文档描述为『已接收→待支付』一步到位，跳过了财务审核中这一中间态——两文档对同一审核环节的状态机粒度不一致，需模式C裁决权威定义", cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 审核驳回——结算单回到待提交申请(pending_submit)状态
+    formal_spec: {when: "审核驳回", then: "state → pending_submit"}
+    expected_value: "驳回回到待提交申请"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/结算审核_功能概述.md, section: 2.1 定义与定位, quote: "驳回的结算单回到「待提交申请」状态"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: "与《结算管理》R02 描述同一驳回后果，结论一致（非状态粒度冲突），可视为互证", cluster: 结算状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: threshold
+    description: 审核弹窗审核意见——驳回时必填，通过时可选
+    formal_spec: {key: settlementaudit.opinion, required_when: "action == reject"}
+    expected_value: "驳回时必填"
+    verifiable_pattern: "驳回时必填"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算审核_功能概述.md, section: 6.4 审核弹窗, quote: "审核意见 | textarea | 驳回时必填 | 审核意见说明"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 批量审核支持勾选多条结算单后批量通过或批量驳回
+    formal_spec: {when: "勾选多条待审核结算单", then: "支持 批量通过 | 批量驳回"}
+    expected_value: "批量通过|批量驳回"
+    verifiable_pattern: "批量通过|批量驳回"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算审核_功能概述.md, section: 6.3 批量操作, quote: "批量通过 | 勾选多条结算单后批量审核通过 / 批量驳回 | 勾选多条结算单后批量审核驳回"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "批量驳回场景下审核意见（驳回时必填，R03）如何对多条结算单分别填写或统一填写，全文未说明", cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: api_contract
+    description: 审核数据记录结构字段契约（audit_id/settlement_no/audit_status/audit_opinion/auditor/audit_time/payee_info/audit_history）
+    formal_spec: {entity: settlementaudit, fields: [audit_id, settlement_no, audit_status, audit_opinion, auditor, audit_time, payee_info, audit_history]}
+    expected_value: "8 字段"
+    verifiable_pattern: "audit_opinion.*auditor.*audit_time"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/结算审核_功能概述.md, section: 6.5 数据记录结构, quote: "\"audit_id\": \"AUDIT-202605-001\", \"settlement_no\": \"SETTLE-202605-001\", ... \"audit_history\": [...]"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

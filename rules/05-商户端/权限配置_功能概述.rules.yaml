@@ -1,0 +1,46 @@
+prd_source: 05-商户端/权限配置_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 权限模块限定5个：商品管理(3权限项)/订单管理(3)/财务管理(3)/商品授权(2)/账户设置(2)
+    formal_spec: {key: merchantpermcfg.module, allowed: ["商品管理", "订单管理", "财务管理", "商品授权", "账户设置"]}
+    expected_value: "5模块"
+    verifiable_pattern: "商品管理.*订单管理.*财务管理.*商品授权.*账户设置"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/权限配置_功能概述.md, section: 2. 权限模块卡片列表, quote: "1 商品管理…2 订单管理…3 财务管理…4 商品授权…5 账户设置"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本文档5模块划分（商品管理/订单管理/财务管理/商品授权/账户设置）与角色管理_功能概述.md 6.5 功能权限Tab 模块树（工作台/商品管理/订单管理/账号管理/财务管理/权限管理）不一致——两文档均描述商户端权限配置但模块清单不同，需PM确认是否同一权限体系的两个视图", cluster: 权限, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 模块级Toggle开关控制整个模块权限的启用/禁用
+    formal_spec: {when: "toggle module switch", then: "enable/disable entire module permission set"}
+    expected_value: "模块级启用/禁用"
+    verifiable_pattern: "Toggle.*启用.*禁用"
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/权限配置_功能概述.md, section: 5. 业务规则/6. 需求, quote: "模块级开关 Toggle启用/禁用控制整个模块权限"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "模块级Toggle关闭时，模块内已勾选的逐项权限（查看/操作）是保留状态待重新开启后恢复，还是被清空——未定义，直接影响实现的数据保存策略", cluster: 权限, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 每个权限项的"查看"与"操作"两个checkbox独立勾选控制
+    formal_spec: {key: merchantpermcfg.item, fields: [view, operate], independent: true}
+    expected_value: "查看/操作独立"
+    verifiable_pattern: "查看.*操作.*独立|独立.*checkbox"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/权限配置_功能概述.md, section: 5. 业务规则/6. 需求, quote: "逐项勾选 查看/操作独立checkbox"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

@@ -1,0 +1,121 @@
+prd_source: 04-供应商端/结算管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: threshold
+    description: 结算管理页提现门槛：最低提现金额¥1,000，单笔限额¥50,000
+    formal_spec: {key: suppliersettle.withdraw.min, operator: ">=", value: 1000, max_key: suppliersettle.withdraw.max, max_value: 50000}
+    expected_value: "≥¥1,000, ≤¥50,000"
+    verifiable_pattern: "最低.*1,?000|单笔.*50,?000"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "最低¥1,000/单笔¥50,000与我的钱包_功能概述.md#R01(supplierwallet.withdraw.min/max)数值一致，非冲突；但手续费率与到账时效存在冲突见R02/R03", cluster: 提现, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: formula
+    description: 结算管理页提现手续费率0.6%（最低¥1，最高¥300）
+    formal_spec: {key: suppliersettle.withdraw.fee_rate, operator: "==", value: 0.006, min_fee: 1, max_fee: 300}
+    expected_value: "0.6%，¥1~¥300"
+    verifiable_pattern: "0\\.6%.*最低.*1.*最高.*300"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则/6.6.1 申请提现弹窗, quote: "手续费 | 0.6%（最低 ¥1，最高 ¥300）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/我的钱包_功能概述.md#R02(supplierwallet.withdraw.fee_rate=0.001，最高¥200)"], preset_violation: null, quality_issue: "PRD原文已自陈两页费率不一致（结算管理0.6%/最高¥300 vs 我的钱包0.1%/最高¥200），『注意：结算管理页与钱包页在提现费率和快捷金额上存在差异...实际开发中应以产品最终确认为准』——需 PM 裁定唯一权威费率并同步代改两份文档", cluster: 提现手续费, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 结算管理页提现到账时效按金额分档：≥¥10,000享T+0；≥¥5,000为T+1；<¥5,000为T+3
+    formal_spec: {ranges: [{min: 10000, eta: "T+0"}, {min: 5000, max: 9999.99, eta: "T+1"}, {max: 4999.99, eta: "T+3"}]}
+    expected_value: "T+0/T+1/T+3分档"
+    verifiable_pattern: "T\\+0.*10,?000|T\\+1.*5,?000|T\\+3"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则/6.6.1 申请提现弹窗, quote: "到账时效 | ≥¥10,000 享受 T+0 快速到账；≥¥5,000 为 T+1 到账；<¥5,000 为 T+3 到账"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["04-供应商端/我的钱包_功能概述.md#R03(supplierwallet.withdraw.eta，扁平1-3个工作日，无分档)"], preset_violation: null, quality_issue: "结算管理页有金额分档到账时效，我的钱包页仅笼统写『1-3个工作日』，两处对同一『提现到账时效』规则的颗粒度不一致，需 PM 确认唯一权威规则", cluster: 提现时效, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: threshold
+    description: 结算管理页单日累计提现不超过¥200,000
+    formal_spec: {key: suppliersettle.withdraw.daily_limit, operator: "<=", value: 200000}
+    expected_value: "≤¥200,000/日"
+    verifiable_pattern: "单日.*200,?000"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则, quote: "单日限额 | 单日累计提现不超过 ¥200,000"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: formula
+    description: 可用余额 = 总余额 - 冻结金额
+    formal_spec: {key: suppliersettle.available_balance, expr: "total_balance - frozen_amount"}
+    expected_value: "总余额-冻结金额"
+    verifiable_pattern: "可用余额.*总余额.*冻结金额"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 6.6.1 申请提现弹窗校验规则, quote: "不超过可用余额（可用余额 = 总余额 - 冻结金额）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额计算, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 结算管理交易流水类型限定三值：销售(收入)/扣费(支出)/提现(支出)
+    formal_spec: {key: suppliersettle.transaction.type, allowed: [sale, deduction, withdraw]}
+    expected_value: "sale|deduction|withdraw"
+    verifiable_pattern: "销售.*扣费.*提现"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则, quote: "交易类型 | 销售（收入）、扣费（支出）、提现（支出）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交易流水, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 提现处理仅在工作日9:00-17:00进行，节假日顺延
+    formal_spec: {key: suppliersettle.withdraw.processing_window, weekday_only: true, start: "09:00", end: "17:00", holiday_defer: true}
+    expected_value: "工作日9:00-17:00，节假日顺延"
+    verifiable_pattern: "工作日.*9:00.*17:00|节假日顺延"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 2.3 业务规则, quote: "处理时间 | 工作日 9:00-17:00 处理，节假日顺延"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: api_contract
+    description: 交易流水记录12字段契约（id/time/type/typeName/desc/amount/status/statusLabel/order/buyer/account/eta）
+    formal_spec: {entity: suppliersettle.transaction, fields: [id, time, type, typeName, desc, amount, status, statusLabel, order, buyer, account, eta]}
+    expected_value: "12字段"
+    verifiable_pattern: "statusLabel.*buyer|typeName"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/结算管理_功能概述.md, section: 6.7 数据记录结构·交易流水记录, quote: "`id` | string | 记录编号（T001/TXN001等） ... `eta` | string | 预计/实际到账日期（仅提现类型）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

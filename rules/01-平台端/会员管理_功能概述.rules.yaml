@@ -1,0 +1,136 @@
+prd_source: 01-平台端/会员管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 会员状态限定三值：活跃(active)/冻结(frozen)/已过期(expired)
+    formal_spec: {key: member.status, allowed: [active, frozen, expired]}
+    expected_value: "active|frozen|expired"
+    verifiable_pattern: "active.*frozen.*expired"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.3 会员状态机, quote: "活跃 | `active` | 绿色 ... 冻结 | `frozen` | 蓝色 ... 已过期 | `expired` | 红色"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 会员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: MR-05 会员冻结——平台管理员可手动冻结会员账号(active→frozen)，冻结期间暂停所有会员权益
+    formal_spec: {when: "管理员执行冻结操作", then: "state active→frozen; 暂停全部权益"}
+    expected_value: "active→frozen 暂停权益"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-05, quote: "平台管理员可手动冻结会员账号，冻结期间暂停所有会员权益"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 会员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: MR-06 会员过期——会员到期后状态变为"已过期"，需续费或重新激活恢复
+    formal_spec: {when: "member.expire_time reached", then: "state → expired; 需续费/激活方可恢复"}
+    expected_value: "到期→expired"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-06, quote: "会员到期后状态变为\"已过期\"，需续费或重新激活恢复"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 会员状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: MR-02 等级升级——积分达到更高等级门槛时自动升级，升级奖励积分即时发放
+    formal_spec: {when: "member.points >= level.points_threshold(higher)", then: "自动升级 + 即时发放升级奖励积分"}
+    expected_value: "达标即时升级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-02, quote: "积分达到更高等级门槛时自动升级，升级奖励积分即时发放"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "会员等级_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: "与《会员等级》LR-01 描述同一事实(自动升级)，本文档为粗粒度复述，建议以《会员等级》为权威源，本条合并", cluster: 等级升降级, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: MR-03 等级保级——会员有效期内积分不低于当前等级门槛，否则到期后降级
+    formal_spec: {when: "expire_time reached AND points < current_level.points_threshold", then: "触发降级"}
+    expected_value: "未保级则降级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-03, quote: "会员有效期内积分不低于当前等级门槛，否则到期后降级"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "会员等级_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "与《会员等级》LR-02 描述同一事实，建议以《会员等级》为权威源，本条合并", cluster: 等级升降级, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: MR-04 等级降级——到期时积分不足自动降级至匹配的等级，不保留降级前等级
+    formal_spec: {when: "expire_time reached AND points < current_level.points_threshold", then: "降至 max(level where points_threshold <= points)"}
+    expected_value: "降至积分匹配等级"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-04, quote: "到期时积分不足自动降级至匹配的等级，不保留降级前等级"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "会员等级_功能概述.rules.yaml#R07", conflict_with: [], preset_violation: null, quality_issue: "与《会员等级》LR-03 描述同一事实，建议以《会员等级》为权威源，本条合并", cluster: 等级升降级, suggested_action: reject}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: MR-07 手机号唯一——每个会员手机号全局唯一，注册时校验
+    formal_spec: {when: "会员注册", then: "phone 全局唯一"}
+    expected_value: "全局唯一"
+    verifiable_pattern: "手机号.*唯一|phone.*unique"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 2.4 业务规则 MR-07, quote: "每个会员手机号全局唯一，注册时校验"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 会员编辑弹窗：会员名称最多50字符，手机号11位
+    formal_spec: {key: member.edit.constraints, name_maxlength: 50, phone_length: 11}
+    expected_value: "50 / 11位"
+    verifiable_pattern: "maxlength.*50|11位手机号"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 6.7 会员编辑弹窗, quote: "会员名称 | 文本输入 | 是 | 最多50字符 ... 手机号 | 文本输入 | 是 | 11位手机号"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: api_contract
+    description: 会员数据结构 15 字段契约（member_id/name/phone/level/level_no/points/total_points/open_time/expire_time/status/total_orders/total_amount/month_amount/avg_order_amount/total_saved/referral_count）
+    formal_spec: {entity: member, fields: [member_id, name, phone, level, level_no, points, total_points, open_time, expire_time, status, total_orders, total_amount, month_amount, avg_order_amount, total_saved, referral_count]}
+    expected_value: "16 字段"
+    verifiable_pattern: "total_points.*open_time.*expire_time"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/会员管理_功能概述.md, section: 6.8 数据记录结构, quote: "\"member_id\": \"MB001\", \"name\": \"张伟\", ... \"referral_count\": 12"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

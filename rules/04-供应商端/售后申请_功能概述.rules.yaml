@@ -1,0 +1,106 @@
+prd_source: 04-供应商端/售后申请_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 争议状态机限定五态：待处理(pending)/处理中(processing)/协商中(negotiating)/已解决(resolved)/已关闭(closed)
+    formal_spec: {key: supplieraftersale.status, allowed: [pending, processing, negotiating, resolved, closed]}
+    expected_value: "5态"
+    verifiable_pattern: "pending.*processing.*negotiating.*resolved.*closed"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 2.2 争议状态机（5态）, quote: "待处理 | `pending` ... 处理中 | `processing` ... 协商中 | `negotiating` ... 已解决 | `resolved` ... 已关闭 | `closed`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 争议类型限定六值：未收到货(not_received)/卡密无效(card_invalid)/质量问题(quality_issue)/使用问题(usage_issue)/账号问题(usage_account)/其他(other)
+    formal_spec: {key: supplieraftersale.type, allowed: [not_received, card_invalid, quality_issue, usage_issue, usage_account, other]}
+    expected_value: "6值"
+    verifiable_pattern: "not_received.*card_invalid.*quality_issue.*usage_issue.*usage_account.*other"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 2.3 争议类型, quote: "未收到货 | `not_received` ... 卡密无效 | `card_invalid` ... 质量问题 | `quality_issue` ... 使用问题 | `usage_issue` ... 账号问题 | `usage_account` ... 其他 | `other`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 争议优先级4档响应时限：低48小时/中24小时/高12小时/紧急4小时
+    formal_spec: {key: supplieraftersale.priority.response_hours, mapping: {low: 48, medium: 24, high: 12, urgent: 4}}
+    expected_value: "48h/24h/12h/4h"
+    verifiable_pattern: "低.*48小时|中.*24小时|高.*12小时|紧急.*4小时"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 2.4 优先级体系, quote: "低 | `low` ... 48小时内响应 / 中 | `medium` ... 24小时内响应 / 高 | `high` ... 12小时内响应 / 紧急 | `urgent` ... 4小时内响应"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "超出响应时限后的系统行为（是否自动升级/自动判责）未定义，仅争议处理中心（dispute-list.html）的48小时规则有明确『超时默认确认责任』后果，本处4档时限的超时后果空缺", cluster: 争议响应, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 供应商责任认定规则：澄清(非我责)无影响争议关闭；确认我方责任则扣减结算款+记录违约次数+影响评级和分配优先级；超时未响应默认确认责任
+    formal_spec: {outcomes: [{result: clarified, effect: none}, {result: confirmed_responsible, effects: [扣减结算款, 记录违约次数, 影响评级和分配优先级]}, {result: timeout, effect: "默认按confirmed_responsible处理"}]}
+    expected_value: "澄清无影响 / 确认责任三重处罚 / 超时默认确认责任"
+    verifiable_pattern: "澄清.*非我责.*无影响|确认我方责任.*扣减.*记录违约.*影响供应商评级"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 2.6 供应商责任认定规则, quote: "澄清(非我责) | 无影响，争议关闭 / 确认我方责任 | ①扣减对应订单结算款 ②记录违约次数 ③影响供应商评级和后续分配优先级 / 超时未响应 | 默认确认责任，按确认我方责任处理"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "扣减结算款的具体计算方式（全额/部分/按争议涉及金额）未定义", cluster: 责任认定, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: timing
+    description: 平台发起的争议核实供应商需48小时内响应，否则默认确认责任
+    formal_spec: {event: platform_dispute_initiated, within_hours: 48, on_timeout: "默认确认责任"}
+    expected_value: "48小时"
+    verifiable_pattern: "48小时内必须响应|48小时内响应"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 场景SQ-05/6.3.1 责任提示横幅, quote: "时间约束 | 48小时内必须响应，否则默认确认责任"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议核实, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: timing
+    description: 平台对供应商提交的核实结论与证据，最终判定在72小时内完成
+    formal_spec: {event: evidence_submitted, within_hours: 72, action: "平台最终判定"}
+    expected_value: "72小时"
+    verifiable_pattern: "72小时内.*判定"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 场景SQ-05/6.3.5 争议核实指南, quote: "等待平台最终判定（72小时内）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议核实, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 售后争议记录10字段契约（disputeNo/orderNo/productName/buyerName/buyerContact/type/description/createTime/priority/status）
+    formal_spec: {entity: supplieraftersale.record, fields: [disputeNo, orderNo, productName, buyerName, buyerContact, type, description, createTime, priority, status]}
+    expected_value: "10字段"
+    verifiable_pattern: "disputeNo.*buyerContact|priority.*status"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/售后申请_功能概述.md, section: 6.4 数据记录结构·售后争议记录, quote: "`disputeNo` | string | 争议编号 ... `status` | string | 状态(pending/processing/negotiating/resolved/closed)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

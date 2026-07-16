@@ -1,0 +1,91 @@
+prd_source: 01-平台端/分销商管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 分销商等级体系限定四级：铂金(≥¥200,000,T+3)/金牌(¥50,001~200,000,T+5)/黄金(¥10,001~50,000,T+7)/银牌(<¥10,000,T+7)
+    formal_spec: {key: distributor.management.level, allowed: [platinum, gold, gold_alt, silver], thresholds: {platinum: ">=200000", gold: "50001-200000", gold_alt: "10001-50000", silver: "<10000"}}
+    expected_value: "四级"
+    verifiable_pattern: "platinum.*gold.*gold_alt.*silver"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 2.1 分销商等级体系, quote: "铂金 platinum ≥ ¥200,000 T+3 / 金牌 gold ¥50,001 ~ ¥200,000 T+5 / 黄金 gold_alt ¥10,001 ~ ¥50,000 T+7 / 银牌 silver < ¥10,000 T+7"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与分销商等级设置_功能概述.md（普通/铜牌/银牌/金牌/钻石五级，门槛也不同）、分销规则管理_功能概述.md（钻石/白金/黄金/银铜/普通/新入驻六类）均不一致，且『金牌』代码写作 gold_alt 疑似占位命名——本文档自称『分销商等级定义来源于分销商等级设置_功能概述.md』（见2.4关联模块表）但两文档的等级定义完全不同，需 PM 明确以哪份文档为权威源", cluster: 分销商等级, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 新增/编辑分销商表单页（distributor-form.html）"分销等级"字段值域为：VIP分销商/高级分销商/普通分销商/见习分销商
+    formal_spec: {key: distributor.form.level, allowed: [VIP分销商, 高级分销商, 普通分销商, 见习分销商]}
+    expected_value: "4值（与列表页不同命名）"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 6.8 新增/编辑分销商表单页, quote: "基本信息 分销等级 是 VIP分销商/高级分销商/普通分销商/见习分销商"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [R01], preset_violation: null, quality_issue: "同一文档内两处等级枚举完全不同命名——列表页/新增弹窗（6.1-6.6）用『铂金/金牌/黄金/银牌』，独立表单页 distributor-form.html（6.8）用『VIP分销商/高级分销商/普通分销商/见习分销商』，二者既非同名也无法一一对应，属文档内部直接矛盾，需 PM 裁决保留哪套命名", cluster: 分销商等级, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 编辑分销商弹窗中，分销商编号为只读字段，不可修改
+    formal_spec: {when: "form == editDistributor", then: "distributorId.readonly = true"}
+    expected_value: "只读不可改"
+    verifiable_pattern: "readonly|只读"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 6.6.2 编辑分销商弹窗, quote: "分销商编号 文本输入 否（readonly） 分销商编号不可修改"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 批量启用仅对已禁用状态的选中分销商生效，批量禁用仅对已启用状态的选中分销商生效
+    formal_spec: {when: "action == batchEnable", scope: "status == disabled"}
+    expected_value: "按状态筛选生效范围"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 6.3 操作按钮, quote: "批量启用 勾选至少1项（已禁用状态） / 批量禁用 勾选至少1项（已启用状态）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 新增分销商弹窗必填字段：分销商名称/登录账号/联系电话/联系人/分销等级/状态（6项，其余7项选填）
+    formal_spec: {required_fields: [distributorName, loginAccount, phone, contactPerson, level, status]}
+    expected_value: "6 必填/13 总字段"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 6.6.1 新增分销商弹窗, quote: "分销商名称…是 / 登录账号…是 / 联系电话…是 / 联系人…是 / 分销等级…是 / 状态…是"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 编辑分销商弹窗中"重置密码"按钮触发后生成随机密码进行重置
+    formal_spec: {when: "action == resetPassword", then: "password = random_generated"}
+    expected_value: "随机密码"
+    verifiable_pattern: "随机密码|resetPassword"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/分销商管理_功能概述.md, section: 场景FX-03/6.6.2, quote: "可选重置密码（生成随机密码） … 重置密码 按钮 是 生成随机密码重置"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "随机密码生成后如何告知分销商（短信/邮件/页面展示一次）未说明，涉及账号安全，建议 PM 补充下发方式", cluster: 账号安全, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

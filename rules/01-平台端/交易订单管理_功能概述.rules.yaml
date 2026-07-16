@@ -1,0 +1,106 @@
+prd_source: 01-平台端/交易订单管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 交易订单状态限定8态：待支付(pending)/已支付(paid)/已分配(allocated)/履约中(fulfilling)/已完成(completed)/已取消(cancelled)/退款中(refunding)/已失败(failed)
+    formal_spec: {key: txorder.status, allowed: [pending, paid, allocated, fulfilling, completed, cancelled, refunding, failed]}
+    expected_value: "8态"
+    verifiable_pattern: "pending.*paid.*allocated.*fulfilling"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 2.2 订单状态机, quote: "待支付 | `pending` | 订单已创建，等待消费者支付 ... 已失败 | `failed` | 履约失败"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["订单监控_功能概述.rules.yaml#R01", "订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "本文档8态(pending/paid/allocated/fulfilling/completed/cancelled/refunding/failed)与《订单监控》7态(pending-pay/paid/allocated/fulfilling/completed/cancelled/refunding，无failed且pending代码不同)、《订单管理》13态(供应链视角)三份文档描述同一订单实体的状态机却互不一致——三方均引用/涉及 order-monitor.html 同一原型页面，需模式C裁决何者为权威定义", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 分配状态限定三值：已分配(allocated)/未分配(unallocated)/部分分配(partial)
+    formal_spec: {key: txorder.allocation_status, allowed: [allocated, unallocated, partial]}
+    expected_value: "allocated|unallocated|partial"
+    verifiable_pattern: "allocated.*unallocated.*partial"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.4 筛选条件/6.7 数据记录结构, quote: "分配状态 | 下拉选择 | 已分配/未分配/部分分配 ... `allocationStatus` | string | 分配状态（allocated/unallocated/partial）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "订单监控_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与《订单监控》分配状态枚举完全一致，属重复定义，建议合并", cluster: 分配状态枚举, suggested_action: reject}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 已完成率统计口径 = 今日已完成订单数 / 今日所有状态订单总数
+    formal_spec: {key: txorder.completion_rate, formula: "completed / today_total"}
+    expected_value: "62.5%(示例)"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.2 统计卡片（4个核心指标）, quote: "已完成 | 1,786 | 今日已完成订单数 | 绿色成功，完成率62.5%"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "完成率的具体计算口径（分母是否含已取消订单）全文未明确说明，62.5%仅为示例展示值", cluster: 统计口径, suggested_action: edit}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 统计卡片"待处理"= 待支付+已支付待分配的订单数之和
+    formal_spec: {key: txorder.stat.pending, formula: "count(status==pending) + count(status==paid)"}
+    expected_value: "pending + paid"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.2 统计卡片（4个核心指标）, quote: "待处理 | 168 | 待支付+已支付待分配的订单数 | 橙色警示，需关注处理"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: 统计卡片"履约中"= 已分配+履约中的订单数之和
+    formal_spec: {key: txorder.stat.fulfilling, formula: "count(status==allocated) + count(status==fulfilling)"}
+    expected_value: "allocated + fulfilling"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.2 统计卡片（4个核心指标）, quote: "履约中 | 892 | 已分配+履约中的订单数 | 蓝色信息，供应商处理中"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: enum
+    description: 分销链路弹窗结算状态限定三值：待结算/已结算/已冻结
+    formal_spec: {key: txorder.distribution.settlement_status, allowed: [待结算, 已结算, 已冻结]}
+    expected_value: "待结算|已结算|已冻结"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.6.3 分销链路弹窗, quote: "结算状态 | 待结算/已结算/已冻结"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["分销日志_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "《分销日志》定义的佣金结算状态为四值(pending/settled/frozen/cancelled)，本处仅三值且缺『已取消』——需确认本弹窗是否为《分销日志》状态的子集展示或存在遗漏", cluster: 结算状态枚举, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: api_contract
+    description: 交易订单数据记录结构 10 字段契约（orderId/productName/sku/amount/payMethod/supplierName/distributorName/allocationStatus/orderStatus/orderTime）
+    formal_spec: {entity: txorder, fields: [orderId, productName, sku, amount, payMethod, supplierName, distributorName, allocationStatus, orderStatus, orderTime]}
+    expected_value: "10 字段"
+    verifiable_pattern: "allocationStatus.*orderStatus.*orderTime"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/交易订单管理_功能概述.md, section: 6.7 数据记录结构, quote: "`orderId` | string | 订单号（ORD前缀）... `orderStatus` | string | 订单状态（pending/paid/allocated/fulfilling/completed/cancelled/refunding）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "6.7节 orderStatus 枚举注释里漏列了 failed（正文2.2节和6.3 Tab栏均含7种可筛选状态但2.2状态机图有8态），文档内部对状态数存在不一致，属独立于跨文档冲突之外的自相矛盾", cluster: 数据契约, suggested_action: edit}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

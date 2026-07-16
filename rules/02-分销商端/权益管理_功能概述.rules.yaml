@@ -1,0 +1,61 @@
+prd_source: 02-分销商端/权益管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 发放记录类型限定四值：余额赠礼/邮箱发放/权益包/抽奖
+    formal_spec: {key: delivery.record.type, allowed: [余额赠礼, 邮箱发放, 权益包, 抽奖]}
+    expected_value: "余额赠礼|邮箱发放|权益包|抽奖"
+    verifiable_pattern: "余额赠礼.*邮箱发放.*权益包.*抽奖"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/权益管理_功能概述.md, section: 2.1 核心业务链路, quote: "记录类型：余额赠礼/邮箱发放/权益包/抽奖"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放记录, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 发放记录状态限定四值：待处理/发放中/已完成/发放失败
+    formal_spec: {key: delivery.record.status, allowed: [待处理, 发放中, 已完成, 发放失败]}
+    expected_value: "待处理|发放中|已完成|发放失败"
+    verifiable_pattern: "待处理.*发放中.*已完成.*发放失败"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/权益管理_功能概述.md, section: 2.1 核心业务链路/6.4 发放记录表格, quote: "记录状态：待处理/发放中/已完成/发放失败"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放记录, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: data_flow
+    description: 每条发放记录关联 distributor_stock 中的库存消耗记录
+    formal_spec: {source: delivery.record, sink: distributor_stock.consume_log, invariant: "每条发放记录必关联一条库存消耗记录"}
+    expected_value: "发放记录↔库存消耗记录一一关联"
+    verifiable_pattern: "distributor_stock"
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/权益管理_功能概述.md, section: 2.2 业务规则, quote: "库存关联 | 每条发放记录关联 distributor_stock 中的消耗记录"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存关联, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 仅已完成状态的发放记录支持预览权益内容（H5页面/兑换码）
+    formal_spec: {when: "delivery.record.status == 已完成", then: "允许预览权益内容", else: "不可预览"}
+    expected_value: "仅已完成可预览"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 02-分销商端/权益管理_功能概述.md, section: 2.2 业务规则, quote: "权益预览 | 已完成发放的记录支持预览权益内容（H5页面/兑换码）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放记录, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

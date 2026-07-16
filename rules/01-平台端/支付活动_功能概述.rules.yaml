@@ -1,0 +1,151 @@
+prd_source: 01-平台端/支付活动_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 支付活动状态限定四值：进行中(running)/待开始(pending)/已结束(ended)/已暂停(paused)
+    formal_spec: {key: paymentpromo.status, allowed: [running, pending, ended, paused]}
+    expected_value: "running|pending|ended|paused"
+    verifiable_pattern: "running.*pending.*ended.*paused"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.2 活动状态机（4态）, quote: "进行中 `running` … 待开始 `pending` … 已结束 `ended` … 已暂停 `paused`"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 进行中活动经"暂停"操作转为已暂停
+    formal_spec: {when: "status == running AND action == 暂停", then: "status → paused"}
+    expected_value: "running→paused"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.2 活动状态机, quote: "进行中 (running) │ 暂停 ▼ 已暂停 (paused)"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 已暂停活动经"恢复"操作转为进行中
+    formal_spec: {when: "status == paused AND action == 恢复", then: "status → running"}
+    expected_value: "paused→running"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.2 活动状态机, quote: "已暂停 (paused) ──恢复──▶ 进行中"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: timing
+    description: 待开始活动在到达开始时间后自动转为进行中
+    formal_spec: {event: start_time_reached, within: 0, then: "status pending→running"}
+    expected_value: "到期自动生效"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.2 活动状态机, quote: "未到开始时间 ──▶ 待开始 ──到期──▶ 进行中"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "定时任务扫描精度/延迟窗口未定义", cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: timing
+    description: 进行中活动到期或管理员手动结束后转为已结束
+    formal_spec: {event: "expire OR manual_end", then: "status running→ended"}
+    expected_value: "到期/手动→已结束"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.2 活动状态机, quote: "进行中 (running) ──到期/手动结束──▶ 已结束"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: formula
+    description: 四种活动类型的优惠金额计算方式：立减券=固定减免额；折扣=订单金额×(1-折扣率)；满减=满足条件后的减免额；免息分期=原利息总额
+    formal_spec: {key: paymentpromo.discount.formula, values: {instant_discount: "固定减免额", discount: "order_amount * (1 - discount_rate)", full_reduction: "满足条件后的减免额", installment_free: "原利息总额"}}
+    expected_value: "按类型4套公式"
+    verifiable_pattern: "1-折扣率|discount_rate"
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 1.4 活动类型定义, quote: "立减券 … 优惠金额 = 固定减免额 / 折扣 … 优惠金额 = 订单金额 × (1-折扣率) / 满减 … 优惠金额 = 满足条件后的减免额 / 免息分期 … 优惠金额 = 原利息总额"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『免息分期』的『原利息总额』计算口径未定义（分期期数、年化利率、本金均未给出公式），『满减』的『满足条件后的减免额』阶梯规则也未定义——两条公式实质不可执行，需 PM 补齐", cluster: 优惠计算, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 活动类型限定四值：立减券(instant_discount)/折扣(discount)/满减(full_reduction)/免息分期(installment_free)
+    formal_spec: {key: paymentpromo.type, allowed: [instant_discount, discount, full_reduction, installment_free]}
+    expected_value: "4 类型"
+    verifiable_pattern: "instant_discount.*full_reduction.*installment_free"
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 5.7 数据记录结构, quote: "`type` string 活动类型代码（instant_discount/discount/full_reduction/installment_free）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 活动状态-可用操作矩阵：进行中(查看/编辑/暂停)、待开始(查看/编辑/删除)、已结束(仅查看)、已暂停(查看/编辑/恢复/结束)
+    formal_spec: {actions_by_status: {running: [view, edit, pause], pending: [view, edit, delete], ended: [view], paused: [view, edit, resume, end]}}
+    expected_value: "4态×操作矩阵"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 5.5 操作按钮矩阵, quote: "进行中 查看、编辑、暂停 / 待开始 查看、编辑、删除 / 已结束 查看 / 已暂停 查看、编辑、恢复、结束"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 业务规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 新建活动弹窗必填字段：活动名称/活动类型/适用渠道/预算总额/优惠金额或比例/有效期开始/有效期结束；活动描述选填
+    formal_spec: {required_fields: [name, type, channels, budget, discountValue, startDate, endDate], optional_fields: [description]}
+    expected_value: "7 必填 1 选填"
+    verifiable_pattern: null
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 5.6.1 新建活动弹窗, quote: "活动名称…是 / 活动类型…是 / 适用渠道…是 / 预算总额…是 / 优惠金额/比例…是 / 有效期开始…是 / 有效期结束…是 / 活动描述…否"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: '"导出选中"按钮需选中≥1条活动才可用'
+    formal_spec: {when: "action == 导出选中", requires: "selected>=1"}
+    expected_value: "选中≥1条"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 01-平台端/支付活动_功能概述.md, section: 5.4 操作按钮, quote: "导出选中 选中 ≥1 条活动 导出选中的活动数据"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 业务规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

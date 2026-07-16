@@ -1,0 +1,226 @@
+prd_source: 04-供应商端/API回调配置_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 回调端点URL仅支持HTTPS协议，HTTP协议不被接受
+    formal_spec: {key: apicallback.endpoint.protocol, allowed: [https]}
+    expected_value: "https"
+    verifiable_pattern: "HTTPS|https"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.6 安全机制, quote: "仅支持HTTPS协议，HTTP协议不被接受"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 安全机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 所有API调用必须携带签名，签名算法由配置决定，防止请求被篡改
+    formal_spec: {when: "API call issued", then: "request must carry signature per configured sign method"}
+    expected_value: "签名强制"
+    verifiable_pattern: "签名验证|signature"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.6 安全机制, quote: "API调用必须携带签名，签名算法由配置决定"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 安全机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 幂等校验——同一订单多次回调只处理第一次，后续返回已有结果
+    formal_spec: {key: apicallback.idempotency, dedupe_by: order_id, behavior: process_first_only}
+    expected_value: "首次处理，后续复用结果"
+    verifiable_pattern: "幂等|idempoten"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.6 安全机制, quote: "同一订单多次回调只处理第一次，后续返回已有结果"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 安全机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 重新生成密钥对后，旧密钥立即失效，需更新所有调用方
+    formal_spec: {when: "regenerate AppKey/AppSecret", then: "old credentials invalid immediately"}
+    expected_value: "旧密钥立即失效"
+    verifiable_pattern: "旧密钥.*失效|regenerate"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.4 认证配置, quote: "重新生成密钥对后，旧密钥立即失效，需更新所有调用方"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 安全机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: condition
+    description: Token过期后API调用返回401，需重新获取Token
+    formal_spec: {key: apicallback.token.expired.statusCode, operator: "==", value: 401}
+    expected_value: "401"
+    verifiable_pattern: "401"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则, quote: "Token过期后API调用返回401，需重新获取Token"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 认证配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: timing
+    description: 回调默认超时60秒，超时后启动轮询补偿查询结果
+    formal_spec: {key: apicallback.callback.timeout_seconds, operator: "==", value: 60, on_timeout: poll_compensate}
+    expected_value: "60"
+    verifiable_pattern: "60秒|60s"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.6 安全机制, quote: "默认60秒（API供货规则），超时后启动轮询补偿"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "60秒来源标注『API供货规则』——本文档未展开该规则细节，需与自动履约规则_功能概述.md 对照确认口径一致", cluster: 安全机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 签名算法二选一：HMAC-SHA256（默认）/ RSA-SHA256
+    formal_spec: {key: apicallback.sign.method, allowed: [HMAC-SHA256, RSA-SHA256], default: HMAC-SHA256}
+    expected_value: "HMAC-SHA256|RSA-SHA256"
+    verifiable_pattern: "HMAC-SHA256.*RSA-SHA256"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.3 认证与安全机制, quote: "签名算法 二选一 HMAC-SHA256（默认）/ RSA-SHA256"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: enum
+    description: Token有效期三选一：2小时（默认）/ 30分钟 / 24小时
+    formal_spec: {key: apicallback.token.expiry, allowed: ["30min", "2h", "24h"], default: "2h"}
+    expected_value: "30min|2h|24h"
+    verifiable_pattern: "30分钟.*2小时.*24小时|2小时.*30分钟.*24小时"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.3 认证与安全机制, quote: "Token有效期 三选一 2小时（默认）/ 30分钟 / 24小时"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 退款回调通知端点默认禁用，按需启用
+    formal_spec: {key: apicallback.endpoint.refund.default_enabled, operator: "==", value: false}
+    expected_value: "false"
+    verifiable_pattern: "默认禁用"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.2 四个回调端点·端点4, quote: "状态 默认禁用，按需启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 端点配置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 主线路故障时自动切换到备用线路
+    formal_spec: {when: "primary_line == fault", then: "auto switch to backup_line"}
+    expected_value: "主备自动切换"
+    verifiable_pattern: "主备.*切换|failover"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.5 业务规则/6.6 安全机制, quote: "支持主线路和备用线路，主线路故障时自动切换"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "切换判据（故障判定条件、超时阈值）未定义——需 PM 明确『故障』的判定标准", cluster: 连接状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: api_contract
+    description: 4个回调端点固定方法与方向契约：库存同步回调(POST/上游→平台)、卡密获取接口(GET/平台→供应商)、发货结果通知(POST/供应商→平台)、退款回调通知(PUT/平台→供应商)
+    formal_spec: {entity: apicallback.endpoint, endpoints: [{name: 库存同步回调, method: POST, direction: "上游→平台"}, {name: 卡密获取接口, method: GET, direction: "平台→供应商"}, {name: 发货结果通知, method: POST, direction: "供应商→平台"}, {name: 退款回调通知, method: PUT, direction: "平台→供应商"}]}
+    expected_value: "4端点固定method/方向"
+    verifiable_pattern: "库存同步回调.*POST|卡密获取接口.*GET"
+    priority: critical
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 2.2 四个回调端点, quote: "库存同步回调 POST 上游→平台 / 卡密获取接口 GET 平台→供应商 / 发货结果通知 POST 供应商→平台 / 退款回调通知 PUT 平台→供应商"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: api_contract
+    description: API端点数据实体6字段契约（endpointId/name/description/method/url/enabled）
+    formal_spec: {entity: apicallback.endpoint_data, fields: [endpointId, name, description, method, url, enabled]}
+    expected_value: "6字段"
+    verifiable_pattern: "endpointId"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 6.7 数据记录结构·API端点数据, quote: "endpointId string 端点唯一标识…enabled boolean 是否启用"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: api_contract
+    description: 认证配置数据实体4字段契约（appKey/appSecret/signMethod/tokenExpiry）
+    formal_spec: {entity: apicallback.auth_data, fields: [appKey, appSecret, signMethod, tokenExpiry]}
+    expected_value: "4字段"
+    verifiable_pattern: "signMethod"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 6.7 数据记录结构·认证配置数据, quote: "appKey string AppKey（系统分配，只读）…tokenExpiry string Token有效期（30min / 2h / 24h）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: api_contract
+    description: 调用日志数据实体6字段契约（timestamp/method/endpoint/statusCode/responseTime/status）
+    formal_spec: {entity: apicallback.log_data, fields: [timestamp, method, endpoint, statusCode, responseTime, status]}
+    expected_value: "6字段"
+    verifiable_pattern: "responseTime"
+    priority: normal
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 6.7 数据记录结构·调用日志数据, quote: "timestamp string 调用时间…status string 调用结果（success/failed）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 禁用端点以低透明度灰色展示，测试按钮同样禁用
+    formal_spec: {when: "endpoint.enabled == false", then: "render low-opacity gray, disable test button"}
+    expected_value: "禁用态灰显+按钮禁用"
+    verifiable_pattern: null
+    priority: low
+    status: pending
+    source: {file: 04-供应商端/API回调配置_功能概述.md, section: 6.3 回调端点配置, quote: "禁用端点以低透明度灰色展示，测试按钮同样禁用"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: UI行为, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

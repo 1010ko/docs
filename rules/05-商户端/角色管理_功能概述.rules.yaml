@@ -1,0 +1,106 @@
+prd_source: 05-商户端/角色管理_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 商户端预设角色限定5值：超级管理员(super-admin)/运营人员(ops)/财务人员(finance)/只读用户(readonly)/客服人员(cs)
+    formal_spec: {key: merchantoperator.role, allowed: [super-admin, ops, finance, readonly, cs]}
+    expected_value: "5值"
+    verifiable_pattern: "super-admin.*ops.*finance.*readonly.*cs"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 2.2 预设角色, quote: "超级管理员 super-admin…运营人员 ops…财务人员 finance…只读用户 readonly…客服人员 cs"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "05-商户端/操作员列表_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: "与操作员列表文档的 merchantoperator.role 同一枚举，本文档复用同一key而非独立新概念", cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 功能权限矩阵限定7种操作权限：仅看盘/查看/编辑/添加/删除/分配权限/分配用户
+    formal_spec: {key: merchantrole.permission.functional, allowed: [view_only, view, edit, add, delete, assign_permission, assign_user]}
+    expected_value: "7值"
+    verifiable_pattern: "仅看盘.*查看.*编辑.*添加.*删除.*分配权限.*分配用户"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 6.5 功能权限Tab·权限矩阵, quote: "仅看盘…查看…编辑…添加…删除…分配权限…分配用户"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: condition
+    description: 仅看盘权限与其他操作权限互斥——勾选一方自动取消另一方
+    formal_spec: {key: merchantrole.permission.view_only, when: "select view_only", then: "clear other operation perms", reverse: "select other perm clears view_only"}
+    expected_value: "互斥"
+    verifiable_pattern: "自动取消"
+    priority: critical
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: "2.3 \"仅看盘\"互斥逻辑", quote: "勾选\"仅看盘\"→ 自动取消其他操作权限 / 勾选其他操作权限 → 自动取消\"仅看盘\""}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: enum
+    description: 字段权限可见性限定3值：可见/不可见/仅录入人可见
+    formal_spec: {key: merchantrole.field_permission.visibility, allowed: [visible, hidden, creator_only]}
+    expected_value: "3值"
+    verifiable_pattern: "可见.*不可见.*仅录入人可见"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 2.1 RBAC三级权限模型·Level 3, quote: "控制敏感字段的可见性（3种可见性）可见/不可见/仅录入人可见"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 敏感字段清单限定4项：账户余额/充值金额消耗明细/对账单明细/客户联系方式
+    formal_spec: {key: merchantrole.sensitive_fields, allowed: ["账户余额", "充值金额、消耗明细", "对账单明细", "客户联系方式"]}
+    expected_value: "4项"
+    verifiable_pattern: "账户余额.*充值金额.*对账单明细.*客户联系方式"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 6.6 字段权限Tab, quote: "账户余额 / 充值金额、消耗明细 / 对账单明细 / 客户联系方式"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 枚举契约, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 数据权限（Level 4，按商品/订单/客户范围控制）标注"开发中"，尚未实现
+    formal_spec: {key: merchantrole.data_permission, status: not_implemented}
+    expected_value: "not_implemented"
+    verifiable_pattern: "开发中"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 6.3 Tab导航（4个Tab）, quote: "数据权限 按商品/订单/客户范围控制 开发中"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
+    stale_count: 0
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: 添加角色表单必填角色名称、角色编码；状态默认启用；描述选填
+    formal_spec: {required_fields: [roleName, roleCode], optional_fields: [description], defaults: {status: enabled}}
+    expected_value: "2必填+默认启用"
+    verifiable_pattern: "默认启用"
+    priority: normal
+    status: pending
+    source: {file: 05-商户端/角色管理_功能概述.md, section: 6.7 添加角色模态框, quote: "角色名称…是 / 角色编码…是 / 状态 开关 否 默认启用 / 角色描述 文本域 否"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 表单约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
