@@ -328,3 +328,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：全球化配置#R12在本模块实例化，PRD EARS同步补句"}
+  - id: R23
+    rule_type: condition
+    description: 金额型券（满减/无门槛面额）按币种分别配置面额——券适用多地区时按各地区币种分别填写面额档，禁单一¥面额跨币种生效；折扣型券（百分比）币种无关
+    formal_spec: {key: coupon.amount.per_currency, mechanism: per_currency_config, applies_to: [满减面额, 使用门槛], discount_percent: currency_agnostic}
+    expected_value: "金额型按币种配置面额"
+    verifiable_pattern: '按币种分别填写面额|per_currency'
+    priority: critical
+    status: active
+    source: {file: 01-平台端/05-商城运营/优惠券_功能概述.md, section: 3.2 优惠券类型（币种口径注记）, quote: "金额型券按适用地区币种分别配置面额（禁单一¥面额跨币种生效），折扣型券百分比与币种无关"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 券币种口径, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置；资金类critical强制test_pass"}

@@ -3,7 +3,7 @@ rules:
   - id: R01
     rule_type: threshold
     description: 提现门槛——最低提现金额¥1,000
-    formal_spec: {key: supplier_wallet.withdraw.min_amount, value: 1000, unit: CNY}
+    formal_spec: {mechanism: per_currency_config, key: supplier_wallet.withdraw.min_amount, value: 1000, unit: CNY}
     expected_value: "¥1,000"
     verifiable_pattern: '最低提现金额\s*¥1,000'
     priority: critical
@@ -13,12 +13,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置（原CNY值为CNY档初始值）"}
 
   - id: R02
     rule_type: threshold
     description: 提现门槛——单笔提现限额¥50,000
-    formal_spec: {key: supplier_wallet.withdraw.max_amount_single, value: 50000, unit: CNY}
+    formal_spec: {mechanism: per_currency_config, key: supplier_wallet.withdraw.max_amount_single, value: 50000, unit: CNY}
     expected_value: "¥50,000"
     verifiable_pattern: '单笔限额\s*¥50,000'
     priority: critical
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置（原CNY值为CNY档初始值）"}
 
   - id: R03
     rule_type: formula

@@ -197,8 +197,8 @@ rules:
 
   - id: R14
     rule_type: threshold
-    description: 紧急订单加急优先通道EXPRESS适用价格上限¥5,000
-    formal_spec: {key: auto_fulfillment.urgent_order.express_price_max, operator: "<=", value: 5000, unit: CNY}
+    description: 紧急订单加急优先通道EXPRESS适用价格上限¥5,000——2026-07-16 裁决：金额分界按币种分别配置（原¥5,000为CNY档初始值）
+    formal_spec: {mechanism: per_currency_config, key: auto_fulfillment.urgent_order.express_price_max, operator: "<=", value: 5000, unit: CNY}
     expected_value: "≤¥5,000"
     verifiable_pattern: 'EXPRESS.{0,20}≤¥5,000'
     priority: critical
@@ -208,12 +208,12 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 紧急订单通道, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界决定紧急通道分流，属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界决定紧急通道分流，属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
 
   - id: R15
     rule_type: threshold
-    description: 紧急订单高级优先通道PRIORITY适用大额订单（>¥5,000），无上限
-    formal_spec: {key: auto_fulfillment.urgent_order.priority_price_min, operator: ">", value: 5000, unit: CNY}
+    description: 紧急订单高级优先通道PRIORITY适用大额订单（>¥5,000），无上限——2026-07-16 裁决：金额分界按币种分别配置（原¥5,000为CNY档初始值）
+    formal_spec: {mechanism: per_currency_config, key: auto_fulfillment.urgent_order.priority_price_min, operator: ">", value: 5000, unit: CNY}
     expected_value: ">¥5,000，无上限"
     verifiable_pattern: 'PRIORITY.{0,20}大额订单\(>¥5,000\).{0,10}无上限'
     priority: critical
@@ -223,7 +223,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 紧急订单通道, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界决定紧急通道分流，属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界决定紧急通道分流，属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
 
   - id: R16
     rule_type: enum

@@ -2,9 +2,9 @@ prd_source: 01-平台端/14-系统管理/系统参数_功能概述.md
 rules:
   - id: R01
     rule_type: threshold
-    description: 供应商最低结算金额参数值为1000元
-    formal_spec: {key: settlement.min.amount, operator: "=", value: 1000}
-    expected_value: "1000"
+    description: 供应商最低结算金额按币种分别配置（CNY:1000 为 CNY 档初始值），各币种结算单按本币种档判定
+    formal_spec: {key: settlement.min.amount, mechanism: per_currency_config, initial_default: {CNY: 1000}}
+    expected_value: "按币种配置（CNY档初始1000）"
     verifiable_pattern: 'settlement\.min\.amount.*1000'
     priority: critical
     status: active
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
 
   - id: R02
     rule_type: threshold

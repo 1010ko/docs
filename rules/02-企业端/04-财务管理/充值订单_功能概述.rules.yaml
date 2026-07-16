@@ -119,3 +119,17 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 充值订单分页, suggested_action: accept}
     stale_count: 0
     verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+  - id: R09
+    rule_type: condition
+    description: 企业余额按币种分别记账（多币种余额账户）——充值选定币种、消费与商品币种同币种匹配扣减，不同币种余额不互转不混算
+    formal_spec: {key: enterprise_balance.per_currency_ledger, mechanism: per_currency_account, cross_currency_transfer: forbidden, spend_match: same_currency}
+    expected_value: "按币种记账，同币种匹配"
+    verifiable_pattern: '按币种分别记账|同币种匹配扣减'
+    priority: critical
+    status: active
+    source: {file: 02-企业端/04-财务管理/充值订单_功能概述.md, section: 3. 业务逻辑（企业余额多币种注记）, quote: "企业余额按币种分别记账（多币种余额账户），充值时选定币种、消费与所购商品币种同币种匹配扣减，不同币种余额不互转不混算"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业余额币种, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置；原全线CNY为CNY档初始形态；资金类critical强制test_pass"}
