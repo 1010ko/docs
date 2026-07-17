@@ -119,3 +119,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+
+  - id: R09
+    rule_type: condition
+    description: 支付方式名称(name)为多语言字段，按语言库逐语言配置——消费端收银台直接展示给外国用户
+    formal_spec: {key: payment_method.name.i18n, per_language: true, default_language_required: true, fallback: default_language}
+    expected_value: "true"
+    verifiable_pattern: null
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 铁律②（全平台权威）, quote: "任何面向用户展示的文本……均为多语言字段"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式多语言, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "platform-front PayMethodItem(payment.pb.ts:562) 的 name 是普通 string，无 i18n 结构；service 头注释自称「瘦身模型，仅 code/name/type/icon/priority/status」", verified_at: null, stale_source: null, note: "2026-07-17 用户裁决：真项目此处为「待补的欠账」，不是设计意图——保留多语言，按铁律②走。本条属「PRD/铁律 胜过 当前代码实现」的例外，与「代码为权威」5模块（商品列表/商城商品列表/全球化配置/上传策略/存储供应商）不同：支付方式不在该清单内。后端补 i18n 结构前，此规则无法 test_pass 核验"}
