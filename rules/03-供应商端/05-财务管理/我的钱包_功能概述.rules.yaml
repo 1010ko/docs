@@ -7,13 +7,13 @@ rules:
     expected_value: "¥1,000"
     verifiable_pattern: '最低提现金额\s*¥1,000'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置（原CNY值为CNY档初始值）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "¥50,000"
     verifiable_pattern: '单笔限额\s*¥50,000'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "提现门槛 | 最低提现金额 ¥1,000，单笔限额 ¥50,000"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现金额边界属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置（原CNY值为CNY档初始值）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: formula
@@ -37,13 +37,13 @@ rules:
     expected_value: "0.6%，最低¥1，最高¥200"
     verifiable_pattern: '0\.6%.{0,10}最低\s*¥1.{0,10}最高\s*¥200'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "手续费 | 0.6%（最低 ¥1，最高 ¥200）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R03"], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：手续费配置化（用户点名），上限之争消解"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "≤¥200,000/日"
     verifiable_pattern: '单日累计提现不超过\s*¥200,000'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "单日限额 | 单日累计提现不超过 ¥200,000"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "提现限额属资金相关critical，按硬原则4强制test_pass；2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥200,000为CNY档初始值，与R01/R02同批A）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: timing
@@ -67,13 +67,13 @@ rules:
     expected_value: "配置化分档：≥1万T+0/≥5千T+1/<5千T+3（初始默认）"
     verifiable_pattern: 'arrival_policy|按金额分档.*T\+0.*T\+1.*T\+3'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "到账时效 | 工作日 9:00-17:00 处理，预计 1-3 个工作日审核并到账"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "同为\"提现到账时效\"规则，本文档为固定1-3工作日，结算管理_功能概述.rules.yaml#R05为按金额分档T+0/T+1/T+3，两文档模型完全不同（分档vs固定），需人工裁决权威模型", cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：到账时效配置化（与结算管理同源）；扫描修复：spec旧固定模型(arrival_time_fixed)改配置化key与分档结构；2026-07-16 C复扫修复：vp仍精确匹配已废弃固定文案『预计1-3个工作日』，改断言配置化分档机制本身"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "待处理订单保证金+售后冻结金额"
     verifiable_pattern: '待处理订单保证金、售后冻结金额不可提现'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "冻结规则 | 待处理订单保证金、售后冻结金额不可提现"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额构成, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "冻结资金属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "T+7~T+15"
     verifiable_pattern: 'T\+7\s*~\s*T\+15'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "结算周期 | 按平台与供应商约定的结算周期执行（通常为 T+7 ~ T+15）"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "\"通常为\"表述非强约束，具体结算周期由平台与供应商约定，未给出约定规则的边界或默认值，建议补充", cluster: 结算周期, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "约定制周期无法用grep核验固定值，需人工/业务侧核实实际执行周期"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: formula
@@ -112,13 +112,13 @@ rules:
     expected_value: "四项构成"
     verifiable_pattern: '销售收入待结算\s*\+\s*服务费返还\s*\+\s*退款押金释放\s*\+\s*其他收入'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "余额构成 | 销售收入待结算 + 服务费返还 + 退款押金释放 + 其他收入"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 余额构成, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '销售收入待结算\\s*\\+\\s*服务费返还\\s*\\+\\s*退款押金释放\\s*\\+\\s*其他收入' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "pending|settled|frozen|completed|rejected|unfrozen"
     verifiable_pattern: 'pending.*settled.*frozen.*completed.*rejected.*unfrozen'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 8 状态机定义-状态说明, quote: "待结算 | pending ... 已结算 | settled ... 冻结中 | frozen ... 已到账 | completed ... 已拒绝 | rejected ... 已解冻 | unfrozen"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: null, cluster: 资金状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分层各管各对象（资金条目 vs 提现单）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "pending→settled→frozen→{completed,rejected}；rejected→unfrozen"
     verifiable_pattern: '冻结中.{0,10}已到账、已拒绝.{0,20}已拒绝.{0,10}已解冻'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 8 状态机定义-状态说明, quote: "已拒绝 | rejected | 提现审核未通过 | 平台审核拒绝 | 已解冻"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 资金状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及资金，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: enum
@@ -157,13 +157,13 @@ rules:
     expected_value: "全部类型|收入|结算入账|提现|手续费"
     verifiable_pattern: '全部类型/收入/结算入账/提现/手续费'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "类型 | 下拉选择 | 全部类型/收入/结算入账/提现/手续费 | 精准匹配 | 收支明细"}
     extracted_by: ai
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R08"], preset_violation: null, quality_issue: null, cluster: 收支明细, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：交易类型并集统一五类，两文档同表"}
+    verification: {method: "grep_match", command: "grep -rnE '全部类型/收入/结算入账/提现/手续费' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: enum
@@ -172,13 +172,13 @@ rules:
     expected_value: "全部状态|待结算|已结算|审核中"
     verifiable_pattern: '全部状态/待结算/已结算/审核中'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/待结算/已结算/审核中 | 精准匹配 | 结算记录"}
     extracted_by: ai
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：『审核中』订正为 frozen 展示别名，筛选枚举与状态机对齐"}
+    verification: {method: "grep_match", command: "grep -rnE '全部状态/待结算/已结算/审核中' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: enum
@@ -187,13 +187,13 @@ rules:
     expected_value: "全部状态|审核中|已通过|已拒绝|已到账"
     verifiable_pattern: '全部状态/审核中/已通过/已拒绝/已到账'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.2 筛选查询区, quote: "状态 | 下拉选择 | 全部状态/审核中/已通过/已拒绝/已到账 | 精准匹配 | 提现记录"}
     extracted_by: ai
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：筛选文案与提现五态建立显式映射（资金分层裁决延伸）"}
+    verification: {method: "grep_match", command: "grep -rnE '全部状态/审核中/已通过/已拒绝/已到账' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R14
     rule_type: enum
@@ -202,13 +202,13 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.3.3 提现记录列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R13", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条.{0,20}10/20/50条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: condition
@@ -217,13 +217,13 @@ rules:
     expected_value: "默认时间倒序，可切换升降序"
     verifiable_pattern: '默认按时间倒序.{0,10}支持升序/降序切换'
     priority: low
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 7.3 数据列表-交互说明, quote: "排序：点击表头排序图标，支持升序/降序切换；默认按时间倒序"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认按时间倒序.{0,10}支持升序/降序切换' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R16
     rule_type: enum
@@ -232,13 +232,13 @@ rules:
     expected_value: "10000|30000|50000|全部提现"
     verifiable_pattern: '¥10,000.{0,5}¥30,000.{0,5}¥50,000.{0,5}全部提现'
     priority: low
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-提现申请弹窗交互, quote: "点击快捷金额按钮（¥5,000/¥10,000/¥30,000/¥50,000/全部提现）自动填充"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["结算管理_功能概述.rules.yaml#R16"], preset_violation: null, quality_issue: "与结算管理_功能概述.rules.yaml#R16快捷金额选项（1万/3万/5万/全部）数值集不同，同一\"快捷提现金额\"UI配置在两文档不一致，优先级低但建议统一", cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：快捷金额两文档统一；扫描修复：allowed残留5000档删除(与description一致)；2026-07-16 C复扫修复：ev/vp残留已删除的¥5,000档，与结算管理#R16口径统一"}
+    verification: {method: "grep_match", command: "grep -rnE '¥10,000.{0,5}¥30,000.{0,5}¥50,000.{0,5}全部提现' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R17
     rule_type: condition
@@ -247,13 +247,13 @@ rules:
     expected_value: ">0且≥1000且≤可用余额且≤50000"
     verifiable_pattern: '金额>0、≥¥1,000、≤可用余额、单笔≤¥50,000'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-提现申请弹窗交互, quote: "提交时前端校验：金额>0、≥¥1,000、≤可用余额、单笔≤¥50,000；校验失败时Toast提示具体原因并定位到错误字段"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "结算管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 提现规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "表单校验属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R18
     rule_type: condition
@@ -262,10 +262,10 @@ rules:
     expected_value: "开户银行+开户名+银行卡号必填，开户支行选填"
     verifiable_pattern: '开户银行下拉必填.{0,20}开户名文本必填.{0,20}银行卡号文本必填.{0,20}开户支行选填'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 10.2 特殊交互-添加银行账户弹窗交互, quote: "开户银行下拉必填（枚举10家主流银行），开户名文本必填（需与实名一致），银行卡号文本必填，开户支行选填"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 银行账户管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原『枚举10家主流银行』为原型演示数据，清单改由出款通道能力动态提供"}
+    verification: {method: "grep_match", command: "grep -rnE '开户银行下拉必填.{0,20}开户名文本必填.{0,20}银行卡号文本必填.{0,20}开户支行选填' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

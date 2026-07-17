@@ -7,13 +7,13 @@ rules:
     expected_value: "image|video|document|audio"
     verifiable_pattern: '图片 \| `image`.*视频 \| `video`.*文档 \| `document`.*音频 \| `audio`'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.1 素材类型定义, quote: "图片 | `image` | jpg/png/gif/webp/svg | 单张 ≤ 10MB\n视频 | `video` | mp4/mov/webm | 单个 ≤ 200MB\n文档 | `document` | pdf/doc/xls/ppt/zip | 单个 ≤ 50MB\n音频 | `audio` | mp3/wav/aac | 单个 ≤ 20MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '图片 \\| `image`.*视频 \\| `video`.*文档 \\| `document`.*音频 \\| `audio`' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "≤10MB"
     verifiable_pattern: '图片 \| `image` \| jpg/png/gif/webp/svg \| 单张 ≤ 10MB'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.1 素材类型定义, quote: "图片 | `image` | jpg/png/gif/webp/svg | 单张 ≤ 10MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '图片 \\| `image` \\| jpg/png/gif/webp/svg \\| 单张 ≤ 10MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "≤200MB"
     verifiable_pattern: '视频 \| `video` \| mp4/mov/webm \| 单个 ≤ 200MB'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.1 素材类型定义, quote: "视频 | `video` | mp4/mov/webm | 单个 ≤ 200MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '视频 \\| `video` \\| mp4/mov/webm \\| 单个 ≤ 200MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "≤50MB"
     verifiable_pattern: '文档 \| `document` \| pdf/doc/xls/ppt/zip \| 单个 ≤ 50MB'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.1 素材类型定义, quote: "文档 | `document` | pdf/doc/xls/ppt/zip | 单个 ≤ 50MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '文档 \\| `document` \\| pdf/doc/xls/ppt/zip \\| 单个 ≤ 50MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≤20MB"
     verifiable_pattern: '音频 \| `audio` \| mp3/wav/aac \| 单个 ≤ 20MB'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.1 素材类型定义, quote: "音频 | `audio` | mp3/wav/aac | 单个 ≤ 20MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '音频 \\| `audio` \\| mp3/wav/aac \\| 单个 ≤ 20MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "最大3级/同级≤200个/名称1-50字符"
     verifiable_pattern: '最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.2 文件夹层级结构, quote: "最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材文件夹约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "名称1-20字符/单素材≤20标签/总数≤1000/12种预设色"
     verifiable_pattern: '标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.3 标签体系, quote: "标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材标签约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "保留最近10个版本，仅图片支持版本对比"
     verifiable_pattern: '替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.4 版本管理机制, quote: "替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材版本管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "ref_count=0才能彻底删除"
     verifiable_pattern: 'ref_count > 0 时禁止彻底删除，并提示"该素材被N处引用，请先解除引用"'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 3.5 引用追踪机制, quote: "ref_count > 0 时禁止彻底删除，并提示\"该素材被N处引用，请先解除引用\"。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材引用追踪, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'ref_count > 0 时禁止彻底删除，并提示\"该素材被N处引用，请先解除引用\"' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: enum
@@ -142,13 +142,13 @@ rules:
     expected_value: "draft|pending_review|published|rejected|offline|archived|trashed"
     verifiable_pattern: '草稿 \| `draft`.*待审核 \| `pending_review`.*已发布 \| `published`.*审核不通过 \| `rejected`.*下架 \| `offline`.*已归档 \| `archived`.*回收站 \| `trashed`'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "草稿 | `draft` | 素材已上传但未提交审核 | 提交审核 / 编辑 / 删除 | 否\n待审核 | `pending_review` | 已提交审核，等待审核人员处理 | 审核通过 / 审核不通过 / 撤回 | 否\n已发布 | `published` | 审核通过，可被各业务模块引用 | 下架 / 编辑（新版本）/ 删除 | 否\n审核不通过 | `rejected` | 审验未通过，需修改后重新提交 | 回到草稿 / 查看原因 | 否\n下架 | `offline` | 已发布的素材被下架 | 重新提交审核 / 删除 | 否\n已归档 | `archived` | 素材已归档，不可再被新场景引用 | 查看详情 / 彻底删除 | 否\n回收站 | `trashed` | 素材已软删除，30天内可恢复 | 恢复 / 彻底删除 | 否"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '草稿 \\| `draft`.*待审核 \\| `pending_review`.*已发布 \\| `published`.*审核不通过 \\| `rejected`.*下架 \\| `offline`.*已归档 \\| `archived`.*回收站 \\| `trashed`' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: "30天后自动彻底删除"
     verifiable_pattern: '软删除后保留30天，超过30天由定时任务自动彻底删除'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 7.3.4 回收站视图, quote: "回收站规则：软删除后保留30天，超过30天由定时任务自动彻底删除，恢复后素材回到原来的状态和文件夹，彻底删除需二次确认。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材回收站, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '软删除后保留30天，超过30天由定时任务自动彻底删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "最少10字"
     verifiable_pattern: '要求填写驳回原因（最少10字），将素材状态变更为"审核不通过"'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 平台管理员查看待审核素材并点击审核不通过] 系统 SHALL 要求填写驳回原因（最少10字），将素材状态变更为\"审核不通过\"。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '要求填写驳回原因（最少10字），将素材状态变更为\"审核不通过\"' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "仅草稿状态可批量提交审核"
     verifiable_pattern: '批量提交审核仅对"草稿"状态素材生效，其他状态素材被跳过并提示'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 10.2.3 批量操作交互, quote: "批量提交审核仅对\"草稿\"状态素材生效，其他状态素材被跳过并提示"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '批量提交审核仅对\"草稿\"状态素材生效，其他状态素材被跳过并提示' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R14
     rule_type: threshold
@@ -202,13 +202,13 @@ rules:
     expected_value: "并发5个文件"
     verifiable_pattern: '点击"开始上传"后逐个上传，支持并发5个文件，超出排队等待'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 10.2.5 上传弹窗交互, quote: "点击\"开始上传\"后逐个上传，支持并发5个文件，超出排队等待"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '点击\"开始上传\"后逐个上传，支持并发5个文件，超出排队等待' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: threshold
@@ -217,13 +217,13 @@ rules:
     expected_value: "≤10个"
     verifiable_pattern: '支持输入多个URL（单次最多10个）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 10.2.6 URL导入弹窗交互, quote: "支持输入多个URL（单次最多10个）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '支持输入多个URL（单次最多10个）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R16
     rule_type: threshold
@@ -232,13 +232,13 @@ rules:
     expected_value: "50"
     verifiable_pattern: '默认每页展示50条素材'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 10.1 全局交互, quote: "分页交互：默认每页展示50条素材，滚动到底部支持无限滚动或分页加载。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认每页展示50条素材' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R17
     rule_type: condition
@@ -247,10 +247,10 @@ rules:
     expected_value: "名称1-200字符必填，描述0-500字符"
     verifiable_pattern: '素材名称 \| 修改素材显示名称 \| 1-200字符，不能为空.*描述信息 \| 添加素材描述文字 \| 0-500字符'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/素材库管理_功能概述.md, section: 7.3.3 详情侧边栏（右侧滑出，宽度480px）, quote: "素材名称 | 修改素材显示名称 | 1-200字符，不能为空\n描述信息 | 添加素材描述文字 | 0-500字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '素材名称 \\| 修改素材显示名称 \\| 1-200字符，不能为空.*描述信息 \\| 添加素材描述文字 \\| 0-500字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

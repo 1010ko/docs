@@ -7,13 +7,13 @@ rules:
     expected_value: "8个业务域分组，营销管理默认已禁用"
     verifiable_pattern: '会员管理.*订单管理.*商品管理.*财务管理.*系统管理.*供应链管理.*营销管理.*风控管理'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 3.2 权限分组与权限点, quote: "会员管理 | 5 | 已启用 | ...\n订单管理 | 6 | 已启用 | ...\n商品管理 | 5 | 已启用 | ...\n财务管理 | 3 | 已启用 | ...\n系统管理 | 6 | 已启用 | ...\n供应链管理 | 6 | 已启用 | ...\n营销管理 | 4 | 已禁用 | ...\n风控管理 | 5 | 已启用 | ..."}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限分组, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "无运行时状态（静态定义）"
     verifiable_pattern: 'required_permission|perm\.v1'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 8. 状态机定义, quote: "启用 | `active` | 分组可用，权限点可分配给角色 | 新增/启用操作 | 停用（停用操作）、已删除（删除）\n停用 | `inactive` | 分组不可用，权限点不再可分配 | 停用操作 | 启用（启用操作）\n已删除 | `deleted` | 分组已删除 | 删除操作 | 无"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限分组状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(代码为准)：iam无权限分组实体，权限=proto-option静态定义不可停用/删除；三态与角色同源虚构，同款裁决延伸"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: api_contract
@@ -37,13 +37,13 @@ rules:
     expected_value: "三段码，操作段英文单词，权威源=proto option 扫描"
     verifiable_pattern: 'required_permission'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 3.3 权限码模型（权威源 = 代码 proto 标注）, quote: "权限码为三段字符串码 端:模块:操作（如 admin:role:create、admin:supplier:status），标注在各 rpc 的 proto method option（perm.v1.required_permission）上，服务启动期扫描派生权限点清单——proto 标注是唯一权威源"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限操作编码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：代码为准——原 C/R/U/D/E/A/S 字母码表与角色管理七操作字母表均为原型虚构，两文档 3.3 节已按 backend pkg/perm + api/perm/v1/perm.proto 实现模型重写"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "分组禁用→权限点不可勾选+已分配角色权限同步失效"
     verifiable_pattern: '权限分组处于"禁用"状态.*系统 SHALL 将该分组下所有权限点置为不可勾选状态，且已分配的角色权限同步失效'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 9.4 需求（EARS格式）, quote: "[WHEN 权限分组处于\"禁用\"状态] 系统 SHALL 将该分组下所有权限点置为不可勾选状态，且已分配的角色权限同步失效。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限分组状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,10 +67,10 @@ rules:
     expected_value: "变更需点击保存才生效"
     verifiable_pattern: '权限点复选框的变更仅在点击"保存权限配置"后才真正生效'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/13-权限管理/权限配置_功能概述.md, section: 10.2 特殊交互, quote: "复选框状态：权限点复选框的变更仅在点击\"保存权限配置\"后才真正生效，变更期间分组头部显示未保存标识。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限分组配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '权限点复选框的变更仅在点击\"保存权限配置\"后才真正生效' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

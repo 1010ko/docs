@@ -7,13 +7,13 @@ rules:
     expected_value: "7天|30天，默认7天"
     verifiable_pattern: '时间范围 \| 支持7天/30天切换，默认7天'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.2 投放趋势图, quote: "时间范围 | 支持7天/30天切换，默认7天"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放概览展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '时间范围 \\| 支持7天/30天切换，默认7天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: formula
@@ -22,13 +22,13 @@ rules:
     expected_value: "转化价值/消耗金额"
     verifiable_pattern: 'ROI.*投资回报率 = 转化价值 / 消耗金额'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "ROI | `col-roi` | 投资回报率 = 转化价值 / 消耗金额，右对齐"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放概览计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'ROI.*投资回报率 = 转化价值 / 消耗金额' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: formula
@@ -37,13 +37,13 @@ rules:
     expected_value: "转化次数/UV"
     verifiable_pattern: '今日转化率.*当日转化次数 / UV'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.1 统计卡片, quote: "今日转化率 | 3.85% | % | 当日转化次数 / UV | orange"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "../12-投放管理/投放链接_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: 与../投放链接_功能概述.rules.yaml#R05（转化率=转化次数/UV×100%）为同一公式的两处独立表述，语义等价，非冲突, cluster: 投放概览计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '今日转化率.*当日转化次数 / UV' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "默认按消耗金额降序"
     verifiable_pattern: '默认排序：按消耗金额降序排列'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "默认排序：按消耗金额降序排列"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放概览展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认排序：按消耗金额降序排列' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '分页：默认每页10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.3 渠道效果对比列表, quote: "分页：默认每页10条，支持页码切换和每页条数调整"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放概览展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '分页：默认每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,10 +82,10 @@ rules:
     expected_value: "消耗上升=红色，下降=绿色（与常规指标相反）"
     verifiable_pattern: '投放消耗上升时使用红色箭头（提示成本增加），下降时使用绿色箭头'
     priority: low
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放概览_功能概述.md, section: 7.1 统计卡片, quote: "投放消耗上升时使用红色箭头（提示成本增加），下降时使用绿色箭头"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放概览展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '投放消耗上升时使用红色箭头（提示成本增加），下降时使用绿色箭头' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

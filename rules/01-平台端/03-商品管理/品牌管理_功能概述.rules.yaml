@@ -7,13 +7,13 @@ rules:
     expected_value: "50"
     verifiable_pattern: 'brand.{0,15}name.{0,15}50'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 3.1 品牌字段定义, quote: "品牌名称 | string | 是 | 品牌展示名称 | 最大50字符，全局唯一"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 品牌字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'brand.{0,15}name.{0,15}50' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "该品牌已存在"
     verifiable_pattern: '该品牌已存在'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 8.2 边界条件, quote: "品牌名称重复 | 提示\"该品牌已存在\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 品牌字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '该品牌已存在' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "active|inactive"
     verifiable_pattern: 'active|inactive'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 8. 状态机定义, quote: "启用 | active | 品牌正常使用，可在商品管理中选择 | 新建默认/手动启用 | 禁用（手动禁用）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 品牌状态管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "已有商品不受影响"
     verifiable_pattern: '不在商品管理.{0,10}(新增|编辑).{0,10}(可选|显示)|已有商品不受影响'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 3.2 品牌状态规则, quote: "禁用 | inactive | 品牌暂停使用 | 不在商品管理新增/编辑中可选，已有商品不受影响"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 品牌状态管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "\"不影响已有商品\"属于负向断言，需专项回归测试而非简单grep"}
+    verification: {method: "grep_match", command: "grep -rnE '不在商品管理.{0,10}(新增|编辑).{0,10}(可选|显示)|已有商品不受影响' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: threshold
@@ -67,10 +67,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'pageSize.{0,10}10'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/03-商品管理/品牌管理_功能概述.md, section: 13.1 全局交互, quote: "分页交互：默认每页 10 条，支持页码切换、上一页/下一页。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 品牌列表分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'pageSize.{0,10}10' /home/nb6/project/fulomax/backend", test: null, code_hash: "46cc3be789052770", evidence: "/home/nb6/project/fulomax/backend/api/order/v1/order.pb.go:11379", verified_at: null, stale_source: null, note: null}

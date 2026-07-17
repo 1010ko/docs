@@ -7,13 +7,13 @@ rules:
     expected_value: "系统通知/订单通知/风控告警/营销通知"
     verifiable_pattern: '系统通知.*订单通知.*风控告警.*营销通知'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.2.1 通知列表Tab - 筛选条件, quote: "全部类型 / 系统通知 / 订单通知 / 风控告警 / 营销通知"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '系统通知.*订单通知.*风控告警.*营销通知' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "站内信/邮件"
     verifiable_pattern: '站内信.*邮件'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "该模块支持站内信、邮件两种通知渠道"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '站内信.*邮件' /home/nb6/project/fulomax/backend", test: null, code_hash: "dbe84e1fb9419323", evidence: "/home/nb6/project/fulomax/backend/admin_plan/测试流程总览.md:122", verified_at: null, stale_source: null, note: null}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "启用"
     verifiable_pattern: '渠道.*默认状态.*启用'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "站内信 | 平台内部消息通知 | 启用 | 系统通知/订单通知/风控告警子开关"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '渠道.*默认状态.*启用' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "系统通知/订单通知/风控告警均启用"
     verifiable_pattern: '站内信子渠道.*系统通知.*启用.*订单通知.*启用.*风控告警.*启用'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "**站内信子渠道**：系统通知（启用）、订单通知（启用）、风控告警（启用）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '站内信子渠道.*系统通知.*启用.*订单通知.*启用.*风控告警.*启用' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "smtp.fulomax.com:587, noreply@fulomax.com"
     verifiable_pattern: 'smtp\.fulomax\.com.*587.*noreply@fulomax\.com'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.2 通知渠道配置, quote: "**邮件默认配置**：SMTP服务器 `smtp.fulomax.com`、端口 `587`、发件人 `noreply@fulomax.com`"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'smtp\\.fulomax\\.com.*587.*noreply@fulomax\\.com' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "pending/sent/failed"
     verifiable_pattern: 'pending.*sent.*failed'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 8. 状态机定义, quote: "待发送 | `pending` | 通知已创建，等待发送 | 创建通知时选择定时发送，或发送队列排队中 | 已发送、发送失败"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'pending.*sent.*failed' /home/nb6/project/fulomax/backend", test: null, code_hash: "9b10c82ad2088b0b", evidence: "/home/nb6/project/fulomax/backend/app/resource/ent/storageevent.go:30", verified_at: null, stale_source: null, note: null}
 
   - id: R07
     rule_type: data_flow
@@ -97,13 +97,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 8. 状态机定义, quote: "发送失败 | `failed` | 通知发送失败 | 发送操作失败（网络/配置/服务商问题） | 已发送（重发成功）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "无 verifiable_pattern 且非 critical"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "标题/类型/发送方式(≥1)/接收对象/内容"
     verifiable_pattern: '必填字段.*通知标题.*通知类型.*发送方式.*接收对象.*通知内容'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.2.4 新建通知弹窗交互, quote: "必填字段：通知标题、通知类型、发送方式（至少选一项）、接收对象、通知内容"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '必填字段.*通知标题.*通知类型.*发送方式.*接收对象.*通知内容' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '定时发送.*要求选择未来的发送时间'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 平台管理员选择\"定时发送\"] 系统 SHALL 展示日期时间选择器，要求选择未来的发送时间。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '定时发送.*要求选择未来的发送时间' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "删除需二次确认，已读无需确认"
     verifiable_pattern: '批量删除需二次确认|批量标记已读无需确认'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.2.8 批量操作交互, quote: "批量删除需二次确认，提示\"确定要删除选中的N条通知吗？\"\n批量标记已读无需确认，操作后立即更新状态并展示Toast。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '批量删除需二次确认|批量标记已读无需确认' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "见分状态列表"
     verifiable_pattern: '已发送.*查看.*编辑.*删除|待发送.*查看.*编辑.*立即发送.*删除|发送失败.*查看.*重发.*删除'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.3.1 通知列表表格（8列）, quote: "已发送：查看 / 编辑 / 删除\n待发送：查看 / 编辑 / 立即发送 / 删除\n发送失败：查看 / 重发 / 删除"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '已发送.*查看.*编辑.*删除|待发送.*查看.*编辑.*立即发送.*删除|发送失败.*查看.*重发.*删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "{{变量名}}"
     verifiable_pattern: '\{\{[a-zA-Z_]+\}\}'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 3.3 通知模板变量, quote: "模板支持变量占位符（`{{变量名}}`格式），常用变量包括：`{{date}}`、`{{time}}`、`{{user_name}}`..."}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "第11.1/11.2节的站内信/邮件模板变量语法为单花括号{order_no}，与3.3节声明的双花括号{{变量名}}格式不一致，同文档两套变量占位符语法并存，需人工确认权威格式", cluster: 通知模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：双花括号 {{变量名}} 为权威格式，第11节55处单花括号已全文统一"}
+    verification: {method: "grep_match", command: "grep -rnE '\\{\\{[a-zA-Z_]+\\}\\}' /home/nb6/project/fulomax/backend", test: null, code_hash: "4f9b1a5055a3cb40", evidence: "/home/nb6/project/fulomax/backend/admin_plan/postman/55_reconciliation_management.md:10", verified_at: null, stale_source: null, note: null}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "4个"
     verifiable_pattern: '预置4个默认模板'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.3.2 通知模板列表, quote: "预置4个默认模板："}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知模板, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '预置4个默认模板' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R14
     rule_type: condition
@@ -202,13 +202,13 @@ rules:
     expected_value: "禁用后不发新通知，历史记录不变"
     verifiable_pattern: '渠道禁用后.*不再发送新通知.*不影响历史记录'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10. 业务流程图（业务规则）, quote: "5. 渠道禁用后，该渠道不再发送新通知，不影响历史记录"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '渠道禁用后.*不再发送新通知.*不影响历史记录' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: threshold
@@ -217,13 +217,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: low
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 10.1 全局交互, quote: "分页交互：通知列表底部展示分页组件，默认每页10条。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知类型与渠道, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
   - id: R16
     rule_type: condition
     description: 外部触达通知（接收对象含全体会员等外部用户或邮件外发）模板内容按语言库逐语言配置——默认语言必填缺失降级，按接收人语言偏好发送；内部通知可单语言（铁律②实例化）
@@ -231,13 +231,13 @@ rules:
     expected_value: "外部触达逐语言，内部单语言可"
     verifiable_pattern: '逐语言配置.*语言偏好'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHERE 接收对象含外部用户（全体会员等）或邮件外发] 系统 SHALL 要求模板/内容按语言库逐语言配置（默认语言必填，缺失降级），发送时按接收人语言偏好选择语言版本（铁律②）"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：受众分层——外部触达强制多语言，内部通知豁免"}
+    verification: {method: "grep_match", command: "grep -rnE '逐语言配置.*语言偏好' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
   - id: R17
     rule_type: enum
     description: 系统通知可选公告标签三值——紧急/系统/更新（仅type=system，供工作台公告区展示；补齐工作台R06标签的数据流上游）
@@ -245,10 +245,10 @@ rules:
     expected_value: "紧急|系统|更新（可选，仅系统通知）"
     verifiable_pattern: '公告标签.*紧急/系统/更新'
     priority: low
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/通知管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "类型为系统通知时另提供可选『公告标签』（紧急/系统/更新，供工作台公告区展示，2026-07-16 补齐与工作台标签的数据流闭环）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 通知公告标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：工作台公告标签(紧急/系统/更新)此前上游无产生源，通知侧补可选字段闭环"}
+    verification: {method: "grep_match", command: "grep -rnE '公告标签.*紧急/系统/更新' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

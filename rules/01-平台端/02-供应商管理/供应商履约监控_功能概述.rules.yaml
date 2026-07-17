@@ -7,13 +7,13 @@ rules:
     expected_value: "pending|processing|completed|failed|timeout"
     verifiable_pattern: 'pending|processing|completed|failed|timeout'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 8.1 履约状态机, quote: "履约中 | processing | 供应商正在执行履约 | 供应商接单 | 已完成/履约失败/超时未履约"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending|success|failed|timeout"
     verifiable_pattern: 'pending|success|failed|timeout'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 8.2 API 回调状态机, quote: "回调失败 | failed | 回调失败，需重试 | 回调验证失败 | 已回调（重试成功）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁且涉及API外部契约，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: timing
@@ -37,13 +37,13 @@ rules:
     expected_value: "30秒"
     verifiable_pattern: '30\s*(s|秒|000)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 10.2 特殊交互, quote: "实时刷新交互：履约状态、进度、超时剩余时间每 30 秒自动刷新，保持数据实时性。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约列表刷新策略, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '30\\s*(s|秒|000)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: enum
@@ -52,13 +52,13 @@ rules:
     expected_value: "P0|P1|P2"
     verifiable_pattern: 'P0|P1|P2'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 7.4.2 上报异常弹窗, quote: "处理优先级 | 下拉选择 | 是 | P0 紧急 / P1 高优先级 / P2 普通"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约异常上报, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'P0|P1|P2' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: enum
@@ -67,10 +67,10 @@ rules:
     expected_value: "供应商取消履约|商品库存不足|系统对接失败|供应商未响应|其他异常"
     verifiable_pattern: '供应商取消履约|商品库存不足|系统对接失败|供应商未响应'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 7.4.2 上报异常弹窗, quote: "异常类型 | 下拉选择 | 是 | 供应商取消履约/商品库存不足/系统对接失败/供应商未响应/其他异常"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约异常上报, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '供应商取消履约|商品库存不足|系统对接失败|供应商未响应' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

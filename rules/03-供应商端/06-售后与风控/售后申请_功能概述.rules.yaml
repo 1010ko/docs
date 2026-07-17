@@ -7,13 +7,13 @@ rules:
     expected_value: "not_received|card_invalid|quality_issue|usage_issue|usage_account|other"
     verifiable_pattern: 'not_received.*card_invalid.*quality_issue.*usage_issue.*usage_account.*other'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.2 争议类型, quote: "未收到货 | `not_received` ... 卡密无效 | `card_invalid` ... 质量问题 | `quality_issue` ... 使用问题 | `usage_issue` ... 账号问题 | `usage_account` ... 其他 | `other`"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议分类, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "低48h|中24h|高12h|紧急4h"
     verifiable_pattern: '低.{0,5}48小时内响应.{0,10}中.{0,5}24小时内响应.{0,10}高.{0,5}12小时内响应.{0,10}紧急.{0,5}4小时内响应'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.3 优先级体系, quote: "低 | low | 48小时内响应 ... 中 | medium | 24小时内响应 ... 高 | high | 12小时内响应 ... 紧急 | urgent | 4小时内响应"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：优先级分档为供应商响应时限权威（48h为未定级默认），平台端商品类型分档废弃"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "澄清无影响；确认责任扣款+记违约+影响评级；超时默认确认责任"
     verifiable_pattern: '澄清\(非我责\).{0,10}无影响.{0,20}确认我方责任.{0,10}扣减对应订单结算款.{0,10}记录违约次数.{0,10}影响供应商评级'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.4 供应商责任认定规则, quote: "确认我方责任 | ①扣减对应订单结算款 ②记录违约次数 ③影响供应商评级和后续分配优先级"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 责任认定, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "责任认定直接影响结算款与评级，属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: timing
@@ -52,13 +52,13 @@ rules:
     expected_value: "48小时"
     verifiable_pattern: '48小时内必须响应，否则默认确认责任'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台核实响应时限 | 48小时内必须响应，否则默认确认责任"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两种表述合并为同一事件两面声明"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "24小时"
     verifiable_pattern: '平台24小时内最终判定'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台裁决 | 24小时内 | 供应商反馈后（与商城售后订单16.4.3口径统一，2026-07-16）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫裁决：与商城售后订单#R19(24h)冲突，用户裁定24h为准（对齐供应商响应SLA分档量级，平台裁决不应比供应商响应还慢）"}
+    verification: {method: "grep_match", command: "grep -rnE '平台24小时内最终判定' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "7天"
     verifiable_pattern: '7天申诉期限内可发起申诉'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "申诉期限 | 7天申诉期限内可发起申诉"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "申诉窗口影响责任认定结果的可逆性，属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "≤0.23%（业务规则）vs ≤2.3%（业务目标）"
     verifiable_pattern: '争议发生率目标≤0\.23%|争议率\(目标≤0\.23%\)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5业务规则 vs 5.业务目标, quote: "争议率目标 | 争议发生率目标≤0.23%（行业平均0.8%）  ——VS——  争议率(目标≤2.3%)"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null, cluster: 争议率目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：0.23%为准（目标优于行业平均0.8%的逻辑钉死），5节十倍笔误已改；扫描修复：vp旧2.3%段随PRD订正失配，改0.23%"}
+    verification: {method: "grep_match", command: "grep -rnE '争议发生率目标≤0\\.23%|争议率\\(目标≤0\\.23%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "≤6.7%"
     verifiable_pattern: '责任认定率目标≤6\.7%|责任认定率\(目标≤6\.7%\)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "责任认定率目标 | 目标≤6.7%"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 责任认定, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '责任认定率目标≤6\\.7%|责任认定率\\(目标≤6\\.7%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "pending|processing|negotiating|resolved|closed"
     verifiable_pattern: 'pending.*processing.*negotiating.*resolved.*closed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 8.1 争议状态机, quote: "待处理 | `pending` ... 处理中 | `processing` ... 协商中 | `negotiating` ... 已解决 | `resolved` ... 已关闭 | `closed`"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.status.enum], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：平台7态权威+供应商5态投影映射"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "pending→processing→{negotiating,resolved}；negotiating→{resolved,closed}"
     verifiable_pattern: '处理中.{0,10}协商中 / 已解决.{0,20}协商中.{0,10}已解决 / 已关闭'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 8.1 争议状态机-状态说明, quote: "处理中 | processing | 蓝色 | 供应商已开始处理争议 | 供应商响应 | 协商中 / 已解决"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: enum
@@ -157,13 +157,13 @@ rules:
     expected_value: "pending_verify|platform_reviewing|clarified|confirmed_responsible"
     verifiable_pattern: 'pending_verify.*platform_reviewing.*clarified.*confirmed_responsible'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 8.2 平台核实状态机, quote: "待核实 | `pending_verify` ... 平台审核中 | `platform_reviewing` ... 已澄清 | `clarified` ... 确认我方责任 | `confirmed_responsible`"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 平台核实状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "pending_verify→platform_reviewing→{clarified,confirmed_responsible}"
     verifiable_pattern: '平台审核中.{0,10}已澄清 / 确认责任'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 8.2 平台核实状态机-状态说明, quote: "平台审核中 | `platform_reviewing` | 蓝色 | 供应商已提交结论，等待平台判定 | 供应商提交核实结论 | 已澄清 / 确认责任"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 平台核实状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及资金（确认责任扣款），按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "仅本供应商数据"
     verifiable_pattern: '供应商仅可查看和处理涉及本供应商商品的争议'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "数据隔离 | 供应商仅可查看和处理涉及本供应商商品的争议"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "数据隔离属权限相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R14
     rule_type: condition
@@ -202,13 +202,13 @@ rules:
     expected_value: "≤最大可退金额"
     verifiable_pattern: '退款金额.{0,10}不超过最大可退.{0,15}最大可退金额只读'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 7.4 弹窗功能-④协商退款弹窗, quote: "退款金额（不超过最大可退）+ 最大可退金额只读 + 退款原因下拉 + 协商说明必填"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 协商退款, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "退款金额边界属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R15
     rule_type: condition
@@ -217,13 +217,13 @@ rules:
     expected_value: "核实证据→选择处理方式→提交，强制顺序"
     verifiable_pattern: '第一步：核实证据.{0,300}确认后可进入下一步.{0,300}第二步：选择处理方式.{0,300}第三步：提交'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 7.4 弹窗功能-①处理争议弹窗, quote: "第一步：核实证据 — 查看消费者提交的争议凭证、争议描述，以及平台初审意见。确认后可进入下一步。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 处理流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '第一步：核实证据.{0,300}确认后可进入下一步.{0,300}第二步：选择处理方式.{0,300}第三步：提交' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R16
     rule_type: enum
@@ -232,10 +232,10 @@ rules:
     expected_value: "提交反证|协商处理"
     verifiable_pattern: '提交反证.{0,50}协商处理'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 7.4 弹窗功能-①处理争议弹窗, quote: "第二步：选择处理方式 — 供应商根据核实结果选择：提交反证 ... 协商处理"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 处理流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '提交反证.{0,50}协商处理' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

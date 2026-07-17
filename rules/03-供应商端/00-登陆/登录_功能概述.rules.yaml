@@ -7,13 +7,13 @@ rules:
     expected_value: "3-50"
     verifiable_pattern: '长度3-50，仅字母/数字/下划线'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "用户名 | 文本输入 | 是 | — | 长度3-50，仅字母/数字/下划线 | placeholder: \"请输入用户名\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '长度3-50，仅字母/数字/下划线' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "^[A-Za-z0-9_]+$"
     verifiable_pattern: '仅字母/数字/下划线'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 8.1 异常场景, quote: "用户名格式错误 | 含特殊字符或长度不足3位 | 前端校验拦截，不发起请求 | \"用户名只能包含字母、数字和下划线\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '仅字母/数字/下划线' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "6"
     verifiable_pattern: '密码.{0,15}(>=|至少).{0,5}6\s*位'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "密码 | 密码输入 | 是 | — | 长度至少6位 | placeholder: \"请输入密码\"，支持显隐切换"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '密码.{0,15}(>=|至少).{0,5}6\\s*位' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "4"
     verifiable_pattern: '4位字符，不区分大小写|4位图形验证码'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 7.2 表单字段说明, quote: "验证码 | 文本输入 | 是 | — | 4位字符，不区分大小写 | placeholder: \"请输入验证码\"，右侧Canvas"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录验证码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '4位字符，不区分大小写|4位图形验证码' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "免验证码+失败锁定(5次/30分钟)+IP限流+告警"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 8.4 故障降级, quote: "跳过图形验证码校验（免验证码登录），降级期间启用登录失败锁定（连续 5 次失败锁定账号 30 分钟）与 IP 限流，并触发运维告警"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录验证码, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：固定验证码1234改为免验证码+锁定+限流+告警（四端统一）；critical项需安全测试用例验证降级路径"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "UNAUTH/LOADING/AUTHED"
     verifiable_pattern: 'UNAUTH.*LOADING.*AUTHED'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 9. 状态机定义, quote: "未登录 | UNAUTH | 未通过身份验证 | 访问登录页 | Loading\nLoading | LOADING | 登录请求处理中 | 点击登录按钮且校验通过 | 已登录、未登录\n已登录 | AUTHED | 已通过身份验证 | 登录接口返回成功 | —"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录会话状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'UNAUTH.*LOADING.*AUTHED' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "仅存储用户名"
     verifiable_pattern: '勾选后本地存储用户名，下次访问自动填充'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 供应商勾选记住我] 系统 SHALL 本地存储用户名，下次访问自动填充。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录辅助功能, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '勾选后本地存储用户名，下次访问自动填充' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '未登录用户无法访问任何后台页面，自动跳转登录页'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 11.2 安全需求, quote: "权限控制 | 未登录用户无法访问任何后台页面，自动跳转登录页"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商登录会话状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 路由守卫行为需运行时测试验证}
+    verification: {method: "grep_match", command: "grep -rnE '未登录用户无法访问任何后台页面，自动跳转登录页' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,10 +127,10 @@ rules:
     expected_value: "5次失败锁定30分钟"
     verifiable_pattern: '连续输错密码5次后锁定账号30分钟'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/00-登陆/登录_功能概述.md, section: 1.2 功能清单, quote: "登录失败锁定 | 连续输错密码5次后锁定账号30分钟，成功登录清零计数"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "05-商户端/00-登陆/登录_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决新增：常态锁定缺口补齐（原仅商户端有）；critical 需锁定路径测试用例"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

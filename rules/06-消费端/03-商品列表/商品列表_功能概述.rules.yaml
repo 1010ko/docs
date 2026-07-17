@@ -7,13 +7,13 @@ rules:
     expected_value: "status=on-sale"
     verifiable_pattern: "status\\s*=\\s*'on-sale'"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3. 业务逻辑（筛选条件）, quote: "筛选条件：status = 'onshelf' 且 approved = true"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["06-消费端/01-首页/首页_功能概述.rules.yaml#R01", "01-平台端/05-商城运营/商城商品管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 消费端商品列表筛选, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：恒假条件笔误修正（对照首页文档写法）；遗留：消费端 onshelf 与平台端商城 on-sale 命名差异待模式C全库扫描统一；2026-07-16 扫描修复(同名异义)：onshelf/approved原型双字段收敛为平台端权威on-sale单状态，authority=商城商品管理#R01"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "5种"
     verifiable_pattern: '综合排序.*销量优先.*价格升序.*价格降序.*最新上架'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.2 排序逻辑, quote: "综合排序 | 运营权重分 | 降序 | 默认排序，综合销量、上架时间、运营权重\n销量优先 | `salesCount` | 降序 | 按累计销量从高到低\n价格升序 | `price` | 升序 | 按价格从低到高\n价格降序 | `price` | 降序 | 按价格从高到低\n最新上架 | `createdAt` | 降序 | 按创建时间从新到旧"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表排序, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '综合排序.*销量优先.*价格升序.*价格降序.*最新上架' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "Hot=前2条；New待定义"
     verifiable_pattern: 'Hot.*前2条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.3 商品标签逻辑, quote: "Hot | `status = 'onshelf'` 且为前2条商品 | 红色渐变标签\nNew | `status = 'approved'` | 金色标签"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原型钉死（products.html index<2）——前2条=当前列表渲染顺序前两位，非全局固定；2026-07-16 扫描修复：Hot条件码值改on-sale；New判据恒假笔误无可靠原文推导，标待定义"}
+    verification: {method: "grep_match", command: "grep -rnE 'Hot.*前2条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "全部SKU stock=0才售罄"
     verifiable_pattern: '所有SKU stock = 0 → 商品卡片显示.已售罄.遮罩.*任一SKU stock > 0 → 正常展示，可购买'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.4 售罄逻辑, quote: "所有SKU stock = 0 → 商品卡片显示\"已售罄\"遮罩\n  └── \"加入购物车\"按钮置灰不可点击\n任一SKU stock > 0 → 正常展示，可购买"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "全SKU库存汇总判定需人工核验代码侧实现；2026-07-16 全站去购物车(H)补遗：加购措辞改立即购买"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '触发条件 \| URL `\?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在.*自动消失 \| 8秒后自动移除.*清理 \| 显示后移除 localStorage 选中优惠券'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.5 优惠券Banner逻辑, quote: "触发条件 | URL `?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在\n自动消失 | 8秒后自动移除\n清理 | 显示后移除 localStorage 选中优惠券"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表优惠券, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "Banner展示与localStorage清理时机需人工核验代码侧实现"}
+    verification: {method: "grep_match", command: "grep -rnE '触发条件 \\| URL `\\?coupon=C00X` 或 `localStorage.fulomax_selected_coupon` 存在.*自动消失 \\| 8秒后自动移除.*清理 \\| 显示后移除 localStorage 选中优惠券' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "价格取最低SKU价，库存取SKU总和"
     verifiable_pattern: '价格展示：SKU 最低 price.*库存展示：SKU 总 stock'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.1 商品数据来源, quote: "价格展示：SKU 最低 price\n库存展示：SKU 总 stock"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '价格展示：SKU 最低 price.*库存展示：SKU 总 stock' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: ">900px auto-fill / ≤900px 2列 / ≤480px 2列"
     verifiable_pattern: 'auto-fill.*minmax\(200px.*2列'
     priority: low
-    status: active
+    status: deviated
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 10.1 全局交互, quote: "≥1200px：4列网格\n768px-1200px：3列网格\n≤900px：商品网格变为2列\n≤480px：隐藏排序按钮"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端商品列表响应式, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：UI展示项以原型 consumer/products.html 实际CSS断点为准（原型即视觉验收基准），区间重叠冲突消解；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
+    verification: {method: "grep_match", command: "grep -rnE 'auto-fill.*minmax\\(200px.*2列' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
   - id: R09
     rule_type: condition
     description: 商品卡片「立即购买」直连订单确认页（全站直购模型，2026-07-16 裁决）——校验库存，未登录先引导登录后携带所选商品继续；无购物车中间态
@@ -126,10 +126,10 @@ rules:
     expected_value: "直连订单确认，无购物车"
     verifiable_pattern: '立即购买.*直连订单确认'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/03-商品列表/商品列表_功能概述.md, section: 3.x 购买模型（2026-07-16 裁决更新）, quote: "商品卡片操作为「立即购买」直连订单确认页（与商品详情 v1.2 直购一致）；未登录点击引导登录后携带所选商品继续"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 直购模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型；PRD九处同步改写"}
+    verification: {method: "grep_match", command: "grep -rnE '立即购买.*直连订单确认' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

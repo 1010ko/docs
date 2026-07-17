@@ -7,13 +7,13 @@ rules:
     expected_value: "pending|active|inactive|terminated（引用视图）+健康态展示"
     verifiable_pattern: 'pending|active|inactive|terminated'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.1 供应商运营状态, quote: "运营状态定义以供应商管理 9.1 为权威源（本表为引用视图，命名/标识与其对齐）；另有独立的健康态字段（正常/预警/熔断，熔断域系统驱动）"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商状态机跨文档冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分两层——原四态（缺预警/熔断）之惑消解：预警/熔断本就不属于运营状态，是独立健康态字段"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "处理中|已到账|已驳回"
     verifiable_pattern: '处理中|已到账|已驳回'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 6.2 结算单状态, quote: "处理中 | 平台正在处理结算流程 | 已到账 | 供应商账户已收到结算款项 | 已驳回 | 结算申请被驳回，需重新提交"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结算状态机跃迁涉及资金，按硬原则4强制test_pass；2026-07-16 C复扫修复：补authority指向权威八值，三态=展示层粗粒度映射（同族模式：采购订单六态→企业视图三态）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '保留.{0,10}(数据状态|不.{0,5}刷新)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 5.2 Tab切换, quote: "管理员切换Tab时，THEN 系统 SHALL 保留其他Tab的数据状态，不进行刷新"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商详情交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态保留行为需交互测试验证"}
+    verification: {method: "grep_match", command: "grep -rnE '保留.{0,10}(数据状态|不.{0,5}刷新)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: data_flow
@@ -52,10 +52,10 @@ rules:
     expected_value: "supplier-form.html?id=..."
     verifiable_pattern: 'supplier-form\.html.{0,10}id'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 4.1 页面级操作, quote: "编辑信息 | 进入供应商信息编辑页 | 跳转至supplier-form.html并携带供应商ID参数"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商详情交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'supplier-form\\.html.{0,10}id' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

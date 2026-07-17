@@ -7,13 +7,13 @@ rules:
     expected_value: "active|paused|ended"
     verifiable_pattern: '投放中 \| active.*已暂停 \| paused.*已结束 \| ended'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 8.1 投放链接状态机, quote: "投放中 | active | 链接正常投放，访问数据持续统计 | 新建默认/从已暂停恢复 | 已暂停、已结束\n已暂停 | paused | 链接暂停投放，停止统计新数据 | 管理员手动暂停 | 投放中、已结束\n已结束 | ended | 链接投放结束，数据归档 | 管理员手动结束/活动到期自动结束 | （终态）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '投放中 \\| active.*已暂停 \\| paused.*已结束 \\| ended' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "软删除，不可恢复，历史数据归档保留"
     verifiable_pattern: '删除后将无法恢复，历史数据将归档保留'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 10.2 删除确认交互, quote: "确认框提示\"确定要删除链接 '{链接名称}' 吗？删除后将无法恢复，历史数据将归档保留。\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '删除后将无法恢复，历史数据将归档保留' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: data_flow
@@ -37,13 +37,13 @@ rules:
     expected_value: "含重复访问的访问次数"
     verifiable_pattern: 'PV \| 链接被访问的次数（含重复访问）'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 3.2 数据归因逻辑, quote: "PV | 链接被访问的次数（含重复访问） | 访问日志"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接数据归因, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'PV \\| 链接被访问的次数（含重复访问）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: data_flow
@@ -52,13 +52,13 @@ rules:
     expected_value: "按Cookie/IP去重"
     verifiable_pattern: 'UV \| 链接被访问的独立访客数（按Cookie/IP去重）'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 3.2 数据归因逻辑, quote: "UV | 链接被访问的独立访客数（按Cookie/IP去重） | 访问日志"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接数据归因, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'UV \\| 链接被访问的独立访客数（按Cookie/IP去重）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: formula
@@ -67,13 +67,13 @@ rules:
     expected_value: "转化次数/UV×100%"
     verifiable_pattern: '转化率 \| 转化次数 / UV × 100%'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 3.2 数据归因逻辑, quote: "转化率 | 转化次数 / UV × 100% | 转化追踪模块"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接数据归因, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '转化率 \\| 转化次数 / UV × 100%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "≤50字符"
     verifiable_pattern: '链接名称 \| 文本输入 \| 是 \| 链接的显示名称，最多50字符'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 7.3 新建/编辑链接弹窗, quote: "链接名称 | 文本输入 | 是 | 链接的显示名称，最多50字符"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '链接名称 \\| 文本输入 \\| 是 \\| 链接的显示名称，最多50字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "仅已启用渠道"
     verifiable_pattern: '投放渠道下拉仅展示"已启用"状态的渠道'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 10.2 弹窗交互, quote: "投放渠道下拉仅展示\"已启用\"状态的渠道"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '投放渠道下拉仅展示\"已启用\"状态的渠道' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "仅已启用且SSL正常的域名"
     verifiable_pattern: '落地域名下拉仅展示"已启用"且SSL证书状态正常的域名'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 10.2 弹窗交互, quote: "落地域名下拉仅展示\"已启用\"且SSL证书状态正常的域名"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(F)：SSL分档统一——valid可选/expiring(7-30天)可选但标黄提醒续期/urgent(<7天)与expired、unconfigured禁选"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "active"
     verifiable_pattern: '状态 \| 单选 \| 是 \| 投放中/已暂停，默认"投放中"'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 7.3 新建/编辑链接弹窗, quote: "状态 | 单选 | 是 | 投放中/已暂停，默认\"投放中\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '状态 \\| 单选 \\| 是 \\| 投放中/已暂停，默认\"投放中\"' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: data_flow
@@ -142,13 +142,13 @@ rules:
     expected_value: "https://{域名}/{目标页面}?{UTM参数}&link_id={唯一ID}"
     verifiable_pattern: 'https://\{域名\}/\{目标页面\}\?\{UTM参数\}&link_id=\{唯一ID\}'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 3.1 链接生成逻辑, quote: "系统生成唯一追踪链接\n└── https://{域名}/{目标页面}?{UTM参数}&link_id={唯一ID}"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'https://\\{域名\\}/\\{目标页面\\}\\?\\{UTM参数\\}&link_id=\\{唯一ID\\}' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "链接名称/投放渠道/目标页面/落地域名/utm_source必填"
     verifiable_pattern: '校验必填字段（链接名称、投放渠道、目标页面、落地域名、utm_source）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员填写新建/编辑表单并点击保存] 系统 SHALL 校验必填字段（链接名称、投放渠道、目标页面、落地域名、utm_source），校验通过后生成唯一追踪链接并保存。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '校验必填字段（链接名称、投放渠道、目标页面、落地域名、utm_source）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: threshold
@@ -172,10 +172,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/12-投放管理/投放链接_功能概述.md, section: 7.4 需求（EARS格式）, quote: "[WHEN 管理员进入投放链接页面] 系统 SHALL 展示筛选栏、新建按钮和链接数据列表，默认每页10条。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 投放链接列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

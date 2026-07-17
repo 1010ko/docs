@@ -7,13 +7,13 @@ rules:
     expected_value: "unviewed/viewed/masked"
     verifiable_pattern: 'unviewed.*viewed.*masked'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.2 卡密安全查看机制（三态模型）, quote: '未查看(unviewed) │ 点击"确认查看卡密" ▼ 已查看(viewed) │ 点击"已读"确认 ▼ 已读(脱敏)(masked)'}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-卡密三态, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见9态枚举"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 8.1 订单生命周期状态机, quote: "待付款(pending) → 已付款(paid) → 已发货(delivered)；已发货 → 待完成(pending_complete) → 已完成(completed)；待付款 → 已取消(cancelled)；已发货 → 争议中(dispute) → 退款中(refunding) → 已退款(refunded)"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "详情页内部状态码（如pending）与订单列表页状态码（如pending_payment）不同，文档3.5节已自述该差异，非文档缺陷，仅需跨端核验时注意码值映射", cluster: 订单详情-状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "card_invalid/wrong_product/amount_error/other"
     verifiable_pattern: 'card_invalid.*wrong_product.*amount_error.*other'
     priority: normal
-    status: active
+    status: verified
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.6 争议申请逻辑, quote: "选择争议类型（selDT, radio + .dchip 5 选 1）ci 🎴 卡密无效/未到账（默认选中）wp ❌ 商品发错 ae 💰 金额不符 qi 🐛 质量问题 ot 📝 其他"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "文档3.6节自述与订单列表争议代码（card_invalid/wrong_product/amount_error/other等）为业务同义异名代码，跨端核验code时需按对照表映射，非缺陷", cluster: 订单详情-争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：5项缩写码(ci/wp/ae/qi/ot)对齐裁决4项全称码，qi并入other；两入口落库口径统一"}
+    verification: {method: "grep_match", command: "grep -rnE 'card_invalid.*wrong_product.*amount_error.*other' /home/nb6/project/fulomax/backend", test: null, code_hash: "eab0d86bb5f77011", evidence: "/home/nb6/project/fulomax/backend/consumer_plan/05_order_payment.md:193", verified_at: null, stale_source: null, note: null}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: '描述.*最少\s*5\s*字|≥5字'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.6 争议申请逻辑, quote: "填写问题描述（必填，textarea#dmDesc，最少 5 字）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '描述.*最少\\s*5\\s*字|≥5字' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "最多5张，单张≤5MB，jpeg/png/gif/webp"
     verifiable_pattern: '最多\s*5\s*张.*≤5MB'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.6 争议申请逻辑, quote: "上传凭证图片（可选……）├── 最多 5 张（evFiles 数组限制）├── 格式：jpeg/png/gif/webp（accept 属性）└── 单张 ≤5MB"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '最多\\s*5\\s*张.*≤5MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '水印.*用户ID.*查看时间戳'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 3.4 水印机制, quote: "生成水印Canvas ├── 内容：用户ID + 查看时间戳 ├── 样式：半透明斜向重复文字 └── 位置：覆盖在卡密信息上方"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-卡密三态, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "水印视觉呈现难以grep核验，需人工/截图比对"}
+    verification: {method: "grep_match", command: "grep -rnE '水印.*用户ID.*查看时间戳' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: enum
@@ -97,10 +97,10 @@ rules:
     expected_value: "5步"
     verifiable_pattern: '提交订单.*支付成功.*卡密生成.*查收卡密.*已完成'
     priority: low
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 7.2 水平时间线, quote: "5步水平时间线（提交订单→支付成功→卡密生成→查收卡密→已完成），根据订单状态高亮当前步骤。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '提交订单.*支付成功.*卡密生成.*查收卡密.*已完成' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

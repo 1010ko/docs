@@ -7,13 +7,13 @@ rules:
     expected_value: "3态"
     verifiable_pattern: 'active.*inactive.*deleted'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | active | 操作员可正常登录和使用系统 | 新增操作员/停用后启用 | 停用\n停用 | inactive | 操作员无法登录系统 | 启用状态点击停用 | 启用、已删除\n已删除 | deleted | 操作员数据已永久删除 | 停用状态点击删除 | 无（终态）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义, quote: "启用(active) ──停用──▶ 停用(inactive) ──启用──▶ 启用(active)；停用(inactive) ──删除──▶ 已删除(deleted)"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "仅inactive可删除"
     verifiable_pattern: '仅停用状态的操作员可删除，删除后不可恢复'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 1.2 功能清单, quote: "删除操作员 | 删除 | 仅停用状态的操作员可删除，删除后不可恢复"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "Token失效，无法登录"
     verifiable_pattern: '停用操作员后，该操作员立即无法登录系统（Token失效）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "停用即时生效：停用操作员后，该操作员立即无法登录系统（Token失效）。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "Token即时失效需人工核验代码侧会话/Token吊销实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "内置不可删/禁/改权 + root不可禁/不可剥superadmin"
     verifiable_pattern: 'ErrRootProtected|不可剥离超级管理员'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "超级管理员角色为系统内置，不可删除、不可禁用、权限不可修改；root 账号不可禁用、不可剥离超级管理员角色（\"至少保留一个超级管理员\"由 root 保护机制保障，非人数计数校验）"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "05-商户端/06-权限管理/角色管理_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员超级管理员保护, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决代码为准：保护对象订正——角色实体保护+root账号保护两层，非操作员数量约束"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "并集"
     verifiable_pattern: '操作员的权限\s*=\s*所有角色权限的并集'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 3.2 操作员与角色的关系, quote: "一个操作员可属于一个或多个角色\n操作员的权限 = 所有角色权限的并集"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员权限模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限并集计算需人工核验代码侧鉴权引擎实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "≥6位"
     verifiable_pattern: '长度≥6位'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明 / 字段详细说明-密码, quote: "密码 | 密码输入 | 是（新增时） | 无 | 不能为空；长度≥6位 | 登录密码\n规则2：编辑时如填写则长度≥6位（不填保留原密码）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "11位数字，1开头"
     verifiable_pattern: '需为11位数字、以1开头'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明 / 字段详细说明-手机号, quote: "手机号 | 文本输入 | 否 | 无 | 选填；填写时需为11位数字、以1开头 | 联系手机号"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '需为11位数字、以1开头' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "编辑时只读"
     verifiable_pattern: '账号 \| 文本输入 \| 是（新增时） \| 无 \| 不能为空；编辑时只读'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.4.1 表单字段说明, quote: "账号 | 文本输入 | 是（新增时） | 无 | 不能为空；编辑时只读 | 登录账号"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '账号 \\| 文本输入 \\| 是（新增时） \\| 无 \\| 不能为空；编辑时只读' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "查看/编辑/添加/删除，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*编辑.*本商户数据.*添加.*本商户数据.*删除.*本商户数据'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看操作员列表、查看操作员详情 | 本商户数据\n编辑 | 编辑操作员信息、启用/停用操作员、重置密码 | 本商户数据\n添加 | 新增操作员 | 本商户数据\n删除 | 删除操作员（仅停用状态） | 本商户数据"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员列表交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "见顺序"
     verifiable_pattern: '姓名→账号→密码→确认密码→角色→手机号，按顺序校验'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 10.2 特殊交互, quote: "表单校验顺序：姓名→账号→密码→确认密码→角色→手机号，按顺序校验并定位到第一个错误字段。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '姓名→账号→密码→确认密码→角色→手机号，按顺序校验' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: condition
@@ -187,10 +187,10 @@ rules:
     expected_value: "与密码一致"
     verifiable_pattern: '与密码字段值一致'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 字段详细说明-确认密码, quote: "规则2：与密码字段值一致\n错误提示：\"确认密码不能为空\" / \"两次输入的密码不一致\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '与密码字段值一致' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: 'enabled|disabled'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 3.2 支付方式状态规则, quote: "已启用 | `enabled` | 支付方式正常可用，用户可在收银台选择 | 编辑、停用"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "enabled<->disabled; delete only from disabled"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.1 支付方式状态机, quote: "已停用 | disabled | 管理员主动停用，用户不可见 | 管理员停用操作 | 已启用、已删除"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "wallet|card|bank|local|crypto|installment|jsapi"
     verifiable_pattern: 'wallet.*card.*bank.*local.*crypto.*installment.*jsapi'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.2 支付类型标签映射, quote: "电子钱包 | wallet | 粉色背景"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'wallet.*card.*bank.*local.*crypto.*installment.*jsapi' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "方式名称/编码/国家地区/手续费率"
     verifiable_pattern: '方式名称.*编码.*国家.*手续费率'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（方式名称、编码、支付方式类型、国家/地区、手续费率），校验金额字段格式（最小金额 <= 最大金额）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(值冲突)：类型7值枚举(#R03)此前无表单来源，补type必填对齐路由总台#R09五项（功能清单1.2本就含类型）"}
+    verification: {method: "grep_match", command: "grep -rnE '方式名称.*编码.*国家.*手续费率' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "最小金额<=最大金额"
     verifiable_pattern: '最小金额.*<=.*最大金额'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "校验金额字段格式（最小金额 <= 最大金额）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '最小金额.*<=.*最大金额' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '编码.*只读'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 10.2 特殊交互, quote: "编辑支付方式弹窗（editMethodModal）：与新增弹窗字段一致，编码字段只读（灰色背景），所有其他字段可修改"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '编码.*只读' /home/nb6/project/fulomax/backend", test: null, code_hash: "8ff6364b244c98a4", evidence: "/home/nb6/project/fulomax/backend/admin_plan/测试流程总览.md:521", verified_at: null, stale_source: null, note: null}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "批量启用作用于停用项，批量禁用作用于启用项"
     verifiable_pattern: 'data-status="inactive"|data-status="active"'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.3 批量操作逻辑, quote: "批量启用：对当前筛选结果中所有 data-status=\"inactive\" 的行执行启用操作"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'data-status=\"inactive\"|data-status=\"active\"' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,10 +112,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 10.1 全局交互, quote: "分页交互：默认每页10条，支持页码切换。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

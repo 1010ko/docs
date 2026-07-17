@@ -7,13 +7,13 @@ rules:
     expected_value: "总收入-总支出"
     verifiable_pattern: '净利润 \| 总收入 - 总支出 \| 自动计算'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 3.2 数据汇总规则, quote: "净利润 | 总收入 - 总支出 | 自动计算"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
+    verification: {method: "grep_match", command: "grep -rnE '净利润 \\| 总收入 - 总支出 \\| 自动计算' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: formula
@@ -22,13 +22,13 @@ rules:
     expected_value: "结算金额-手续费"
     verifiable_pattern: '实付金额 \| 数字 \| 实付金额 = 结算金额 - 手续费'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.3 财务报表字段, quote: "实付金额 | 数字 | 实付金额 = 结算金额 - 打款手续费（结算金额权威公式见结算规则 3.x，其中通道手续费已扣，此处不重复扣）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(同名异义)：报表手续费=打款手续费(结算后)，与结算规则#R07公式内通道手续费(结算前)异义澄清，双重扣除疑云消解"}
+    verification: {method: "grep_match", command: "grep -rnE '实付金额 \\| 数字 \\| 实付金额 = 结算金额 - 手续费' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: formula
@@ -37,13 +37,13 @@ rules:
     expected_value: "销售总额-退款金额"
     verifiable_pattern: '净销售额 \| 数字 \| 净销售额 = 销售总额 - 退款金额'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.2 销售报表字段, quote: "净销售额 | 数字 | 净销售额 = 销售总额 - 退款金额"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
+    verification: {method: "grep_match", command: "grep -rnE '净销售额 \\| 数字 \\| 净销售额 = 销售总额 - 退款金额' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: formula
@@ -52,13 +52,13 @@ rules:
     expected_value: "销售总额/订单用户数"
     verifiable_pattern: '客单价 \| 数字 \| 客单价 = 销售总额 / 订单用户数'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.4 用户报表字段, quote: "客单价 | 数字 | 客单价 = 销售总额 / 订单用户数"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：公式项为金额时受币种口径约束(#R09)"}
+    verification: {method: "grep_match", command: "grep -rnE '客单价 \\| 数字 \\| 客单价 = 销售总额 / 订单用户数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≤100000条"
     verifiable_pattern: '单次导出数据量 ≤ 100000 条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.6 导出限制, quote: "单次导出数据量 ≤ 100000 条\n超出上限时提示\"导出数据量过大，请缩小日期范围后重试\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 100000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "日|周|月"
     verifiable_pattern: '支持按日 / 周 / 月自动生成报表'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.7.5 定时报表, quote: "支持按日 / 周 / 月自动生成报表\n自动生成的报表发送至指定邮箱\n邮箱地址可在报表设置中配置，支持多个邮箱（逗号分隔）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '支持按日 / 周 / 月自动生成报表' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: timing
@@ -97,13 +97,13 @@ rules:
     expected_value: "近30天"
     verifiable_pattern: '系统 SHALL 自动加载近 30 天的经营数据'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.6 需求（EARS格式）, quote: "[WHEN 页面加载完成] 系统 SHALL 自动加载近 30 天的经营数据。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '系统 SHALL 自动加载近 30 天的经营数据' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: timing
@@ -112,13 +112,13 @@ rules:
     expected_value: "近6个月"
     verifiable_pattern: 'X 轴 \| 近 6 个月'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 7.2.1 收入与支出趋势图, quote: "X 轴 | 近 6 个月（11月/12月/1月/2月/3月/4月）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'X 轴 \\| 近 6 个月' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
   - id: R09
     rule_type: condition
     description: 数字报表全模块金额类指标与导出字段禁跨币种直接加总——按币种分组统计，或按公示汇率换算为本位币并在报表头标注换算口径与汇率时点（铁律③实例化）
@@ -126,10 +126,10 @@ rules:
     expected_value: "按币种分组或换算标注口径"
     verifiable_pattern: '禁跨币种直接加总'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/11-统计/数字报表_功能概述.md, section: 3.2 数据汇总规则, quote: "本模块所有金额类指标与导出字段（净利润/总收入/总支出/净销售额/客单价/结算金额/实付金额等）禁跨币种直接加总——按币种分组统计，或按公示汇率换算为本位币并在报表头标注换算口径与汇率时点"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13点名数字报表，本条实例化；资金口径critical强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

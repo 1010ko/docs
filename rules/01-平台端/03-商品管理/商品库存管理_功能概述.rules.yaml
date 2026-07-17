@@ -7,13 +7,13 @@ rules:
     expected_value: "available_stock < safety_stock_threshold"
     verifiable_pattern: 'available.*<.*safetyStock|stockStatus.*warning'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "预警触发条件 | 可用库存 < 安全库存阈值"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK"
     verifiable_pattern: "NORMAL|LOW|CRITICAL|OUT_OF_STOCK"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.5 库存状态定义, quote: "正常 | `NORMAL` | 可用库存 ≥ 安全库存阈值…偏低 | `LOW` | 安全库存阈值 ÷ 2 ≤ 可用库存 < 安全库存阈值…紧急 | `CRITICAL`…售罄 | `OUT_OF_STOCK` | 可用库存 = 0"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：原×2倍数档位废弃，对齐 ComputeStatus 档位（safety 与 safety/2 两条线）；扫描修复：expected_value/pattern 旧枚举同步为大写四态；2026-07-16 C复扫修复：安全阈值=0时NORMAL(≥0)与OUT_OF_STOCK(=0)同时成立，补eval_order显式判定优先级——OUT_OF_STOCK优先"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "normal/warning"
     verifiable_pattern: "alertStatus.*normal|alertStatus.*warning"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.3 预警状态机, quote: "预警中 | `warning` | 库存 < 安全库存阈值 | 库存消耗至阈值以下 | 正常（补货恢复）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "0"
     verifiable_pattern: 'safetyStock.*default.*0'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.3 安全库存与预警规则, quote: "安全库存阈值 | 由运营为每个SKU设置，必须为非负整数，默认0（不预警）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'safetyStock.*default.*0' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.5 安全库存设置弹窗, quote: "新安全库存阈值 | 数字输入 | 是 | 0~9,999,999的整数 | 0表示不预警"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '9,?999,?999' /home/nb6/project/fulomax/backend", test: null, code_hash: "316f8ae1e1835a92", evidence: "/home/nb6/project/fulomax/backend/admin_plan/postman/14_mall_product_management.md:101", verified_at: null, stale_source: null, note: null}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "1~500"
     verifiable_pattern: 'card.*length.*500|1.*500.*card'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密格式 | 文本字符串，单条卡密长度1~500字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'card.*length.*500|1.*500.*card' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "unique per SKU"
     verifiable_pattern: 'duplicate.*card|card.*unique'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "卡密唯一性 | 同一SKU下卡密不可重复，重复导入时跳过并提示"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'duplicate.*card|card.*unique' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "走resource上传策略，不硬编码"
     verifiable_pattern: 'inventory_card_import.*UploadPolicy'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.4 补货规则, quote: "文件大小 | 单次上传文件 ≤ 10MB，卡密条数 ≤ 50000条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：与供应商端库存管理#R11口径不统一（该条已改resource策略），本条同步改写，硬编码10MB废弃"}
+    verification: {method: "grep_match", command: "grep -rnE 'inventory_card_import.*UploadPolicy' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "50000"
     verifiable_pattern: '50000|50,000'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.4.3 文件上传补货, quote: "卡密条数 ≤ 50000条，超出时提示\"单次补货不可超过50000条，请分批补货\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '50000|50,000' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 7.6 库存盘点弹窗, quote: "实际库存 | 数字输入 | 是 | 0~9,999,999的整数 | 盘点录入的实际库存数量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存盘点, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '9,?999,?999' /home/nb6/project/fulomax/backend", test: null, code_hash: "316f8ae1e1835a92", evidence: "/home/nb6/project/fulomax/backend/admin_plan/postman/14_mall_product_management.md:101", verified_at: null, stale_source: null, note: null}
 
   - id: R11
     rule_type: enum
@@ -157,10 +157,10 @@ rules:
     expected_value: "processing/success/partial/failed"
     verifiable_pattern: "processing|success|partial|failed"
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 8.2 补货记录状态机, quote: "处理中 | `processing` | 卡密正在解析入库\n成功 | `success` | 所有卡密成功入库\n部分成功 | `partial` | 部分卡密成功入库，部分重复跳过\n失败 | `failed` | 补货失败，无卡密入库"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 补货记录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'processing|success|partial|failed' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

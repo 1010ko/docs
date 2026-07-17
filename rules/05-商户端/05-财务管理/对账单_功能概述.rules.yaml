@@ -7,13 +7,13 @@ rules:
     expected_value: "账单金额-实付金额"
     verifiable_pattern: '差异金额\s*=\s*账单金额\s*-\s*实付金额'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 3.3 差异金额计算, quote: "差异金额 = 账单金额 - 实付金额\n- 差异金额 = 0：账单一致\n- 差异金额 > 0：实付金额少于账单金额\n- 差异金额 < 0：实付金额多于账单金额"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "3态"
     verifiable_pattern: 'scheduled.*completed.*pending'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "待对账 | scheduled | 账单已生成，等待商户核对 | 平台生成账单 | 已对账、有差异\n已对账 | completed | 商户已确认账单无误 | 待对账确认对账/有差异平台审核通过 | 无（终态）\n有差异 | pending | 商户提起申诉，存在差异 | 待对账提起申诉 | 无（等待平台审核）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: data_flow
@@ -37,13 +37,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 9. 状态机定义, quote: "待对账 ──商户确认对账──▶ 已对账；有差异 ──平台审核通过──▶ 已对账；待对账 ──商户提起申诉──▶ 有差异"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "10.业务流程图中'审核驳回'分支维持'有差异'状态未变更，但9节状态说明表未定义'审核驳回'触发条件及其对应转换，pending状态审核驳回后的去向在状态说明表中缺失（仅列'平台审核通过→completed'一条出边）", cluster: 商户对账状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(J)：驳回死态消解——驳回回pending循环待审+平台强制关闭出口防无限循环"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "BILL-YYYYMM-序号"
     verifiable_pattern: 'BILL-\d{6}-\d{3}'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.3 数据列表, quote: "账单编号 | BILL-yyyymm-NNN前缀 | 是"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账单号, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'BILL-\\d{6}-\\d{3}' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "status=pending并通知平台审核"
     verifiable_pattern: '校验必填字段.*提交后将账单状态变更为有差异并通知平台审核'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员提交差异申诉] 系统 SHALL 校验必填字段，提交后将账单状态变更为有差异并通知平台审核。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "scheduled，确认后不可撤销"
     verifiable_pattern: '校验账单状态为待对账.*确认后将不可撤销'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.4.4 确认对账弹窗, quote: "确认信息：确认该账单无误吗？确认后将不可撤销。\n确认 | 主按钮 | 校验账单状态为待对账，确认后状态变更为已对账，关闭弹窗，刷新列表，显示成功提示"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账确认, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: enum
@@ -97,13 +97,13 @@ rules:
     expected_value: "4项"
     verifiable_pattern: '金额计算错误.*API调用次数不符.*单价不一致.*其他'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.4.3 差异申诉模态框, quote: "申诉原因 | 下拉选择 | 是 | 空 | 必须选择 | 金额计算错误/API调用次数不符/单价不一致/其他"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '金额计算错误.*API调用次数不符.*单价不一致.*其他' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "0-500"
     verifiable_pattern: '补充说明.*长度0-500'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.4.3 差异申诉模态框, quote: "补充说明 | 文本域 | 否 | 空 | 长度0-500 | 占位符\"请详细描述差异原因...\""}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '补充说明.*长度0-500' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: formula
@@ -127,13 +127,13 @@ rules:
     expected_value: "调用次数×单价"
     verifiable_pattern: '调用次数×单价（¥前缀）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.4.2 账单详情模态框（商品消费明细子表）, quote: "金额 | 调用次数×单价（¥前缀）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 7.3 数据列表（分页规则）, quote: "每页默认显示：10条\n可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账列表交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "查看/编辑/导出，数据范围均为本商户数据"
     verifiable_pattern: '查看.*本商户数据.*编辑.*确认对账、提起差异申诉.*本商户数据.*导出.*本商户数据'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看账单列表、查看账单详情、查看统计卡片 | 本商户数据\n编辑 | 确认对账、提起差异申诉 | 本商户数据\n导出 | 导出账单数据 | 本商户数据"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围隔离需人工核验代码侧租户过滤逻辑"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,10 +172,10 @@ rules:
     expected_value: "diff<0红色/diff=0绿色"
     verifiable_pattern: '差异金额<0时显示红色.*差异金额=0时显示绿色'
     priority: low
-    status: active
+    status: deviated
     source: {file: 05-商户端/05-财务管理/对账单_功能概述.md, section: 3.4 差异金额颜色规则 / 10.2 特殊交互, quote: "有差异（diff < 0） | `var(--error-main)` 红色 #EF4444 | -¥400.00\n无差异（diff = 0） | `var(--success-main)` 绿色 #10B981 | ¥0.00"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户对账差异展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：diff>0 情形补齐（橙色+¥，展示规格PM可调）"}
+    verification: {method: "grep_match", command: "grep -rnE '差异金额<0时显示红色.*差异金额=0时显示绿色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

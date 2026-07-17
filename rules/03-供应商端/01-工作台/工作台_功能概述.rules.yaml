@@ -7,13 +7,13 @@ rules:
     expected_value: "T+7 自然日"
     verifiable_pattern: 'T\+7.*自然日'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.4 业务规则, quote: "结算周期 | 货款在 T+7 工作日结算（从订单完成时刻开始计算）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#(settlement.cycle.days)", "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R11"], preset_violation: null, quality_issue: null, cluster: 供应商结算周期, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：T+7自然日（工作日表述订正），周期档位权威=结算规则#R02六档；扫描修复：ev旧值/失效authority(R11已merged入R02)/note同步"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: formula
@@ -22,13 +22,13 @@ rules:
     expected_value: "当天创建且状态属于待处理/处理中/已完成"
     verifiable_pattern: '当天.{0,5}created_at.{0,20}的订单总数.{0,10}含待处理、处理中、已完成'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日订单量 | 当天 `created_at ∈ [00:00, 23:59]` 的订单总数（含待处理、处理中、已完成） | 显示较昨日环比变化"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '当天.{0,5}created_at.{0,20}的订单总数.{0,10}含待处理、处理中、已完成' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: formula
@@ -37,13 +37,13 @@ rules:
     expected_value: "当天已完成订单金额汇总"
     verifiable_pattern: '今日交易额 \| 当天已完成订单的交易金额汇总'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "今日交易额 | 当天已完成订单的交易金额汇总 | 显示较昨日环比变化"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：sum口径受币种约束(#R11)"}
+    verification: {method: "grep_match", command: "grep -rnE '今日交易额 \\| 当天已完成订单的交易金额汇总' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: formula
@@ -52,13 +52,13 @@ rules:
     expected_value: "待确认或待发货（另一处写待履约）"
     verifiable_pattern: '待处理订单 \| 状态为「待确认」或「待发货」的订单数'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "待处理订单 | 状态为「待确认」或「待发货」的订单数 | 橙色预警提示\"需及时处理\""}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["03-供应商端/01-工作台/工作台_功能概述.md#7.2"], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：两节口径统一（待履约=待确认+已分配）"}
+    verification: {method: "grep_match", command: "grep -rnE '待处理订单 \\| 状态为「待确认」或「待发货」的订单数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: formula
@@ -67,13 +67,13 @@ rules:
     expected_value: "已完成且达到结算周期"
     verifiable_pattern: '可结算金额 \| 已完成且达到结算周期的金额汇总'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.2 核心指标计算规则, quote: "可结算金额 | 已完成且达到结算周期的金额汇总 | 显示本周增长额"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台指标口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描注记：sum口径受币种约束(#R11)"}
+    verification: {method: "grep_match", command: "grep -rnE '可结算金额 \\| 已完成且达到结算周期的金额汇总' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '供应商仅可见自身数据，不可跨供应商查看'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.4 业务规则, quote: "数据隔离 | 供应商仅可见自身数据，不可跨供应商查看"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商数据隔离, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 数据隔离需接口层越权访问测试验证，grep不足以证明}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: timing
@@ -97,13 +97,13 @@ rules:
     expected_value: "T+1"
     verifiable_pattern: '结算 \| `settlement.balance` / `settlement.frozen` \| T\+1'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3.3 数据联动规则, quote: "结算 | `settlement.balance` / `settlement.frozen` | T+1"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台数据刷新, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '结算 \\| `settlement.balance` / `settlement.frozen` \\| T\\+1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: '展示数量 \| 5 条，按紧急程度排序'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.4.1 待办事项列表, quote: "展示数量 | 5 条，按紧急程度排序"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '展示数量 \\| 5 条，按紧急程度排序' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: '商品销售 TOP5.{0,20}展示数量 \| 5 条'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.1 商品销售 TOP5, quote: "展示数量 | 5 条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '商品销售 TOP5.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: '库存预警.{0,20}展示数量 \| 5 条'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 7.5.2 库存预警, quote: "展示数量 | 5 条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '库存预警.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
   - id: R11
     rule_type: condition
     description: 供应商端金额类汇总（今日交易额/可结算金额/钱包余额构成）禁跨币种直接加总——按币种分组或按公示汇率换算并标注口径（铁律③实例化；R03/R05的sum口径受此约束）
@@ -156,10 +156,10 @@ rules:
     expected_value: "按币种分组或换算标注口径"
     verifiable_pattern: '禁跨币种直接加总'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/01-工作台/工作台_功能概述.md, section: 3. 业务逻辑（币种口径注记）, quote: "本页交易额/可结算金额/余额等金额类汇总禁跨币种直接加总——按币种分组展示，或按公示汇率换算并标注口径与时点"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13供应商端实例化；提现门槛/紧急通道¥5000等阈值币种口径另行裁决（金额批）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

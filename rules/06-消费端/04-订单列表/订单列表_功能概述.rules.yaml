@@ -7,13 +7,13 @@ rules:
     expected_value: "9态"
     verifiable_pattern: 'pending_payment.*paid.*delivered.*pending_complete.*completed.*cancelled.*dispute.*refunding.*refunded'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待付款 | pending_payment | 订单已生成，等待支付 | 下单成功 | 已支付、已取消\n已支付 | paid | 支付成功，等待卡密生成 | 支付成功 | 已发货\n已发货 | delivered | 卡密已生成，等待查收 | 卡密生成 | 待完成、争议中\n待完成 | pending_complete | 消费者已查收，等待确认 | 确认查收 | 已完成\n已完成 | completed | 订单完成 | 确认到账/T+1自动确认 | —\n已取消 | cancelled | 订单已取消 | 消费者取消/超时取消 | —\n争议中 | dispute | 售后争议处理中 | 发起争议 | 退款中、已完成\n退款中 | refunding | 退款处理中 | 争议解决/平台退款 | 已退款\n已退款 | refunded | 退款已完成 | 退款处理完成 | —"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：九态为消费者视角权威，平台5态改为简化展示映射"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（统一订单状态枚举 v2.0）, quote: "双触发完成逻辑：\n消费者主动确认 → `pending_complete` → `completed`\nT+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：随 R01 九态权威激活；2026-07-16 扫描修复：补dispute→completed边(R01状态表已列『可转已完成』,争议败诉订单归宿)"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: timing
@@ -37,13 +37,13 @@ rules:
     expected_value: "手动确认或24小时自动确认"
     verifiable_pattern: '消费者主动确认 → `pending_complete` → `completed`.*T\+1自动确认 → 超过24小时未操作 → 自动变为 `completed`'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（双触发完成逻辑）, quote: "**双触发完成逻辑**：\n- 消费者主动确认 → `pending_complete` → `completed`\n- T+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "见映射表"
     verifiable_pattern: "paid.*已支付/待领取.*status === 'paid' \\|\\| 'delivered'.*pending_complete.*待完成.*status === 'pending_complete'"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.3 Tab状态映射, quote: "`paid` | 已支付/待领取 | `status === 'paid' \\|\\| 'delivered'` | paid + delivered 合并\n`pending_complete` | 待完成 | `status === 'pending_complete'` | 动态计算\n**原型勘误**：原 PRD 将\"已支付·待领取\"映射为单一 `paid`，将\"待完成\"映射为 `delivered + pending_complete`，与原型 `getTabFilteredOrders()` 实际逻辑不符。原型中 `delivered`（卡密就绪）合并入\"已支付/待领取\" Tab，`pending_complete` 单独成 Tab。已按原型对齐。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表Tab, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "见按状态操作矩阵"
     verifiable_pattern: "pending_payment.*查看订单.*取消订单.*去支付.*delivered.*确认查收.*dispute.*查看进度、补充证据"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.4 操作按钮矩阵, quote: "`pending_payment` | 查看订单(outline)、取消订单(danger)、去支付(primary)\n`paid` | 查看订单(outline)、联系客服(outline)\n`delivered` | 查看订单(outline)、确认查收(primary)\n`pending_complete` | 查看订单(outline)、确认到账(primary)、联系客服(outline)\n`completed` | 再次购买(outline)、查看订单(primary)、联系客服(outline)\n`dispute` | 查看订单(outline)、查看进度(outline)、补充证据(outline)、联系客服(outline)\n`cancelled` | 再次购买(outline)、查看订单(outline)"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "card_invalid/wrong_product/amount_error/other（4项）"
     verifiable_pattern: 'card_invalid.*wrong_product.*amount_error.*other'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（9节）选择争议类型（6选1）\n（10.2节）争议类型选择：radio + chip样式，6种争议类型带emoji图标"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：4项为准（全文仅4项有名称与代码，『6种』无出处）；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "类型必选+描述必填，图片可选≤5张单张≤5MB"
     verifiable_pattern: '校验：争议类型必选 \+ 描述必填.*最多5张，单张≤5MB'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 10.2 特殊交互, quote: "提交争议（submitDispute）\n校验：争议类型必选 + 描述必填\n证据上传交互：虚线边框拖拽区，支持点击选择和拖拽上传，最多5张，单张≤5MB"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表争议, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '校验：争议类型必选 \\+ 描述必填.*最多5张，单张≤5MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '在售.*携带商品直连订单确认页.*已下架/售罄.*提示'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.6 再次购买逻辑, quote: "检查商品是否仍在售\n在售 → 将商品加入购物车\n已下架/售罄 → 提示\"该商品已下架/售罄\"\n跳转至购物车页"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表再次购买, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "商品可用性校验需人工核验代码侧实现；2026-07-16 裁决(H)：全站去购物车——直购模型；2026-07-16 C复扫修复：vp残留购物车裁决(H)前旧措辞，对PRD/description永久NO_MATCH"}
+    verification: {method: "grep_match", command: "grep -rnE '在售.*携带商品直连订单确认页.*已下架/售罄.*提示' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "查看/编辑/支付，均为个人数据(当前登录消费者)"
     verifiable_pattern: '查看 \| 查看订单列表、订单详情、时间线 \| 个人数据.*编辑 \| 取消订单、确认查收、发起争议、再次购买 \| 个人数据.*支付 \| 待付款订单去支付 \| 个人数据'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看订单列表、订单详情、时间线 | 个人数据（当前登录消费者）\n编辑 | 取消订单、确认查收、发起争议、再次购买 | 个人数据（当前登录消费者）\n支付 | 待付款订单去支付 | 个人数据（当前登录消费者）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "个人数据范围隔离需人工核验代码侧实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,10 +142,10 @@ rules:
     expected_value: "实时过滤+desc/asc循环切换"
     verifiable_pattern: '实时搜索：过滤orderId和items\[\].name.*排序切换：desc\(最新优先\)↔asc\(最旧优先\)'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 9. 业务流程图（搜索与排序）, quote: "实时搜索：过滤orderId和items[].name\n排序切换：desc(最新优先)↔asc(最旧优先)"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表搜索排序, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '实时搜索：过滤orderId和items\\[\\].name.*排序切换：desc\\(最新优先\\)↔asc\\(最旧优先\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

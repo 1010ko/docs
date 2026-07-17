@@ -7,13 +7,13 @@ rules:
     expected_value: "enabled|disabled"
     verifiable_pattern: 'enabled|disabled'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.2 风控规则状态规则, quote: "已启用 | `enabled` | 规则生效，匹配的交易触发风控动作 | 编辑、停用"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控规则状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "block|review|notify"
     verifiable_pattern: 'block|review|notify'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.3 风控动作类型, quote: "拦截 | `block` | 直接阻止交易 | 交易被拒绝，返回错误信息给用户"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控动作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "single_amount|daily_amount|monthly_amount|frequency|cross_region"
     verifiable_pattern: 'single_amount|daily_amount|monthly_amount|frequency|cross_region'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.4 限制维度, quote: "单笔金额 | `single_amount` | 单笔交易金额限制 | 单笔 > ¥50,000"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控限制维度, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "60秒内≤3笔→审核"
     verifiable_pattern: '60秒内.*3笔'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "频次限制 | 同一用户 | 60秒内 ≤ 3笔 | 超限触发人工审核"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "60秒内≤5笔→拦截"
     verifiable_pattern: '60秒内.*5笔'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "频次限制 | 同一IP | 60秒内 ≤ 5笔 | 超限触发拦截"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "24小时内≤10笔→审核"
     verifiable_pattern: '24小时内.*10笔'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "频次限制 | 同一设备 | 24小时内 ≤ 10笔 | 超限触发人工审核"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "单笔≤5000元→审核"
     verifiable_pattern: '单笔金额.*5000元'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "金额阈值 | 单笔金额 | ≤ 5000元 | 超阈值触发人工审核"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"单笔>¥50,000"，与3.7.1节规则表"单笔金额≤5000元"数值不一致，同一文档两处单笔阈值口径矛盾（示例列不抽取为规则，但差异应人工核对）, cluster: 风控金额规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：正文阈值5000为权威，3.4表示例列（>5万）仅演示格式不作数值权威；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "日累计≤20000元→冻结24小时"
     verifiable_pattern: '日累计金额.*20000元'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "金额阈值 | 日累计金额 | ≤ 20000元 | 超阈值冻结24小时"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.4节限制维度示例列给出"日累计>¥200,000"，与3.7.1节规则表"日累计≤20000元"数值不一致，需人工核对, cluster: 风控金额规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：正文阈值20000为权威，示例列（>20万）仅演示格式；2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "同设备≥3账号→预警通知"
     verifiable_pattern: '同一设备多账号.*3个账号'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.1 规则定义, quote: "设备指纹 | 同一设备多账号 | ≥ 3个账号 | 触发预警通知"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控设备规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '同一设备多账号.*3个账号' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "0-30放行/31-70审核/71-100拦截"
     verifiable_pattern: '0-30分.*31-70分.*71-100分'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.3 处置策略映射, quote: "中风险 | 31-70分 | 人工审核 | 交易挂起进入审核队列，30分钟内处理；超时自动放行"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控评分分级, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: timing
@@ -157,13 +157,13 @@ rules:
     expected_value: "30分钟超时自动放行"
     verifiable_pattern: '30分钟内未处理.*自动放行'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.5 异常处理, quote: "人工审核超时：30分钟内未处理，系统自动放行交易，记录超时放行日志"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控评分分级, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "跳过频次/金额检测，仍检测IP黑名单"
     verifiable_pattern: '白名单.*跳过频次.*仍需检测IP黑名单'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.4 白名单机制, quote: "白名单用户跳过频次限制和金额阈值检测，交易不受频次和金额规则约束"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控白名单, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "仅检测IP黑名单"
     verifiable_pattern: '降级为仅检测IP黑名单'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 3.7.5 异常处理, quote: "风控引擎异常：降级为仅检测IP黑名单，其余规则暂时跳过，保障支付链路不中断"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控降级, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R14
     rule_type: condition
@@ -202,13 +202,13 @@ rules:
     expected_value: "核心规则不可编辑"
     verifiable_pattern: '系统默认核心规则保护'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 7.3 行操作按钮矩阵, quote: "第1行（单笔限额-支付宝）仅有「停用」按钮，无「编辑」按钮（系统默认核心规则保护）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控规则保护, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '系统默认核心规则保护' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: condition
@@ -217,10 +217,10 @@ rules:
     expected_value: "规则名称/风控动作/限制维度/阈值"
     verifiable_pattern: '规则名称.*风控动作.*限制维度.*阈值'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/支付风控_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（规则名称、风控动作、限制维度、阈值），校验通过后保存并显示 Toast 提示"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控规则表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '规则名称.*风控动作.*限制维度.*阈值' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

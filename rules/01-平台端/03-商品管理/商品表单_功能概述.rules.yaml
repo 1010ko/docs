@@ -7,13 +7,13 @@ rules:
     expected_value: "成本价≤渠道价≤市场价≤商城售价"
     verifiable_pattern: '成本.{0,10}渠道.{0,10}市场.{0,10}商城'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.6 价格校验规则, quote: "成本价 ≤ 渠道价 ≤ 市场价 ≤ 商城售价"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品定价校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格链校验属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: ">0"
     verifiable_pattern: '(价格|price).{0,10}(>|大于)\s*0'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（按市场）/ 5.4 SKU验证, quote: "SKU商城售价为空或小于等于0，THEN 系统 SHALL 显示\"SKU商城售价必须大于0\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品定价校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "价格边界校验属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "80"
     verifiable_pattern: 'name.{0,15}max.{0,10}80'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.2 展示属性配置（多语言）, quote: "商品名称 | 商品展示名称 | 是（默认语言） | 字符串 | 最大80字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'name.{0,15}max.{0,10}80' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "60"
     verifiable_pattern: 'subtitle.{0,15}max.{0,10}60'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.2 展示属性配置（多语言）, quote: "副标题 | 商品副标题 | 否 | 字符串 | 最大60字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'subtitle.{0,15}max.{0,10}60' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "1"
     verifiable_pattern: '所属地区.{0,20}(单选|唯一)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.4 所属地区配置, quote: "所属地区 | 商品归属的唯一销售地区 | 是 | 单选 | 从全球化配置已启用地区中选择，选定后币种自动推导且不可与地区不符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：单地区模型（backend Product.Region 已实现）；扫描修复：spec/pattern/quote 多选残留同步为单选"}
+    verification: {method: "grep_match", command: "grep -rnE '所属地区.{0,20}(单选|唯一)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "立即上架|暂不上架"
     verifiable_pattern: '立即上架|暂不上架'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.7 上架设置, quote: "立即上架 | 审核通过后自动上架 | 暂不上架 | 仅保存到资源库，不上架销售"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '立即上架|暂不上架' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: enum
@@ -97,13 +97,13 @@ rules:
     expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
     verifiable_pattern: 'draft|pending_review|review_rejected|on_sale|off_shelf'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | draft | 商品信息已保存但未提交 | 待审核 | pending_review | 已提交，等待审核 | 在售 | on_sale | 商品已发布，可销售"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：第三份独立定义收敛——『已上线』改『在售(on_sale)』对齐权威商品列表#R01，key 复用 product.status.enum；critical强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'Step\s*1.{0,20}(验证|valid)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.1 步骤导航, quote: "Step 1验证通过，THEN 系统 SHALL 切换至Step 2并显示所属地区配置（单选）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单步骤流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：description 曾被 R05 文本误覆盖，还原为 Step1 验证语义；quote 同步现文"}
+    verification: {method: "grep_match", command: "grep -rnE 'Step\\s*1.{0,20}(验证|valid)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'zh-CN.{0,20}(required|必填)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 5.2 Step 1验证, quote: "验证默认语言（简体中文）必填字段为空，THEN 系统 SHALL 显示对应字段错误提示"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单多语言配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'zh-CN.{0,20}(required|必填)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: api_contract
@@ -142,10 +142,10 @@ rules:
     expected_value: "SKU-{地区}-{序号}"
     verifiable_pattern: 'SKU-\{?(地区|region)\}?-\{?(序号|seq)\}?'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.5 SKU配置（单地区，币种随地区推导）, quote: "SKU编码 | 系统自动生成 | 否 | 字符串 | 只读，格式：SKU-{地区}-{序号}"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单SKU编码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：SKU-{市场}随单地区裁决改 SKU-{地区}，全套字段同步"}
+    verification: {method: "grep_match", command: "grep -rnE 'SKU-\\{?(地区|region)\\}?-\\{?(序号|seq)\\}?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

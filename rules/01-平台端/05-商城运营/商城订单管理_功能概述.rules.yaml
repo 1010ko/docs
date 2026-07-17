@@ -7,13 +7,13 @@ rules:
     expected_value: "13态"
     verifiable_pattern: "wait_pay|unassigned|pending_cfm|assigned|shipped|pending_cpt|reallocate|fulfill_failed|completed_abnormal|refunding"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 9. 状态机定义, quote: "商城订单管理为平台端统一订单状态机的消费者视角。以下为平台端统一订单状态机（13态）...\n待支付 | `wait_pay` | ...\n未分配 | `unassigned` | ...\n（等13态完整定义见状态说明表）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档3.2节另给出一套简化的5态商城订单状态定义(pending/paid/processing/completed/cancelled)，与本13态通过'消费者视角映射表'关联而非矛盾，但两套状态码风格不一致（wait_pay vs pending），核验时需明确以哪套为数据库真实存储状态", cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending/paid/processing/completed/cancelled"
     verifiable_pattern: "pending|paid|processing|completed|cancelled"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 3.2 订单状态定义（5态）, quote: "待支付 | `pending` | 消费者已提交订单，等待支付确认 | 取消订单\n已支付 | `paid` | ...\n发放中 | `processing` | ...\n已完成 | `completed` | ...\n已取消 | `cancelled` | ..."}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：同key冲突消解为权威+简化聚合"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "pending + processing"
     verifiable_pattern: 'pending.*processing.*count|待处理.*pending.*processing'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.1 统计卡片, quote: "待处理 | 632 | `pending` + `processing` 状态订单数 | 黄色警示"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计卡片, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'pending.*processing.*count|待处理.*pending.*processing' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "仅待支付可取消"
     verifiable_pattern: 'cancel.*pending|取消.*待支付'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.4.6 操作按钮（按状态动态显示）, quote: "待支付 | 取消订单、添加备注\n已支付 | 手动完成、取消订单、添加备注"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单取消, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：仅待支付可取消（操作矩阵为准），7.4.6 已支付取消入口已删（退单走售后/退款流程）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,10 +67,10 @@ rules:
     expected_value: "必填"
     verifiable_pattern: 'cancelReason.*required|取消原因.*是'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.5.1 取消订单弹窗, quote: "取消原因 | 下拉选择 | 是 | 用户主动取消/库存不足/支付超时/重复订单/风控拦截"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单取消, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'cancelReason.*required|取消原因.*是' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

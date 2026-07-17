@@ -7,13 +7,13 @@ rules:
     expected_value: "pending|success|failed|timeout|retrying"
     verifiable_pattern: 'pending|success|failed|timeout|retrying'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "分配失败 | failed | ... | 待重试（手动重试后）\n分配超时 | timeout | ... | 待重试（手动重试后）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫修复：原4值枚举缺待重试(retrying)，PRD统计卡片/筛选下拉/流程图均将其列为独立可筛状态，failed/timeout手动重试后转入"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "success->履约; failed/timeout->待重试"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 8. 状态机定义, quote: "分配失败 | failed | 分配引擎执行失败 | 无匹配供应商/规则异常/供应商拒绝 | 待重试（手动重试后）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "成功=链路/详情/规则详情；失败/待重试=链路/详情/手动重试"
     verifiable_pattern: '隐藏\"手动重试\"按钮.*隐藏\"规则详情\"按钮'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.4 需求（EARS格式）, quote: "分配状态为成功时，系统 SHALL 在操作列展示\"查看链路\"、\"查看详情\"、\"规则详情\"三个按钮，隐藏\"手动重试\"按钮。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志操作按钮, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '隐藏\\\"手动重试\\\"按钮.*隐藏\\\"规则详情\\\"按钮' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "6步链路"
     verifiable_pattern: '① 订单支付完成.*② 分配引擎接收订单.*③ 规则链评估'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 3.3 核心业务链路, quote: "① 订单支付完成 ─▶ ② 分配引擎接收订单 ... ⑥ 成功→进入履约 / 失败→待重试"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志链路, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "至少选中1条"
     verifiable_pattern: 'admin\\.allocation_log\\.export_select_first'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员勾选日志记录后点击导出选中] 系统 SHALL 导出已选中的分配日志数据；若未选中任何记录，系统 SHALL 弹出警告提示。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
+    verification: {method: "grep_match", command: "grep -rnE 'admin\\\\.allocation_log\\\\.export_select_first' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: timing
@@ -82,13 +82,13 @@ rules:
     expected_value: "5分钟"
     verifiable_pattern: '支持定时刷新（默认5分钟）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.1 统计卡片, quote: "卡片数据随页面加载自动请求并渲染，支持定时刷新（默认5分钟）。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志统计, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '支持定时刷新（默认5分钟）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: threshold
@@ -97,10 +97,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: '默认每页10条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 7.3 数据列表, quote: "分页组件：表格底部使用标准分页组件（`Pagination`），默认每页10条，支持页码切换、上一页/下一页。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

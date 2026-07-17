@@ -7,13 +7,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: 'todo.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "展示数量 | 5条（按紧急程度排序）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'todo.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "紧急|一般|低"
     verifiable_pattern: 'status-error|status-warning|status-success'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.1 待办事项, quote: "紧急程度标签 | 紧急（status-error 红色）、一般（status-warning 橙色）、低（status-success 绿色）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'status-error|status-warning|status-success' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'top.{0,10}10|TOP10'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "展示数量 | 10条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'top.{0,10}10|TOP10' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "月销量降序"
     verifiable_pattern: 'sort.{0,20}(desc|monthSales)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.2 商品销售 TOP10, quote: "排序规则 | 按月销量降序"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'sort.{0,20}(desc|monthSales)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "4"
     verifiable_pattern: 'announcement.{0,20}(slice|limit|top)\(?4\)?'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "展示数量 | 4条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'announcement.{0,20}(slice|limit|top)\\(?4\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "紧急|系统|更新"
     verifiable_pattern: 'status-alert|status-system|status-update'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.3 系统公告, quote: "标签类型 | 紧急（status-alert 橙色背景）、系统（status-system 蓝色背景）、更新（status-update 绿色背景）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：标签产生源=通知管理#R17公告标签字段(仅type=system)，数据流闭环"}
+    verification: {method: "grep_match", command: "grep -rnE 'status-alert|status-system|status-update' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: 'recentAction.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.3.4 最近操作, quote: "展示数量 | 5条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'recentAction.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: enum
@@ -112,13 +112,13 @@ rules:
     expected_value: "7/30/90，默认30"
     verifiable_pattern: '(7|30|90).{0,10}(day|天)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.2.1 订单趋势图（按类型）, quote: "时间范围 | 支持7天/30天/90天切换，默认30天"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '(7|30|90).{0,10}(day|天)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: timing
@@ -127,13 +127,13 @@ rules:
     expected_value: "每日更新"
     verifiable_pattern: 'daily|每日更新'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 3.2 数据流向, quote: "商品销售TOP10 | 商品销售模块 | 每日更新"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "刷新周期非精确可grep的字符串，需人工核实调度配置"}
+    verification: {method: "grep_match", command: "grep -rnE 'daily|每日更新' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
   - id: R10
     rule_type: condition
     description: 工作台金额类统计（本月交易额/TOP10销售金额）禁跨币种直接加总——按币种分组展示，或按公示汇率换算为本位币并标注换算口径（铁律③实例化）
@@ -141,10 +141,10 @@ rules:
     expected_value: "按币种分组或换算标注口径"
     verifiable_pattern: '按币种分组.*换算.*口径'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/01-工作台/工作台_功能概述.md, section: 7.x 需求（EARS格式）, quote: "金额统计 SHALL 按币种分组或按公示汇率换算并标注换算口径，禁跨币种直接加总（铁律③）"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统计口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：全球化配置#R13在工作台实例化；资金口径critical强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

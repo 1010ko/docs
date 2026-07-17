@@ -7,13 +7,13 @@ rules:
     expected_value: "N:1"
     verifiable_pattern: 'mapping.*many.*to.*one|N:1'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.1 映射关系规则, quote: "映射关系 | 上游商品与平台SKU为N:1映射（多个上游商品可映射到同一平台SKU）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射关系, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending/active/rejected"
     verifiable_pattern: "pending|active|rejected"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 9.1 映射审核状态机, quote: "待审核 | pending | 新建映射提交后的初始状态 | 新建映射提交 | 已生效/已驳回\n已生效 | active | 审核通过，映射关系生效，参与订单分配 | 审核通过 | （删除）\n已驳回 | rejected | 审核未通过，映射关系不生效 | 审核驳回 | （删除/重新提交）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射审核状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "0"
     verifiable_pattern: 'priority.*default.*0'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.1 映射关系规则, quote: "优先级 | 数字越小越优先，默认0，用于分配引擎路由排序"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'priority.*default.*0' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "0=不限"
     verifiable_pattern: 'dailyMax.*0.*unlimited|日最大接单量.*不限'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.1 映射关系规则, quote: "日最大接单量 | 0=不限，用于控制供应商接单上限"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'dailyMax.*0.*unlimited|日最大接单量.*不限' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "priority ASC, cost_price ASC"
     verifiable_pattern: 'ORDER BY.*priority.*cost|sort.*priority.*costPrice'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.2 分配路由逻辑, quote: "同一SKU存在多个映射时，按优先级排序依次尝试\n优先级相同时，按成本价从低到高排序"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "connection_status=normal AND operation_status=active"
     verifiable_pattern: 'connection.*normal.*&&.*active|dispatch.*eligib'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.2 分配路由逻辑, quote: "上游供应商连接状态为\"正常\"且运营状态为\"正常运营\"时才参与分配"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "上游供应商_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与上游供应商文档R03为同一约束的重复表述，两文档一致无冲突，建议以上游供应商文档为权威定义源", cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,10 +97,10 @@ rules:
     expected_value: "达到上限时跳过"
     verifiable_pattern: 'dailyCount.*>=.*dailyMax.*skip'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/SKU映射列表_功能概述.md, section: 3.2 分配路由逻辑, quote: "日最大接单量达到上限时，跳过该映射"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

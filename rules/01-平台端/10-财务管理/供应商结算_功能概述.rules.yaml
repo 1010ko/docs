@@ -7,13 +7,13 @@ rules:
     expected_value: "pending_submit|received|financial_review|pending_payment|paid|voided|disputed|payment_failed"
     verifiable_pattern: 'pending_submit|received|financial_review|pending_payment|paid|voided|disputed|payment_failed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机, quote: "待提交申请 | `pending_submit` | 结算单已生成，等待提交审核 | 提交申请 / 作废 | 否"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 本文档8.2节存在另一套完全不同的补充状态机（pending_confirm/confirmed/rejected/pending_pay/pending_offline_confirm/frozen/completed），状态码与本主状态机（pending_submit/received/financial_review等）不重叠、互不兼容，疑似历史版本残留未清理，已计入文档级问题, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(C)：8.2(现9.2)七态补充状态机整节废弃，八值主状态机唯一权威；重复节号8→9已修"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "voided终态不可恢复；paid可发起争议"
     verifiable_pattern: '作废为终态，不可恢复.*已支付后可发起争议'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机, quote: "作废为终态，不可恢复；已支付后可发起争议，争议需人工处理"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "驳回→待提交申请"
     verifiable_pattern: '驳回后回到「待提交申请」状态'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.2 结算状态机（状态流转规则）, quote: "驳回后回到「待提交申请」状态"}
     extracted_by: ai
     confidence: 0.6
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 本文档对"审核驳回"目标状态存在自相矛盾三处表述——本节文字与场景JS-03（4.场景表）均写"回到待提交申请"；但状态说明表（行"财务审核中"）与EARS需求7.9节均写"退回至已接收状态"。两套表述指向不同状态码，需人工裁决以哪个为准, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：驳回目标=待提交申请（3:1多数表述+审核文档全篇一致佐证）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "最少4字符"
     verifiable_pattern: '驳回原因 \| textarea \| 是 \| 最少4个字符'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.4 弹窗功能, quote: "驳回原因 | textarea | 是 | 最少4个字符"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算驳回表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '驳回原因 \\| textarea \\| 是 \\| 最少4个字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "待提交申请/已接收/财务审核中 可作废"
     verifiable_pattern: '结算单状态为\"待提交申请\"/\"已接收\"/\"财务审核中\"之一'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 4. 业务场景 场景JS-06, quote: "前置条件 | 结算单状态为\"待提交申请\"/\"已接收\"/\"财务审核中\"之一"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,10 +82,10 @@ rules:
     expected_value: "支付失败->{待支付|已作废}"
     verifiable_pattern: '支付失败 \| 重新支付 \| 待支付'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算_功能概述.md, section: 7.3 状态特定操作, quote: "支付失败 | 重新支付 | 待支付；支付失败 | 作废 | 已作废"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

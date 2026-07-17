@@ -7,13 +7,13 @@ rules:
     expected_value: "累计充值-累计消费-冻结金额"
     verifiable_pattern: '可用余额 \| 当前可使用的账户余额 \| 累计充值 - 累计消费 - 冻结金额'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.1.1 单币种余额, quote: "可用余额 | 当前可使用的账户余额 | 累计充值 - 累计消费 - 冻结金额\n冻结金额 | 暂时不可用的金额 | 争议订单暂扣、提现审核中金额等"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端余额模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "各币种独立存储，USD折算展示仅供参考"
     verifiable_pattern: '多币种独立存储.*各币种余额独立存储、独立计算.*总余额展示.*统一按实时汇率折算为美元'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.1.2 多币种余额与总余额折算, quote: "多币种独立存储：各币种余额独立存储、独立计算，充值时按所选币种入账。\n总余额展示：个人中心菜单入口及我的余额页面顶部展示的\"总余额\"统一按实时汇率折算为美元（USD）显示。\n汇率说明：折算汇率仅供参考，以实际支付时汇率为准"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "3.1.2节'消费扣款'条款明确写明'具体规则以后续业务规则为准'，即跨币种扣款优先级/折算细则尚未定义，属已知缺口，不应作为可验证契约抽取，仅供留档追踪", cluster: 消费端余额模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "多币种折算与入账需人工核验代码侧汇率服务实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "7态（含已取消）"
     verifiable_pattern: '待验证.*有效.*无效.*使用中.*使用成功.*使用失败.*已取消'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.3.2 使用流程状态机, quote: "待验证 | 输入使用码后，系统验证码的有效性 | 有效、无效\n有效（待确认） | 使用码验证通过，等待用户确认使用 | 使用中、已取消\n无效 | 使用码不存在、已过期或已使用 | 终态\n使用中 | 用户确认使用，系统处理中 | 使用成功、使用失败\n使用成功 | 商品已发放，卡密已发送至收货邮箱 | 终态\n使用失败 | 使用过程中出现异常（如库存不足） | 终态"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用码状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：3.3.2骨架统一（已取消补入清单），7.11两套命名对齐骨架；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "8-20位，单次使用"
     verifiable_pattern: '码格式 \| 字母数字组合，长度8-20位，不区分大小写.*使用次数 \| 单次使用，使用后立即失效'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.3.1 使用码规则, quote: "码格式 | 字母数字组合，长度8-20位，不区分大小写\n有效期 | 使用码具有有效期，过期后不可使用\n使用次数 | 单次使用，使用后立即失效\n适用范围 | 单个使用码对应单个商品，不可拆分使用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用码规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "短信60秒/密码5次锁15分钟"
     verifiable_pattern: '短信验证码 \| 发送6位数字验证码.*有效期60秒.*支付密码 \| 输入6位数字支付密码.*连续错误5次锁定15分钟'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.4.1 验证方式 / 3.4.2 验证规则, quote: "短信验证码 | 发送6位数字验证码至绑定手机号，有效期60秒 | 小额充值、快捷支付\n支付密码 | 输入6位数字支付密码 | 大额充值、高风险操作\n支付密码：6位纯数字，连续错误5次锁定15分钟"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值支付验证, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：小额阈值配置化（走系统参数），需求缺口消解为配置项引用"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "5步（v1.6权威）"
     verifiable_pattern: '五步式|选择金额.*选择地区.*选择支付方式.*支付验证.*支付完成'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 1.2 功能清单 / 7.x 需求（EARS格式）/ 8. 业务流程图, quote: "充值弹窗 | 五步式流程 | 弹窗内五步式流程：选择金额 → 选择国家/地区 → 选择支付方式 → 支付验证 → 支付完成\n[WHEN 用户在我的余额页面点击充值按钮] 系统 SHALL 打开充值弹窗并默认进入步骤1（选择金额），弹窗内完成四步式充值流程。\n### 充值四步流程\n│  步骤1      │────▶│  步骤2      │────▶│  步骤3      │────▶│  步骤4      │\n│  选择金额    │     │  选择地区    │     │  选择支付    │     │  支付完成    │"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按v1.6版本记录统一为五步式（5处残留已改，版本记录历史行保留原文）；2026-07-16 扫描修复：ev/vp旧值随裁决同步"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "互斥联动"
     verifiable_pattern: '点击预设金额后清空自定义输入；自定义输入时取消所有预设选中态'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.9 充值弹窗（步骤1-选择金额）, quote: "联动规则：点击预设金额后清空自定义输入；自定义输入时取消所有预设选中态。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "前端联动逻辑需人工核验代码侧实现"}
+    verification: {method: "grep_match", command: "grep -rnE '点击预设金额后清空自定义输入；自定义输入时取消所有预设选中态' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "RC+YYYYMMDD+5位随机数"
     verifiable_pattern: 'RC\s*\+\s*日期\(YYYYMMDD\)\s*\+\s*5位随机数'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.9 充值弹窗（业务规则）, quote: "订单号生成：充值成功后生成订单号，格式为 RC + 日期(YYYYMMDD) + 5位随机数。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'RC\\s*\\+\\s*日期\\(YYYYMMDD\\)\\s*\\+\\s*5位随机数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "邮箱必填/手机号选填，格式校验，禁重复"
     verifiable_pattern: '收货邮箱：必填.*收货手机号：选填.*手机号需符合中国大陆手机号格式（1\[3-9\]\\d\{9\}）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.2 收货管理逻辑, quote: "收货邮箱：必填。用于接收卡密、使用码、订单完成通知。支持添加多个邮箱，可标记默认邮箱。\n收货手机号：选填。用于接收短信通知。支持添加多个手机号。\n格式校验：邮箱需符合标准邮箱格式；手机号需符合中国大陆手机号格式（1[3-9]\\d{9}）。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端收货管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "使用前需≥1个收货邮箱"
     verifiable_pattern: '无收货邮箱.*使用前检查是否已设置收货邮箱，未设置则引导先添加|收货邮箱：卡密商品使用前必须已设置至少一个收货邮箱'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.11 使用管理弹窗（业务规则）, quote: "收货邮箱：卡密商品使用前必须已设置至少一个收货邮箱，未设置则引导先添加。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "使用前置校验需人工核验代码侧实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "均不可逆"
     verifiable_pattern: '直充不可撤回|提交后不可修改或撤回.*卡密一经发出不支持退换'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.11 使用管理弹窗（业务规则） / 直充使用弹窗, quote: "直充商品：需用户提供充值账号，使用后直接充入账号，不可撤回\n卡密商品：使用后获得卡号密码，用户自行使用，卡密一经发出不支持退换\n用户必须仔细核对账号信息，提交后不可修改或撤回"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "不可撤回/不支持退换需人工核验代码侧是否禁止对应回滚接口"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "3键清除+跳首页"
     verifiable_pattern: 'fulomax_isLoggedIn.*fulomax_current_user.*fulomax_selected_coupon'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.8 退出登录, quote: "清除数据：`fulomax_isLoggedIn`、`fulomax_current_user`、`fulomax_cart`、`fulomax_selected_coupon`。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端退出登录, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(H)：全站去购物车——直购模型——cart键移除，快捷菜单购物车入口删除；2026-07-16 C复扫修复：vp残留fulomax_cart键，该键已随全站去购物车裁决(H)移除，对PRD永久NO_MATCH"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "查看/编辑，数据范围均为个人"
     verifiable_pattern: '查看 \| 查看页面内容、余额、资产、订单统计、通知列表、使用记录 \| 个人.*编辑 \| 修改设置、保存收货信息、充值、使用商品、修改密码/手机号 \| 个人'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看页面内容、余额、资产、订单统计、通知列表、使用记录 | 个人\n编辑 | 修改设置、保存收货信息、充值、使用商品、修改密码/手机号 | 个人"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端个人中心权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "权限数据范围（个人数据隔离）需人工核验代码侧实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R14
     rule_type: condition
@@ -202,13 +202,13 @@ rules:
     expected_value: "推送=开/短信=关/深色=开"
     verifiable_pattern: '默认值：推送通知=开、短信通知=关、深色模式=开'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 3.5 设置持久化逻辑, quote: "页面加载时自动恢复设置状态，默认值：推送通知=开、短信通知=关、深色模式=开。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "7.10节'账号设置弹窗'功能描述中重复列出'推送通知：Toggle开关，默认开启'与'短信通知：Toggle开关，默认关闭'，与3.5节默认值定义一致，非冲突", cluster: 消费端账号设置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认值：推送通知=开、短信通知=关、深色模式=开' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: condition
@@ -217,13 +217,13 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '账号格式校验：游戏账号长度5-20位，手机号11位数字.*两次输入的手机号必须一致'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.11 使用管理弹窗（业务规则）, quote: "账号格式校验：游戏账号长度5-20位，手机号11位数字\n两次输入的手机号必须一致"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端使用管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '账号格式校验：游戏账号长度5-20位，手机号11位数字.*两次输入的手机号必须一致' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R16
     rule_type: enum
@@ -232,10 +232,10 @@ rules:
     expected_value: "17+地区，4分组"
     verifiable_pattern: '共17\+地区.*热门推荐：中国大陆.*东南亚：印尼.*东亚：日本.*欧美&其他：美国'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/02-个人中心/个人中心_功能概述.md, section: 7.9 充值弹窗（步骤2-选择国家/地区）, quote: "地区列表：按区域分组展示（热门推荐/东南亚/东亚/欧美&其他），共17+地区：\n热门推荐：中国大陆(CNY)、中国香港(HKD)、中国台湾(TWD)\n东南亚：印尼(IDR)、菲律宾(PHP)、泰国(THB)、越南(VND)、马来西亚(MYR)、新加坡(SGD)\n东亚：日本(JPY)、韩国(KRW)\n欧美&其他：美国(USD)、英国(GBP)、德国(EUR)、印度(INR)、巴西(BRL)、澳大利亚(AUD)"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值流程, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(清单权威化)：地区/货币支持集权威=全球化配置启用地区（运营配置数据非硬编码清单），本条清单为快照示例"}
+    verification: {method: "grep_match", command: "grep -rnE '共17\\+地区.*热门推荐：中国大陆.*东南亚：印尼.*东亚：日本.*欧美&其他：美国' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

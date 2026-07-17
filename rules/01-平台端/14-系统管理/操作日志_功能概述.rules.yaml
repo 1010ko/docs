@@ -7,13 +7,13 @@ rules:
     expected_value: "不可修改、不可人工删除"
     verifiable_pattern: '日志数据不可修改、不可人工删除'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 1.1 背景, quote: "日志数据不可修改、不可删除，确保审计数据的完整性和可信度"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志存储规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "180天"
     verifiable_pattern: '保留天数由参数管理 `log\.retention\.days` 控制（默认180天）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.1 日志记录与存储规则, quote: "保留天数由参数管理 `log.retention.days` 控制（默认180天）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志存储规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "pending|active|archived|deleted|error"
     verifiable_pattern: '待记录 \| pending.*正常存储 \| active.*已归档 \| archived.*已删除 \| deleted.*记录异常 \| error'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 11. 状态机定义, quote: "待记录 | pending | 操作已发生，等待写入日志 | 任何管理操作触发 | 正常存储、记录异常\n正常存储 | active | 日志已写入，可正常查询 | 日志写入成功 | 已归档\n已归档 | archived | 日志超过活跃查询期，转入归档存储 | 超过活跃保留期（如90天） | 已删除\n已删除 | deleted | 日志按合规策略永久删除 | 超过总保留期（如180天） | —\n记录异常 | error | 日志写入失败，触发告警 | 存储异常/网络故障 | 正常存储（重试成功）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 状态机中"超过活跃保留期（如90天）"转已归档、"超过总保留期（如180天）"转已删除，与R01"日志数据不可删除"及R02"保留天数默认180天(log.retention.days)"是否指同一180天总保留期需人工确认，90天活跃期未见其他参数定义, cluster: 操作日志存储规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：分层保留确认——90天活跃期（补配置项 log.active.days）+180天总保留期（=R02 log.retention.days）；R01『不可删除』指人工删除禁止，生命周期自动归档/删除为系统行为，不冲突"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "1分钟>20次"
     verifiable_pattern: '同一操作人在1分钟内操作次数超过阈值（默认20次）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.7 异常操作判定规则, quote: "高频操作 | 同一操作人在1分钟内操作次数超过阈值（默认20次） | 批量脚本异常调用"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志异常判定, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '同一操作人在1分钟内操作次数超过阈值（默认20次）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "北京时间00:00-06:00"
     verifiable_pattern: '非工作时间操作 \| 北京时间 00:00-06:00 的管理操作'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 3.7 异常操作判定规则, quote: "非工作时间操作 | 北京时间 00:00-06:00 的管理操作 | 夜间异常登录操作"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志异常判定, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '非工作时间操作 \\| 北京时间 00:00-06:00 的管理操作' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "密钥/证书脱敏为***"
     verifiable_pattern: '密钥、证书等敏感字段在 before_data/after_data 中必须脱敏处理，只显示「\*\*\*」'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.6.3 支付渠道（payment_channel）, quote: "安全注意：密钥、证书等敏感字段在 before_data/after_data 中必须脱敏处理，只显示「***」"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志脱敏规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "密码字段不入日志diff，仅文字描述"
     verifiable_pattern: '密码字段在 before_data/after_data 中不记录，只在 operation_content 中描述"修改登录密码"'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.9.2 操作员列表（operator）, quote: "安全注意：密码字段在 before_data/after_data 中不记录，只在 operation_content 中描述\"修改登录密码\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志脱敏规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：产生源=操作员列表重置密码操作(IAM.ResetPassword，操作员列表#R09)，此前PRD无入口系缺口已补"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "资金类操作标记is_sensitive=1"
     verifiable_pattern: '资金类（sensitive_type=fund）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 5.1 资金类（sensitive_type=fund）, quote: "供应商端：提现申请、结算申请\n企业端：钱包充值、提现申请、余额赠送、结算申请\n商户端：对账确认\n平台端：充值审核、结算审核、退款审核、支付配置变更"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志敏感操作清单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "安全类操作标记is_sensitive=1"
     verifiable_pattern: '安全类（sensitive_type=security）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 5.2 安全类（sensitive_type=security）, quote: "各端：修改密码、重置密码、API密钥变更、权限变更\n平台端：支付渠道配置变更、路由规则变更、风控规则变更\n供应商端：API回调配置变更、银行账户变更\n企业端：银行账户变更"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志敏感操作清单, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "订单创建不记录操作日志"
     verifiable_pattern: '订单创建由系统自动触发，不记录用户操作日志'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.1.1.7 交易订单管理（order）, quote: "说明：订单创建由系统自动触发，不记录用户操作日志"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志记录规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '订单创建由系统自动触发，不记录用户操作日志' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "结束日期≥开始日期"
     verifiable_pattern: '结束日期不能早于开始日期|end_date.*start_date'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 9.2 筛选查询区, quote: "筛选校验规则：\n结束日期必须大于等于开始日期，否则提示「结束日期不能早于开始日期」"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志筛选, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required；2026-07-16 C复扫自纠：admin界面文案豁免多语言(R15)，撤销此前i18n{key,default_zh}误套用（属过度应用，非全球化配置R14/R15点名的外部受众端）"}
+    verification: {method: "grep_match", command: "grep -rnE '结束日期不能早于开始日期|end_date.*start_date' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R12
     rule_type: threshold
@@ -172,13 +172,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '使用统一分页组件 `Pagination`，默认每页10条'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 9.3.3 分页组件, quote: "使用统一分页组件 `Pagination`，默认每页10条"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '使用统一分页组件 `Pagination`，默认每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R13
     rule_type: condition
@@ -187,10 +187,10 @@ rules:
     expected_value: "只记录文件名不记录内容"
     verifiable_pattern: '营业执照图片、法人身份证等敏感信息在日志中只记录文件名，不记录文件内容'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/14-系统管理/操作日志_功能概述.md, section: 4.2.6.1 基本信息（profile）, quote: "安全注意：营业执照图片、法人身份证等敏感信息在日志中只记录文件名，不记录文件内容"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志脱敏规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "registered/visitor/enterprise_import"
     verifiable_pattern: 'registered.*visitor.*enterprise_import'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 3.1 用户分类体系, quote: "按用户类型：\n├── 注册用户（registered）— 已注册用户，可购买商品\n├── 游客（visitor）— 未注册/未登录用户，仅浏览商品\n└── 企业导入（enterprise_import）— 通过企业渠道导入的用户"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户分类, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'registered.*visitor.*enterprise_import' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "enterprise_import/distribution_activity/direct_traffic"
     verifiable_pattern: 'enterprise_import.*distribution_activity.*direct_traffic'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 3.1 用户分类体系, quote: "按用户来源：\n├── 企业用户导入（enterprise_import）— 通过企业用户渠道导入\n├── 分销工具活动（distribution_activity）— 通过分销活动注册\n└── 商城自然流（direct_traffic）— 直接访问商城注册"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户分类, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'enterprise_import.*distribution_activity.*direct_traffic' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "active/inactive/banned"
     verifiable_pattern: 'active.*inactive.*banned'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 8.1 用户状态机（状态说明表）, quote: "活跃 | `active` | 近期有登录/购买行为 | 注册/解封/重新活跃 | 流失（长期未活跃）、封禁（违规）\n流失 | `inactive` | 长期未活跃，可能已离开 | 长期未活跃 | 活跃（重新活跃）\n封禁 | `banned` | 违规被平台封禁 | 管理员封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：按 PRD 自身 3.1 定性修正 8.1 图（visitor 移出状态节点）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: data_flow
@@ -52,13 +52,13 @@ rules:
     expected_value: "active<->inactive, active<->banned"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 8.1 用户状态机（状态说明表）, quote: "活跃 | `active` | ... | 注册/解封/重新活跃 | 流失（长期未活跃）、封禁（违规）\n流失 | `inactive` | ... | 长期未活跃 | 活跃（重新活跃）\n封禁 | `banned` | ... | 管理员封禁操作 | 活跃（解封）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：流失阈值=连续90天无登录且无购买（口头给值即激活，PRD 已同步补写）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "必填，≤50字"
     verifiable_pattern: 'maxlength.*50|用户名称.*50字'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "用户名称 | 文本输入 | 是 | 用户昵称，最长50字"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'maxlength.*50|用户名称.*50字' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "必填，≤11位"
     verifiable_pattern: 'maxlength.*11|手机号.*11位'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "手机号 | 文本输入 | 是 | 手机号码，最长11位"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'maxlength.*11|手机号.*11位' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "必填，≤100字"
     verifiable_pattern: 'maxlength.*100|邮箱.*100字'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 7.4 弹窗功能（用户新增/编辑弹窗）, quote: "邮箱 | 邮箱输入 | 是 | 邮箱地址，最长100字"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'maxlength.*100|邮箱.*100字' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'pageSize.*10|每页10条'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 10.1 全局交互, quote: "分页：表格数据默认每页10条，支持分页切换。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户列表交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'pageSize.*10|每页10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: condition
@@ -127,10 +127,10 @@ rules:
     expected_value: "3"
     verifiable_pattern: '\+N|最多显示3个标签'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/用户管理_功能概述.md, section: 10.2 用户标签交互, quote: "列表页用户标签列最多显示3个标签，超出部分以\"+N\"形式展示"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 用户标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '\\+N|最多显示3个标签' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

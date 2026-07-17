@@ -7,13 +7,13 @@ rules:
     expected_value: "drafting/active/paused/ended/expired"
     verifiable_pattern: 'drafting.*active.*paused.*ended.*expired'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 8. 状态机定义, quote: "草稿 | `drafting` | 企业用户正在配置，未保存 | 进入页面开始配置 | 进行中\n进行中 | `active` | 活动已上线，客户可参与抽奖 | 保存配置成功 | 已暂停、已结束、已过期"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-抽奖活动状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 8. 状态机定义, quote: "已结束 | `ended` | 活动结束（终态） | 达到总参与人次限制或手动结束 | —\n已过期 | `expired` | 活动超过有效期（终态） | 到达有效期截止 | —"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R02", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-抽奖活动状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "100%"
     verifiable_pattern: '概率总和.*必须等于100%|概率总和必须\s*=\s*100%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（格子奖品配置）, quote: "规则3：所有格子概率总和必须=100%"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-概率校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "0-100，步长0.1"
     verifiable_pattern: '0~100.*步长0\.1'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（格子奖品配置）, quote: "中奖概率 | 数字输入 | 是 | 10 | 0~100，步长0.1 | 该格子的中奖概率（%）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R04", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-概率校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '0~100.*步长0\\.1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "1-99，默认3"
     verifiable_pattern: '每日次数上限.*1~99.*默认\s*3'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "每日次数上限 | 数字输入 | 是 | 3 | 1~99，整数 | 每人每天参与次数上限"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-参与条件, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每日次数上限.*1~99.*默认\\s*3' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "0=不限"
     verifiable_pattern: '总参与人次限制.*0为不限.*默认\s*0'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "总参与人次限制 | 数字输入 | 否 | 0 | 0为不限 | 总参与人次限制"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-参与条件, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '总参与人次限制.*0为不限.*默认\\s*0' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'enterprise\\.lottery\\.probability_sum_invalid'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.3 操作按钮（保存配置）, quote: "校验失败：Toast提示「概率总和必须等于100%，当前为{X}%」"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-概率校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "9（固定3x3）"
     verifiable_pattern: '固定3x3.*9个格子|固定布局无需配置'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（九宫格编排）, quote: "网格布局 | 固定3x3 | — | — | 9个格子 | 固定布局无需配置"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-九宫格专属配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '固定3x3.*9个格子|固定布局无需配置' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '发放数量.*≥1.*整数'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（格子奖品配置）, quote: "发放数量 | 数字输入 | 是 | 1 | ≥1，整数 | 奖品发放数量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-奖品配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '发放数量.*≥1.*整数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '活动规则.*文本域.*是.*非空'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 7.1 表单字段说明（参与条件）, quote: "活动规则 | 文本域 | 是 | — | 非空 | 活动规则说明"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R07", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 发放工具-参与条件, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '活动规则.*文本域.*是.*非空' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
   - id: R11
     rule_type: condition
     description: 暂停抽奖活动需二次确认，确认后客户无法参与抽奖（与大转盘R11同款，2026-07-16 回填）
@@ -156,10 +156,10 @@ rules:
     expected_value: "true"
     verifiable_pattern: '确定要暂停当前抽奖活动吗'
     priority: low
-    status: active
+    status: deviated
     source: {file: 02-企业端/03-发放工具/九宫格抽奖_功能概述.md, section: 暂停活动, quote: "弹出二次确认：「确定要暂停当前抽奖活动吗？暂停后用户将无法参与抽奖。」"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: "02-企业端/03-发放工具/大转盘抽奖_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 抽奖活动操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(缺口互补)：同文四份仅大转盘成规则，回填"}
+    verification: {method: "grep_match", command: "grep -rnE '确定要暂停当前抽奖活动吗' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

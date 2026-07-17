@@ -7,13 +7,13 @@ rules:
     expected_value: "履约成功率×40+平均响应时间×30+SLA达标率×30"
     verifiable_pattern: '履约成功率.{0,5}×.{0,5}40.{0,10}响应时间.{0,5}×.{0,5}30.{0,10}SLA达标率.{0,5}×.{0,5}30'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.1 健康评分公式, quote: "健康评分 = 履约成功率(近30天) × 40 + 平均响应时间(近100次) × 30 + SLA达标率 × 30"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [supplier.health_score.formula], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：三因子公式确认为全平台权威，本条激活"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: formula
@@ -37,13 +37,13 @@ rules:
     expected_value: "unrated|normal|warning|break|recovering"
     verifiable_pattern: 'unrated.*normal.*warning.*break.*recovering'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "未评估 | unrated ... 正常 | normal ... 警告 | warning ... 熔断 | break ... 恢复中 | recovering"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "见转换表"
     verifiable_pattern: '评分持续<50.{0,10}连续失败≥5次.{0,20}冷却期结束或申诉通过'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "熔断 | break | 健康评分<50或连续失败≥5次，暂停分配 | 健康评分<50或连续失败≥5次 | 恢复中"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）；2026-07-16 扫描修复：spec/ev/vp熔断档旧值(3次/30分钟)同步为裁决档(≥5次/4小时)"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≥80分，权重100%"
     verifiable_pattern: '≥80.{0,10}正常.{0,10}100%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "≥80 | 正常 | 100% | 正常分配订单"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "50-79分，权重50%"
     verifiable_pattern: '50-79.{0,10}警告.{0,10}50%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "50-79 | 警告 | 50% | 降低分配权重"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "<50或连续失败≥5次，权重0%，暂停30分钟"
     verifiable_pattern: '<50 或 连续失败≥5次.{0,10}熔断.{0,10}0%.{0,10}暂停分配4小时'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "<50 或 连续失败≥5次 | 熔断 | 0% | 暂停分配4小时"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：80/50两线为健康态判定线确认；熔断档对齐≥5次/暂停4小时（原3次/30分钟已改）；2026-07-16 扫描修复：spec/ev/vp熔断档旧值(3次/30分钟)同步为裁决档(≥5次/4小时)"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "≥95%"
     verifiable_pattern: '履约及时率.{0,20}≥95%'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约及时率 | 96% | ≥95% | 在规定时间内完成履约的比例"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '履约及时率.{0,20}≥95%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "≥99%"
     verifiable_pattern: '履约成功率.{0,20}≥99%'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "履约成功率 | 99.2% | ≥99% | 成功履约占总分配的比率"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '履约成功率.{0,20}≥99%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: "≤5min"
     verifiable_pattern: '平均响应时间.{0,20}≤5min'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "平均响应时间 | 2.3min | ≤5min | 从分配到确认的平均时间"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '平均响应时间.{0,20}≤5min' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: threshold
@@ -172,13 +172,13 @@ rules:
     expected_value: "A及以上"
     verifiable_pattern: '质量评级.{0,20}A及以上'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.4 绩效指标体系, quote: "质量评级 | A+ | A及以上 | 商品质量综合评级"}
     extracted_by: ai
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '质量评级.{0,20}A及以上' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: enum
@@ -187,13 +187,13 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 同类排名列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条.{0,20}10/20/50条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R14
     rule_type: enum
@@ -202,13 +202,13 @@ rules:
     expected_value: "7/30/90"
     verifiable_pattern: '7天.{0,5}30天.{0,5}90天'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.3 近30天订单趋势, quote: "支持按时间范围筛选（7天/30天/90天）"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: "01-平台端/01-工作台/工作台_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: "与平台端工作台订单趋势图range_options同值同概念，本文档未标注默认值（平台端默认30天），可视为同一UI组件在不同端复用", cluster: 订单趋势图, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '7天.{0,5}30天.{0,5}90天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: condition
@@ -217,10 +217,10 @@ rules:
     expected_value: "排名升序，当前行高亮"
     verifiable_pattern: '默认按排名升序排列'
     priority: low
-    status: active
+    status: deviated
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 7.4.1 数据列表-交互说明, quote: "排序：默认按排名升序排列 ... 高亮：当前供应商行以高亮背景色标识"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 同类排名列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '默认按排名升序排列' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

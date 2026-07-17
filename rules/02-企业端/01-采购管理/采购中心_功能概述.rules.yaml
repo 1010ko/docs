@@ -7,13 +7,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '仅展示平台已授权给本企业用户的商品，未授权商品不可见'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "商品可见性 | 仅展示平台已授权给本企业用户的商品，未授权商品不可见"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心商品可见性, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "各企业用户独立定价"
     verifiable_pattern: '采购价\s*=\s*平台授权时设置的供货价.*各企业用户独立定价'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "采购价计算 | 采购价 = 平台授权时设置的供货价，各企业用户独立定价"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心定价, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'enterprise\\.purchase\\.insufficient_balance'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "余额校验 | 结算下单前校验账户余额，余额不足时阻止下单并提示差额"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "localStorage"
     verifiable_pattern: 'localStorage'
     priority: normal
-    status: active
+    status: verified
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "采购车持久化 | 采购车数据存储至 localStorage，刷新页面不丢失"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心购物车, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫标注：与全站去购物车裁决(H)边界明确——本条属企业端B2B采购车(批量选购结算工具)，非消费端个人购物车，不受H裁决影响，逻辑保留"}
+    verification: {method: "grep_match", command: "grep -rnE 'localStorage' /home/nb6/project/fulomax/backend", test: null, code_hash: "94121d663886b17a", evidence: "/home/nb6/project/fulomax/backend/admin_plan/测试流程总览.md:45", verified_at: null, stale_source: null, note: null}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: ">500热销/>200畅销/≤200现货"
     verifiable_pattern: '>\s*500\s*热销.*>\s*200\s*畅销.*≤\s*200\s*现货'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.2 业务规则, quote: "库存标签 | 销量 >500 热销 / >200 畅销 / ≤200 现货"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心商品展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '>\\s*500\\s*热销.*>\\s*200\\s*畅销.*≤\\s*200\\s*现货' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "PO+年月日+6位时间戳"
     verifiable_pattern: 'PO\s*\+\s*年月日\s*\+\s*6\s*位时间戳'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "订单号 | PO + 年月日 + 6 位时间戳（如 PO260609123456）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'PO\\s*\\+\\s*年月日\\s*\\+\\s*6\\s*位时间戳' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "pending"
     verifiable_pattern: "状态\\s*(为|初始为)\\s*.?pending"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "订单状态 | 初始为 `pending`（待支付）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "02-企业端/01-采购管理/采购订单_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "与采购订单_功能概述.rules.yaml#R01(consumer_view.status.enum含pending初态)概念重叠，建议模式C核实是否可合并为同一规则的两处引用", cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：码名随裁决改pending_pay"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: formula
@@ -112,13 +112,13 @@ rules:
     expected_value: "Σ(采购单价×数量)"
     verifiable_pattern: 'Σ\s*\(\s*采购单价\s*×\s*数量\s*\)|sum\(.*price.*qty.*\)'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 3.3 采购订单生成规则, quote: "总金额 | Σ(采购单价 × 数量)"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单生成, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律③)：9地区9币种目录下总额公式无币种约束即跨币种混加——补同币种约束；企业余额(CNY)跨币种支付模型待裁决(金额批)；2026-07-16 C复扫标注：与全站去购物车裁决(H)边界明确——本条属企业端B2B采购车(批量选购结算工具)，非消费端个人购物车，不受H裁决影响，逻辑保留"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "1-999"
     verifiable_pattern: '最小值为\s*1.*最大值为\s*999'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.3 数据列表（数量加减规则）, quote: "最小值为 1，最大值为 999"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心商品展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '最小值为\\s*1.*最大值为\\s*999' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: enum
@@ -142,13 +142,13 @@ rules:
     expected_value: "available/locked/consumed/expired"
     verifiable_pattern: 'available.*locked.*consumed.*expired'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.4 已采购库存弹窗, quote: "可用 | 状态为 available 的卡密数\n锁定中 | 状态为 locked 的卡密数\n已发放 | 状态为 consumed 的卡密数\n已过期 | 状态为 expired 的卡密数"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'available.*locked.*consumed.*expired' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: ">60%绿/20-60%黄/<20%红"
     verifiable_pattern: '>60%\s*绿色.*20%~60%\s*黄色.*<20%\s*红色'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 8.2 特殊交互, quote: "库存率进度条颜色：>60% 绿色 / 20%~60% 黄色 / <20% 红色。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '>60%\\s*绿色.*20%~60%\\s*黄色.*<20%\\s*红色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R12
     rule_type: timing
@@ -172,13 +172,13 @@ rules:
     expected_value: "30天"
     verifiable_pattern: '剩余有效期\s*<30\s*天的商品显示红色剩余天数'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.4 已采购库存弹窗（功能增强）, quote: "有效期预警：剩余有效期 <30 天的商品显示红色剩余天数"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '剩余有效期\\s*<30\\s*天的商品显示红色剩余天数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: enum
@@ -187,10 +187,10 @@ rules:
     expected_value: "bank_transfer/alipay/wechat"
     verifiable_pattern: '对公转账.*支付宝'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/01-采购管理/采购中心_功能概述.md, section: 7.1 统计卡片（充值流程）, quote: "选择支付方式（对公转账/支付宝）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心充值, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：入口投影缺微信补齐；最低金额引支付路由，已于当日裁决(G)统一¥100（原0.01万倍差消解），note随更新"}
+    verification: {method: "grep_match", command: "grep -rnE '对公转账.*支付宝' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "active/inactive"
     verifiable_pattern: "active|inactive"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/上游商品列表_功能概述.md, section: 9.1 上游商品上下架状态机, quote: "已上架 | active | 商品正常销售 | 管理员上架操作 | 已下架\n已下架 | inactive | 商品已下架 | 管理员下架操作 | 已上架"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 上下架状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending/connecting/success/failed/testing/normal/invalid"
     verifiable_pattern: "pending|connecting|success|failed|testing|normal|invalid"
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/上游商品列表_功能概述.md, section: 7.3 数据列表, quote: "API状态 | 待连接/连接中/成功/失败/测试/正常/失效"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: "上游供应商_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 连接状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：同源状态，以上游供应商文档为权威定义源"}
+    verification: {method: "grep_match", command: "grep -rnE 'pending|connecting|success|failed|testing|normal|invalid' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: condition
@@ -37,10 +37,10 @@ rules:
     expected_value: "2秒后返回结果"
     verifiable_pattern: 'setTimeout.*2000|2秒后'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/04-上游管理/上游商品列表_功能概述.md, section: 13.2 特殊交互, quote: "2秒后返回测试结果：成功则变更为\"正常\"并展示绿色Toast；失败则变更为\"失效\"并展示红色Toast。"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "原型为随机结果模拟，非真实业务规则，代码核验时需确认是否仍为模拟态", cluster: 连接测试, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2秒延迟为前端交互约定，需人工确认后端真实连接测试逻辑"}
+    verification: {method: "grep_match", command: "grep -rnE 'setTimeout.*2000|2秒后' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

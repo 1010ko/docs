@@ -1,0 +1,23 @@
+# FuloMax 行业预置——全局设计原则（单源）
+# 模式A 预审 preset_violation 维、模式C 全库对账均对照本文件；新裁决点若与下列原则冲突，默认判违预置，需人工裁决方可覆盖。
+# 每条原则不可再分解为更小规则时才收进来（可再拆的具体规则应落各自 rules.yaml，不进本文件）。
+
+principles:
+  - id: P01
+    principle: 所有面向用户展示的文案（含通知、邮件模板、按钮提示语、错误提示）必须支持多语言配置，不允许写死单一语言字面量
+    rationale: FuloMax 面向多地区多语言用户，界面文案硬编码会在扩展新语言时逐处返工
+    added_at: "2026-07-17"
+    added_by: user
+
+  - id: P02
+    principle: 每件商品只属于一个地区、只用一种货币定价；不存在"同一商品跨地区按汇率换算展示价格"的模式，切换地区等价于切换到该地区对应的独立商品
+    rationale: 与 platform-front 真实实现一致（SPU.region 单一必填字段，币种由地区 defaultCurrency 推导，非商品自带多币种价格表）
+    added_at: "2026-07-17"
+    added_by: user
+    verified_against_code: "apps/admin/src/views/products/product-list（types.ts:5,65,109）"
+
+  - id: P03
+    principle: 任何统计报表/汇总数字不能把不同货币的金额直接相加，必须按币种分组展示或明确标注换算口径
+    rationale: 与 P02 同批裁决（2026-07-16 mode C 全库对账"多地区多币种"三原则之一），跨币种硬加会产生无意义的合计数字
+    added_at: "2026-07-16"
+    added_by: mode-C-audit

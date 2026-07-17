@@ -7,13 +7,13 @@ rules:
     expected_value: "4个端点，方法分别为POST/GET/POST/PUT"
     verifiable_pattern: '库存同步回调 \| POST.{0,10}卡密获取接口 \| GET.{0,10}发货结果通知 \| POST.{0,10}退款回调通知 \| PUT'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.2 四个回调端点, quote: "库存同步回调 | POST | 上游→平台 ... 卡密获取接口 | GET | 平台→供应商 ... 发货结果通知 | POST | 供应商→平台 ... 退款回调通知 | PUT | 平台→供应商"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API端点契约, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "对外API契约（方法+方向）属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "仅HTTPS"
     verifiable_pattern: '仅支持HTTPS协议，HTTP协议不被接受'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "URL格式 | 仅支持HTTPS协议，HTTP协议不被接受"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "对外契约安全约束属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "退款端点默认禁用，其余默认启用"
     verifiable_pattern: '退款回调通知默认禁用，其余默认启用|状态 \| 默认禁用，按需启用'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 7.2.1 表单字段说明, quote: "启用状态 | 开关 | 是 | 退款回调通知默认禁用，其余默认启用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API端点契约, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "端点默认启用状态影响自动履约执行，属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: enum
@@ -52,13 +52,13 @@ rules:
     expected_value: "HMAC-SHA256(默认)|RSA-SHA256"
     verifiable_pattern: '签名算法 \| 二选一 \| HMAC-SHA256（默认）/ RSA-SHA256'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.3 认证与安全机制, quote: "签名算法 | 二选一 | HMAC-SHA256（默认）/ RSA-SHA256"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "签名算法属对外契约安全critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: enum
@@ -67,13 +67,13 @@ rules:
     expected_value: "30分钟|2小时(默认)|24小时"
     verifiable_pattern: 'Token有效期 \| 三选一 \| 2小时（默认）/ 30分钟 / 24小时'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.3 认证与安全机制, quote: "Token有效期 | 三选一 | 2小时（默认）/ 30分钟 / 24小时"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "Token时效属对外契约安全critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '重新生成密钥对后，旧密钥立即失效，需更新所有调用方'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "密钥重置 | 重新生成密钥对后，旧密钥立即失效，需更新所有调用方"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "密钥失效机制属安全相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'API调用必须携带签名，签名算法由配置决定'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "签名强制 | API调用必须携带签名，签名算法由配置决定"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "签名强制属对外契约安全critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: api_contract
@@ -112,13 +112,13 @@ rules:
     expected_value: "401"
     verifiable_pattern: 'Token过期后API调用返回401.{0,10}需重新获取Token'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "Token过期 | Token过期后API调用返回401，需重新获取Token"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "对外契约状态码约定属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: timing
@@ -127,13 +127,13 @@ rules:
     expected_value: "60秒，超时轮询补偿"
     verifiable_pattern: '回调超时 \| 默认60秒（API供货规则），超时后启动轮询补偿'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "回调超时 | 默认60秒（API供货规则），超时后启动轮询补偿"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R04的upstream_supplier.timeout_seconds为5-300秒默认30秒，方向与场景不同（平台调用上游 vs 本文档供应商回调平台），非同一参数但同为\"接口超时\"概念，建议确认是否应统一", cluster: API超时补偿, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "超时与补偿机制影响履约结果，属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '同一订单多次回调只处理第一次，后续返回已有结果'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "幂等校验 | 同一订单多次回调只处理第一次，后续返回已有结果"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API幂等, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "幂等性防重复履约/资金重复处理，属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "主线路故障自动切换备用线路"
     verifiable_pattern: '支持主线路和备用线路，主线路故障时自动切换'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 3.5 业务规则, quote: "主备线路 | 支持主线路和备用线路，主线路故障时自动切换"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API连接可用性, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "主备切换影响履约连续性，属critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: enum
@@ -172,13 +172,13 @@ rules:
     expected_value: "unconfigured|enabled|normal|abnormal|disabled"
     verifiable_pattern: 'unconfigured.*enabled.*normal.*abnormal.*disabled'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 8 状态机定义-状态说明, quote: "未配置 | unconfigured ... 已启用 | enabled ... 正常 | normal ... 异常 | abnormal ... 已禁用 | disabled"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与01-平台端/02-供应商管理/供应商履约监控_功能概述.rules.yaml的fulfillment.callback.status（pending/success/failed/timeout，单次调用结果状态）为不同粒度状态机（本条为端点配置健康状态，对方为单次调用结果状态），非冲突", cluster: 端点状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁决定端点是否参与自动履约调用，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,13 +187,13 @@ rules:
     expected_value: "见转换表"
     verifiable_pattern: '已启用 \| enabled.{0,30}正常、异常、已禁用'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 8 状态机定义-状态说明, quote: "已启用 | enabled | 端点已配置URL并开启启用开关 | 配置完成并启用 | 正常、异常、已禁用"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 端点状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R14
     rule_type: enum
@@ -202,13 +202,13 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 7.4.1 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 调用日志, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条.{0,20}10/20/50条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R15
     rule_type: condition
@@ -217,10 +217,10 @@ rules:
     expected_value: "true"
     verifiable_pattern: '支持点击复制AppSecret（需二次身份验证或密码确认）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/API回调配置_功能概述.md, section: 10.2 特殊交互, quote: "AppSecret复制：支持点击复制AppSecret（需二次身份验证或密码确认）"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: API认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "密钥访问权限属安全相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

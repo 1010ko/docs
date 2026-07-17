@@ -7,13 +7,13 @@ rules:
     expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
     verifiable_pattern: '草稿 \| `draft`.*待审核 \| `pending_review`.*审核驳回 \| `review_rejected`.*在售 \| `on_sale`.*已下架 \| `off_shelf`'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 8.1 商品生命周期状态机, quote: "草稿 | `draft` | 灰色 | 商品已创建但未提交审核 | 供应商创建商品 | 待审核\n待审核 | `pending_review` | 黄色 | 已提交审核，等待平台处理 | 供应商提交审核 | 审核驳回、在售\n审核驳回 | `review_rejected` | 红色 | 平台审核不通过 | 平台审核驳回 | 待审核（修改重提）\n在售 | `on_sale` | 绿色 | 商品在商城正常销售 | 供应商上架 | 已下架\n已下架 | `off_shelf` | 灰色 | 商品暂停销售 | 供应商主动下架 | 在售（重新上架）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#(product.status.enum)", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义完全一致，无冲突，属跨端复述, cluster: 商品生命周期状态机, suggested_action: reject}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：裁决点13延伸——平台端商品列表为SPU状态机权威"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 8.1 商品生命周期状态机, quote: "草稿 → 待审核 → [审核通过→在售 / 审核驳回] → 已下架 → 重新上架"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品生命周期状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "new_product/price_change/mode_change"
     verifiable_pattern: '新品上架 \| `new_product`.*价格变更 \| `price_change`.*供货模式变更 \| `mode_change`'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.2 审核业务链路, quote: "新品上架 | `new_product` | 新创建商品提交审核 | 1-2 个工作日\n价格变更 | `price_change` | 供应价格调整需审核 | 1 个工作日\n供货模式变更 | `mode_change` | 供货模式切换需审核 | 1-2 个工作日"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品审核, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "审核期间维持原价"
     verifiable_pattern: '审核期间维持原价|驳回.{0,5}保持原值'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 场景 3：编辑商品价格, quote: "输入新价格和变更原因后提交审核。审核通过后新价格生效，审核期间维持原价。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品审核, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '供货模式变更需提交平台审核，审核通过后生效'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.3 供货模式体系, quote: "供货模式变更需提交平台审核，审核通过后生效。防止供应商恶意变更供货模式影响下游企业用户的正常采购。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品审核, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "1"
     verifiable_pattern: '动态增减 SKU 卡片，至少保留 1 个 SKU'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.3.2 字段联动逻辑, quote: "动态 SKU 增减：支持动态添加/删除 SKU 卡片，至少保留 1 个 SKU。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品SKU配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '动态增减 SKU 卡片，至少保留 1 个 SKU' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "三层价格差异化可见性"
     verifiable_pattern: '供应价格.{0,10}仅平台可见.{0,30}市场价（底价）.{0,10}企业用户可见.{0,30}平台建议零售价.{0,10}面向消费者'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.4 价格体系, quote: "供应价格 | `supply_price` | 仅平台可见 | 供应商给平台的供货价，不对外显示\n市场价（底价） | `market_price` | 企业用户可见 | 企业用户的销售价格不能低于此市场价\n平台建议零售价 | `suggest_price` | 面向消费者 | 仅供参考，实际售价由企业用户决定"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品价格体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: 字段可见性权限需按角色接口测试验证}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "企业用户售价>=市场价"
     verifiable_pattern: '企业用户的销售价格不能低于此市场价|企业用户售价不能低于市场价'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.6 业务规则, quote: "市场价约束 | 企业用户售价不能低于市场价（底价）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品价格体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "0.01"
     verifiable_pattern: 'min=0\.01，step=0\.01'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.1 编辑价格弹窗, quote: "新价格 | 数字输入 | 是 | 带 ¥ 前缀，min=0.01，step=0.01"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品价格体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '库存更新立即生效，无需审核'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.4 更新库存弹窗, quote: "库存更新立即生效，无需审核。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品审核, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '库存更新立即生效，无需审核' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "隐藏前台+存量订单不受影响+可重新上架"
     verifiable_pattern: '下架后商品不在商城前台显示，已下单未完成订单不受影响，可随时重新上架'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4.3 下架确认弹窗, quote: "提示：下架后商品不在商城前台显示，已下单未完成订单不受影响，可随时重新上架。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商商品下架, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
   - id: R12
     rule_type: condition
     description: 供应商商品发布单地区模型（铁律①④改写）——所属地区单选(启用地区集)、币种随地区推导、价格单一定价无跨市场差异化；多语言Tab=语言库启用语言与地区解耦（原目标市场多选+每市场差异化信息/价格+市场决定语言Tab联动废弃）
@@ -171,10 +171,10 @@ rules:
     expected_value: "单地区+语言解耦"
     verifiable_pattern: '所属地区.*单选.*启用地区|语言与地区解耦'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.3 发布商品向导（Step 1/Step 3）, quote: "所属地区 | 单选 | 是 | 从全球化配置启用地区中选择（铁律①：一个商品一个地区，币种随地区推导…）…Step 3 多语言 Tab = 语言库启用语言，与 Step 1 所属地区无关"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品发布地区语言模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 复扫收口：供应商端发布链是铁律①最后一处多市场残留(六处改写)；状态机/对外契约critical强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

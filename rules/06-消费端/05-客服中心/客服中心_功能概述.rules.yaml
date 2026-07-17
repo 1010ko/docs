@@ -7,13 +7,13 @@ rules:
     expected_value: "2"
     verifiable_pattern: 'failCount\s*>=\s*2|failCount\s*≥\s*2'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 3.3 自动转人工逻辑, quote: 'failCount ≥ 2 → 延迟 800ms 后 addSystemMessage └── 系统消息："检测到智能助手未能解决您的问题，建议转接人工客服获得更好的帮助"'}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-自动转人工, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'failCount\\s*>=\\s*2|failCount\\s*≥\\s*2' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: timing
@@ -22,13 +22,13 @@ rules:
     expected_value: "P0<2h，P1<8h"
     verifiable_pattern: 'P0.*<\s*2\s*小时.*P1.*<\s*8\s*小时'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 3.5 工单系统, quote: "SLA等级 ├── P0级紧急问题：< 2小时响应 └── P1级一般问题：< 8小时响应"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-工单SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'P0.*<\\s*2\\s*小时.*P1.*<\\s*8\\s*小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "6种问题类型"
     verifiable_pattern: 'product.*order.*payment.*cardkey.*refund.*other'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 7.8 转人工弹窗, quote: "问题类型 6 种：商品咨询(product) / 订单问题(order) / 支付问题(payment) / 卡密问题(cardkey) / 退款/售后(refund) / 其他(other)"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-转人工, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'product.*order.*payment.*cardkey.*refund.*other' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "仅problem_type必选"
     verifiable_pattern: 'selectedProblemType.*必选|问题类型.*必选'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 7.8 转人工弹窗, quote: "confirmTransfer() 提交 ├── 校验 selectedProblemType 必选"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-转人工, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'selectedProblemType.*必选|问题类型.*必选' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: data_flow
@@ -67,13 +67,13 @@ rules:
     expected_value: "created/processing/resolved/closed"
     verifiable_pattern: 'created.*processing.*resolved.*closed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 8.1 工单状态机, quote: "已创建(created) → 处理中(processing) → 已解决(resolved) → 已关闭(closed)"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-工单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：设计态契约激活（原型未实现流转交互，实现时按本状态机落，manual核验）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: enum
@@ -82,10 +82,10 @@ rules:
     expected_value: "6个快捷按钮，4条FAQ"
     verifiable_pattern: '6\s*个横向滚动快捷按钮|4\s*个FAQ条目'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 06-消费端/05-客服中心/客服中心_功能概述.md, section: 1.2 功能清单, quote: "6个横向滚动快捷按钮（订单查询/支付问题/卡密问题/退款咨询/账户问题/转人工客服）……4个FAQ条目"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '6\\s*个横向滚动快捷按钮|4\\s*个FAQ条目' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

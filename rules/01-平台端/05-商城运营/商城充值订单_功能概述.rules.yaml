@@ -7,13 +7,13 @@ rules:
     expected_value: "pending/paid/failed（无refunded）"
     verifiable_pattern: "pending|paid|failed"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 1.1 背景 & 3.2 充值订单状态定义, quote: "重要说明：充值订单不支持退款，不存在\"已退款\"状态。\n\n待支付 | `pending` | ...\n充值成功 | `paid` | ...\n充值失败 | `failed` | ..."}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["本文件#R02"], preset_violation: null, quality_issue: null, cluster: 充值订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：三态为准（文档1.1自身声明无退款状态），第8节四态残留图已重写为三态；扫描修复：并入#R02的transitions增量（pending→paid/failed均终态），#R02转rejected(merged)"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "MRC-YYYYMMDD+6位序号"
     verifiable_pattern: 'MRC-\d{8}'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 3.4 充值单号规则, quote: "格式：`MRC-YYYYMMDD` + 6位序号\n示例：`MRC-20260709000001`\n唯一性：每笔充值订单对应唯一充值单号"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 单号规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'MRC-\\d{8}' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: condition
@@ -52,10 +52,10 @@ rules:
     expected_value: "200"
     verifiable_pattern: 'remark.*maxLength.*200|备注.*200字符'
     priority: low
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城充值订单_功能概述.md, section: 10.2 特殊交互, quote: "点击「添加备注」打开备注弹窗，包含文本域（≤200字符）"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 备注功能, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'remark.*maxLength.*200|备注.*200字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

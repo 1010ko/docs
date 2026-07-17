@@ -7,13 +7,13 @@ rules:
     expected_value: "available/used/expired/claimed"
     verifiable_pattern: 'available.*used.*expired.*claimed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 8. 状态机定义, quote: "领取成功进入已领取（claimed），生效后转为可用（available）；可用券在订单核销后转为已使用，或到期自动转为已过期"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与平台侧 coupon.status.enum（01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R01，取值not_started/active/paused/ended）为同名'coupon.status'概念但不同粒度——平台侧是优惠券活动/模板生命周期，本条是消费者个人已领取券实例状态，故取独立key避免同名异义，非重复", cluster: 优惠券-消费者实例状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(I)：图表相反消解——available=可使用为准（表侧），图已重画为claimed→available→used/expired"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "1（不可叠加）"
     verifiable_pattern: '每张订单仅可使用一张优惠券.*不可叠加'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "每张订单仅可使用一张优惠券，不可叠加使用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R04"], preset_violation: null, quality_issue: null, cluster: 优惠券-叠加规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：严格仅一张为全平台权威（平台端1+1收紧对齐）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "未过期退回可用，过期不返还"
     verifiable_pattern: '未过期的退回账户可继续使用'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 7.9 使用规则区域, quote: "退款时已使用的优惠券：未过期的退回账户可继续使用，已过期的不予返还"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/优惠券_功能概述.rules.yaml#R14"], preset_violation: null, quality_issue: null, cluster: 优惠券-退款处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：未过期退还（平台端为准）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: data_flow
@@ -52,13 +52,13 @@ rules:
     expected_value: "fulomax_selected_coupon"
     verifiable_pattern: 'fulomax_selected_coupon'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.5 优惠券使用逻辑, quote: "localStorage.setItem('fulomax_selected_coupon', couponId)……跳转 window.location.href = 'products.html?coupon=' + couponId"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-使用流转, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'fulomax_selected_coupon' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: enum
@@ -67,13 +67,13 @@ rules:
     expected_value: "5类标签文案"
     verifiable_pattern: '全场通用券.*大额神券.*无门槛券.*游戏专场券.*生活服务券'
     priority: low
-    status: active
+    status: verified
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.3 优惠券类型, quote: "全场通用券 | 全品类商品通用……大额神券 | 高面额满减券……无门槛券 | 无最低消费要求……游戏专场券 | 限定游戏品类……生活服务券 | 限定生活服务品类"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-类型标签, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：双维度独立声明（展示标签≠计价类型），同名『无门槛券』仅字面重合"}
+    verification: {method: "grep_match", command: "grep -rnE '全场通用券.*大额神券.*无门槛券.*游戏专场券.*生活服务券' /home/nb6/project/fulomax/backend", test: null, code_hash: "13ea8068931527c7", evidence: "/home/nb6/project/fulomax/backend/consumer_plan/08_coupons.md:16", verified_at: null, stale_source: null, note: null}
 
   - id: R06
     rule_type: condition
@@ -82,10 +82,10 @@ rules:
     expected_value: "true"
     verifiable_pattern: "classList\\.contains\\('got'\\)|classList\\.contains\\('claiming'\\)"
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/06-优惠券/优惠券_功能概述.md, section: 3.6 优惠券领取逻辑, quote: "校验 btn 状态 ├── btn 含 'got' 类 → 已领取/已抢光，return └── btn 含 'claiming' 类 → 领取中，return"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券-领取, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'classList\\.contains\\('got'\\)|classList\\.contains\\('claiming'\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

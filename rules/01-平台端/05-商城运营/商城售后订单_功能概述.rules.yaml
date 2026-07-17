@@ -7,13 +7,13 @@ rules:
     expected_value: "pending_accept/processing/pending_arbitration/arbitrated/executing/completed/closed"
     verifiable_pattern: "pending_accept|processing|pending_arbitration|arbitrated|executing|completed|closed"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 9.4 状态基础定义, quote: "待受理 | `pending_accept` | ...\n处理中 | `processing` | ...\n待裁决 | `pending_arbitration` | ...\n已裁决 | `arbitrated` | ...\n执行中 | `executing` | ...\n已完成 | `completed` | ...\n已关闭 | `closed` | ..."}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "completed/closed为终态"
     verifiable_pattern: 'terminal.*completed.*closed|终态'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 9.3 终态完整性验证 & 17.3.3 终态不可逆转校验, quote: "终态定义：已完成（completed）、已关闭（closed）\n终态不可变更 | 已完成和已关闭状态的争议不可再进行任何状态变更\n终态不可操作 | 终态争议只可查看，不可执行任何操作"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: timing
@@ -37,13 +37,13 @@ rules:
     expected_value: "48小时"
     verifiable_pattern: '48.*hour|超时.*48小时'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 3.5.5 异常处理, quote: "供应商超时未反馈：供应商在48小时内未响应争议协查，系统自动按用户举证裁决"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 超时机制, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：优先级分档为权威，本条48h=未定级默认；扫描修复补authority指向"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: timing
@@ -67,13 +67,13 @@ rules:
     expected_value: "重试3次，间隔10/30/60分钟"
     verifiable_pattern: 'retry.*3.*10.*30.*60|重试3次'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.3.5 退款失败处理 & 9.6.2 退款执行失败异常, quote: "第1次重试：失败后10分钟\n第2次重试：失败后30分钟\n第3次重试：失败后1小时\n3次均失败：回退至已裁决状态，标记异常原因，支持人工重试"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款执行, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "手续费平台承担，不退还/不转嫁"
     verifiable_pattern: '手续费.*平台承担|platformFee.*bear'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 3.5.3 退款手续费规则 & 16.3.3 手续费规则, quote: "平台收单手续费不退：手续费由平台保留，不退还消费者\n支付通道费由平台承担：平台自行消化支付通道费用，不向消费者或供应商转嫁"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款手续费, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "0 < 金额 < 支付金额"
     verifiable_pattern: 'refundAmount.*>\s*0.*<.*payAmount'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 17.2.3 裁决操作校验, quote: "退款金额>0且<支付金额；需填写具体比例说明"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 部分退款, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "$500"
     verifiable_pattern: '500.*escalat|超阈值.*500'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 9.6.5 金额超阈值升级, quote: "升级规则：争议金额≥$500自动升级；升级后需主管以上权限审批"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 金额升级, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "争议金额=订单支付金额"
     verifiable_pattern: 'disputeAmount.*==.*payAmount|争议金额.*一致'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 17.1.3 金额校验, quote: "争议金额 | 必须等于订单支付金额 | 争议金额与订单金额不一致"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议申请校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "$10,000"
     verifiable_pattern: '10000.*limit|争议金额.*10.*000'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 17.1.3 金额校验, quote: "金额范围 | 金额>0且≤系统单笔上限（$10,000） | 争议金额超出限制"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议申请校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A)：全部金额型配置按币种分别配置"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "≥50%需审批"
     verifiable_pattern: '50%.*审批|approval.*0\.5'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 17.2.3 部分退款金额校验, quote: "大额部分退款（≥50%）需主管审批"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 部分退款, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "不可撤销"
     verifiable_pattern: '不可撤销|irreversible'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 7.3.4.3 执行弹窗（已裁决/执行中状态）, quote: "执行确认 | 退款金额高亮显示，提示\"此操作不可撤销\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款执行, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: timing
@@ -187,13 +187,13 @@ rules:
     expected_value: "24h/48h/7天"
     verifiable_pattern: '24.*hour.*48.*hour.*7.*day'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 3.5.1 可争议时间规则, quote: "虚拟卡密类 | 签收后24小时内 | 卡密未使用或存在异常\n直充类 | 签收后48小时内 | 未到账或充值异常\n服务类 | 服务开始后7天内 | 服务未履约或存在异常"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 可争议时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R14
     rule_type: condition
@@ -202,13 +202,13 @@ rules:
     expected_value: "最多3次"
     verifiable_pattern: '最多3次|maxDisputeCount.*3'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 14.5.3 撤回后规则, quote: "同一订单在可争议时间内，允许再次发起争议（最多3次）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议限制, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '最多3次|maxDisputeCount.*3' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R15
     rule_type: condition
@@ -217,13 +217,13 @@ rules:
     expected_value: "最多3次，48小时内"
     verifiable_pattern: '补充.*3次|48小时.*补充'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 14.6.2 补充举证规则, quote: "补充时限 | 收到补充通知后48小时内\n补充次数 | 最多3次补充机会"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 举证规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '补充.*3次|48小时.*补充' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R16
     rule_type: timing
@@ -232,13 +232,13 @@ rules:
     expected_value: "7天内，1次"
     verifiable_pattern: '申诉.*7天|appeal.*7.*day'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 15.8.3 申诉机制, quote: "申诉时限 | 裁决后7天内\n申诉次数 | 每个争议最多申诉1次"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉机制, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '申诉.*7天|appeal.*7.*day' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R17
     rule_type: condition
@@ -247,13 +247,13 @@ rules:
     expected_value: "图片≤10MB/视频≤100MB/1~9个"
     verifiable_pattern: '10MB.*100MB|凭证.*9张'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 14.2.3 凭证上传规则, quote: "单张图片大小 | ≤ 10MB\n单个视频大小 | ≤ 100MB\n上传数量 | 最少1张，最多9张/个"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 凭证上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '10MB.*100MB|凭证.*9张' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R18
     rule_type: condition
@@ -262,13 +262,13 @@ rules:
     expected_value: "任一条件满足即全额退款"
     verifiable_pattern: '全额退款.*条件|fullRefund.*criteria'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.2.4 全额退款判定标准, quote: "满足以下任一条件可判定全额退款：\n供应商确认商品无效且无法补救\n平台技术核实卡密已被使用但非消费者操作\n充值类商品核实未到账且无法补充\n商品与描述严重不符且影响核心功能\n供应商超时未举证（按消费者主张推定）"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 裁决规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：激活为裁决选项契约（判定标准主观项 manual 核验系统是否提供对应选项）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R19
     rule_type: timing
@@ -277,13 +277,13 @@ rules:
     expected_value: "受理2h/裁决24h/执行4h"
     verifiable_pattern: '2小时.*24小时.*4小时'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.4.3 平台处理时效要求, quote: "争议受理 | 2小时内 | 工作时间内\n平台裁决 | 24小时内 | 供应商反馈后\n退款执行 | 4小时内 | 裁决生效后"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 处理时效, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：激活为 SLA 目标契约（核验超时告警/统计而非拦截）"}
+    verification: {method: "grep_match", command: "grep -rnE '2小时.*24小时.*4小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R20
     rule_type: condition
@@ -292,10 +292,10 @@ rules:
     expected_value: "原路退回"
     verifiable_pattern: '原路退回|refund.*original.*account'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 16.3.1 退款路径规则, quote: "原路退回 | 退款必须退回原支付账户，不得更改退款路径"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款路径, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: 'banner.*max.*10|轮播图.*10张'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.2 轮播图配置规则, quote: "数量限制 | 首页轮播图数量 ≤ 10张"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'banner.*max.*10|轮播图.*10张' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "http(s)://开头"
     verifiable_pattern: '\^https\?://|图片URL.*http'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 7.3 轮播图编辑弹窗, quote: "图片URL | 文本输入 | 是 | 必须以http://或https://开头 | 轮播图图片地址，支持JPG/PNG/WebP"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '\\^https\\?://|图片URL.*http' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "3~10秒，默认5秒"
     verifiable_pattern: 'displayTime.*default.*5|展示时间.*5秒'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.2 轮播图配置规则, quote: "展示时间 | 轮播图自动切换间隔，默认5秒，范围3~10秒"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 轮播图配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'displayTime.*default.*5|展示时间.*5秒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "20"
     verifiable_pattern: '推荐商品.*20个|recommend.*max.*20'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "数量限制 | 推荐商品数量 ≤ 20个"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '推荐商品.*20个|recommend.*max.*20' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "仅已上架商品"
     verifiable_pattern: 'recommend.*on-sale|推荐商品.*已上架'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "商品来源 | 仅可从商城已上架（on-sale）商品中选取"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'recommend.*on-sale|推荐商品.*已上架' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: data_flow
@@ -82,13 +82,13 @@ rules:
     expected_value: "自动移除"
     verifiable_pattern: 'autoRemove.*offShelf|下架.*自动.*移除'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.3 推荐商品配置规则, quote: "自动下架 | 推荐商品在商城下架后，自动从推荐位移除"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 推荐商品配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'autoRemove.*offShelf|下架.*自动.*移除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "10"
     verifiable_pattern: '板块.*10个|section.*max.*10'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "数量限制 | 首页板块数量 ≤ 10个"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '板块.*10个|section.*max.*10' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "50"
     verifiable_pattern: '板块.*50个|section.*product.*50'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "商品数量限制 | 单个板块关联商品数量 ≤ 50个"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '板块.*50个|section.*product.*50' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "1~20字符"
     verifiable_pattern: 'sectionName.*maxLength.*20|板块名称.*20字符'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 3.4 首页板块配置规则, quote: "板块名称 | 必填，1~20字符"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页板块配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'sectionName.*maxLength.*20|板块名称.*20字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R10
     rule_type: enum
@@ -142,13 +142,13 @@ rules:
     expected_value: "draft/published/archived"
     verifiable_pattern: "draft|published|archived"
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 8.3 配置版本状态机, quote: "草稿 | `draft` | 配置编辑中，未发布 | 编辑配置 | 已发布\n已发布 | `published` | 配置已发布到消费端 | 发布操作 | 已发布（新版本）\n历史版本 | `archived` | 被新版本替代的旧版本 | 新版本发布 | 已发布（回滚）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 版本管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'draft|published|archived' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R11
     rule_type: condition
@@ -157,10 +157,10 @@ rules:
     expected_value: "地区×语言两维配置"
     verifiable_pattern: '地区维度说明|region'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/首页配置_功能概述.md, section: 1.1.2 地区维度说明, quote: "消费端首页按地区各配置一套——每个已启用地区独立维护自己的轮播图、板块与商品选品（选品只能选本地区的商品）；每套地区配置内的文本字段再按 1.1.1 多语言规则逐语言配置。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 用户口头裁决落地（用户举例点名首页配置为运营配置地区化首例）；商城装修/Banner等运营配置类同理，实现时逐模块补地区维"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

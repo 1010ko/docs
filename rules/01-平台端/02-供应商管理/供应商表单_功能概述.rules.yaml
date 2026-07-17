@@ -7,13 +7,13 @@ rules:
     expected_value: "100"
     verifiable_pattern: 'name.{0,15}max.{0,10}100'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.1 基本信息, quote: "供应商名称 | 供应商全称 | 是 | 字符串 | 最大100字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'name.{0,15}max.{0,10}100' /home/nb6/project/fulomax/backend", test: null, code_hash: "b9f54c1fa69ea3c0", evidence: "/home/nb6/project/fulomax/backend/app/resource/docs/integration/frontend-guide.md:596", verified_at: null, stale_source: null, note: null}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "200"
     verifiable_pattern: 'address.{0,15}max.{0,10}200'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.1 基本信息, quote: "公司地址 | 详细注册地址 | 否 | 字符串 | 最大200字符"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'address.{0,15}max.{0,10}200' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "18"
     verifiable_pattern: 'creditCode.{0,15}(18|length)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.2 资质信息（企业）, quote: "统一社会信用代码 | 18位企业信用代码 | 是 | 字符串 | 企业必填"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'creditCode.{0,15}(18|length)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "18"
     verifiable_pattern: 'idCard.{0,15}(18|length)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 2.3 资质信息（个人）, quote: "身份证号 | 18位身份证号码 | 是 | 字符串 | 个人必填，格式校验"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'idCard.{0,15}(18|length)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "11位手机号"
     verifiable_pattern: '\\d\{11\}|11位手机号'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.3 表单验证, quote: "手机号格式不正确时，THEN 系统 SHALL 显示\"请输入正确的11位手机号\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '\\\\d\\{11\\}|11位手机号' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "创建必填/编辑选填留空不改"
     verifiable_pattern: 'password.{0,20}(optional|skip).{0,20}edit'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.4 编辑模式密码规则, quote: "处于编辑模式且密码字段为空，THEN 系统 SHALL 不验证密码字段"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单账户规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'password.{0,20}(optional|skip).{0,20}edit' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '两次密码输入不一致|confirmPassword'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.3 表单验证, quote: "两次密码输入不一致时，THEN 系统 SHALL 显示\"两次密码输入不一致\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单账户规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '两次密码输入不一致|confirmPassword' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "企业↔个人条件显示切换"
     verifiable_pattern: 'entityType.{0,20}(企业|个人)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.2 实体运营切换, quote: "管理员切换\"实体运营\"为\"个人\"，THEN 系统 SHALL 隐藏企业资质字段，并展示个人证件字段"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单联动逻辑, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'entityType.{0,20}(企业|个人)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '保留.{0,10}不清空'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.2 实体运营切换, quote: "切换实体运营类型时，THEN 系统 SHALL 保留已填写的数据不清空"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单联动逻辑, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "数据保留行为需交互测试验证，非简单字符串可grep"}
+    verification: {method: "grep_match", command: "grep -rnE '保留.{0,10}不清空' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: timing
@@ -142,10 +142,10 @@ rules:
     expected_value: "1.5秒"
     verifiable_pattern: '1500|1\.5.{0,5}(s|秒)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.6 保存成功, quote: "保存成功后，THEN 系统 SHALL 在1.5秒后自动跳转至供应商列表页"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单提交反馈, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '1500|1\\.5.{0,5}(s|秒)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

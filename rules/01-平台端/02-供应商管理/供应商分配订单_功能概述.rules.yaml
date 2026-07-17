@@ -7,13 +7,13 @@ rules:
     expected_value: "pending|allocated|shipped|completed|failed"
     verifiable_pattern: 'pending|allocated|shipped|completed|failed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.2 订单状态流转 / 9. 状态机定义, quote: "待分配 | pending | 订单已支付，等待分配供应商"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: formula
@@ -22,13 +22,13 @@ rules:
     expected_value: "已完成/(已完成+分配失败)×100%"
     verifiable_pattern: 'completed.{0,20}(failed|allocat).{0,10}100'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.1 统计卡片, quote: "履约成功率 | 反映整体履约质量 | 近30天已完成订单/（已完成+分配失败）×100%"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配统计指标, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "公式类计算需单测覆盖，grep不能证明计算逻辑正确"}
+    verification: {method: "grep_match", command: "grep -rnE 'completed.{0,20}(failed|allocat).{0,10}100' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: threshold
@@ -37,13 +37,13 @@ rules:
     expected_value: "充足=NORMAL / 紧张=LOW,CRITICAL / 不足=OUT_OF_STOCK"
     verifiable_pattern: 'NORMAL|LOW|CRITICAL|OUT_OF_STOCK'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.3 供应商候选筛选逻辑, quote: "库存状态 | 商品库存管理模块（安全库存法四态） | 充足=NORMAL / 紧张=LOW、CRITICAL / 不足=OUT_OF_STOCK"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配库存门禁, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：绝对值三档(>500/100-500/<100)废弃，统一安全库存法（商品库存管理#R02 裁决）；critical强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'disabled.{0,20}(库存不足|insufficient)'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.6 需求（EARS格式）, quote: "候选供应商库存不足 系统 SHALL 将该供应商选项置灰并禁用选择，显示\"库存不足\"标识。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配库存门禁, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "影响订单分配正确性，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "100"
     verifiable_pattern: 'batch.{0,20}100'
     priority: normal
-    status: active
+    status: verified
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 8.2 边界条件, quote: "批量分配选择超过100条 | 提示分批操作"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'batch.{0,20}100' /home/nb6/project/fulomax/backend", test: null, code_hash: "da631ba9095698cb", evidence: "/home/nb6/project/fulomax/backend/pkg/outbox/relay.go:42", verified_at: null, stale_source: null, note: null}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "high|normal"
     verifiable_pattern: 'high|normal'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.4 优先级机制, quote: "高优先级 | high | 大客户订单/加急订单，优先分配处理"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配优先级, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'high|normal' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: 'pageSize.{0,10}(10|20|50)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.3 数据列表, quote: "每页默认显示：10条 | 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配列表分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'pageSize.{0,10}(10|20|50)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "选填，最大200字符"
     verifiable_pattern: 'note.{0,15}max.{0,10}200'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.4 分配供应商弹窗, quote: "分配说明 | 文本域 | 否 | 空 | 最大200字符 | 分配备注信息（选填）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配弹窗字段, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'note.{0,15}max.{0,10}200' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: condition
@@ -127,10 +127,10 @@ rules:
     expected_value: "true"
     verifiable_pattern: '(乐观锁|version|状态校验).{0,20}分配'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 8.3 并发与幂等性, quote: "并发控制：同一订单同一时间只能被一个管理员执行分配操作，分配提交时校验订单当前状态。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配并发控制, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "并发正确性属critical，按硬原则4强制test_pass；无对应测试时报缺测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

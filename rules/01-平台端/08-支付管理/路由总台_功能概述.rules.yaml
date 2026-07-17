@@ -7,13 +7,13 @@ rules:
     expected_value: "响应时间>3s 或 失败率>5%"
     verifiable_pattern: '3s.*5%|响应时间.*>.*3s'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级触发条件 | 响应时间 > 3s 或失败率 > 5% 触发降级"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "主渠道→备用渠道1→备用渠道2→全链路失败"
     verifiable_pattern: '主渠道.*备用渠道1.*备用渠道2'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "降级链顺序 | 主渠道 → 备用渠道1 → 备用渠道2 → 全链路失败"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "记录失败日志并通知管理员"
     verifiable_pattern: '记录.*失败日志.*通知管理员'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.2 渠道状态流转规则, quote: "全链路失败 | 所有渠道均异常时记录失败日志并通知管理员"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "≤200ms/200-500ms/500ms-3s/>3s"
     verifiable_pattern: '200ms.*500ms.*3s'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标, quote: "响应时间 | 平均响应时间 | ≤ 200ms | 200-500ms | 500ms-3s | > 3s"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道健康度, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≥99.5%/99%-99.5%/95%-99%/<95%"
     verifiable_pattern: '99\.5%.*99%.*95%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标, quote: "成功率 | 支付成功率 | ≥ 99.5% | 99%-99.5% | 95%-99% | < 95%"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 同文档8.1状态机以"响应时间>3s或失败率>5%"作为error判定，与本表95%-99.5%分档口径不完全一致，需人工核对是否为同一状态机, cluster: 渠道健康度, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：健康度评级（成功率四档展示）与8.1状态机（3s/5%降级判定）为两个独立维度——展示评级≠路由判定，非同一状态机；2026-07-16 扫描修复(同名异义)：评级档码normal/error改fair/poor避免与本文件#R06状态机(normal=运行正常/error=运行异常)同码反义；本表对象=渠道，路由评级另见路由监控(99/95/90)各自权威"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: enum
@@ -82,13 +82,13 @@ rules:
     expected_value: "normal|error|disabled|unconfigured"
     verifiable_pattern: 'normal.*error.*disabled.*unconfigured'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "正常 | `normal` | 渠道运行正常，可正常路由 | 新增渠道完成配置 / 从异常或停用恢复 | 异常、已停用"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "normal<->error; error->disabled; disabled->normal"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 8.1 渠道状态机, quote: "异常 | `error` | 渠道响应超时或成功率下降 | 响应时间 > 3s 或失败率 > 5% | 正常、已停用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: threshold
@@ -112,13 +112,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '该渠道不再参与路由匹配'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.7 需求（EARS格式）, quote: "确认后将渠道状态变更为\"已停用\"，该渠道不再参与路由匹配。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: condition
@@ -127,13 +127,13 @@ rules:
     expected_value: "方式名称/编码/支付方式类型/国家地区/手续费率"
     verifiable_pattern: '方式名称.*编码.*支付方式类型.*国家'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 10.2.4 新增支付方式弹窗交互, quote: "方式名称、编码、支付方式类型、国家/地区、手续费率为必填项，未填写保存时提示错误。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '方式名称.*编码.*支付方式类型.*国家' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: threshold
@@ -142,13 +142,13 @@ rules:
     expected_value: "0-100，精度0.01%"
     verifiable_pattern: '0-100.*精度0\.01%'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "手续费率 | 数字输入 | ✅ | 百分比，0-100，精度0.01%，如：0.60"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '0-100.*精度0\\.01%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: "1-99，默认1"
     verifiable_pattern: '1-99.*默认1'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "排序优先级 | 数字输入 | ❌ | 1-99，数字越小越优先，默认1"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '1-99.*默认1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: threshold
@@ -172,13 +172,13 @@ rules:
     expected_value: "1-10"
     verifiable_pattern: '1-10.*越小越优先'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.2 添加渠道弹窗, quote: "支付优先权重 | 数字输入 | ✅ | 1-10，数字越小越优先"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '1-10.*越小越优先' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R13
     rule_type: threshold
@@ -187,13 +187,13 @@ rules:
     expected_value: "超时3秒/失败率5%"
     verifiable_pattern: '默认3秒.*默认5%'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 10.2.5 添加渠道弹窗交互, quote: "降级条件：超时阈值默认3秒，失败率阈值默认5%，可手动修改。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: payment.route_channel.degradation.trigger, conflict_with: [], preset_violation: null, quality_issue: 与R01同一数值组，此处标注为"默认值可改"而R01为固定判定条件，需确认二者是否为同一参数, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：3s/5%为可配置默认值（R13语义正确），R01判定条件即此默认值的引用，同一参数组"}
+    verification: {method: "grep_match", command: "grep -rnE '默认3秒.*默认5%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
   - id: R14
     rule_type: condition
     description: 渠道状态映射——路由总台聚合态由支付渠道双维状态投影：enabled+healthy→normal；enabled+(degraded|abnormal|offline)→error；disabled→disabled；未接入→unconfigured
@@ -201,10 +201,10 @@ rules:
     expected_value: "双维投影四值聚合态"
     verifiable_pattern: 'enabled\+healthy→normal'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 3.3 渠道健康度指标（状态映射注记）, quote: "enabled+healthy→normal；enabled+(degraded|abnormal|offline)→error；disabled(任意健康态)→disabled；渠道未接入/未配置→unconfigured"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道状态映射, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(枚举冲突闭环)：支付渠道#R01/#R03双维与本文件#R06聚合态此前无映射，反馈链路断——补投影规则"}
+    verification: {method: "grep_match", command: "grep -rnE 'enabled\\+healthy→normal' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

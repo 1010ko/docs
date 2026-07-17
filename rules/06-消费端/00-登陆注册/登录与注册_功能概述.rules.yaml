@@ -7,13 +7,13 @@ rules:
     expected_value: "3种"
     verifiable_pattern: '手机号 \| 11位数字，1开头.*邮箱 \| 含@符号的有效邮箱格式.*用户名 \| 3-20位字母/数字/中文/下划线'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.1.1 账号类型识别, quote: "手机号 | 11位数字，1开头 | 13800138000\n邮箱 | 含@符号的有效邮箱格式 | demo@fulomax.com\n用户名 | 3-20位字母/数字/中文/下划线 | demo_user"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: threshold
@@ -22,13 +22,13 @@ rules:
     expected_value: "5次/30秒"
     verifiable_pattern: '最大失败次数 \| 5次.*锁定时长 \| 30秒.*计数重置 \| 登录成功后清零'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.1.3 登录失败锁定机制, quote: "最大失败次数 | 5次 | 连续失败5次触发锁定\n锁定时长 | 30秒 | 锁定期间不可再次尝试\n计数重置 | 登录成功后清零 | 成功登录后失败次数重置"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "6-20位"
     verifiable_pattern: '长度 \| 6-20位'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.1.2 密码校验规则, quote: "长度 | 6-20位 | 密码长度不能少于6位 / 不能超过20位"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/00-登陆/登录_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: "最小长度6与01-平台端/00-登陆/登录_功能概述.rules.yaml#R05(login.password.min_length>=6)数值巧合一致，但本文档额外定义了上限20位，属消费端独立规则，非直接冲突", cluster: 消费端登录认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '长度 \\| 6-20位' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "禁止重复数字/字符"
     verifiable_pattern: '不能为重复数字或重复字符'
     priority: normal
-    status: active
+    status: verified
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.1.2 密码校验规则, quote: "强度 | 不能为重复数字或重复字符 | 密码不能为重复数字 / 重复字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '不能为重复数字或重复字符' /home/nb6/project/fulomax/backend", test: null, code_hash: "e06bea1785f8b2ff", evidence: "/home/nb6/project/fulomax/backend/consumer_plan/tasks/01_auth.md:91", verified_at: null, stale_source: null, note: null}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "3个localStorage键"
     verifiable_pattern: 'fulomax_current_user.*fulomax_isLoggedIn.*fulomax_remember_account'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.3.1 localStorage 存储, quote: "`fulomax_current_user` | 当前用户信息 | Base64编码的JSON字符串\n`fulomax_isLoggedIn` | 登录状态 | 'true' / 'false'\n`fulomax_remember_account` | 记住的账号 | 明文账号字符串"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "登录态与'记住的账号'均存储在浏览器localStorage明文/Base64（非加密）中，Base64为编码非加密，明文账号字符串亦无保护，存在客户端侧信息泄露风险，建议人工评估是否符合11.2节'敏感数据加密存储'的安全需求", cluster: 消费端登录态管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "6位/5分钟/60秒/每日10条"
     verifiable_pattern: '验证码长度 \| 6位.*有效期 \| 5分钟.*发送间隔 \| 60秒.*每日上限 \| 10条'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.2.2 短信验证码规则, quote: "验证码长度 | 6位 | 纯数字\n有效期 | 5分钟 | 发送后5分钟内有效\n发送间隔 | 60秒 | 60秒倒计时后可重新发送\n每日上限 | 10条 | 同一手机号每日最多发送10次"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册验证码, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "必须勾选"
     verifiable_pattern: '用户协议 \| 勾选框 \| 是 \| 必须勾选同意'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 3.2.1 注册字段说明, quote: "用户协议 | 勾选框 | 是 | 必须勾选同意"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: enum
@@ -112,13 +112,13 @@ rules:
     expected_value: "3级"
     verifiable_pattern: '弱 \| 红色 \| 纯数字或纯字母，长度6-8位.*中 \| 黄色 \| 数字\+字母组合，长度8位以上.*强 \| 绿色 \| 数字\+字母\+特殊字符，长度10位以上'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 7.2.3 密码强度校验, quote: "弱 | 红色 | 纯数字或纯字母，长度6-8位\n中 | 黄色 | 数字+字母组合，长度8位以上\n强 | 绿色 | 数字+字母+特殊字符，长度10位以上"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '弱 \\| 红色 \\| 纯数字或纯字母，长度6-8位.*中 \\| 黄色 \\| 数字\\+字母组合，长度8位以上.*强 \\| 绿色 \\| 数字\\+字母\\+特殊字符，长度10位以上' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R09
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "6态"
     verifiable_pattern: '未登录.*验证中.*成功.*失败.*锁定中.*已登录'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 8.1 登录状态机, quote: "未登录 ──输入账号密码──▶ 验证中 ──▶ 成功/失败；成功 ──写入存储──▶ 已登录；失败 ──失败次数+1──▶ 锁定中 ──30秒后解锁──▶ 未登录"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: data_flow
@@ -142,13 +142,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 9.1 登录流程图, quote: "登录成功？ ──否──▶ 失败次数+1 ──▶ 失败≥5次？ ──是──▶ 锁定30秒\n    是             否\n    ▼              ▼\n写入localStorage  显示错误提示"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: enum
@@ -157,13 +157,13 @@ rules:
     expected_value: "4态"
     verifiable_pattern: '填写中.*验证中.*注册成功.*注册失败'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 8.2 注册状态机, quote: "填写中 | 用户正在填写注册表单 | 验证中\n验证中 | 提交注册信息，后端校验 | 注册成功 / 注册失败\n注册成功 | 创建账号成功，自动登录 | 已登录\n注册失败 | 校验不通过或账号已存在 | 填写中"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '填写中.*验证中.*注册成功.*注册失败' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "见规则"
     verifiable_pattern: '已登录状态访问登录/注册页，自动跳转首页.*未登录状态访问需登录页面，跳转登录页，登录后回跳原页面'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 7.4 登录态校验, quote: "已登录状态访问登录/注册页，自动跳转首页。\n未登录状态访问需登录页面，跳转登录页，登录后回跳原页面。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录态管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "路由守卫回跳逻辑需人工核验代码侧实现"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,10 +187,10 @@ rules:
     expected_value: "先校验后发送"
     verifiable_pattern: '先校验手机号格式是否正确.*格式正确则发送验证码.*手机号输入变更时，倒计时不重置'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 06-消费端/00-登陆注册/登录与注册_功能概述.md, section: 7.2.2 验证码交互, quote: "1. 先校验手机号格式是否正确\n2. 格式正确则发送验证码，按钮变为「60s后重发」，倒计时\n3. 倒计时结束后恢复「获取验证码」\n4. 手机号输入变更时，倒计时不重置"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册验证码, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual_required, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "倒计时状态管理需人工核验代码侧前端实现"}
+    verification: {method: "grep_match", command: "grep -rnE '先校验手机号格式是否正确.*格式正确则发送验证码.*手机号输入变更时，倒计时不重置' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

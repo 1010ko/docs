@@ -7,13 +7,13 @@ rules:
     expected_value: "inactive/active"
     verifiable_pattern: 'inactive.*active'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 8.1 商品采购授权状态机, quote: "商品采购授权只有两种核心状态：未授权和已授权。授权即时生效，无有效期限制。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 8.2 状态流转说明, quote: "未授权 | inactive | 批量授权 / 单个授权 / 开关开启 | 平台运营 | 已授权\n已授权 | active | 批量取消授权 / 单个取消授权 / 开关关闭且无剩余授权企业用户 | 平台运营 | 未授权"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "无剩余授权企业用户→回退未授权"
     verifiable_pattern: '若该商品无剩余授权企业用户.*回退为.未授权'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 3.3 采购价规则（BR-PRICE-02）, quote: "BR-PRICE-02 | 在编辑弹窗中取消单个企业用户授权后，若该商品无剩余授权企业用户，商品整体状态回退为\"未授权\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "非负数，2位小数"
     verifiable_pattern: '非负数.*小数点后两位'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 3.3 采购价规则（BR-PRICE-03）, quote: "BR-PRICE-03 | 采购价为非负数，支持小数点后两位"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权价格, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "跳过已授权商品"
     verifiable_pattern: '跳过.*已授权商品数量'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 7.5 需求（EARS格式）, quote: "[WHEN 管理员执行批量授权] 系统 SHALL 跳过已授权商品，仅对未授权商品执行授权，并提示跳过数量。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '跳过.*已授权商品数量' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: ">=1"
     verifiable_pattern: '至少选择一个企业用户'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 7.4.2 批量授权-选择企业用户弹窗（校验规则）, quote: "至少选择一个企业用户"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '至少选择一个企业用户' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "拦截并提示"
     verifiable_pattern: '无需重复操作'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 10.2 特殊交互, quote: "批量授权前置校验 | 若选中商品全部已授权，提示\"无需重复操作\"并拦截"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '无需重复操作' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "拦截并提示"
     verifiable_pattern: '无需取消'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 10.2 特殊交互, quote: "批量取消前置校验 | 若选中商品全部未授权，提示\"无需取消\"并拦截"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '无需取消' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: threshold
@@ -127,10 +127,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页10条|每页显示10条'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/07-企业用户管理/商品采购授权_功能概述.md, section: 10.2 特殊交互, quote: "分页浏览 | 查看/编辑/批量授权弹窗中的企业用户列表均支持分页浏览，每页10条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品采购授权列表交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页10条|每页显示10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}

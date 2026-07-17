@@ -7,13 +7,13 @@ rules:
     expected_value: "on-sale/off-shelf"
     verifiable_pattern: "on-sale|off-shelf"
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 3.4 商品状态机（2态）, quote: "两状态双向互转（见 9.1 状态机图），均非终态；原表\"是否终态\"两行误标\"是\"，2026-07-16 修正。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：终态列模板误填直接修正（流转图为准）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: ">0，≤999,999"
     verifiable_pattern: 'price.*>\s*0.*999999|售价.*>0'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 SKU信息, quote: "商城售价 | 数字输入 | 是 | >0，≤999,999 | 商城前端展示售价"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: SKU定价校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(金额多币种批A补遗)：按币种分别配置（原¥999,999为CNY档初始值，与优惠券#R23/商城售后#R08同口径）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999.*stock|库存.*9999999'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 SKU信息, quote: "商城库存 | 数字输入 | 是 | ≥0，≤9,999,999 | 商城可用库存数量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: SKU库存校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "默认0=不限购"
     verifiable_pattern: 'limitQty.*default.*0|限购.*默认0'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 销售设置, quote: "单次限购数量 | 数字输入 | 否 | 0~9,999 | 0表示不限购，设置后限制单笔订单最大购买量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 销售设置, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'limitQty.*default.*0|限购.*默认0' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "仅支持选中1条"
     verifiable_pattern: '批量改价暂不支持多个商品|batchPrice.*single'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "\\[WHEN 管理员勾选多个商品并点击批量改价] 系统 SHALL 提示\"批量改价暂不支持多个商品，请逐个编辑\"。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '批量改价暂不支持多个商品|batchPrice.*single' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "1~100字符"
     verifiable_pattern: 'name.*maxLength.*100|商品名称.*100字符'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 基本信息, quote: "商品名称 | 文本输入 | 是 | 1~100字符 | 商城展示的商品名称"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'name.*maxLength.*100|商品名称.*100字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "JPG/PNG/WebP，≤2MB"
     verifiable_pattern: 'image.*2MB|主图.*2MB'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 基本信息, quote: "商品主图 | 图片上传 | 否 | JPG/PNG/WebP，≤2MB | 商品主图，建议尺寸 800×800px"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'image.*2MB|主图.*2MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
   - id: R08
     rule_type: condition
     description: 商城商品消费端可见文本（名称/副标题/描述）按语言库逐语言配置——默认语言必填、缺失降级；独立于主商品库维护，不借主库i18n豁免（铁律②实例化）
@@ -111,10 +111,10 @@ rules:
     expected_value: "逐语言配置，默认语言必填"
     verifiable_pattern: '逐语言配置.*默认语言必填'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 基本信息, quote: "商品名称/副标题/商品描述为消费端可见文本，按语言库逐语言配置（默认语言必填，其余缺失降级到默认语言）"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复(铁律②)：全球化配置#R12在本模块实例化，PRD 7.3同步补设计"}
+    verification: {method: "grep_match", command: "grep -rnE '逐语言配置.*默认语言必填' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

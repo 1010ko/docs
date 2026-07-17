@@ -97,13 +97,13 @@ rules:
     expected_value: "锚点配置化（三因子各配满/零分线）"
     verifiable_pattern: '归一化锚点.*运营配置'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "锚点为运营配置项（与九级分数线配置化同款），初始默认：履约成功率 ≥98% 满分 / <90% 零分；平均响应时间 ≤1s 满分 / ≥10s 零分；SLA 达标率 ≥99% 满分 / <95% 零分；锚点间线性插值"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商健康评分公式冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(B)：锚点走运营配置，规则改写复活(原stale)；PRD 3.4 补锚点注记为新引句源"}
+    verification: {method: "grep_match", command: "grep -rnE '归一化锚点.*运营配置' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: enum
@@ -112,13 +112,13 @@ rules:
     expected_value: "运营态4值+健康态3值双字段"
     verifiable_pattern: 'pending|active|inactive|terminated'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 9. 状态机定义, quote: "供应商状态拆为两个独立字段——运营状态（人工管理的合作生命周期）与健康态（熔断域系统自动驱动），原六态混排定义废弃。健康态仅在运营状态=正常(active) 时参与分配决策。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商状态机跨文档冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：分两层（运营态+健康态）——原六态混排与详情四态之争消解为互补；状态机跃迁按硬原则4强制test_pass。当前代码实现（enabled/disabled/paused+warning/fused 单字段）与目标设计存在差距，实现侧需按本契约演进"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: formula
@@ -142,10 +142,10 @@ rules:
     expected_value: "九级 25/20/15/12/8/6/4/2/1%"
     verifiable_pattern: 'S\+.*25%.*S.*20%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.3 评级体系与分配权重, quote: "评级档位权威 = 九级体系（S+~D，本表）……实际分配权重 = 基础权重 × 健康态系数（normal=100% / warning=50% / breaker=0）"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评级体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(风控五件套)：九级为评级档位权威（原评分配置文档v4.5已并入，本节唯一落位）；分数线配置化；2026-07-16 C复扫标注：九级权重25/20/15/12/8/6/4/2/1%加总93%非算术缺口——为相对分配因子（实际分配权重=基础权重×健康态系数，候选池内加权轮询按weight_i/sum(候选weight)归一化），非闭合分配池，无需加总100%"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "unread/read/deleted/archived"
     verifiable_pattern: '未读.*`unread`.*已读.*`read`.*已删除.*`deleted`.*已归档.*`archived`'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "未读 | `unread` | 新通知，未查看 | 系统推送通知 | 已读\n已读 | `read` | 已查看的通知 | 点击通知查看或标记已读 | 已删除、已归档\n已删除 | `deleted` | 用户手动删除 | 点击删除并确认 | —\n已归档 | `archived` | 系统自动归档 | 超过90天且已读 | —"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 与平台端notification.status.enum（pending/sent/failed，通知发送任务状态）为不同实体，本key为企业用户收件箱通知阅读状态，不复用平台端key, cluster: 企业通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
@@ -22,13 +22,13 @@ rules:
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 9. 状态机定义, quote: "[未读 unread] → [已读 read]；已读 └── 删除 ──▶ [已删除 deleted]；已读 └── 超过90天 ──▶ [已归档 archived]"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: timing
@@ -37,13 +37,13 @@ rules:
     expected_value: "90天"
     verifiable_pattern: '超过90天的已读通知自动归档'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 3.2 业务规则, quote: "自动归档 | 超过90天的已读通知自动归档"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '超过90天的已读通知自动归档' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R04
     rule_type: enum
@@ -52,13 +52,13 @@ rules:
     expected_value: "系统通知/业务通知/资金通知"
     verifiable_pattern: '系统通知.*业务通知.*资金通知'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 3.2 业务规则, quote: "系统通知 | 系统维护、版本更新、安全提醒 | 蓝色\n业务通知 | 订单状态变更、库存预警、活动提醒 | 橙色\n资金通知 | 充值到账、余额变动 | 绿色"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 与平台端notification.type.enum（system/order/risk_control/marketing）取值不同，为不同实体的分类维度，不复用, cluster: 企业通知分类, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '系统通知.*业务通知.*资金通知' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '批量删除.{0,10}弹出二次确认'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.2 数据列表, quote: "批量删除：删除选中的通知，弹出二次确认。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '批量删除.{0,10}弹出二次确认' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '点击通知.{0,10}打开详情弹窗.{0,10}自动标记.{0,5}已读'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 企业用户点击通知] 系统 SHALL 打开详情弹窗，并将该通知标记为已读。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '点击通知.{0,10}打开详情弹窗.{0,10}自动标记.{0,5}已读' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: threshold
@@ -97,13 +97,13 @@ rules:
     expected_value: "5"
     verifiable_pattern: '下拉展示最近5条未读通知|查看最近5条'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 场景 DS-NT-03, quote: "点击铃铛下拉展示最近5条未读通知，可快速标记已读或跳转查看全部"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知顶部角标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '下拉展示最近5条未读通知|查看最近5条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R08
     rule_type: threshold
@@ -112,10 +112,10 @@ rules:
     expected_value: "10"
     verifiable_pattern: '每页默认显示：10条'
     priority: low
-    status: active
+    status: deviated
     source: {file: 02-企业端/05-通知管理/通知列表_功能概述.md, section: 7.2 数据列表, quote: "每页默认显示：10条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业通知分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

@@ -7,13 +7,13 @@ rules:
     expected_value: "pending_confirm|reviewing|refunded|rejected|appealing"
     verifiable_pattern: 'pending_confirm.*reviewing.*refunded.*rejected.*appealing'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 8 状态机定义-状态说明, quote: "待确认 | pending_confirm ... 审核中 | reviewing ... 已退款 | refunded ... 已拒绝 | rejected ... 申诉中 | appealing"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与售后申请_功能概述.rules.yaml#R09争议状态机（5态：pending/processing/negotiating/resolved/closed）为不同业务对象（本条为退款审批，对方为争议处理），非同一实体但存在业务关联，建议后续核对协同关系", cluster: 退款状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及资金（退款/结算扣减），按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "pending_confirm→{reviewing,rejected}；reviewing→refunded；rejected→appealing；appealing→{refunded,rejected}"
     verifiable_pattern: '申诉中.{0,10}appealing.{0,30}供应商在7天期限内提交申诉.{0,10}已退款、已拒绝'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 8 状态机定义-状态说明, quote: "申诉中 | appealing | 供应商对已拒绝退款发起申诉，等待平台审核 | 供应商在7天期限内提交申诉 | 已退款、已拒绝"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁涉及资金，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
@@ -37,13 +37,13 @@ rules:
     expected_value: "dispute_negotiate|platform_initiated|auto_trigger"
     verifiable_pattern: '售后协商.{0,5}dispute_negotiate.{0,10}确认退款、有异议.{0,20}平台发起.{0,5}platform_initiated.{0,10}有异议、申诉.{0,20}自动触发.{0,5}auto_trigger.{0,10}有异议、申诉'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 3.2 退款来源与供应商操作权限, quote: "售后协商 | `dispute_negotiate` | 确认退款、有异议 | 供应商与买家协商后发起 ... 平台发起 | `platform_initiated` | 有异议、申诉 ... 自动触发 | `auto_trigger` | 有异议、申诉"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款来源权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "按来源限定可执行操作属权限相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: timing
@@ -52,13 +52,13 @@ rules:
     expected_value: "7天"
     verifiable_pattern: '7天申诉期限|申诉理由.{0,10}且当前时间在申诉期限（7天）内'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 7.4 EARS需求, quote: "供应商对已拒绝记录点击\"申诉\"并提交时，系统 SHALL 校验申诉理由及补充说明必填，且当前时间在申诉期限（7天）内"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "售后申请_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "申诉窗口影响退款结果的可逆性，属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "≤1.8%"
     verifiable_pattern: '退款率\(目标≤1\.8%\)'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 5 业务目标, quote: "退款率控制 | 维持低退款率，保障供应商收益 | 退款率(目标≤1.8%)、退款金额"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '退款率\\(目标≤1\\.8%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: formula
@@ -82,13 +82,13 @@ rules:
     expected_value: "退款订单数/总订单数×100%"
     verifiable_pattern: '本月退款订单数\s*/\s*本月总订单数\s*×\s*100%'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 7.1 统计卡片, quote: "退款率 | 反映供应商交易质量与售后水平 | 本月退款订单数 / 本月总订单数 × 100%"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '本月退款订单数\\s*/\\s*本月总订单数\\s*×\\s*100%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "≥10字符"
     verifiable_pattern: '补充说明文本域必填（最少10字符）'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 10.2 特殊交互-申诉弹窗交互, quote: "申诉理由下拉必填，补充说明文本域必填（最少10字符）"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '补充说明文本域必填（最少10字符）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '退款金额从供应商结算款中扣减'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 3.3 退款金额计算, quote: "结算扣减 | 退款金额从供应商结算款中扣减"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款金额, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结算扣减属资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "全部|售后协商|平台发起|自动触发"
     verifiable_pattern: '全部/售后协商/平台发起/自动触发'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 7.2 筛选查询区, quote: "退款来源 | 下拉选择 | 全部/售后协商/平台发起/自动触发 | 精准匹配"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: R03, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款来源权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '全部/售后协商/平台发起/自动触发' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: condition
@@ -142,13 +142,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: 'supplier\\.refund\\.reject_warning'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 10.2 特殊交互-拒绝退款弹窗交互, quote: "顶部展示红色警告提示：\"拒绝退款可能导致买家升级投诉，影响争议率\" ... 提交后二次确认：\"确定要拒绝该退款申请吗？\""}
     extracted_by: ai
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 拒绝退款, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
+    verification: {method: "grep_match", command: "grep -rnE 'supplier\\\\.refund\\\\.reject_warning' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: enum
@@ -157,13 +157,13 @@ rules:
     expected_value: "默认10，可选10/20/50"
     verifiable_pattern: '每页默认显示：10条.{0,20}10/20/50条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：10条 ... 可切换显示：10/20/50条"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：10条.{0,20}10/20/50条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R12
     rule_type: condition
@@ -172,10 +172,10 @@ rules:
     expected_value: "已退款Tab加2列，已拒绝Tab加1列"
     verifiable_pattern: '已退款Tab.{0,10}增加.{0,10}退款时间.{0,10}到账时间.{0,20}已拒绝Tab.{0,10}增加.{0,10}拒绝原因'
     priority: low
-    status: active
+    status: deviated
     source: {file: 03-供应商端/06-售后与风控/退款处理_功能概述.md, section: 10.2 特殊交互-Tab切换与动态列, quote: "已退款Tab增加\"退款时间\"和\"到账时间\"列；已拒绝Tab增加\"拒绝原因\"列；其他Tab保持基础字段"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据列表, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '已退款Tab.{0,10}增加.{0,10}退款时间.{0,10}到账时间.{0,20}已拒绝Tab.{0,10}增加.{0,10}拒绝原因' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

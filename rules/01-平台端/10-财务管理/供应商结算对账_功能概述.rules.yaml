@@ -7,13 +7,13 @@ rules:
     expected_value: "pending|reconciling|completed|processing|suspended|adjusting|error"
     verifiable_pattern: 'pending|reconciling|completed|processing|suspended|adjusting|error'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 8. 状态机定义, quote: "待对账 | `pending` | 对账周期已到期，对账单已生成，等待进行对账比对 | 对账周期到期 / 手动新建对账 | 对账中（自动/手动触发）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商对账状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "供应商×币种×周期唯一"
     verifiable_pattern: '同一供应商 \+ 同一币种 \+ 同一周期 = 一条对账记录，不可重复生成'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.2.2 对账粒度, quote: "唯一性约束：同一供应商 + 同一币种 + 同一周期 = 一条对账记录，不可重复生成。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账粒度, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "仅API对接型支持定时自动触发"
     verifiable_pattern: '仅 API对接型供应商.*支持定时自动触发'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.1 自动对账触发条件, quote: "仅 API对接型供应商支持定时自动触发；文件提交型需等待供应商上传文件后事件触发；手动录入型不支持自动对账。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: timing
@@ -52,13 +52,13 @@ rules:
     expected_value: "日度T+1 渠道对账完成事件驱动(兜底09:30)/周度周一08:00/月度2号08:00"
     verifiable_pattern: '日度 T\+1 渠道对账完成事件驱动(兜底09:30).*周度每周一 08:00.*月度每月 2 号 08:00'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.1 自动对账触发条件, quote: "定时触发 | 系统在对账周期到期后自动执行（日度 T+1 渠道对账完成事件驱动(兜底09:30)、周度每周一 08:00、月度每月 2 号 08:00）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(D)：前置依赖+时序错开——渠道对账先行，本模块事件驱动触发(兜底09:30)"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: threshold
@@ -67,13 +67,13 @@ rules:
     expected_value: "CNY±0.01%，外币±0.05%"
     verifiable_pattern: '±0\.01%.*±0\.05%'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.3 容差阈值规则, quote: "CNY 容差阈值 | 同币种无汇率转换场景 | ±0.01%（即每 ¥10,000 容许 ±¥1）；外币容差阈值 | 涉及汇率转换的场景 | ±0.05%"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: payment.channel_recon.tolerance.default, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账容差规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
@@ -82,13 +82,13 @@ rules:
     expected_value: "<¥50或<$5"
     verifiable_pattern: '单笔差异金额 < ¥50 或 < 等值 \$5'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.3 容差阈值规则, quote: "小额差异自动冲销 | 单笔差异金额 < ¥50 或 < 等值 $5 | 自动归类为\"可冲销差异\"，标记待确认"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账容差规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "±24小时内视为同期"
     verifiable_pattern: '交易时间偏差在 ±24 小时内 → 视为同期交易'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.3.2 自动对账执行流程, quote: "时间窗口匹配：交易时间偏差在 ±24 小时内 → 视为同期交易"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 自动对账规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: enum
@@ -112,13 +112,13 @@ rules:
     expected_value: "amount_mismatch|missing|time_deviation|supplier_data_missing"
     verifiable_pattern: 'amount_mismatch|missing|time_deviation|supplier_data_missing'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.5.1 差异分类, quote: "金额差异 | `amount_mismatch` | 平台应付金额与供应商应收金额不一致 | 确认冲销 / 手动调整 → 已完成"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 差异分类处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: timing
@@ -127,13 +127,13 @@ rules:
     expected_value: "30天自动提醒"
     verifiable_pattern: '挂账超过 30 天自动提醒管理员'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.5.2 差异处理闭环说明, quote: "挂账 | 差异暂时不确定原因，暂时挂起 | → suspended → 解挂 → completed | 挂账超过 30 天自动提醒管理员"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 差异分类处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: timing
@@ -142,13 +142,13 @@ rules:
     expected_value: "7天自动提醒"
     verifiable_pattern: '审批超过 7 天自动提醒财务主管'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.5.2 差异处理闭环说明, quote: "手动调整 | 管理员主动调整金额使双方一致 | → adjusting → 审批通过 → completed；审批驳回 → processing（重新处理） | 审批超过 7 天自动提醒财务主管"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 差异分类处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: condition
@@ -157,13 +157,13 @@ rules:
     expected_value: "必须最终到达已完成"
     verifiable_pattern: '每条对账单必须最终到达 `completed` 状态'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.6 核心业务链路, quote: "闭环原则：每条对账单必须最终到达 `completed` 状态。任何中间状态（processing / suspended / adjusting / error）都有超时提醒机制和明确的下一步操作指引，不允许差异\"永久悬停\"。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 差异分类处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R12
     rule_type: condition
@@ -172,13 +172,13 @@ rules:
     expected_value: "财务_主管以上+二级审批"
     verifiable_pattern: '手动调整金额 \| 财务_主管 以上 \| 需二级审批'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.4.3 手动对账权限要求, quote: "手动调整金额 | 财务_主管 以上 | 需二级审批"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition
@@ -187,10 +187,10 @@ rules:
     expected_value: "必填并写入操作日志"
     verifiable_pattern: '必须填写数据来源说明，写入操作日志'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/10-财务管理/供应商结算对账_功能概述.md, section: 3.4.3 手动对账权限要求, quote: "手动对账 | 财务_操作员 以上 | 必须填写数据来源说明，写入操作日志"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账权限, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '必须填写数据来源说明，写入操作日志' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

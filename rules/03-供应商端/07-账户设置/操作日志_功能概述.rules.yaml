@@ -7,13 +7,13 @@ rules:
     expected_value: "login|logout|product_update|order_fulfill|inventory_deduct|withdraw_apply|account_change|refund_handle|other"
     verifiable_pattern: 'login.*logout.*product_update.*order_fulfill.*inventory_deduct.*withdraw_apply.*account_change.*refund_handle.*other'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.2 敏感操作定义, quote: "结算提现 | `withdraw_apply` ... 账户设置 | `account_change` ... 登录 | `login` ... 登出 | `logout` ... 商品管理 | `product_update` ... 订单履约 | `order_fulfill` ... 库存变更 | `inventory_deduct` ... 售后处理 | `refund_handle` ... 其他 | `other`"}
     extracted_by: ai
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作类型体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "withdraw_apply+account_change标记敏感"
     verifiable_pattern: 'withdraw_apply\s*和\s*account_change\s*类型自动标记为敏感操作'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "敏感标记 | withdraw_apply 和 account_change 类型自动标记为敏感操作"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R08（资金类sensitive_type=fund，含供应商端提现申请）及#R09（安全类sensitive_type=security，含供应商端银行账户变更）分类原则一致，本条为供应商端具体操作类型的敏感映射，非重复但建议关联引用", cluster: 敏感操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "敏感操作标记属安全/资金相关critical，按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "不可修改、不可删除"
     verifiable_pattern: '所有操作自动记录，不可删除、不可修改'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "日志记录 | 所有操作自动记录，不可删除、不可修改"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 日志不可篡改, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: threshold
@@ -52,13 +52,13 @@ rules:
     expected_value: "默认15，可选15/30/50"
     verifiable_pattern: '每页默认显示：15条.{0,20}15/30/50条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.3 数据列表-分页规则, quote: "每页默认显示：15条 ... 可切换显示：15/30/50条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [operation_log.list.page_size_default], preset_violation: null, quality_issue: "01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R12平台端操作日志分页默认为10条，本文档供应商端为15条，同名\"操作日志分页\"概念在两端数值不同，可能为端差异化设计而非缺陷，建议人工确认是否有意为之", cluster: 数据列表分页, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决(Tier5)：端差异化设计确认——平台端默认10条/供应商端默认15条，各端UI规范允许不同"}
+    verification: {method: "grep_match", command: "grep -rnE '每页默认显示：15条.{0,20}15/30/50条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "记录beforeData和afterData"
     verifiable_pattern: '涉及数据修改的操作记录\s*beforeData\s*和\s*afterData'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "变更对比 | 涉及数据修改的操作记录 beforeData 和 afterData"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数据变更对比, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '涉及数据修改的操作记录\\s*beforeData\\s*和\\s*afterData' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: data_flow
@@ -82,13 +82,13 @@ rules:
     expected_value: "订单履约→订单号，提现→提现单号，售后→售后单号"
     verifiable_pattern: '订单履约关联订单号、提现关联提现单号、售后关联售后单号'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "关联信息 | 订单履约关联订单号、提现关联提现单号、售后关联售后单号"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 关联信息, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '订单履约关联订单号、提现关联提现单号、售后关联售后单号' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R07
     rule_type: timing
@@ -97,13 +97,13 @@ rules:
     expected_value: "400ms"
     verifiable_pattern: '400ms防抖'
     priority: low
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 3.4 业务规则, quote: "搜索 | 支持按操作人、操作内容关键词搜索（400ms防抖）"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 筛选查询, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '400ms防抖' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: enum
@@ -112,13 +112,13 @@ rules:
     expected_value: "今天|近7天(默认)|近30天|自定义"
     verifiable_pattern: '今天/近7天（默认）/近30天/自定义'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.2 筛选查询区, quote: "时间范围 | 下拉选择 | 今天/近7天（默认）/近30天/自定义 | 范围匹配"}
     extracted_by: ai
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 筛选查询, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '今天/近7天（默认）/近30天/自定义' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R09
     rule_type: enum
@@ -127,13 +127,13 @@ rules:
     expected_value: "generated|unread|read"
     verifiable_pattern: 'generated.*unread.*read'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 8 状态机定义-状态说明, quote: "已产生 | generated ... 未读 | unread ... 已读 | read"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与01-平台端/14-系统管理/操作日志_功能概述.rules.yaml#R03的5态存储生命周期（pending/active/archived/deleted/error）为不同维度的状态机（本条为阅读追踪，对方为存储归档生命周期），非同一状态机，不构成冲突", cluster: 日志阅读状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'generated.*unread.*read' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: enum
@@ -142,10 +142,10 @@ rules:
     expected_value: "全部结果|成功|失败"
     verifiable_pattern: '全部结果/成功/失败'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 03-供应商端/07-账户设置/操作日志_功能概述.md, section: 7.2 筛选查询区, quote: "操作结果 | 下拉选择 | 全部结果/成功/失败 | 精确匹配"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 筛选查询, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '全部结果/成功/失败' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

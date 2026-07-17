@@ -7,13 +7,13 @@ rules:
     expected_value: "13种状态"
     verifiable_pattern: 'wait_pay.*unassigned.*pending_confirmation.*assigned.*shipped.*pending_complete.*completed'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "订单履约状态共 13 种，覆盖从待支付到已退款的完整链路"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: timing
@@ -22,13 +22,13 @@ rules:
     expected_value: "30分钟超时→待重新分配"
     verifiable_pattern: '30min超时未确认.*待重新分配'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "待确认 --30min超时未确认--> 待重新分配(reallocate_pending)"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "30分钟内确认"
     verifiable_pattern: '供应商在30分钟内确认'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.2 状态流转表, quote: "待确认 | 供应商确认接单 | 已分配 | 供应商 | 供应商在30分钟内确认"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: order.pending_confirmation.timeout_minutes, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: enum
@@ -52,13 +52,13 @@ rules:
     expected_value: "completed|cancelled|refunded"
     verifiable_pattern: '已完成.*是（正常终态）|已取消.*是（终态）|已退款.*是（终态）'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 8.3 状态终态说明, quote: "已完成 | completed | 是（正常终态） | 订单正常履约完成，进入结算流程"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: enum
@@ -67,13 +67,13 @@ rules:
     expected_value: "普通|采购|API|商户"
     verifiable_pattern: '商城订单.*企业用户订单.*采购订单.*商户订单'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.2 三种订单类型与来源, quote: "商城订单 | 普通 | 消费者在商城直接购买 | 消费者个人支付 | 消费者本人"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 标题为"三种订单类型"但表格实际列出4种（含商户订单），措辞与实际数量不一致, cluster: 订单类型, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 裁决：措辞笔误修正（三种→四种），表格内容不变"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "8条规则"
     verifiable_pattern: '商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "分配引擎8条匹配规则：商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "分配降级→熔断跳过→渠道切换"
     verifiable_pattern: '三层容错检查（分配降级→熔断跳过→渠道切换'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三层容错检查（分配降级→熔断跳过→渠道切换，权威定义见分配规则管理 3.8.5）→ 最终选择 → 生成供应商订单"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：旧词汇源自熔断3.1已废弃三重保护；对齐分配规则管理#R09三层容错权威，PRD 3.4流程行同步改写"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -112,13 +112,13 @@ rules:
     expected_value: "分配限未分配，取消分配限已分配"
     verifiable_pattern: '仅可选中.未分配.状态的订单.*仅可选中.已分配.状态的订单'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "\"分配订单\"仅可选中\"未分配\"状态的订单，其他状态订单复选框置灰不可选。\"取消分配\"仅可选中\"已分配\"状态的订单，其他状态订单复选框置灰不可选。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: threshold
@@ -127,13 +127,13 @@ rules:
     expected_value: "≤50000条"
     verifiable_pattern: '单次导出数据量 ≤ 50000 条'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.3 导出限制, quote: "单次导出数据量 ≤ 50000 条；超出上限时提示\"导出数据量过大，请缩小筛选范围后重试\""}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 50000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R10
     rule_type: timing
@@ -142,13 +142,13 @@ rules:
     expected_value: "24小时"
     verifiable_pattern: '导出文件保留 24 小时，超时自动删除'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 7.5.4 文件保留, quote: "导出文件保留 24 小时，超时自动删除"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '导出文件保留 24 小时，超时自动删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R11
     rule_type: threshold
@@ -157,10 +157,10 @@ rules:
     expected_value: "300ms"
     verifiable_pattern: '300ms 防抖延迟'
     priority: low
-    status: active
+    status: deviated
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 10.2 特殊交互, quote: "搜索输入框采用 300ms 防抖延迟触发筛选，避免频繁请求。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单UI交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '300ms 防抖延迟' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}

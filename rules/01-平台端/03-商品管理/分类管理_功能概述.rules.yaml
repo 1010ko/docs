@@ -7,13 +7,13 @@ rules:
     expected_value: "30"
     verifiable_pattern: 'category.{0,15}name.{0,15}30'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 3.2 分类字段定义, quote: "分类名称 | string | 是 | 分类展示名称 | 最大30字符"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE 'category.{0,15}name.{0,15}30' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R02
     rule_type: condition
@@ -22,13 +22,13 @@ rules:
     expected_value: "父停用→子同步停用；子启用→父自动启用"
     verifiable_pattern: '(停用|禁用).{0,15}(子分类|children)'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 7.2 字段联动逻辑, quote: "停用父分类时，所有子分类同步停用；启用子分类时，父分类自动启用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类状态联动, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '(停用|禁用).{0,15}(子分类|children)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R03
     rule_type: condition
@@ -37,13 +37,13 @@ rules:
     expected_value: "false"
     verifiable_pattern: '根节点.{0,10}禁止删除|全部商品.{0,10}不可删除'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 3.4 删除约束, quote: "根节点\"全部商品\" | 禁止删除，不显示删除按钮"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '根节点.{0,10}禁止删除|全部商品.{0,10}不可删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R04
     rule_type: condition
@@ -52,13 +52,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '请先删除子分类'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 3.4 删除约束, quote: "有下级子分类 | 禁止删除，需先删除所有子分类"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '请先删除子分类' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R05
     rule_type: condition
@@ -67,13 +67,13 @@ rules:
     expected_value: "该分类下有N个商品，删除后这些商品将变为未分类"
     verifiable_pattern: 'admin\\.category\\.delete_confirm_has_products'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 3.4 删除约束, quote: "分类下有商品 | 弹出确认框，提示\"该分类下有N个商品，删除后这些商品将变为未分类\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 i18n改造(铁律②/全球化配置R14)：文案契约改i18n{key,default_zh}，vp改key；代码未i18n化前grep miss=manual_required"}
+    verification: {method: "grep_match", command: "grep -rnE 'admin\\\\.category\\\\.delete_confirm_has_products' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R06
     rule_type: condition
@@ -82,13 +82,13 @@ rules:
     expected_value: "true"
     verifiable_pattern: '循环引用|circular'
     priority: normal
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 7.2 字段联动逻辑, quote: "编辑分类 | 上级分类不允许修改为自身或其任意下级分类，防止循环引用"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类树结构完整性, suggested_action: accept}
     stale_count: 0
-    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "循环引用校验逻辑需专项测试用例，不易用简单grep判定"}
+    verification: {method: "grep_match", command: "grep -rnE '循环引用|circular' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: condition
@@ -97,13 +97,13 @@ rules:
     expected_value: "该层级下已存在同名分类"
     verifiable_pattern: '该层级下已存在同名分类'
     priority: normal
-    status: active
+    status: deviated
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 10.2 特殊交互, quote: "同层级名称重复时提示\"该层级下已存在同名分类\""}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类字段校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: "grep_match", command: "grep -rnE '该层级下已存在同名分类' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
 
   - id: R08
     rule_type: enum
@@ -112,10 +112,10 @@ rules:
     expected_value: "active|inactive"
     verifiable_pattern: 'active|inactive'
     priority: critical
-    status: active
+    status: manual_required
     source: {file: 01-平台端/03-商品管理/分类管理_功能概述.md, section: 8. 状态机定义, quote: "启用 | active | 分类正常展示，可在商品管理中选择 | 新建默认/手动启用 | 停用（手动停用）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分类状态联动, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "状态机跃迁按硬原则4强制test_pass"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
