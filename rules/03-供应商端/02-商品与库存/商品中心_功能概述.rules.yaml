@@ -216,16 +216,16 @@ rules:
 
   - id: R15
     rule_type: condition
-    description: 同类型待审核变更申请互斥——供货项已存在同类型（price_change/mode_change/off_shelf_request）待审核申请时，系统置灰对应操作按钮并提示"已有待审核的{类型}申请"，不允许重复提交
-    formal_spec: {key: supplier.supply_item.change_request.same_type_exclusive, operator: "=", value: true, scope_per: [supply_item_id, change_type], on_violation: 置灰按钮+提示}
-    expected_value: "同供货项同类型至多1条待审核申请"
-    verifiable_pattern: '已有待审核的|pendingChangeRequest'
+    description: 同类型待审核变更申请互斥——供货项已存在同类型（price_change/mode_change/off_shelf_request）待审核申请时，系统置灰对应操作按钮并提示（提示文案走多语言，见 formal_spec.i18n），不允许重复提交
+    formal_spec: {key: supplier.supply_item.change_request.same_type_exclusive, operator: "=", value: true, scope_per: [supply_item_id, change_type], on_violation: 置灰按钮+提示, i18n: {key: supplier.supply_item.change_request_exists, default_zh: "已有待审核的{类型}申请", interpolation: [类型]}}
+    expected_value: "同供货项同类型至多1条待审核申请；提示文案走 i18n key supplier.supply_item.change_request_exists"
+    verifiable_pattern: 'change_request_exists|same_type_exclusive'
     priority: normal
     status: pending
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4 需求（EARS 格式）, quote: "[WHEN 供货项已存在同类型待审核变更申请] 系统 SHALL 置灰对应操作按钮并提示\"已有待审核的{类型}申请\"。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: "P01（提示语\"已有待审核的{类型}申请\"为用户可见文案，须走多语言配置，不可写死中文字面量）", quality_issue: null, cluster: 变更审核, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 变更审核, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；待核验"}
 
