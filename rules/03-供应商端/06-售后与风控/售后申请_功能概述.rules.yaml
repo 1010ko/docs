@@ -62,18 +62,18 @@ rules:
 
   - id: R05
     rule_type: threshold
-    description: 平台判定时限——供应商提交核实结论后，平台72小时内最终判定
-    formal_spec: {key: supplier_dispute.platform_verdict.timeout_hours, value: 72}
-    expected_value: "72小时"
-    verifiable_pattern: '平台72小时内最终判定'
+    description: 平台判定时限（2026-07-16 裁决：24小时为准，与商城售后订单#R19对齐）——供应商提交核实结论后，平台24小时内最终判定；原72小时废弃
+    formal_spec: {key: supplier_dispute.platform_verdict.timeout_hours, value: 24}
+    expected_value: "24小时"
+    verifiable_pattern: '平台24小时内最终判定'
     priority: normal
     status: active
-    source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台判定时限 | 供应商提交核实结论后，平台72小时内最终判定"}
+    source: {file: 03-供应商端/06-售后与风控/售后申请_功能概述.md, section: 3.5 业务规则, quote: "平台裁决 | 24小时内 | 供应商反馈后（与商城售后订单16.4.3口径统一，2026-07-16）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: grep_match, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 C复扫裁决：与商城售后订单#R19(24h)冲突，用户裁定24h为准（对齐供应商响应SLA分档量级，平台裁决不应比供应商响应还慢）"}
 
   - id: R06
     rule_type: threshold
