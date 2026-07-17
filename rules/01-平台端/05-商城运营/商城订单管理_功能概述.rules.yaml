@@ -2,31 +2,31 @@ prd_source: 01-平台端/05-商城运营/商城订单管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 平台端统一订单状态机13态（待支付/未分配/待确认/已分配/已发货/待完成/已完成/待重新分配/履约失败/已完成异常/已取消/退款中/已退款）
-    formal_spec: {key: mall_order.platform_status.enum, allowed: [wait_pay, unassigned, pending_cfm, assigned, shipped, pending_cpt, completed, reallocate, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    description: 订单履约状态机13态（待支付/未分配/待确认/已分配/已发货/待完成/已完成/待重新分配/履约失败/已完成异常/已取消/退款中/已退款）——本文档9节仅为引用，权威源为 01-平台端/09-订单风控/订单管理_功能概述.md；非本文档3.2的商城订单6态
+    formal_spec: {key: order.fulfillment_status.enum, authority: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml", allowed: [wait_pay, unassigned, pending_cfm, assigned, shipped, pending_cpt, completed, reallocate, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
     expected_value: "13态"
     verifiable_pattern: "wait_pay|unassigned|pending_cfm|assigned|shipped|pending_cpt|reallocate|fulfill_failed|completed_abnormal|refunding"
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 9. 状态机定义, quote: "商城订单管理为平台端统一订单状态机的消费者视角。以下为平台端统一订单状态机（13态）...\n待支付 | `wait_pay` | ...\n未分配 | `unassigned` | ...\n（等13态完整定义见状态说明表）"}
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 9. 状态机定义, quote: "本节 ≠ 3.2 的商城订单 6 态。以下 13 态是订单履约状态机（供应商分配/履约维度），权威源为 01-平台端/09-订单风控/订单管理_功能概述.md，本节仅为在商城订单场景下的引用。\n待支付 | `wait_pay` | ...\n未分配 | `unassigned` | ...\n（等13态完整定义见状态说明表）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "文档3.2节另给出一套简化的5态商城订单状态定义(pending/paid/processing/completed/cancelled)，与本13态通过'消费者视角映射表'关联而非矛盾，但两套状态码风格不一致（wait_pay vs pending），核验时需明确以哪套为数据库真实存储状态", cluster: 订单状态机, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "码名不一致（既存问题，非2026-07-17裁决范围）：本节沿用简写码 pending_cfm/pending_cpt/reallocate，权威源与供应商端已统一为全称码 pending_confirmation/pending_complete/reallocate_pending；且本文档3.2新增的「待完成」采用全称码 pending_complete，与本节 pending_cpt 同义不同码，同文档内并存易混淆，建议后续统一裁决", cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
-    rule_type: condition
-    description: 商城订单平台列表5态为消费端九态的简化展示聚合——pending←pending_payment、paid←paid、processing←delivered+pending_complete、completed←completed、cancelled←cancelled；dispute/refunding/refunded 归商城售后订单模块
-    formal_spec: {key: mall_order.consumer_status.display, authority: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R01", mapping: {pending: [pending_payment], paid: [paid], processing: [delivered, pending_complete], completed: [completed], cancelled: [cancelled]}, aftersale_states_owner: 商城售后订单}
-    expected_value: "pending/paid/processing/completed/cancelled"
-    verifiable_pattern: "pending|paid|processing|completed|cancelled"
+    rule_type: enum
+    description: 平台端商城订单状态6态（平台运营视角，2026-07-17 用户裁决）——待支付pending(等待消费者支付)/已支付paid(已付款待分配供应商)/发放中processing(供应商履约-发放完成)/待完成pending_complete(卡密已发放等消费者确认或T+1自动完成)/已完成completed(消费者已确认或T+1自动完成)/已取消cancelled(超时或主动取消)；与消费端8态存在有意的视角差（平台有「待完成」消费端无），映射见 R06
+    formal_spec: {key: mall_order.platform_status_6.enum, allowed: [pending, paid, processing, pending_complete, completed, cancelled], definitions: {pending: 等待消费者支付, paid: 已付款待分配供应商, processing: 供应商履约-发放完成, pending_complete: 卡密已发放等消费者确认或T+1自动完成, completed: 消费者已确认/T+1自动完成, cancelled: 超时/主动取消}}
+    expected_value: "6态：pending/paid/processing/pending_complete/completed/cancelled"
+    verifiable_pattern: 'pending.*paid.*processing.*pending_complete.*completed.*cancelled'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 3.2 订单状态定义（5态）, quote: "待支付 | `pending` | 消费者已提交订单，等待支付确认 | 取消订单\n已支付 | `paid` | ...\n发放中 | `processing` | ...\n已完成 | `completed` | ...\n已取消 | `cancelled` | ..."}
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 3.2 订单状态定义（平台商城订单，6态）, quote: "待支付 | `pending` | 等待消费者支付 | 取消订单 | 黄色警示\n已支付 | `paid` | 已付款，待分配供应商 | 查看详情 | 蓝色信息\n发放中 | `processing` | 供应商履约-发放完成 | 查看详情 | 紫色信息\n待完成 | `pending_complete` | 卡密已发放，等消费者确认或 T+1 自动完成 | 手动完成、查看详情 | 青色信息\n已完成 | `completed` | 消费者已确认 / T+1 自动完成 | 查看详情 | 绿色成功\n已取消 | `cancelled` | 超时 / 主动取消 | 查看详情 | 灰色默认"}
     extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「待完成」码名 pending_complete 为本次按现有文档风格所定（对齐履约状态机权威源 01-平台端/09-订单风控 的全称码 pending_complete，同名同义）；用户裁决只给中文态名未给码名，待确认", cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
@@ -74,3 +74,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单取消, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE 'cancelReason.*required|取消原因.*是' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+
+  - id: R06
+    rule_type: data_flow
+    description: 平台端商城订单6态 ↔ 消费端8态映射（2026-07-17 裁决，有意的视角差非矛盾）——pending↔pending_payment；paid↔paid；processing↔paid（多对一，「发放中」是平台/供应商侧履约进度对消费者不可见）；pending_complete↔delivered（视角差核心：平台标记「待完成」等确认/T+1，消费者看到「已发货」）；completed↔completed；cancelled↔cancelled；消费端 dispute/refunding/refunded 三态在本状态机中无对应，由商城售后订单模块独立管理不进入商城订单列表。本规则与 06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11 同源，修改需同步两处
+    formal_spec: {key: mall_order.platform_to_consumer.mapping, platform_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02", consumer_authority: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R01", mirror_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11", mapping: {pending: pending_payment, paid: paid, processing: paid, pending_complete: delivered, completed: completed, cancelled: cancelled}, consumer_only: [dispute, refunding, refunded], consumer_only_owner: 商城售后订单, platform_only: [processing, pending_complete]}
+    expected_value: "见 mapping；平台6态↔消费端8态"
+    verifiable_pattern: '待完成 \| `pending_complete` \| 已发货 \| `delivered`'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 3.2.1 与消费端订单状态的映射, quote: "平台端 `paid` + `processing` **两态**合并对应消费端 **单一** `paid`——「发放中」是平台/供应商侧的履约进度，对消费者不可见。\n平台端 `pending_complete`（待完成）对应消费端 `delivered`（已发货），**不是**消费端的 `completed`。平台需要该中间态驱动结算与 T+1 超时任务，消费者无需感知。\n消费端 `dispute` / `refunding` / `refunded` 三态**在本状态机中无对应**——这三态的订单由「商城售后订单管理」模块独立管理，不在商城订单列表展示（沿用 2026-07-16 裁决）。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "有意的双向镜像规则（两端文档各写一份互相引用），非重复缺陷；用户 2026-07-17 裁决的平台端6态清单未含争议中/退款中/已退款，按『由售后模块管理、有意不入商城订单状态机』处理，若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}

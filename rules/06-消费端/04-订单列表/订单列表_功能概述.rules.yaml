@@ -2,76 +2,76 @@ prd_source: 06-消费端/04-订单列表/订单列表_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 消费端订单状态九态（消费者视角权威）——pending_payment/paid/delivered/pending_complete/completed/cancelled/dispute/refunding/refunded；平台商城订单管理5态为其列表简化聚合
-    formal_spec: {key: mall_order.consumer_status.enum, allowed: [pending_payment, paid, delivered, pending_complete, completed, cancelled, dispute, refunding, refunded]}
-    expected_value: "9态"
-    verifiable_pattern: 'pending_payment.*paid.*delivered.*pending_complete.*completed.*cancelled.*dispute.*refunding.*refunded'
+    description: 消费端订单状态八态（消费者视角权威，2026-07-17 用户裁决删除 pending_complete）——pending_payment/paid/delivered/completed/cancelled/dispute/refunding/refunded；平台端商城订单6态为平台运营视角，与本8态存在有意的视角差（平台有「待完成」pending_complete、消费端无），映射见 R11
+    formal_spec: {key: mall_order.consumer_status.enum, allowed: [pending_payment, paid, delivered, completed, cancelled, dispute, refunding, refunded]}
+    expected_value: "8态"
+    verifiable_pattern: 'pending_payment.*paid.*delivered.*completed.*cancelled.*dispute.*refunding.*refunded'
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待付款 | pending_payment | 订单已生成，等待支付 | 下单成功 | 已支付、已取消\n已支付 | paid | 支付成功，等待卡密生成 | 支付成功 | 已发货\n已发货 | delivered | 卡密已生成，等待查收 | 卡密生成 | 待完成、争议中\n待完成 | pending_complete | 消费者已查收，等待确认 | 确认查收 | 已完成\n已完成 | completed | 订单完成 | 确认到账/T+1自动确认 | —\n已取消 | cancelled | 订单已取消 | 消费者取消/超时取消 | —\n争议中 | dispute | 售后争议处理中 | 发起争议 | 退款中、已完成\n退款中 | refunding | 退款处理中 | 争议解决/平台退款 | 已退款\n已退款 | refunded | 退款已完成 | 退款处理完成 | —"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待付款 | pending_payment | 订单已生成，等待支付 | 下单成功 | 已支付、已取消\n已支付 | paid | 支付成功，等待卡密生成 | 支付成功 | 已发货\n已发货 | delivered | 卡密已生成，等待消费者确认或T+1自动完成 | 卡密生成 | 已完成、争议中\n已完成 | completed | 订单完成 | 消费者确认到账 / T+1自动确认（超24小时未操作） | —\n已取消 | cancelled | 订单已取消 | 消费者取消/超时取消 | —\n争议中 | dispute | 售后争议处理中 | 发起争议 | 退款中、已完成\n退款中 | refunding | 退款处理中 | 争议解决/平台退款 | 已退款\n已退款 | refunded | 退款已完成 | 退款处理完成 | —"}
     extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
-    description: 消费端订单状态转换——pending_payment→paid(支付成功)/cancelled(取消)；paid→delivered(卡密生成)；delivered→pending_complete(消费者确认查收)/dispute(争议)；delivered→completed(T+1自动确认，24小时未操作)；pending_complete→completed(确认到账)；dispute→refunding(争议解决)；refunding→refunded
-    formal_spec: {key: mall_order.consumer_status.transitions, edges: [{from: pending_payment, to: paid, trigger: 支付成功}, {from: pending_payment, to: cancelled, trigger: 取消}, {from: paid, to: delivered, trigger: 卡密生成}, {from: delivered, to: pending_complete, trigger: 消费者确认查收}, {from: delivered, to: dispute, trigger: 发起争议}, {from: delivered, to: completed, trigger: "T+1自动确认(24小时未操作)"}, {from: pending_complete, to: completed, trigger: 确认到账}, {from: dispute, to: refunding, trigger: 争议解决}, {from: refunding, to: refunded, trigger: 退款处理完成}, {from: dispute, to: completed, trigger: 争议驳回/协商完成}]}
+    description: 消费端订单状态转换（2026-07-17 裁决删除 pending_complete 中间态）——pending_payment→paid(支付成功)/cancelled(取消)；paid→delivered(卡密生成)；delivered→completed(消费者确认到账)；delivered→completed(T+1自动确认，24小时未操作)；delivered→dispute(争议)；dispute→refunding(争议解决)；refunding→refunded
+    formal_spec: {key: mall_order.consumer_status.transitions, edges: [{from: pending_payment, to: paid, trigger: 支付成功}, {from: pending_payment, to: cancelled, trigger: 取消}, {from: paid, to: delivered, trigger: 卡密生成}, {from: delivered, to: completed, trigger: 消费者确认到账}, {from: delivered, to: completed, trigger: "T+1自动确认(24小时未操作)"}, {from: delivered, to: dispute, trigger: 发起争议}, {from: dispute, to: refunding, trigger: 争议解决}, {from: refunding, to: refunded, trigger: 退款处理完成}, {from: dispute, to: completed, trigger: 争议驳回/协商完成}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（统一订单状态枚举 v2.0）, quote: "双触发完成逻辑：\n消费者主动确认 → `pending_complete` → `completed`\nT+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（统一订单状态枚举 v2.1，8态）, quote: "双触发完成逻辑（2026-07-17 裁决：取消 `pending_complete` 中间态，两条触发路径均由 `delivered` 直达 `completed`）：\n- 消费者主动确认 → `delivered` → `completed`\n- T+1自动确认 → `delivered` 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
-    confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
+    confidence: 0.95
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: timing
-    description: 双触发完成逻辑——消费者主动确认查收后进入pending_complete再确认到账变为completed；或已发货(delivered)状态超过24小时未操作，T+1自动确认变为completed
-    formal_spec: {key: mall_order.consumer_status.dual_trigger_complete, manual: "pending_complete→completed(确认到账)", auto: "delivered→completed(超过24小时未操作)"}
-    expected_value: "手动确认或24小时自动确认"
-    verifiable_pattern: '消费者主动确认 → `pending_complete` → `completed`.*T\+1自动确认 → 超过24小时未操作 → 自动变为 `completed`'
+    description: 双触发完成逻辑（2026-07-17 裁决：取消 pending_complete 中间态）——两条触发路径均由 delivered 直达 completed；手动路径为消费者主动确认到账，自动路径为 delivered 超过24小时未操作 T+1 自动确认
+    formal_spec: {key: mall_order.consumer_status.dual_trigger_complete, manual: "delivered→completed(消费者确认到账)", auto: "delivered→completed(超过24小时未操作)"}
+    expected_value: "手动确认或24小时自动确认，均由 delivered 直达 completed"
+    verifiable_pattern: '消费者主动确认 → `delivered` → `completed`.*T\+1自动确认 → `delivered` 超过24小时未操作 → 自动变为 `completed`'
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（双触发完成逻辑）, quote: "**双触发完成逻辑**：\n- 消费者主动确认 → `pending_complete` → `completed`\n- T+1自动确认 → 超过24小时未操作 → 自动变为 `completed`"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2 订单状态机（双触发完成逻辑）, quote: "**双触发完成逻辑**（2026-07-17 裁决：取消 `pending_complete` 中间态，两条触发路径均由 `delivered` 直达 `completed`）：\n- 消费者主动确认 → `delivered` → `completed`\n- T+1自动确认 → `delivered` 超过24小时未操作 → 自动变为 `completed`"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R04
     rule_type: condition
-    description: 6个Tab状态映射——"已支付/待领取"Tab合并显示paid和delivered两个状态订单；"待完成"Tab仅过滤pending_complete状态（独立不合并）；文档自曝原PRD此前映射有误，已按原型renderTabs()/getTabFilteredOrders()实际逻辑修正
-    formal_spec: {key: consumer_order_list.tab.mapping, tabs: [{key: all, filter: none}, {key: pending_payment, filter: "status=pending_payment"}, {key: paid, filter: "status=paid or delivered"}, {key: pending_complete, filter: "status=pending_complete"}, {key: completed, filter: "status=completed"}, {key: cancelled, filter: "status=cancelled"}]}
-    expected_value: "见映射表"
-    verifiable_pattern: "paid.*已支付/待领取.*status === 'paid' \\|\\| 'delivered'.*pending_complete.*待完成.*status === 'pending_complete'"
+    description: 5个Tab状态映射（2026-07-17 裁决：pending_complete 状态取消，原独立"待完成"Tab 一并移除，Tab 数由6减为5）——"已支付/待领取"Tab合并显示paid和delivered两个状态订单；dispute/refunding/refunded 不单独设Tab，仅在"全部订单"展示；原型 renderTabs()/getTabFilteredOrders() 尚未同步，原型待改
+    formal_spec: {key: consumer_order_list.tab.mapping, tabs: [{key: all, filter: none}, {key: pending_payment, filter: "status=pending_payment"}, {key: paid, filter: "status=paid or delivered"}, {key: completed, filter: "status=completed"}, {key: cancelled, filter: "status=cancelled"}]}
+    expected_value: "5个Tab，见映射表"
+    verifiable_pattern: 'paid.*已支付/待领取.*paid \+ delivered 合并'
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.3 Tab状态映射, quote: "`paid` | 已支付/待领取 | `status === 'paid' \\|\\| 'delivered'` | paid + delivered 合并\n`pending_complete` | 待完成 | `status === 'pending_complete'` | 动态计算\n**原型勘误**：原 PRD 将\"已支付·待领取\"映射为单一 `paid`，将\"待完成\"映射为 `delivered + pending_complete`，与原型 `getTabFilteredOrders()` 实际逻辑不符。原型中 `delivered`（卡密就绪）合并入\"已支付/待领取\" Tab，`pending_complete` 单独成 Tab。已按原型对齐。"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.3 Tab状态映射, quote: "`all` | 全部订单 | 无状态过滤 | 动态计算\n`pending_payment` | 待付款 | `status === 'pending_payment'` | 动态计算\n`paid` | 已支付/待领取 | `status === 'paid' \\|\\| 'delivered'` | paid + delivered 合并\n`completed` | 已完成 | `status === 'completed'` | 动态计算\n`cancelled` | 已取消 | `status === 'cancelled'` | 动态计算\n**Tab 数变更（2026-07-17 裁决）**：`pending_complete` 状态取消后，原独立的\"待完成\" Tab 一并移除，Tab 数由 6 个减为 **5 个**。"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表Tab, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition
-    description: 订单操作按钮矩阵——按订单状态动态展示不同操作组合（pending_payment：取消/去支付；paid：联系客服；delivered：确认查收；pending_complete：确认到账/联系客服；completed：再次购买；dispute：查看进度/补充证据/联系客服；cancelled：再次购买），确保消费者只能执行当前状态允许的操作
-    formal_spec: {key: consumer_order_list.action_matrix, by_status: {pending_payment: [view, cancel, pay], paid: [view, contact], delivered: [view, redeem], pending_complete: [view, confirm, contact], completed: [rebuy, view, contact], dispute: [view, viewprogress, addevidence, contact], cancelled: [rebuy, view]}}
+    description: 订单操作按钮矩阵（2026-07-17 裁决后调整）——按订单状态动态展示不同操作组合（pending_payment：取消/去支付；paid：联系客服；delivered：确认到账/联系客服；completed：再次购买；dispute：查看进度/补充证据/联系客服；refunding：查看进度/联系客服；refunded：再次购买；cancelled：再次购买）；pending_complete 取消后"确认到账"(confirm)下移至 delivered 作为 delivered→completed 的唯一消费者入口，原 delivered 的"确认查收"(redeem)与"查看订单"(view)功能重复已合并移除，redeem 动作废弃
+    formal_spec: {key: consumer_order_list.action_matrix, by_status: {pending_payment: [view, cancel, pay], paid: [view, contact], delivered: [view, confirm, contact], completed: [rebuy, view, contact], dispute: [view, viewprogress, addevidence, contact], refunding: [view, viewprogress, contact], refunded: [view, rebuy], cancelled: [rebuy, view]}}
     expected_value: "见按状态操作矩阵"
-    verifiable_pattern: "pending_payment.*查看订单.*取消订单.*去支付.*delivered.*确认查收.*dispute.*查看进度、补充证据"
+    verifiable_pattern: "pending_payment.*查看订单.*取消订单.*去支付.*delivered.*确认到账.*dispute.*查看进度.*补充证据"
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.4 操作按钮矩阵, quote: "`pending_payment` | 查看订单(outline)、取消订单(danger)、去支付(primary)\n`paid` | 查看订单(outline)、联系客服(outline)\n`delivered` | 查看订单(outline)、确认查收(primary)\n`pending_complete` | 查看订单(outline)、确认到账(primary)、联系客服(outline)\n`completed` | 再次购买(outline)、查看订单(primary)、联系客服(outline)\n`dispute` | 查看订单(outline)、查看进度(outline)、补充证据(outline)、联系客服(outline)\n`cancelled` | 再次购买(outline)、查看订单(outline)"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.4 操作按钮矩阵, quote: "`pending_payment` | 查看订单(outline)、取消订单(danger)、去支付(primary)\n`paid` | 查看订单(outline)、联系客服(outline)\n`delivered` | 查看订单(outline)、确认到账(primary)、联系客服(outline)\n`completed` | 再次购买(outline)、查看订单(primary)、联系客服(outline)\n`dispute` | 查看订单(outline)、查看进度(outline)、补充证据(outline)、联系客服(outline)\n`refunding` | 查看订单(outline)、查看进度(outline)、联系客服(outline)\n`refunded` | 查看订单(outline)、再次购买(outline)\n`cancelled` | 再次购买(outline)、查看订单(outline)"}
     extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表操作, suggested_action: accept}
+    confidence: 0.75
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "delivered 的按钮组合为取消 pending_complete 后的推导结论（用户 2026-07-17 裁决只给状态清单未直接规定按钮），待用户确认「确认查收」是否需保留为独立按钮", cluster: 消费端订单列表操作, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
@@ -122,10 +122,10 @@ rules:
 
   - id: R09
     rule_type: condition
-    description: 权限点划分——查看（订单列表/详情/时间线，个人数据）、编辑（取消订单/确认查收/发起争议/再次购买，个人数据）、支付（待付款订单去支付，个人数据），均以当前登录消费者为数据范围
+    description: 权限点划分——查看（订单列表/详情/时间线，个人数据）、编辑（取消订单/确认到账/发起争议/再次购买，个人数据）、支付（待付款订单去支付，个人数据），均以当前登录消费者为数据范围
     formal_spec: {key: consumer_order_list.permission.points, allowed: [查看, 编辑, 支付]}
     expected_value: "查看/编辑/支付，均为个人数据(当前登录消费者)"
-    verifiable_pattern: '查看 \| 查看订单列表、订单详情、时间线 \| 个人数据.*编辑 \| 取消订单、确认查收、发起争议、再次购买 \| 个人数据.*支付 \| 待付款订单去支付 \| 个人数据'
+    verifiable_pattern: '查看 \| 查看订单列表、订单详情、时间线 \| 个人数据.*编辑 \| 取消订单、确认到账、发起争议、再次购买 \| 个人数据.*支付 \| 待付款订单去支付 \| 个人数据'
     priority: critical
     status: manual_required
     source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 2.2 权限规划, quote: "查看 | 查看订单列表、订单详情、时间线 | 个人数据（当前登录消费者）\n编辑 | 取消订单、确认查收、发起争议、再次购买 | 个人数据（当前登录消费者）\n支付 | 待付款订单去支付 | 个人数据（当前登录消费者）"}
@@ -149,3 +149,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表搜索排序, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '实时搜索：过滤orderId和items\\[\\].name.*排序切换：desc\\(最新优先\\)↔asc\\(最旧优先\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+
+  - id: R11
+    rule_type: data_flow
+    description: 平台端商城订单6态 ↔ 消费端8态映射（2026-07-17 裁决，有意的视角差非矛盾）——pending↔pending_payment；paid↔paid；processing↔paid（多对一，发放中对消费者不可见）；pending_complete↔delivered（视角差核心：平台有「待完成」消费端无，消费端此时显示「已发货」）；completed↔completed；cancelled↔cancelled；消费端 dispute/refunding/refunded 三态在平台端商城订单状态机中无对应，由商城售后订单模块独立管理不进入商城订单列表
+    formal_spec: {key: mall_order.platform_to_consumer.mapping, platform_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02", consumer_authority: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R01", mapping: {pending: pending_payment, paid: paid, processing: paid, pending_complete: delivered, completed: completed, cancelled: cancelled}, consumer_only: [dispute, refunding, refunded], consumer_only_owner: 商城售后订单, platform_only: [processing, pending_complete]}
+    expected_value: "见 mapping；平台6态↔消费端8态"
+    verifiable_pattern: '待完成 \| `pending_complete` \| 已发货 \| `delivered`'
+    priority: critical
+    status: manual_required
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.2.1 与平台端商城订单状态的映射, quote: "平台端 `paid` + `processing` **两态**合并对应消费端 **单一** `paid`。\n平台端 `pending_complete` 对应消费端 `delivered`（**不是**消费端的 `completed`）。\n消费端 `dispute` / `refunding` / `refunded` 三态**在平台端商城订单状态机中无对应**——这三态的订单由「商城售后订单管理」模块独立管理，不进入商城订单列表状态机（沿用 2026-07-16 裁决）。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "用户 2026-07-17 裁决的平台端6态清单未含争议中/退款中/已退款，本规则按『由售后模块管理、有意不入商城订单状态机』处理（依据平台端文档 1.1/3.1/10 节多处『售后订单已迁移至商城售后订单管理模块独立管理』），若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
