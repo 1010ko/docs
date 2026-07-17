@@ -63,7 +63,7 @@ rules:
   - id: R05
     rule_type: formula
     description: 供应商健康评分公式（分配域消费口径，权威在《供应商管理》3.4）——健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30，三因子先按运营配置的归一化锚点折算 0-100 分再加权。分配域只消费不另定义；健康评分的因子/系数/锚点若需调整，改《供应商管理》
-    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30", authority: "01-平台端/02-供应商管理/供应商管理_功能概述.md 3.4 健康评分计算公式", normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", role: consumer_view, defined_here: false}
+    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30", authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R27", authority_prd: "01-平台端/02-供应商管理/供应商管理_功能概述.md 3.4 健康评分计算公式", normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", role: consumer_view, defined_here: false}
     expected_value: "履约成功率×40+响应时间×30+SLA达标率×30（权威=供应商管理 3.4）"
     verifiable_pattern: '履约成功率.{0,6}×40.{0,20}响应时间.{0,6}×30.{0,20}SLA达标率×30'
     priority: critical
@@ -71,7 +71,7 @@ rules:
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.5 供应商匹配机制, quote: "健康评分 | 三因子全平台权威公式：健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30（子指标先按运营配置的归一化锚点折算 0-100 分再加权） | 《供应商管理》3.4"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条现为 authority 指针（consumer_view），非独立定义；全库 履约管理#R02 / 熔断机制(供应商端)#R02 / 绩效评估#R01 均以本条 key 为同一公式载体，故保留 active 载体而非 reject——若日后在 供应商管理.rules.yaml 补一条承载三因子权威（现 #R06 为 rejected 的四因子旧版，#R07 只管锚点），本条应改为纯指针或合并", cluster: 供应商评分公式, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R27", conflict_with: [], preset_violation: null, quality_issue: "本条为纯消费者视图（role: consumer_view, defined_here: false），非独立定义；权威载体已于 2026-07-17 在 供应商管理#R27 补齐（三因子，pending 待裁决），本条 authority 已改指该条。此前『规则库侧无权威载体、故本条充当唯一载体』的缺口已关闭。本条保留而非 reject：履约管理#R05 / 熔断机制(供应商端)#R05 / 绩效评估#R01 的 duplicate_of 虽已同步改指 #R27，但分配域 md 3.5 确有该口径的消费声明，留作分配域的溯源锚点", cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：由『分配域自带公式』改为『authority 指针 + 消费口径』——原 #R05（健康分数 40/30/30）与 #R07（权重 0.4/0.3/0.3）两条公式在同一文档并存且不同源，本次 #R07 转 rejected（权重权威=供应商管理#R10），本条保留为三因子公式的库内载体并显式指向 供应商管理 3.4。md 3.6 已改写为口径表（3.5）。 || ⚠️ 遗留缺口（超出本组范围，需 02-供应商管理 域跟进）：供应商管理.rules.yaml 内无 active 规则承载『三因子全平台权威公式』（#R06 四因子已 rejected，#R07 只管锚点），故权威声明只在 md 3.4，规则库侧的载体仍是本条。 || 对应审计项：跨文档冲-11 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 

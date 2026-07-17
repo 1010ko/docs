@@ -71,7 +71,7 @@ rules:
     source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.5 健康评分机制, quote: "健康评分公式：`履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30`"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义完全一致，无冲突，属跨端复述与交叉验证, cluster: 供应商健康评分, suggested_action: reject}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R27", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义完全一致，无冲突，属跨端复述与交叉验证, cluster: 供应商健康评分, suggested_action: reject}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
