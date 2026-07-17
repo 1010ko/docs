@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: threshold
-    description: 结算周期——按平台与供应商约定执行，通常为T+7~T+15
-    formal_spec: {key: supplier_wallet.settlement.cycle_days_range, mechanism: operations_config, initial_default: {min: 7, max: 15}, unit: days}
-    expected_value: "运营配置项，初始默认 T+7~T+15"
-    verifiable_pattern: 'T\+7\s*~\s*T\+15'
+    description: 结算周期（引用视图，非独立定义）——供应商的结算周期由其适用的结算规则决定，档位以《结算规则》六档为权威（T+1/T+7/weekly/monthly/realtime/manual），本页只展示不定义。原「逐户约定 T+7~T+15 区间」的独立治理模型已废弃
+    formal_spec: {key: supplier_wallet.settlement.cycle_days_range, role: consumer_view, defined_here: false, authority: "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R02", authority_key: settlement.rule.cycle.enum}
+    expected_value: "结算周期由适用的结算规则决定，档位见《结算规则》六档（权威=结算规则#R02）"
+    verifiable_pattern: 'settlement.rule.cycle|结算规则.*六档|适用.*结算规则'
     priority: critical
     status: manual_required
-    source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "结算周期 | 按平台与供应商约定的结算周期执行（通常为 T+7 ~ T+15）"}
+    source: {file: 03-供应商端/05-财务管理/我的钱包_功能概述.md, section: 3.3 业务规则, quote: "结算周期 | 按该供应商适用的结算规则执行，档位见《结算规则》六档（权威）"}
     extracted_by: ai
-    confidence: 0.75
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "\"通常为\"表述非强约束，具体结算周期由平台与供应商约定，未给出约定规则的边界或默认值，建议补充", cluster: 结算周期, suggested_action: accept}
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 结算周期, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-18 用户裁决（模式C历史存量·结算周期归属）：结算规则六档为权威，供应商侧「逐户约定 T+7~T+15」独立治理模型作废，本条降为引用视图。理由：工作台#R01 与系统参数#R02 均已认结算规则六档。critical 规则要求 test_pass，人工核验并补测试"}
 
   - id: R08
     rule_type: formula
