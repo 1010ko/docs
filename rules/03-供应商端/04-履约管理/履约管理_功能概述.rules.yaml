@@ -79,11 +79,11 @@ rules:
     rule_type: threshold
     description: 健康评分阈值分级（引用视图，权威=绩效评估80/50两线+平台熔断3.7）——正常(≥80,权重100%)/警告(50-79,基础权重×50%)/熔断(<50或连续失败≥5次,暂停4小时)
     formal_spec: {key: supplier_perf.status.break.trigger, mechanism: operations_config, initial_default: {score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}}
-    expected_value: "运营配置项，初始默认 正常>=80；警告50-79降权50%；熔断<50或连续失败>=3暂停30分钟"
-    verifiable_pattern: '正常（≥80分）：正常分配.*警告（50-79分）：降低权重50%.*熔断（<50分或连续失败≥3次）：暂停分配30分钟'
+    expected_value: "运营配置项，初始默认 正常>=80；警告50-79降权50%；熔断<50或连续失败>=5暂停4小时"
+    verifiable_pattern: '正常（≥80分）：正常分配.*警告（50-79分）：降低权重50%.*熔断（<50分或连续失败≥5次）：暂停分配4小时'
     priority: critical
     status: manual_required
-    source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.5 健康评分机制, quote: "正常（≥80分）：正常分配\n警告（50-79分）：降低权重50%\n熔断（<50分或连续失败≥3次）：暂停分配30分钟"}
+    source: {file: 03-供应商端/04-履约管理/履约管理_功能概述.md, section: 3.5 健康评分机制, quote: "正常（初始默认 ≥80分）：正常分配\n警告（初始默认 50-79分）：降低权重50%\n熔断（初始默认 <50分或连续失败≥5次）：暂停分配4小时（2026-07-16 对齐平台端熔断3.7分级档）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "03-供应商端/05-财务管理/绩效评估_功能概述.rules.yaml#(supplier_perf.status.break.trigger)", conflict_with: [], preset_violation: null, quality_issue: 与绩效评估文档定义完全一致，无冲突，属跨文档交叉验证, cluster: 供应商健康评分, suggested_action: reject}

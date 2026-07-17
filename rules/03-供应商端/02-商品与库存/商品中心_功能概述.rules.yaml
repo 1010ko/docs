@@ -6,31 +6,31 @@ prd_source: 03-供应商端/02-商品与库存/商品中心_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供货项状态2态——生效(on_shelf)/已下架(off_shelf)；无 draft 态（平台在供货目录创建后直接生效，不经草稿）。2026-07-17 裁决：原5态(draft/pending_review/review_rejected/on_sale/off_shelf)废弃——前三态是「供应商建商品→提交审核」链路产物，该链路已整体废弃；pending_review/review_rejected 语义归入独立的审核状态维度（挂变更申请上，见商品审核#R01）；on_sale 更名 on_shelf 对齐平台端商品列表 9.1 口径
-    formal_spec: {key: supply_item.status.enum, allowed: [on_shelf, off_shelf]}
-    expected_value: "on_shelf/off_shelf"
-    verifiable_pattern: "on_shelf|off_shelf"
+    description: 供货项状态2态——生效(active)/已下架(inactive)，权威源=供货目录#R01（供货项状态由平台端定义，本条为供应商端引用视图）；无 draft 态（平台在供货目录创建后直接生效，不经草稿）。2026-07-17 裁决：原5态(draft/pending_review/review_rejected/on_sale/off_shelf)废弃——前三态是「供应商建商品→提交审核」链路产物，该链路已整体废弃；pending_review/review_rejected 语义归入独立的审核状态维度（挂变更申请上，见商品审核#R01）。⚠️ 本轮曾误将 on_sale 更名 on_shelf 对齐《商品列表》SPU 状态口径——对齐错对象（供货项≠平台商品SPU），2026-07-17 用户裁决改回 active/inactive 对齐供货项权威源 供货目录#R01（理由：供货项状态=可否参与分配，非前台上下架）
+    formal_spec: {key: supply_item.status.enum, allowed: [active, inactive], authority: "01-平台端/02-供应商管理/供货目录_功能概述.rules.yaml#R01"}
+    expected_value: "active/inactive"
+    verifiable_pattern: "active|inactive"
     priority: critical
     status: manual_required
-    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 9.1 供货项状态（2 态）, quote: "生效 | `on_shelf` | 供货项可参与分配引擎取数，供应商可见可维护库存 | 平台在供货目录创建（直接生效） | 已下架\n已下架 | `off_shelf` | 供货项暂停供货，不参与分配引擎取数 | 供应商下架申请经平台审核通过 / 平台直接下架 | 生效"}
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 9.1 供货项状态（2 态）, quote: "生效 | `active` | 供货项可参与分配引擎取数，供应商可见可维护库存 | 平台在供货目录创建（直接生效） | 已下架\n已下架 | `inactive` | 供货项暂停供货，不参与分配引擎取数 | 供应商下架申请经平台审核通过 / 平台直接下架 | 生效"}
     extracted_by: manual
     confidence: 1.0
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 供货项状态权威源归属待定：本规则为供应商端视角定义；若平台端「供货目录_功能概述.md」另行定义供货项状态，应以其为权威、本规则改为引用视图", cluster: 供货项状态, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并改写。critical 规则要求 test_pass，测试映射机制未接入，人工核验并补测试。待与供货目录文档对齐权威源"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并改写。critical 规则要求 test_pass，测试映射机制未接入，人工核验并补测试。 || 2026-07-17 用户裁决（模式C对账 C12）：码名由 on_shelf/off_shelf 改回 active/inactive，加 authority 指针指向 供货目录#R01（供货项状态权威源在平台端），权威源归属已定"}
 
   - id: R02
     rule_type: data_flow
-    description: 供货项状态流转——(平台在供货目录创建)→生效(直接生效，不经草稿不经审核)；生效→已下架(供应商下架申请经平台审核通过 / 平台直接下架)；已下架→生效(重新上架)。2026-07-17 裁决：原6条跃迁中 draft→pending_review/pending_review→on_sale/pending_review→review_rejected/review_rejected→pending_review 四条随创建链路废弃
-    formal_spec: {key: supply_item.status.transitions, edges: [{from: null, to: on_shelf, trigger: 平台在供货目录创建（直接生效）}, {from: on_shelf, to: off_shelf, trigger: 供应商下架申请经平台审核通过}, {from: on_shelf, to: off_shelf, trigger: 平台直接下架}, {from: off_shelf, to: on_shelf, trigger: 重新上架}]}
+    description: 供货项状态流转——(平台在供货目录创建)→生效(active)，此入边含两个独立语义：①即上架（落库即落入 active 生效态，非草稿、非默认已下架）②不经审核（不走"供应商建品→提交审核"链路）——两语义分列，勿用"直接生效"一词混指；生效→已下架(inactive)(供应商下架申请经平台审核通过 / 平台直接下架)；已下架→生效(重新上架)。2026-07-17 裁决：原6条跃迁中 draft→pending_review/pending_review→on_sale/pending_review→review_rejected/review_rejected→pending_review 四条随创建链路废弃
+    formal_spec: {key: supply_item.status.transitions, edges: [{from: null, to: active, trigger: 平台在供货目录创建, on_create_lands: active, skips_audit: true}, {from: active, to: inactive, trigger: 供应商下架申请经平台审核通过}, {from: active, to: inactive, trigger: 平台直接下架}, {from: inactive, to: active, trigger: 重新上架}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 9.1 供货项状态（2 态）, quote: "平台在「供货目录」创建供货项 → 直接生效（不经草稿、不经审核）→ 生效(on_shelf) → 供应商提交下架申请 → 平台审核通过 → 已下架(off_shelf)"}
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 9.1 供货项状态（2 态）, quote: "平台在「供货目录」创建供货项 → 即上架（落 active 生效态）+ 不经审核（不走建品审核）→ 生效(active) → 供应商提交下架申请 → 平台审核通过 → 已下架(inactive)"}
     extracted_by: manual
     confidence: 1.0
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 off_shelf→on_shelf（重新上架）的发起方与是否走审核未裁决——设计文档只枚举了「改价/改供货模式/下架」三类供应商变更，未提重新上架", cluster: 供货项状态, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 inactive→active（重新上架）的发起方与是否走审核未裁决——设计文档只枚举了「改价/改供货模式/下架」三类供应商变更，未提重新上架", cluster: 供货项状态, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并改写。重新上架跃迁的发起方/审核与否待用户裁决"}
 
@@ -186,8 +186,8 @@ rules:
 
   - id: R11
     rule_type: condition
-    description: 供应商下架申请需经平台审核通过后供货项才下架；审核期间维持 on_shelf。下架后供货项不参与分配引擎取数、不在商城前台显示，已下单未完成订单不受影响，可重新上架。2026-07-17 裁决：原「可随时重新上架」中的"随时"（即时生效）已不成立——下架本身改为走审核
-    formal_spec: {key: supply_item.off_shelf.effect, requires_audit: true, pending_keeps: on_shelf, hides_from_storefront: true, excluded_from_allocation: true, existing_orders_unaffected: true, re_listable: true}
+    description: 供应商下架申请需经平台审核通过后供货项才下架；审核期间维持 active。下架后供货项不参与分配引擎取数、不在商城前台显示，已下单未完成订单不受影响，可重新上架。2026-07-17 裁决：原「可随时重新上架」中的"随时"（即时生效）已不成立——下架本身改为走审核
+    formal_spec: {key: supply_item.off_shelf.effect, requires_audit: true, pending_keeps: active, hides_from_storefront: true, excluded_from_allocation: true, existing_orders_unaffected: true, re_listable: true}
     expected_value: "下架需审核+审核期间维持生效+隐藏前台+退出分配+存量订单不受影响+可重新上架"
     verifiable_pattern: '下架需提交平台审核|审核期间供货项维持生效'
     priority: critical

@@ -32,13 +32,13 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 库存水位状态四态（全平台统一安全库存法，与 inventory ComputeStatus 一致）——NORMAL(≥安全阈值)/LOW(阈值÷2~阈值)/CRITICAL(0<x<阈值÷2)/OUT_OF_STOCK(=0)；同步异常(abnormal)为独立同步状态字段（synced/abnormal，仅API供货模式），不混入水位态
+    description: 库存水位状态四态（全平台统一安全库存法，与 inventory ComputeStatus 一致）——NORMAL(≥安全阈值)/LOW(阈值÷2~阈值)/CRITICAL(0<x<阈值÷2)/OUT_OF_STOCK(=0)；同步异常(abnormal)为独立同步状态字段（synced/abnormal，仅库存来源=接口），不混入水位态
     formal_spec: {key: inventory.stock_status.enum, allowed: [NORMAL, LOW, CRITICAL, OUT_OF_STOCK], basis: safety_threshold, sync_status: {key: inventory.sync_status.enum, allowed: [synced, abnormal]}}
     expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK（同步状态另字段synced/abnormal）"
     verifiable_pattern: 'NORMAL|LOW|CRITICAL|OUT_OF_STOCK'
     priority: critical
     status: manual_required
-    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.4 库存状态体系, quote: "库存充足 | `sufficient` | 可用库存占比 >= 50% | 绿色进度条\n库存预警 | `warning` | 0 < 可用库存占比 < 50% | 橙色进度条 + 行背景高亮\n库存紧急 | `critical` | 可用库存占比 < 20% 且 > 0 | 红色进度条\n已售罄 | `outofstock` | 可用库存 = 0 | 红色行背景高亮\n同步异常 | `abnormal` | API同步失败/同步异常 | 红色左边框 + 异常标签"}
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.4 库存状态体系, quote: "库存充足 | `sufficient` | 可用库存占比 >= 50% | 绿色进度条\n库存预警 | `warning` | 0 < 可用库存占比 < 50% | 橙色进度条 + 行背景高亮\n库存紧急 | `critical` | 可用库存占比 < 20% 且 > 0 | 红色进度条\n已售罄 | `outofstock` | 可用库存 = 0 | 红色行背景高亮\n同步异常 | `abnormal` | 接口同步失败/同步异常 | 红色左边框 + 异常标签"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.status.enum)"], preset_violation: null, quality_issue: null, cluster: 供应商库存状态机, suggested_action: accept}
@@ -167,18 +167,18 @@ rules:
 
   - id: R12
     rule_type: enum
-    description: 商品类型二值枚举——正常商品(normal)/API商品(api)
+    description: "【已废弃 2026-07-17】商品类型二值枚举（正常商品normal/API商品api）——与本轮「库存来源不落供货项级、按所属供应商适配器声明派生」直接对撞：normal/api 说的正是「库存是实际卡密 vs 接口返回」，即 库存来源=卡密库/接口，只是错挂在供货项级换了个名。改为按所属供应商适配器声明的库存来源派生的展示态（措辞对齐 库存来源=卡密库(card_pool)/接口(interface)，权威见 供应商管理#R24、我的供货项 3.3），不再作为供货项级字段。⚠️ 与保留的供货模式(manual/deduction/auto_deduction)是不同维度，勿混"
     formal_spec: {key: supplier_inventory.product_type.enum, allowed: [normal, api]}
-    expected_value: "normal/api"
+    expected_value: "【已废弃】改按 adapter.inventory_source 派生（card_pool/interface）"
     verifiable_pattern: '正常商品 \| `normal`.*API 商品 \| `api`'
     priority: normal
-    status: manual_required
+    status: rejected
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.3 商品类型与库存体系, quote: "正常商品 | `normal` | 实际卡密数量，精确到张 | 手动同步/导入时更新\nAPI 商品 | `api` | API接口返回的可用数量/无限库存 | 实时同步/定时同步"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存商品类型, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "字段废弃：normal/api 与「库存来源不落项级、按适配器派生」对撞——二者=card_pool/interface 换名挂项级，库存来源信息不落供货项级只按所属供应商适配器派生", cluster: 供应商库存商品类型, suggested_action: reject}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '正常商品 \\| `normal`.*API 商品 \\| `api`' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '正常商品 \\| `normal`.*API 商品 \\| `api`' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 用户模型裁决（模式C对账 C09）：normal/api 作为供货项级字段废弃 rejected 留档；库存来源由 供应商管理#R24 的 adapter.inventory_source 派生（manual⇒card_pool、xxx-api⇒interface）"}
 
   - id: R13
     rule_type: enum
@@ -197,18 +197,18 @@ rules:
 
   - id: R14
     rule_type: enum
-    description: API商品同步频率可选项——5分钟/15分钟/30分钟/1小时
+    description: "【已废弃 2026-07-17】API商品同步频率可选项（5/15/30分钟/1小时）——原挂在供货项级「API码管理弹窗」(7.6 配置表单)。该单品级接口配置入口一并回收：接口对接与同步配置属供应商级适配器 config（见 供应商管理 适配器模式 / 供应商管理#R24），不落供货项级。同步频率若需运营可配，走供应商/适配器级 operations_config，非本文档供货项级字段"
     formal_spec: {key: supplier_inventory.api_sync.frequency_options, allowed: ["5分钟", "15分钟", "30分钟", "1小时"]}
-    expected_value: "5分钟/15分钟/30分钟/1小时"
+    expected_value: "【已废弃】接口同步配置归供应商级适配器 config"
     verifiable_pattern: '5分钟 / 15分钟 / 30分钟 / 1小时'
     priority: normal
-    status: deviated
+    status: rejected
     source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 7.6.2 配置表单, quote: "同步频率 | 下拉选择 | 是 | 5分钟 / 15分钟 / 30分钟 / 1小时"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存API配置, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "载体页面（供货项级 API码管理弹窗）已回收——接口配置在供应商级适配器 config，不在供货项级", cluster: 供应商库存API配置, suggested_action: reject}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '5分钟 / 15分钟 / 30分钟 / 1小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '5分钟 / 15分钟 / 30分钟 / 1小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 用户模型裁决（模式C对账 C09）：单品级接口配置入口回收 rejected 留档，接口/同步配置归供应商级适配器 config"}
 
   - id: R15
     rule_type: threshold

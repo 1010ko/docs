@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 分配引擎8条匹配规则——商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态
-    formal_spec: {key: order.allocation.match_rules, value: ["商品分类匹配", "供应商健康度", "库存充足度", "历史履约率", "价格竞争力", "地域偏好", "响应时效", "熔断状态"]}
-    expected_value: "8条规则"
-    verifiable_pattern: '商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态'
+    description: 【引用视图，2026-07-17 降级】分配规则链权威=分配规则管理#R01（8条优先级链 R001-R008，对全部已支付订单生效、不按订单类型或适配器分叉）——本模块不自带匹配规则清单。原自列的「8条匹配规则（含熔断状态/供应商健康度）」与权威链逐项不符已废弃：熔断跳过不是可启停的匹配规则，供应商健康态=breaker 时由分配引擎强制前置排除并按《供货映射》优先级升序顺延（零豁免、无 Toggle、不受热更新影响，权威=分配规则管理#R09）
+    formal_spec: {key: order.allocation.match_rules, role: consumer_view, defines_own_list: false, chain_authority: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R01", fuse_handling: {is_match_rule: false, mechanism: engine_forced_pre_exclusion, authority: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R09"}}
+    expected_value: "引用分配规则管理#R01，本模块不另立清单"
+    verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "分配引擎8条匹配规则：商品分类匹配、供应商健康度、库存充足度、历史履约率、价格竞争力、地域偏好、响应时效、熔断状态。"}
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "分配规则链（引用视图，权威=分配规则管理#R01 3.2 分配规则优先级链）：8 条优先级规则链 R001-R008……本模块仅引用展示，不在本文档另立匹配规则清单。熔断跳过不是匹配规则：供应商健康态 = breaker 时，其名下全部映射由分配引擎强制前置排除出候选集……权威定义见分配规则管理#R09 3.7.5 三层容错机制。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "2026-07-17 模式C对账降级：原 R06 自列 8 条匹配规则与权威 分配规则管理#R01（R001-R008）逐项不符，且『熔断状态』作为匹配规则与 分配规则管理#R09/#R12（熔断跳过=引擎强制前置排除、零豁免、无 Toggle）冲突，故降为引用视图", cluster: 分配引擎, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 模式C对账：本条由自列匹配规则清单降级为指向 分配规则管理#R01 的引用视图，熔断处理指向 分配规则管理#R09"}
 
   - id: R07
     rule_type: condition

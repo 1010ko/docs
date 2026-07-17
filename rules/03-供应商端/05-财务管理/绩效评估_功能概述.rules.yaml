@@ -94,7 +94,7 @@ rules:
     rule_type: threshold
     description: 健康评分<50或连续失败≥5次为熔断状态，分配权重0%，暂停分配4小时
     formal_spec: {key: supplier_perf.status.break.trigger, mechanism: operations_config, initial_default: {score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}}
-    expected_value: "运营配置项，初始默认 <50或连续失败≥5次，权重0%，暂停30分钟"
+    expected_value: "运营配置项，初始默认 <50或连续失败≥5次，权重0%，暂停4小时"
     verifiable_pattern: '<50 或 连续失败≥5次.{0,10}熔断.{0,10}0%.{0,10}暂停分配4小时'
     priority: critical
     status: manual_required

@@ -122,18 +122,18 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 规则失败策略四选项——转人工处理（默认）/自动升级客服/标记异常/切换备选供应商
-    formal_spec: {key: auto_fulfillment.rule.fail_strategy.enum, allowed: [转人工处理, 自动升级客服, 标记异常, 切换备选供应商], default: 转人工处理}
-    expected_value: "转人工处理(默认)|自动升级客服|标记异常|切换备选供应商"
-    verifiable_pattern: '转人工处理（默认）.{0,10}自动升级客服.{0,10}标记异常.{0,10}切换备选供应商'
+    description: 规则失败策略三选项——转人工处理（默认）/自动升级客服/标记异常（2026-07-17 模式C对账去掉「切换备选供应商」：主/备二档已废，履约失败后订单回到分配引擎按《供货映射》优先级顺延，不由履约规则自选下家，权威=供应商熔断机制#R16 / 供货映射#R08）
+    formal_spec: {key: auto_fulfillment.rule.fail_strategy.enum, allowed: [转人工处理, 自动升级客服, 标记异常], default: 转人工处理, removed: [切换备选供应商], on_fulfill_fail_fallthrough_authority: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R16"}
+    expected_value: "转人工处理(默认)|自动升级客服|标记异常"
+    verifiable_pattern: '转人工处理（默认）.{0,10}自动升级客服.{0,10}标记异常'
     priority: normal
     status: deviated
-    source: {file: 03-供应商端/04-履约管理/自动履约规则_功能概述.md, section: 3.4 业务规则, quote: "失败策略 | 可选：转人工处理（默认）/ 自动升级客服 / 标记异常 / 切换备选供应商"}
+    source: {file: 03-供应商端/04-履约管理/自动履约规则_功能概述.md, section: 3.4 业务规则, quote: "失败策略 | 可选：转人工处理（默认）/ 自动升级客服 / 标记异常（履约失败后订单回到分配引擎按《供货映射》优先级顺延，不由履约规则自选下家）"}
     extracted_by: ai
     confidence: 0.88
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则表单, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-17 模式C对账：删「切换备选供应商」——与 供应商熔断机制#R16（熔断后按《供货映射》顺延，取代已废的『自动切换到备选供应商』）冲突，履约失败的下家选择归分配引擎不归履约规则", cluster: 规则表单, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '转人工处理（默认）.{0,10}自动升级客服.{0,10}标记异常.{0,10}切换备选供应商' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '转人工处理（默认）.{0,10}自动升级客服.{0,10}标记异常' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 模式C对账：枚举由四选项收敛为三选项，删「切换备选供应商」"}
 
   - id: R10
     rule_type: timing
@@ -362,15 +362,15 @@ rules:
 
   - id: R25
     rule_type: condition
-    description: 备选供应商池由平台预定义，仅平台运营可维护，供应商侧只读
+    description: "【已废弃】备选供应商池由平台预定义、供应商侧只读——2026-07-17 模式C对账整条废弃：主/备二档模型已收敛为《供货映射》通用优先级（主=0/备=1），不存在独立的「备选供应商池」实体；履约失败后订单回到分配引擎按《供货映射》优先级顺延（权威=供应商熔断机制#R16 / 供货映射#R08），无需履约域另设备选池"
     formal_spec: {key: auto_fulfillment.backup_supplier_pool.editable_by, value: platform_ops_only}
     expected_value: "供应商只读"
     verifiable_pattern: '平台预定义的备选供应商池，仅平台运营可维护，供应商只读'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 03-供应商端/04-履约管理/自动履约规则_功能概述.md, section: 3.4 业务规则, quote: "备选供应商 | 平台预定义的备选供应商池，仅平台运营可维护，供应商只读"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则表单, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-17 模式C对账：与 供应商熔断机制#R16『备选供应商是主/备二档遗留词，已废，取代机制=按《供货映射》优先级顺延』直接冲突，整条 rejected", cluster: 规则表单, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 模式C对账废弃（rejected 保号留档）：备选供应商池实体不存在，履约失败顺延归分配引擎"}

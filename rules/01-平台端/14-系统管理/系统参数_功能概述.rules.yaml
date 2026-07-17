@@ -92,9 +92,9 @@ rules:
 
   - id: R07
     rule_type: threshold
-    description: 用户会话超时时间参数值为1440分钟（24小时）
-    formal_spec: {key: session.timeout.minutes, operator: "=", value: 1440}
-    expected_value: "1440"
+    description: 用户会话超时时间参数值为1440分钟（24小时），走运营配置（P04，与本文档其余系统参数同款）
+    formal_spec: {key: session.timeout.minutes, mechanism: operations_config, initial_default: 1440}
+    expected_value: "运营配置项，初始默认 1440分钟"
     verifiable_pattern: 'session\.timeout\.minutes.*1440'
     priority: critical
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 补漏：与文档内其余11条参数同批转 operations_config，本条此前遗漏"}
 
   - id: R08
     rule_type: threshold
@@ -182,9 +182,9 @@ rules:
 
   - id: R13
     rule_type: threshold
-    description: 短信验证码有效期参数值为300秒
-    formal_spec: {key: sms.code.expire.seconds, operator: "=", value: 300}
-    expected_value: "300"
+    description: 短信验证码有效期参数值为300秒，走运营配置（P04，与本文档其余系统参数同款）
+    formal_spec: {key: sms.code.expire.seconds, mechanism: operations_config, initial_default: 300}
+    expected_value: "运营配置项，初始默认 300秒"
     verifiable_pattern: 'sms\.code\.expire\.seconds.*300'
     priority: normal
     status: deviated
@@ -193,7 +193,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'sms\\.code\\.expire\\.seconds.*300' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'sms\\.code\\.expire\\.seconds.*300' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 补漏：与文档内其余11条参数同批转 operations_config，本条此前遗漏"}
 
   - id: R14
     rule_type: condition

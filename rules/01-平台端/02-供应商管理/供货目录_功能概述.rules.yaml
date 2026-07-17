@@ -2,18 +2,18 @@ prd_source: 01-平台端/02-供应商管理/供货目录_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供货项上下架状态2态（已上架active/已下架inactive），双向切换；新建即落入本状态机（默认已下架），无"待审核"初始态
+    description: 供货项上下架状态2态（已上架active/已下架inactive），双向切换；平台创建即落入 active（生效——落库即生效、供应商立即可见），无"待审核"初始态、无"默认已下架"（2026-07-17 用户裁决：创建后落地态=active，用户原话"平台创建完直接到供应商了"）
     formal_spec: {key: supply_item.status.enum, allowed: [active, inactive]}
     expected_value: "active/inactive"
     verifiable_pattern: 'active|inactive'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.1 供货项上下架状态机, quote: "已上架 | active | 供货项可参与订单分配（还需已映射且供应商可分配） | 平台上架操作 / 供应商下架申请被驳回 | 已下架\n已下架 | inactive | 供货项不参与订单分配 | 平台下架操作 / 供应商下架申请通过 | 已上架"}
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.1 供货项上下架状态机, quote: "已上架 | active | 供货项可参与订单分配（还需已映射且供应商可分配） | 平台创建（直接生效）/ 平台上架操作 / 供应商下架申请被驳回 | 已下架\n已下架 | inactive | 供货项不参与订单分配 | 平台下架操作 / 供应商下架申请通过 | 已上架"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R01 迁入（该文件随 04-上游管理 目录撤销而删除）。原 key upstream_product.status.enum 更名为 supply_item.status.enum，枚举值与状态机语义不变；新增'新建即生效、无待审核初始态'口径（新品上架审核已废除）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R01 迁入（该文件随 04-上游管理 目录撤销而删除）。原 key upstream_product.status.enum 更名为 supply_item.status.enum，枚举值与状态机语义不变。 || 2026-07-17 用户裁决（模式C对账 C24）：创建落地态=active（原'默认已下架'为错，已删），9.1 状态表 active 入边新增'平台创建（直接生效）'。本 key 为供货项状态权威源——供应商端 商品中心#R01 应引用本条（原 on_shelf/off_shelf 码名已改回 active/inactive 对齐）"}
 
   - id: R02
     rule_type: enum

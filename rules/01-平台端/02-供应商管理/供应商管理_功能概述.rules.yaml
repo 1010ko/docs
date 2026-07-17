@@ -392,18 +392,18 @@ rules:
 
   - id: R27
     rule_type: formula
-    description: "供应商健康评分全平台权威公式（三因子，2026-07-16 用户裁决）——健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30。三因子均先按归一化锚点折算 0-100 分再加权（锚点见本文件#R07）。本条为该公式在规则库的权威载体；本文档原四因子公式（本文件#R06，已 rejected）及第10节流程图脚注的五因子权重均废弃。分配域 分配规则管理#R05 及供应商端 履约管理#R05 / 熔断机制#R05 / 绩效评估#R01 均为本条的消费视图"
-    formal_spec: {key: supplier.health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30", factors: [{name: fulfillment_rate, window: "近30天", weight: 40}, {name: response_time, window: "近100次", weight: 30}, {name: sla_rate, window: null, weight: 30}], normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", defined_here: true, role: authority, supersedes: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R06"]}
-    expected_value: "履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30"
-    verifiable_pattern: '履约成功率.{0,8}×\s*40.{0,24}响应时间.{0,8}×\s*30.{0,24}SLA达标率\s*×\s*30'
+    description: "供应商健康评分全平台权威公式（三因子，2026-07-16 用户裁决）——健康评分 = 履约成功率(近30天)×权重 + 平均响应时间(近100次)×权重 + SLA达标率×权重。三因子权重走运营配置（P04），初始默认 40/30/30；均先按归一化锚点折算 0-100 分再加权（锚点见本文件#R07）。本条为该公式在规则库的权威载体；本文档原四因子公式（本文件#R06，已 rejected）及第10节流程图脚注的五因子权重均废弃。分配域 分配规则管理#R05 及供应商端 履约管理#R05 / 熔断机制#R05 / 绩效评估#R01 均为本条的消费视图"
+    formal_spec: {key: supplier.health_score.formula, mechanism: operations_config, initial_default: {fulfillment_rate: 40, response_time: 30, sla_rate: 30}, factors: [{name: fulfillment_rate, window: "近30天"}, {name: response_time, window: "近100次"}, {name: sla_rate, window: null}], normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", defined_here: true, role: authority, supersedes: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R06"]}
+    expected_value: "履约成功率(近30天)×权重 + 平均响应时间(近100次)×权重 + SLA达标率×权重（权重运营配置，初始默认 40/30/30）"
+    verifiable_pattern: '履约成功率.{0,8}×.{0,24}响应时间.{0,8}×.{0,24}SLA达标率\s*×'
     priority: critical
     status: pending
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "全平台权威公式（2026-07-16 裁决）：健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30（三因子，与订单熔断机制/分配规则管理/供应商端绩效评估等多文档一致）。本文档原四因子公式（履约率40%+响应30%+库存充足率20%+投诉率10%）及第10节流程图脚注的五因子权重（履约30%+质量25%+响应20%+投诉15%+价格10%）均废弃。 || 子指标归一化锚点（2026-07-16 裁决）：三因子均先按锚点折算 0-100 分再加权（响应时间为绝对量必须折算）"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.4 健康评分计算公式, quote: "全平台权威公式（2026-07-16 裁决）：健康评分 = 履约成功率(近30天)×权重 + 平均响应时间(近100次)×权重 + SLA达标率×权重（三因子，与订单熔断机制/分配规则管理/供应商端绩效评估等多文档一致）。三因子权重为运营配置项（P04，与九级分数线/归一化锚点配置化同款），初始默认 40 / 30 / 30。本文档原四因子公式（履约率40%+响应30%+库存充足率20%+投诉率10%）及第10节流程图脚注的五因子权重（履约30%+质量25%+响应20%+投诉15%+价格10%）均废弃。 || 子指标归一化锚点（2026-07-16 裁决）：三因子均先按锚点折算 0-100 分再加权（响应时间为绝对量必须折算）"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条补的是载体不是新口径——公式本身 2026-07-16 已经用户裁决，md 3.4 已是权威原文，此前规则库侧无 active/pending 载体（#R06 为 rejected 的四因子旧版、#R07 只管锚点），库内唯一载体反而是分配域的 分配规则管理#R05。落库后 supplier.health_score.formula 这个 key 由本条（三因子）承载，#R06 同 key 但 rejected 保号留档", cluster: 供应商健康评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并返工新增（补权威载体）：A 组发现 分配规则管理#R05 想转 rejected 但转了全库该公式即无载体，留 exception 交主会话——本条即该 exception 的落位。同批同步：分配规则管理#R05 的 authority 由指 md 改为指本条并标 role: consumer_view；履约管理#R05 / 熔断机制#R05 / 绩效评估#R01 的 duplicate_of 由指 分配规则管理#R05 改指本条。新规则按 skill 硬原则2 落 pending 等人裁决。critical 规则要求 test_pass，本次未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并返工新增（补权威载体）：A 组发现 分配规则管理#R05 想转 rejected 但转了全库该公式即无载体，留 exception 交主会话——本条即该 exception 的落位。同批同步：分配规则管理#R05 的 authority 由指 md 改为指本条并标 role: consumer_view；履约管理#R05 / 熔断机制#R05 / 绩效评估#R01 的 duplicate_of 由指 分配规则管理#R05 改指本条。新规则按 skill 硬原则2 落 pending 等人裁决。critical 规则要求 test_pass，本次未接入测试映射机制，人工核验并补测试。2026-07-17 补：P04 权重走配置化——权重字段由硬值改 mechanism: operations_config + initial_default（40/30/30），md 3.4 与 expected_value/verifiable_pattern/source.quote 同步松绑为「×权重」不锁死数字"}
 
   - id: R28
     rule_type: condition
