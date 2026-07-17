@@ -149,3 +149,33 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商表单提交反馈, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '1500|1\\.5.{0,5}(s|秒)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+
+  - id: R11
+    rule_type: condition
+    description: 履约方式=API 时展开接口配置条件区（含供应商编码）并纳入必填校验，=手动 时整区隐藏且提交时不校验其任何字段；切换时已填写数据保留不清空
+    formal_spec: {key: supplier.form.fulfillment_mode.field_visibility, api: ["供应商编码", "API端点URL", "请求方式", "认证方式", "API Key", "API Secret", "回调地址", "超时时间", "重试策略", "测试连接按钮"], manual: [], switch_preserves_data: true, validate_hidden_section: false}
+    expected_value: "API 展开并校验 / 手动 隐藏且不校验"
+    verifiable_pattern: '履约方式|fulfillment_mode'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 3.2 条件字段区域, quote: "API | 接口配置区（供应商编码、API端点URL、请求方式、认证方式、API Key、API Secret、超时时间、重试策略、回调地址）+「测试连接」按钮 | — | 校验接口配置区必填项\n手动 | — | 接口配置区整区（含「测试连接」按钮） | 不校验接口配置区任何字段"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与本文件#R08（实体运营条件区）为同构机制的两个实例，非重复——条件字段分别为 entity_type 与 fulfillment_mode", cluster: 供应商表单条件区, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：原「上游管理/上游供应商」的独立接入表单撤销后并入本表单为条件区。字段定义权威见 供应商管理_功能概述.rules.yaml#R12/R14/R15/R18/R19。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R12
+    rule_type: condition
+    description: 编辑模式下 API Key/API Secret 脱敏展示且留空表示不修改（仅履约方式=API）
+    formal_spec: {key: supplier.form.api_credentials.edit_optional, value: true, masked_on_edit: true, applies_when: "supplier.fulfillment_mode == api"}
+    expected_value: "留空则不修改"
+    verifiable_pattern: '留空.{0,10}不修改'
+    priority: normal
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 3.3 编辑模式差异, quote: "API Key / API Secret（履约方式=API） | 必填，明文输入 | 脱敏展示（ak-3f8d****c2a1 / sk-****），点击字段可切换为可编辑；留空表示不修改"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与本文件#R06（密码留空不修改）为同款策略的不同字段，非重复", cluster: 供应商表单条件区, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：源自原《上游供应商》7.4「修改时留空表示不修改」，随接入表单合并迁入本表单。脱敏规则权威见 供应商管理_功能概述.rules.yaml#R19"}

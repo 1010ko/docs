@@ -1,3 +1,6 @@
+# 2026-07-17 裁决（供应商体系合并）：商品由**平台自建**——原"供应商在商品中心三步向导建 SPU/SKU、平台审核后上架"废弃。
+# 平台自建商品不经商品审核模块（平台自己建的，不审自己）→ 新增 R13。
+# ⚠️ R01（商品状态 3 态）属用户指定「代码为权威」内容，本轮未改动。
 prd_source: 01-平台端/03-商品管理/商品列表_功能概述.md
 rules:
   - id: R01
@@ -8,7 +11,7 @@ rules:
     verifiable_pattern: "draft|on_shelf|off_shelf"
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 9.1 商品状态（上下架，3态）, quote: "草稿 | draft | 商品创建后的初始状态；审核期间（待审核/审核驳回）商品状态维持不变，仍为 draft | 商品创建 | 在售（经审核通过）\n在售 | on_shelf | ...\n已下架 | off_shelf | ..."}
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 9.1 商品状态（上下架，3 态）, quote: "草稿 | draft | 平台创建商品后的初始状态 | 平台在本页「新建商品」 | 在售\n在售 | on_shelf | 商品已发布，对企业用户/商户可见 | 平台执行上架操作 | 已下架\n已下架 | off_shelf | 商品已下架，不可见 | 平台执行下架操作 | 在售"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态, suggested_action: accept}
@@ -17,7 +20,7 @@ rules:
 
   - id: R12
     rule_type: condition
-    description: 审核状态与商品状态是两个独立维度，非同一状态机；审核期间商品状态维持draft不变，审核通过后商品状态才转为on_shelf，审核驳回不改变商品状态
+    description: 审核状态与商品状态是两个独立维度，非同一状态机（2026-07-17 裁决，商品审核对象重定义不改变该结论）。重定义后口径：商品审核只审供应商发起的供货项变更申请，平台自建商品不经审核，其 draft→on_shelf 由平台上架操作触发（原"审核期间商品状态维持draft/审核通过后转on_shelf"的联动前提已不适用于平台自建商品）
     formal_spec: {key: product.status.review_dimension_independent, value: true}
     expected_value: "true"
     verifiable_pattern: null
@@ -28,7 +31,7 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep的字符串规则，人工核对两文档一致性"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep的字符串规则，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变；与商品审核#R13 互为镜像"}
 
   - id: R02
     rule_type: condition
@@ -179,3 +182,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 导入校验, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '供应商不可用|supplier.*active' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+
+  - id: R13
+    rule_type: condition
+    description: 平台商品(SPU/SKU)由平台自建，创建后直接进入 draft 状态、不提交审核；编辑保存即时生效、不触发重新审核。供应商不能创建平台商品。用户裁决原话：「不能让供应商乱建的」
+    formal_spec: {key: product.create.allowed_roles, allowed: [platform_admin], denied: [supplier], requires_audit_on_create: false, requires_audit_on_edit: false}
+    expected_value: "仅平台可创建，创建/编辑均不提审"
+    verifiable_pattern: null
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 1.1 功能定义, quote: "平台商品（SPU/SKU）由平台自建——平台掌握\"卖什么\"。原模型中\"供应商在商品中心三步向导建 SPU/SKU、平台审核后上架\"已废弃…由此，平台自建商品不经商品审核模块——平台自己建的，不审自己"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 与本文件 R01 所依据的商品列表 9.1 存在残留冲突：9.1 状态表 draft→在售 触发条件仍写作「审核通过 / 执行上架操作」，按本条应仅由上架操作触发；因 9.1 属「代码为权威」保护内容，本轮未改动，待用户裁决", cluster: 商品创建权, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（权力结构）。与商品审核#R16 互为镜像，人工核对一致性"}

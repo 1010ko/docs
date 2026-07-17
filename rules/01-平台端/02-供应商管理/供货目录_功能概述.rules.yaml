@@ -1,0 +1,106 @@
+prd_source: 01-平台端/02-供应商管理/供货目录_功能概述.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 供货项上下架状态2态（已上架active/已下架inactive），双向切换；新建即落入本状态机（默认已下架），无"待审核"初始态
+    formal_spec: {key: supply_item.status.enum, allowed: [active, inactive]}
+    expected_value: "active/inactive"
+    verifiable_pattern: 'active|inactive'
+    priority: normal
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.1 供货项上下架状态机, quote: "已上架 | active | 供货项可参与订单分配（还需已映射且供应商可分配） | 平台上架操作 / 供应商下架申请被驳回 | 已下架\n已下架 | inactive | 供货项不参与订单分配 | 平台下架操作 / 供应商下架申请通过 | 已上架"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R01 迁入（该文件随 04-上游管理 目录撤销而删除）。原 key upstream_product.status.enum 更名为 supply_item.status.enum，枚举值与状态机语义不变；新增'新建即生效、无待审核初始态'口径（新品上架审核已废除）"}
+
+  - id: R02
+    rule_type: enum
+    description: 供货项API状态7态引用视图——同一连接状态在供货项级的投影，权威源=供应商连接状态机；仅所属供应商履约方式=API 时存在，=手动 时该字段不适用
+    formal_spec: {key: supplier.connection_status.enum, allowed: [pending, connecting, success, failed, normal, invalid, testing], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R11", applies_when: "supplier.fulfillment_mode == api"}
+    expected_value: "待连接/连接中/成功/失败/正常/失效/测试"
+    verifiable_pattern: 'pending|connecting|success|failed|normal|invalid|testing'
+    priority: normal
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.3 API状态（引用视图，仅履约方式=API）, quote: "供货项的 API状态 = 其所属供应商的连接状态在供货项级的投影，权威源见《供应商管理_功能概述.md》9.3（7态：待连接/连接中/成功/失败/正常/失效/测试）。本文档不重复维护该状态机。履约方式=手动 的供货项无此字段。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: "供应商管理_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "与供应商管理#R11 为同一状态机的不同粒度投影，两文档一致无冲突，以供应商管理为权威定义源", cluster: 连接状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R02 迁入。authority 指针从已删除的 04-上游管理/上游供应商#R01 改指 02-供应商管理/供应商管理#R11；新增 applies_when 条件（履约方式=手动 时字段不适用）"}
+
+  - id: R03
+    rule_type: threshold
+    description: 批量连接测试2秒后按结果变更为"正常"或"失败"；选中项含手动类供货项时自动跳过
+    formal_spec: {key: supply_item.batch_connect.delay_seconds, operator: "=", value: 2, skip_when: "supplier.fulfillment_mode == manual"}
+    expected_value: "2秒"
+    verifiable_pattern: '2\s*(秒|s|000ms)'
+    priority: normal
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 13.2 特殊交互, quote: "点击「批量连接测试」后按钮进入 loading，API状态变更为\"连接中\"，2秒后返回结果：成功→\"正常\"（绿色 Toast）；失败→\"失效\"（红色 Toast）。选中项含手动类供货项时，结果 Toast 附加\"（已跳过N个手动类供货项）\"。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 连接测试交互, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R03 迁入。原描述'按随机结果变更'为原型 mock 措辞，改为按真实测试结果；新增手动类跳过口径"}
+
+  - id: R04
+    rule_type: condition
+    description: 供货项创建入口只在平台端——供应商不能自建供货项，供应商端不提供任何新建入口与接口
+    formal_spec: {key: supply_item.create.platform_only, value: true, forbidden_actor: supplier}
+    expected_value: "仅平台可创建"
+    verifiable_pattern: '供货项.{0,20}(仅|只).{0,10}平台.{0,10}创建'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 1.1 背景, quote: "创建入口只在平台端 —— 供货项一律由平台创建，供应商不能自己建。供应商端只能看（「我的供货项」）、补库存、发起变更。"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项创建权力, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：建商品的权力收归平台（原供应商在商品中心三步向导建 SPU/SKU 并由平台审核的流程废除）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R05
+    rule_type: condition
+    description: 平台创建的供货项直接生效，不进入审核——三种入库方式（平台代建/批量导入/接口拉取）均落库即生效，供应商立即可见
+    formal_spec: {key: supply_item.create.takes_effect_immediately, value: true, applies_to: [manual, import, api_sync], audit_required: false}
+    expected_value: "直接生效，无需审核"
+    verifiable_pattern: '直接生效|无需审核'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.3 生效规则, quote: "新建供货项 | 仅平台 | 否，直接生效 | 供应商无此权限"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项生效规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：新品上架审核废除，审核收窄为只审供应商发起的变更（见本文件#R07）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R06
+    rule_type: enum
+    description: 供货项入库方式3值（平台代建manual/批量导入import/接口拉取api_sync），三者为同一实体的来源标记不产生行为差异；接口拉取仅对履约方式=API 的供应商可用
+    formal_spec: {key: supply_item.intake_method.enum, allowed: [manual, import, api_sync], semantics: source_tag_only, api_sync_requires: "supplier.fulfillment_mode == api"}
+    expected_value: "manual/import/api_sync"
+    verifiable_pattern: 'manual|import|api_sync'
+    priority: normal
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.2 入库方式（同一实体的三个入口）, quote: "平台代建 | manual | 全部供应商 | 平台针对某供应商逐个创建供货项 | 直接生效\n批量导入 | import | 全部供应商 | 平台按模板导表批量创建 | 直接生效\n接口拉取 | api_sync | 仅履约方式=API 的供应商 | 从供应商接口同步供货项（含 API码/成本价/库存） | 直接生效"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项入库方式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：入库方式为来源标记，三者产出同一实体，后续映射/分配/履约/结算行为完全一致"}
+
+  - id: R07
+    rule_type: enum
+    description: 供货项变更审核状态2态（无变更none/变更审核中pending）——仅供应商发起的改价、改供货模式、下架进入审核，审核期间供货项维持原值；补库存直接生效不进审核
+    formal_spec: {key: supply_item.change_audit.status, allowed: [none, pending], scope: [price_change, supply_mode_change, delisting], excluded: [stock_replenish, platform_create], hold_original_value_during_audit: true}
+    expected_value: "none/pending；审核期间维持原值"
+    verifiable_pattern: '待审核.{0,20}维持原值|变更审核中'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.2 变更审核状态机（供应商发起的变更申请）, quote: "无变更 | none | 供货项无待审核变更 | 默认 / 审核完成 | 变更审核中\n变更审核中 | pending | 存在待审核变更申请，供货项维持原值 | 供应商提交改价/改供货模式/下架 | 已生效（通过）/ 无变更（驳回）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项生效规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：审核范围收窄——只审供应商发起的变更，不审新品上架（见本文件#R05）。审核动作落位在《商品管理/商品审核》（该文档边界外，由商品域 agent 同步）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}

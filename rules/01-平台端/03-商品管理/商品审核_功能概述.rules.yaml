@@ -1,8 +1,11 @@
+# 2026-07-17 裁决（供应商体系合并）：商品审核的**审核对象**由「新创建商品」重定义为「供应商发起的变更」（改价/改供货模式/下架）。
+# 「所有新创建商品须经平台审核」废弃——平台自建商品/供货项不审自己；「新品上架审核(new_product)」无提交方，一并废弃。
+# 审核状态 3 态（R01）、驳回必填原因（R02）、批量跳过（R03）、驳回无上限（R05）等审核机制本身不变——变的是审核什么。
 prd_source: 01-平台端/03-商品管理/商品审核_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 审核状态3态（待审核/审核通过/审核驳回）——独立于商品状态维度，非同一状态机；商品状态3态权威源=商品列表 9.1（代码为权威）
+    description: 审核状态3态（待审核/审核通过/审核驳回）——独立于商品状态维度，非同一状态机；商品状态3态权威源=商品列表 9.1（代码为权威）。2026-07-17 审核对象重定义为「供应商发起的变更申请」后本枚举不变（变的是审核什么，不是审核状态机本身），且独立性进一步加强：审核状态挂变更申请上、商品状态描述平台自建SPU，二者已分属不同实体
     formal_spec: {key: product.audit_status.enum, allowed: [pending_review, approved, review_rejected]}
     expected_value: "pending_review/approved/review_rejected"
     verifiable_pattern: "pending_review|review_rejected"
@@ -17,18 +20,18 @@ rules:
 
   - id: R13
     rule_type: condition
-    description: 审核期间商品状态维持draft不变；审核通过后商品状态才转on_shelf；审核驳回不改变商品状态，重新提交仅把审核状态重置回待审核
+    description: 审核状态与商品状态是两个独立维度（2026-07-17 裁决，本次审核对象重定义不改变该结论）。2026-07-17 重定义后的联动口径：审核对象是供应商发起的供货项变更申请，平台自建商品不经审核，其 draft→on_shelf 由平台上架操作触发；审核期间供货项维持原值（原价/原模式/维持on_shelf），审核通过后新值才生效，审核驳回不改变供货项取值与状态，重新提交仅把审核状态重置回待审核
     formal_spec: {key: product.audit_status.independent_from_product_status, value: true}
     expected_value: "true"
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.1 商品状态与审核状态的关系（引用）, quote: "提交审核期间商品状态维持 draft 不变，仅审核状态流转；审核通过后商品状态才由 draft 转为 on_shelf；审核驳回不改变商品状态"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.1 商品状态与审核状态的关系（引用）, quote: "两者是独立维度，不是同一个状态机…审核状态挂在供应商发起的供货项变更申请上，而商品状态描述的是平台自建商品（SPU）——二者已分属不同实体，平台自建商品不经本模块审核，其 draft → on_shelf 由平台上架操作触发"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep字符串规则；与商品列表#R12 互为镜像，人工核对两文档一致性"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep字符串规则；与商品列表#R12 互为镜像，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变"}
 
   - id: R14
     rule_type: enum
@@ -68,7 +71,7 @@ rules:
     verifiable_pattern: 'batchAudit.*skip|跳过.*待审核'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的商品，并在提示中说明跳过数量。"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的商品，并在提示中说明跳过数量。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量审核, suggested_action: accept}
@@ -77,13 +80,13 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 在售⇄已下架可双向切换，无需重新审核
-    formal_spec: {key: product.on_sale_off_shelf.toggle_requires_review, operator: "=", value: false}
+    description: 平台直接执行的上下架双向切换（在售⇄已下架）无需审核。2026-07-17 补充边界：本条仅覆盖**平台侧**操作；**供应商发起的下架**须走 off_shelf_request 审核（见商品中心#R11），审核期间维持生效
+    formal_spec: {key: product.on_sale_off_shelf.toggle_requires_review, operator: "=", value: false, scope: platform_initiated_only, supplier_initiated_off_shelf_requires_audit: true}
     expected_value: "上下架切换无需重新审核"
     verifiable_pattern: '上下架.*无需.*审核|toggleStatus.*noReview'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "上下架双向切换：在售 ⇄ 已下架 可双向切换，无需重新审核。下架后企业用户即时失去该商品的采购/销售权限。"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "平台侧上下架不经审核：平台对平台商品或供货项直接执行上下架，on_shelf ⇄ off_shelf 双向切换无需审核（本模块只审**供应商发起**的下架申请）。下架后企业用户即时失去该商品的采购/销售权限。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
@@ -98,9 +101,39 @@ rules:
     verifiable_pattern: 'reject.*count|驳回.*次数'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改商品信息 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改商品信息 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核驳回, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE 'reject.*count|驳回.*次数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+
+  - id: R15
+    rule_type: enum
+    description: 商品审核的审核对象唯一——供应商对已有供货项发起的变更申请，三类：价格变更(price_change)/供货模式变更(mode_change)/下架(off_shelf_request)。2026-07-17 裁决：原「新品上架(new_product)」废弃（供应商不能创建供货项，无提交方）
+    formal_spec: {key: product_audit.target.enum, allowed: [price_change, mode_change, off_shelf_request], removed: [new_product]}
+    expected_value: "price_change/mode_change/off_shelf_request"
+    verifiable_pattern: 'price_change|mode_change|off_shelf_request'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 3.1 审核对象与类型, quote: "价格变更 | `price_change` | 供应商申请调整供应价 | 原价 → 新价 | 1 个工作日\n供货模式变更 | `mode_change` | 供应商申请切换供货模式 | 原模式 → 新模式 | 1-2 个工作日\n下架 | `off_shelf_request` | 供应商申请供货项下架 | 生效 → 已下架 | 1-2 个工作日"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: "03-供应商端/02-商品与库存/商品中心_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "🛑 off_shelf_request 为 2026-07-17 新拟码名，待用户裁决；与供应商端商品中心#R03 为同一枚举的两端视图（平台侧=审核对象，供应商侧=可发起的变更类型），须双向一致", cluster: 审核对象, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（审核对象重定义）。critical 规则要求 test_pass，测试映射机制未接入，人工核验并补测试"}
+
+  - id: R16
+    rule_type: condition
+    description: 平台自建不审自己——平台在商品列表创建的商品(SPU/SKU)与在供货目录创建的供货项，均不进入商品审核模块、不生成审核申请。原表述「所有新创建商品须经平台审核通过后方可进入在售状态」已于 2026-07-17 废弃
+    formal_spec: {key: product_audit.platform_created.requires_audit, operator: "=", value: false}
+    expected_value: "false（平台自建不审）"
+    verifiable_pattern: null
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 1.1 背景, quote: "平台自建的商品（SPU/SKU）不经本模块审核——平台自己建的，不审自己…平台创建的供货项不经本模块审核——平台在供货目录建完直接生效"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 跨文档残留：商品列表 9.1 状态表中 draft→在售 的触发条件仍写作「审核通过 / 执行上架操作」，与本条冲突；因该节属用户指定「代码为权威」保护内容，本轮未改动，待用户裁决", cluster: 审核对象, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增。人工核验：平台创建商品/供货项的接口不得写入审核队列"}
