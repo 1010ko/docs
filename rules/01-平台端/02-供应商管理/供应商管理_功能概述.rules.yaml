@@ -404,3 +404,33 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条补的是载体不是新口径——公式本身 2026-07-16 已经用户裁决，md 3.4 已是权威原文，此前规则库侧无 active/pending 载体（#R06 为 rejected 的四因子旧版、#R07 只管锚点），库内唯一载体反而是分配域的 分配规则管理#R05。落库后 supplier.health_score.formula 这个 key 由本条（三因子）承载，#R06 同 key 但 rejected 保号留档", cluster: 供应商健康评分公式, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并返工新增（补权威载体）：A 组发现 分配规则管理#R05 想转 rejected 但转了全库该公式即无载体，留 exception 交主会话——本条即该 exception 的落位。同批同步：分配规则管理#R05 的 authority 由指 md 改为指本条并标 role: consumer_view；履约管理#R05 / 熔断机制#R05 / 绩效评估#R01 的 duplicate_of 由指 分配规则管理#R05 改指本条。新规则按 skill 硬原则2 落 pending 等人裁决。critical 规则要求 test_pass，本次未接入测试映射机制，人工核验并补测试"}
+
+  - id: R28
+    rule_type: condition
+    description: manual 供应商的供应商端登录凭据由「供应商列表 → 设置账号密码」独立行操作开通，仅 manual 适配器可见；字段为 登录账号/登录密码/确认密码 三项——建供应商与开通登录是两步独立操作，凭据不进 config-schema
+    formal_spec: {key: supplier.portal_credential.set_operation, entry: "供应商列表行操作「设置账号密码」", visible_when: "adapter == manual", fields: [登录账号, 登录密码, 确认密码], not_in_config_schema: true, two_step: "建供应商 → 回列表设置凭据", api_adapter_uses: "该适配器 config-schema 自行声明的登录字段（不走本操作）"}
+    expected_value: "manual 专属行操作，三字段，凭据不进 config"
+    verifiable_pattern: '设置账号密码|portal_credential'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: "7.1.4 「设置账号密码」弹窗（仅 `manual` 适配器可见）", quote: "为什么是独立操作而不是表单字段：manual 的 config-schema 不含账号 / 密码（见 3.1.1）——建供应商与开通登录是两步独立操作。"}
+    extracted_by: ai
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 用户裁决落位：该操作的存在与 manual-only 可见性源自用户裁决『只有自建 设置账号密码』『列表里有个单独的设置账号密码的操作』；弹窗字段与交互原为主会话拟稿（原型侧先行），用户 2026-07-17 追加裁决『要个确认密码字段，其他随你』——确认密码为用户明示要求，其余字段与校验口径为主会话拟定并经用户『其他随你』概括授权。已同步落 md 7.1.1 + EARS + 原型 portalCredModal"}
+
+  - id: R29
+    rule_type: condition
+    description: 「设置账号密码」的三条校验口径——①首次开通（该供应商无既有凭据）时登录密码必填；②登录密码与确认密码不一致即拒绝提交；③已有凭据时两者均留空 = 不修改密码，仅保存账号变更。是否首次开通须依据【该供应商有无既有凭据】判定，禁以账号名在全量凭据中反查判定
+    formal_spec: {key: supplier.portal_credential.validation, rules: [{when: "无既有凭据 AND 密码为空", then: reject, msg: "首次开通时登录密码必填"}, {when: "密码 != 确认密码", then: reject, msg: "两次输入的密码不一致"}, {when: "有既有凭据 AND 密码与确认密码均为空", then: "仅保存账号变更，不改密码"}], is_new_judged_by: "该供应商有无既有凭据", forbidden_judge: "以账号名在全量凭据中反查", no_plaintext_echo: true}
+    expected_value: "首次必填密码 / 两次须一致 / 均空=不改密码；首次判定看供应商不看账号名"
+    verifiable_pattern: '两次输入的密码不一致|首次开通时登录密码必填'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: "7.1.4 「设置账号密码」弹窗（仅 `manual` 适配器可见）", quote: "是否首次开通，看该供应商有无既有凭据 —— 不是拿账号名去全表反查（改账号名 ≠ 首次开通）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「首次开通判定禁以账号名反查」这条是从原型侧实现 bug 反推出的约束——主会话初版 savePortalCred 正是拿账号名在全表 some() 反查，导致改账号名会被误判为首次开通、触发密码必填。已修并升格为契约", cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 用户裁决『要个确认密码字段，其他随你』落位。原型 prototype/admin/suppliers.html savePortalCred 已实现三条校验并跑过 8 分支逻辑验证全过（已开通只改账号/改密码一致/改密码不一致/密码空但确认框填了/首次密码全填/首次密码留空/首次两次不一致/账号空）。注意与 config 区 secret 规则区分：config 区 secret 无二次确认（对齐 storage-provider），本操作有——两套规则不同，勿互相套用"}
