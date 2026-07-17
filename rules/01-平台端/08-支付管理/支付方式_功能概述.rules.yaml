@@ -2,78 +2,78 @@ prd_source: 01-平台端/08-支付管理/支付方式_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 支付方式状态2值枚举（已启用/已停用）
-    formal_spec: {key: payment.method.status.enum, allowed: [enabled, disabled]}
-    expected_value: "enabled|disabled"
-    verifiable_pattern: 'enabled|disabled'
+    description: 支付方式状态2值枚举（已启用/已停用），值域大写 ENABLED/DISABLED
+    formal_spec: {key: payment.method.status.enum, allowed: [ENABLED, DISABLED]}
+    expected_value: "ENABLED|DISABLED"
+    verifiable_pattern: "ENABLED|DISABLED"
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 3.2 支付方式状态规则, quote: "已启用 | `enabled` | 支付方式正常可用，用户可在收银台选择 | 编辑、停用"}
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 3.2 支付方式状态规则, quote: "已启用 | `ENABLED` | 支付方式正常可用，用户可在收银台选择 | 编辑、停用"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: "platform-front admin-payment-method.service.ts:18 `export type PayMethodStatus = 'DISABLED' | 'ENABLED';`；index.vue:64-65 状态筛选选项值 ENABLED/DISABLED", verified_at: null, stale_source: null, note: "2026-07-17 瘦身模型对齐：值域由小写 enabled/disabled 改为真项目大写 ENABLED/DISABLED。critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: condition
-    description: 支付方式状态机跃迁——已启用⇄已停用（管理员操作），已停用可删除
-    formal_spec: {key: payment.method.status.transitions, from_to: [["enabled","disabled"],["disabled","enabled"]], delete_allowed_from: "disabled"}
-    expected_value: "enabled<->disabled; delete only from disabled"
+    description: 支付方式状态机跃迁——已启用⇄已停用（管理员操作）；无 DELETE 动作，停用即终态下线
+    formal_spec: {key: payment.method.status.transitions, from_to: [["ENABLED","DISABLED"],["DISABLED","ENABLED"]], delete_allowed_from: null}
+    expected_value: "ENABLED<->DISABLED; no delete"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.1 支付方式状态机, quote: "已停用 | disabled | 管理员主动停用，用户不可见 | 管理员停用操作 | 已启用、已删除"}
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.1 支付方式状态机, quote: "无「已删除」态——瘦身模型无 DELETE 动作，`ENABLED ⇄ DISABLED` 是全部跃迁。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: "platform-front admin-payment-method.service.ts 头注释「仅 code/name/type/icon/priority/status；无 DELETE verb」；service 方法仅 List/Get/Create/Update/SetStatus/BatchStatus/ListPlatformMethods，无 Delete", verified_at: null, stale_source: null, note: "2026-07-17 瘦身模型对齐：删去「已停用可删除」跃迁（真项目无 DELETE verb）。critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R03
     rule_type: enum
-    description: 支付类型7值枚举（电子钱包/银行卡信用卡/银行转账/本地支付/加密货币/分期付款/JSAPI-H5）
-    formal_spec: {key: payment.method.type.enum, allowed: [wallet, card, bank, local, crypto, installment, jsapi]}
-    expected_value: "wallet|card|bank|local|crypto|installment|jsapi"
-    verifiable_pattern: 'wallet.*card.*bank.*local.*crypto.*installment.*jsapi'
+    description: 支付类型6值枚举（电子钱包/银行卡信用卡/银行转账/本地支付/加密货币/先买后付）
+    formal_spec: {key: payment.method.type.enum, allowed: [wallet, card, bank, local, crypto, bnpl]}
+    expected_value: "wallet|card|bank|local|crypto|bnpl"
+    verifiable_pattern: 'wallet.*card.*bank.*local.*crypto.*bnpl'
     priority: normal
-    status: deviated
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.2 支付类型标签映射, quote: "电子钱包 | wallet | 粉色背景"}
+    status: manual_required
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 8.2 支付类型标签映射, quote: "电子钱包 | `wallet` | 粉色 pink"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'wallet.*card.*bank.*local.*crypto.*installment.*jsapi' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'wallet.*card.*bank.*local.*crypto.*bnpl' /home/nb6/project/platform-front/apps/admin/src", test: null, code_hash: null, evidence: "PaymentMethodFormModal.vue:32 `const typeOptions = ['wallet','card','bank','local','crypto','bnpl']`；index.vue:60 TYPE_KEYS 同值；payment.pb.ts:567 注释「wallet/card/bank/local/crypto/bnpl」", verified_at: null, stale_source: null, note: "2026-07-17 瘦身模型对齐：installment→bnpl，且删去 jsapi（真项目类型值域无此值，JSAPI/H5 属渠道接入形态）。原 code_workspace 指向 backend 未命中，已改指 platform-front（权威实现）"}
 
   - id: R04
     rule_type: condition
-    description: 新增/编辑支付方式表单必填字段——方式名称、编码、支付方式类型、国家/地区、手续费率（与路由总台#R09同口径）
-    formal_spec: {key: payment.method.form.required_fields, value: ["name", "code", "type", "country", "fee_rate"]}
-    expected_value: "方式名称/编码/国家地区/手续费率"
-    verifiable_pattern: '方式名称.*编码.*国家.*手续费率'
+    description: 新增/编辑支付方式表单必填字段——方式名称、编码、支付方式类型（三项）；priority/icon 选填
+    formal_spec: {key: payment.method.form.required_fields, value: ["name", "code", "type"], optional_fields: ["priority", "icon"]}
+    expected_value: "name/code/type 必填；priority/icon 选填"
+    verifiable_pattern: 'required: true'
     priority: normal
-    status: deviated
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（方式名称、编码、支付方式类型、国家/地区、手续费率），校验金额字段格式（最小金额 <= 最大金额）"}
+    status: manual_required
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "系统 SHALL 校验必填字段（**方式名称、编码、支付方式类型**三项），校验通过后保存并显示 Toast 提示。"}
     extracted_by: ai
-    confidence: 0.9
+    confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '方式名称.*编码.*国家.*手续费率' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -nE 'name=\"(code|name|type|priority|icon)\"|required: true' /home/nb6/project/platform-front/apps/admin/src/views/payment/payment-method/components/PaymentMethodFormModal.vue", test: null, code_hash: null, evidence: "PaymentMethodFormModal.vue:158/175/184 三个 FormItem(code/name/type) 带 `:rules=\"[{ required: true }]\"`；priority(:188) 与 icon(:192) 的 FormItem 无 rules；PayMethodItem(payment.pb.ts:562) 无 country/feeRate 字段", verified_at: null, stale_source: null, note: "2026-07-17 用户裁决「支付方式多删的 prd 按照真项目改」：去掉 country/fee_rate——真项目为瘦身模型，国家归路由总台(CountryMethodItem)、费率归支付渠道绑定层。原注释「与路由总台#R09同口径」已删除：路由总台#R09 仍是旧模型(含 country/fee_rate)，不再与本条同口径，待其单独裁决"}
 
   - id: R05
     rule_type: condition
-    description: 表单金额逻辑校验——单笔最小金额 <= 单笔最大金额
+    description: 表单金额逻辑校验——单笔最小金额 <= 单笔最大金额（本条已废弃：支付方式无金额字段，交易限额归支付渠道绑定层）
     formal_spec: {key: payment.method.form.amount_range.rule, operator: "<=", value: "min_amount <= max_amount"}
     expected_value: "最小金额<=最大金额"
     verifiable_pattern: '最小金额.*<=.*最大金额'
     priority: normal
-    status: deviated
+    status: rejected
     source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.4 需求（EARS格式）, quote: "校验金额字段格式（最小金额 <= 最大金额）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '最小金额.*<=.*最大金额' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: "PaymentMethodFormModal.vue 表单 form 仅 {code,icon,name,priority,type}，无 min/max 金额字段；PayMethodItem(payment.pb.ts:562) 与 PayMethodInput(:599) 均无金额字段；payment-method 视图目录 grep minAmount|maxAmount 零命中", verified_at: null, stale_source: null, note: "2026-07-17 用户裁决「支付方式多删的 prd 按照真项目改」后废弃：source 所指 EARS 金额校验句已从 PRD 删除（本模块为瘦身模型，无交易限额字段）。交易限额规则应归属【支付渠道】渠道绑定层的规则文件，本条 ev/vp 残值随条废弃不再修"}
 
   - id: R06
     rule_type: condition
@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 批量启用仅对当前筛选结果中"停用"状态的记录生效；批量禁用仅对"启用"状态记录生效
-    formal_spec: {key: payment.method.batch_toggle.scope_rule, enable_scope: "disabled_only", disable_scope: "enabled_only"}
-    expected_value: "批量启用作用于停用项，批量禁用作用于启用项"
-    verifiable_pattern: 'data-status="inactive"|data-status="active"'
+    description: 批量启停作用域为「已勾选行」——批量启用置 ENABLED、批量禁用置 DISABLED，不按当前筛选结果圈定
+    formal_spec: {key: payment.method.batch_toggle.scope_rule, scope: "selected_rows", enable_sets: "ENABLED", disable_sets: "DISABLED"}
+    expected_value: "作用于已勾选行；批量启用置ENABLED，批量禁用置DISABLED"
+    verifiable_pattern: 'selectedRowKeys'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.3 批量操作逻辑, quote: "批量启用：对当前筛选结果中所有 data-status=\"inactive\" 的行执行启用操作"}
+    source: {file: 01-平台端/08-支付管理/支付方式_功能概述.md, section: 7.3 批量操作逻辑, quote: "**批量启用**：对**已勾选**的支付方式批量置为 `ENABLED`，状态标签同步更新"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'data-status=\"inactive\"|data-status=\"active\"' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -nE 'selectedRowKeys|batchSetStatus' /home/nb6/project/platform-front/apps/admin/src/views/payment/payment-method/index.vue", test: null, code_hash: null, evidence: "index.vue:156-167 batchSetStatus(status) 以 selectedRowKeys.value 为入参调 BatchStatus，与筛选条件无关；:195 批量按钮仅在 canEdit && selectedRowKeys.length 时渲染", verified_at: null, stale_source: null, note: "2026-07-17 随 PRD 对齐改写：原「按当前筛选结果+状态圈定」与真项目不符（真项目为勾选制），原 vp 的 data-status=\"inactive\" 是已废弃的原型态标记。注：真项目 batchSetStatus 未做二次确认弹窗，PRD 仍写 confirmModal，此差异未改、留待人工裁决"}
 
   - id: R08
     rule_type: threshold
