@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: timing
     description: 回调超时默认60秒（API供货规则），超时后启动轮询补偿
-    formal_spec: {key: api_callback.timeout_seconds, value: 60, on_timeout: polling_compensation}
-    expected_value: "60秒，超时轮询补偿"
+    formal_spec: {key: api_callback.timeout_seconds, mechanism: operations_config, initial_default: 60, on_timeout: polling_compensation}
+    expected_value: "运营配置项，初始默认 60秒，超时轮询补偿"
     verifiable_pattern: '回调超时 \| 默认60秒（API供货规则），超时后启动轮询补偿'
     priority: critical
     status: manual_required
@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R04的upstream_supplier.timeout_seconds为5-300秒默认30秒，方向与场景不同（平台调用上游 vs 本文档供应商回调平台），非同一参数但同为\"接口超时\"概念，建议确认是否应统一", cluster: API超时补偿, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: condition

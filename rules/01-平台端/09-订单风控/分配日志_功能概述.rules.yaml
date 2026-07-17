@@ -47,18 +47,18 @@ rules:
 
   - id: R04
     rule_type: condition
-    description: 分配成功进入履约流程；分配主链路——规则链评估→供应商匹配（主供70%+备供30%）→写入分配日志
-    formal_spec: {key: order.allocation_log.pipeline, steps: ["订单支付完成", "分配引擎接收订单", "规则链评估", "供应商匹配", "分配结果记录", "成功进履约/失败待重试"]}
+    description: 分配成功进入履约流程；分配主链路——规则链评估（8条单链 R001-R008）→ 供应商匹配（候选集=《供货映射》，按优先级升序、同级供货价升序，命中即分配）→ 写入分配日志；候选全不可分配则订单置「分配失败」交人工
+    formal_spec: {key: order.allocation_log.pipeline, steps: ["订单支付完成", "分配引擎接收订单", "规则链评估", "供应商匹配", "分配结果记录", "成功进履约/失败待重试"], rule_chain_authority: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R01", candidate_source_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R08", sort_key_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R05"}
     expected_value: "6步链路"
     verifiable_pattern: '① 订单支付完成.*② 分配引擎接收订单.*③ 规则链评估'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 3.3 核心业务链路, quote: "① 订单支付完成 ─▶ ② 分配引擎接收订单 ... ⑥ 成功→进入履约 / 失败→待重试"}
+    source: {file: 01-平台端/09-订单风控/分配日志_功能概述.md, section: 3.3 核心业务链路, quote: "① 订单支付完成 ─▶ ② 分配引擎接收订单 …… ④ 供应商匹配 ── 候选集=《供货映射》该平台SKU 的可分配映射；排序=优先级升序 → 同级供货价升序；命中即分配（非按比例分流）…… ⑥ 成功→进入履约 / 失败→待重试"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配日志链路, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：description 去掉『（主供70%+备供30%）』——主/备二档模型已收敛为《供货映射》通用优先级，分配为『按优先级升序顺延、命中即分配』而非按比例分流（权威：供货映射#R03/#R05；对侧 分配规则管理#R06 本次已转 rejected）；链路图中『5条API规则』随分叉链废弃一并去除（分配规则管理#R02/#R03 本次已转 rejected）。md 3.3 与 10 业务流程图两处链路图内容相同，均已同步重画。步骤数与步骤名不变。 || 对应审计项：跨文档冲-19 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: condition

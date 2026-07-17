@@ -2,108 +2,108 @@ prd_source: 01-平台端/09-订单风控/分配规则管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 常规分配规则8条优先级链（R001-R008）及各自默认启停状态
-    formal_spec: {key: order.allocation_rule.regular.enum, allowed: [R001, R002, R003, R004, R005, R006, R007, R008]}
-    expected_value: "R001~R008，其中R005、R007默认禁用"
+    description: 分配规则8条优先级链（R001-R008）及各自默认启停状态——本链是平台唯一的分配规则链，对全部已支付订单生效，不按订单类型或供应商适配器分叉（原 API_R001-API_R005 / UP_R001-UP_R005 两条分叉链已废弃，见本文件#R02/#R03）
+    formal_spec: {key: order.allocation_rule.chain.enum, allowed: [R001, R002, R003, R004, R005, R006, R007, R008], chain_count: 1, applies_to: 全部已支付订单, adapter_agnostic: true, forbidden_forks: [is_api_order, contains_upstream_product, supplier_adapter]}
+    expected_value: "R001~R008 单链，其中R005、R007默认禁用"
     verifiable_pattern: 'R001.*R002.*R003.*R004.*R005.*R006.*R007.*R008'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.2 常规规则优先级链（8条）, quote: "R001 | 区域就近分配 | 启用 | 优先分配距离消费者最近的供应商"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.2 分配规则优先级链（8条）, quote: "本链对全部已支付订单生效，不按订单类型、不按供应商适配器分叉。……R001 | 区域就近分配 | 启用 | 优先分配距离消费者最近的供应商"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则枚举, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工（原地改值）：key 由 order.allocation_rule.regular.enum 改为 order.allocation_rule.chain.enum（『regular/常规』是三分链时代的对偶词，单链后无对偶项）；新增 chain_count/adapter_agnostic/forbidden_forks 以承载单链裁决。规则项 R001-R008 与默认启停状态不变。 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum
-    description: API分配规则5条（API_R001-API_R005），API_R005默认禁用
+    description: "【已废弃】API分配规则5条（API_R001-API_R005），API_R005默认禁用——按适配器分设的独立规则链，2026-07-17 适配器模式返工裁决整链废弃"
     formal_spec: {key: order.allocation_rule.api.enum, allowed: [API_R001, API_R002, API_R003, API_R004, API_R005]}
     expected_value: "API_R001~API_R005，API_R005默认禁用"
     verifiable_pattern: 'API_R001.*API_R002.*API_R003.*API_R004.*API_R005'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.3 API规则（5条）, quote: "API_R005 | API供应商熔断保护 | 禁用 | 熔断时自动切换供应商"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则枚举, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则枚举, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：分叉链废弃。三重理由——①『API供应商』不是一类实体，只是适配器取值（供应商管理#R26 single_system: true）；②API_R001/API_R002 的『商品-供应商映射匹配』与『供应商优先级』属供货映射域，与 供货映射#R08（分配引擎只查本表，单表裁决）/#R05（排序键唯一）撞权威；③API_R005『熔断保护·默认禁用·熔断时自动切换供应商』双违 熔断#R15（exemption: none，熔断保护不得是可关开关且不得只覆盖部分适配器）与 熔断#R16（『自动切换到备选供应商』表述已废弃，取代机制=按供货映射优先级升序顺延）。规则链收敛至本文件#R01（单链 R001-R008）；熔断跳过改由本文件#R09 承载为引擎强制行为。md 3.3 API规则（5条）整节已删除，仅在新 3.3『已废弃的分叉规则链』留迁移档。 || 对应审计项：rules/_audit/2026-07-17-供应商适配器返工增量重审.md 跨文档冲-09/16/18/22"}
 
   - id: R03
     rule_type: enum
-    description: 上游商品分配规则5条（UP_R001-UP_R005），UP_R005默认禁用
+    description: "【已废弃】上游商品分配规则5条（UP_R001-UP_R005），UP_R005默认禁用——按适配器分设的独立规则链，2026-07-17 适配器模式返工裁决整链废弃"
     formal_spec: {key: order.allocation_rule.upstream.enum, allowed: [UP_R001, UP_R002, UP_R003, UP_R004, UP_R005]}
     expected_value: "UP_R001~UP_R005，UP_R005默认禁用"
     verifiable_pattern: 'UP_R001.*UP_R002.*UP_R003.*UP_R004.*UP_R005'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.4.2 规则项定义, quote: "UP_R005 | 上游供应商熔断保护 | 禁用 | 上游供应商熔断时自动切换至备用上游供应商"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则枚举, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则枚举, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：分叉链废弃。理由同本文件#R02，另加——『上游商品 / 上游供应商』是原 04-上游管理 体系的遗留词，该体系已并入 02-供应商管理，实体不存在（供应商管理#R26：『上游供应商/自建供应商』只是口语叫法、不是数据模型字段）；UP_R005 的『熔断时自动切换至备用上游供应商』同时踩中 熔断#R16 点名废弃的『备选供应商』遗留词与『自动切换』表述。规则链收敛至本文件#R01；熔断跳过见#R09。md 3.4 上游商品分配规则整节（含 3.4.1-3.4.4）已删除，仅在新 3.3 留迁移档。 || 对应审计项：rules/_audit/2026-07-17-供应商适配器返工增量重审.md 跨文档冲-09/16/18/22"}
 
   - id: R04
     rule_type: condition
-    description: 分配引擎路由逻辑——API订单走API规则链，含上游商品订单走上游商品分配规则链，其余走常规规则链
-    formal_spec: {key: order.allocation_rule.routing_logic, priority: ["api_order->API_rules", "upstream_product->UP_rules", "default->regular_rules"]}
-    expected_value: "API订单→API规则；含上游商品订单→上游规则；否则→常规规则"
-    verifiable_pattern: '是否为API订单.*是否包含上游商品'
+    description: 分配引擎路由逻辑——全部已支付订单走同一条规则链（本文件#R01 的 R001-R008），不按订单类型（是否API订单/是否含上游商品）或供应商适配器分叉；候选集唯一来自《供货映射》单表，本域不自带取数路径、不另立排序键
+    formal_spec: {key: order.allocation_rule.routing_logic, value: single_chain, chain: "本文件#R01 (R001-R008)", applies_to: 全部已支付订单, adapter_agnostic: true, forbidden_forks: [is_api_order, contains_upstream_product, supplier_adapter], candidate_source_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R08", sort_key_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R05", scope: "规则链只在供货映射候选集之上生效（筛选与排序偏好）"}
+    expected_value: "规则链条数=1；取数路径数=1（供货映射）"
+    verifiable_pattern: '(单链|single_chain)|不按.{0,10}适配器.{0,10}分'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 10. 业务流程图, quote: "是否为API订单？──否──▶ 常规规则优先级链匹配 ... 是否包含上游商品？──否──▶ 常规规则优先级链匹配"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 1.1 背景（单链裁决）/ 3.7.2 触发条件 / 10. 业务流程图, quote: "分配规则不按订单类型或供应商适配器分链。原「常规规则（8条）／ API规则（5条 API_R001-API_R005）／ 上游商品分配规则（5条 UP_R001-UP_R005）」三条独立规则链已收敛为一条……本模块不自带取数路径。分配引擎的候选集唯一来自《供货映射》……本模块的规则链只在该候选集之上生效（筛选与排序偏好），不得另立取数路径或排序键。"}
     extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎路由, suggested_action: accept}
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条与 供货映射#R08（单表取数）是『权威 → 消费方声明』关系，非重复：#R08 定义取数唯一性，本条声明分配域遵从并禁止分叉", cluster: 分配引擎路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：三分叉路由（api_order->API_rules / upstream_product->UP_rules / default->regular_rules）废弃，收敛为 single_chain，并补 candidate_source_authority / sort_key_authority 指针。原三分叉与 供货映射#R08『分配引擎只查本表，原两条取数路径已合并为一条』、供应商管理#R26『治理全覆盖，与适配器无关』正面冲突（#R08 note 早已标注『影响 09-订单风控/分配规则管理（边界外，需分配域同步）』，本次即该同步）。md 10 业务流程图已重画为单链。 || 对应审计项：跨文档冲-09/16 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R05
     rule_type: formula
-    description: 供应商健康分数加权公式——健康分数 = 履约成功率×40 + 响应时间×30 + SLA达标率×30
-    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}
-    expected_value: "履约成功率×40+响应时间×30+SLA达标率×30"
-    verifiable_pattern: '履约成功率×40 \+ 响应时间×30 \+ SLA达标率×30'
+    description: 供应商健康评分公式（分配域消费口径，权威在《供应商管理》3.4）——健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30，三因子先按运营配置的归一化锚点折算 0-100 分再加权。分配域只消费不另定义；健康评分的因子/系数/锚点若需调整，改《供应商管理》
+    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30", authority: "01-平台端/02-供应商管理/供应商管理_功能概述.md 3.4 健康评分计算公式", normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", role: consumer_view, defined_here: false}
+    expected_value: "履约成功率×40+响应时间×30+SLA达标率×30（权威=供应商管理 3.4）"
+    verifiable_pattern: '履约成功率.{0,6}×40.{0,20}响应时间.{0,6}×30.{0,20}SLA达标率×30'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.6 供应商匹配机制, quote: "健康分数 = 履约成功率×40 + 响应时间×30 + SLA达标率×30"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.5 供应商匹配机制, quote: "健康评分 | 三因子全平台权威公式：健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30（子指标先按运营配置的归一化锚点折算 0-100 分再加权） | 《供应商管理》3.4"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 3.8.1节权重公式为"健康度评分×0.4+履约率×0.3+响应速度×0.3"与本公式权重系数(40/30/30对应0.4/0.3/0.3)一致但表述参数命名不同（"履约成功率"vs"履约率"、"响应时间"vs"响应速度"），需人工确认是否为同一公式的两种写法, cluster: 供应商评分公式, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条现为 authority 指针（consumer_view），非独立定义；全库 履约管理#R02 / 熔断机制(供应商端)#R02 / 绩效评估#R01 均以本条 key 为同一公式载体，故保留 active 载体而非 reject——若日后在 供应商管理.rules.yaml 补一条承载三因子权威（现 #R06 为 rejected 的四因子旧版，#R07 只管锚点），本条应改为纯指针或合并", cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：由『分配域自带公式』改为『authority 指针 + 消费口径』——原 #R05（健康分数 40/30/30）与 #R07（权重 0.4/0.3/0.3）两条公式在同一文档并存且不同源，本次 #R07 转 rejected（权重权威=供应商管理#R10），本条保留为三因子公式的库内载体并显式指向 供应商管理 3.4。md 3.6 已改写为口径表（3.5）。 || ⚠️ 遗留缺口（超出本组范围，需 02-供应商管理 域跟进）：供应商管理.rules.yaml 内无 active 规则承载『三因子全平台权威公式』（#R06 四因子已 rejected，#R07 只管锚点），故权威声明只在 md 3.4，规则库侧的载体仍是本条。 || 对应审计项：跨文档冲-11 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: threshold
-    description: 主备供应商订单量分配比例——主供应商70%，备供应商30%（容灾）
+    description: "【已废弃】主备供应商订单量分配比例——主供应商70%，备供应商30%（容灾）。主/备二档模型已收敛为《供货映射》通用优先级，分配为『按优先级升序顺延、命中即分配』而非按比例分流"
     formal_spec: {key: order.allocation.primary_backup_ratio, primary: 0.7, backup: 0.3}
     expected_value: "主供70%，备供30%"
     verifiable_pattern: '主供应商：承担70%订单量.*备供应商：承担30%订单量'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.6 供应商匹配机制, quote: "主供应商：承担70%订单量；备供应商：承担30%订单量（容灾）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：主/备二档模型已收敛为《供货映射》通用优先级（供货映射#R03：主=0、备=1，可配任意多档 ≥0 整数）。两条互斥理由——①行为互斥：供货映射#R05 定死『按优先级升序依次尝试、命中即分配』，优先级0可分配时即吃全部订单，不存在常态把30%分给优先级1的路径；②载体消失：70/30 是二档专属数值，通用优先级可配任意多档时无定义。取代机制=按优先级升序顺延（熔断#R16 / 供货映射#R16）。md 3.6 的 70/30 表述已删除（新 3.5 仅留废弃说明）。连带已改：分配日志#R04 的链路描述已去掉『（主供70%+备供30%）』。 || 若日后确需比例分流（灰度/容灾诉求），须在《供货映射》优先级模型上补『同优先级/跨优先级流量配比』字段作为新增机制，不得复活本条。 || 对应审计项：跨文档冲-10/19"}
 
   - id: R07
     rule_type: formula
-    description: 分配策略权重值计算公式——权重 = 健康度评分×0.4 + 履约率×0.3 + 响应速度×0.3
+    description: "【已废弃】分配策略权重值计算公式——权重 = 健康度评分×0.4 + 履约率×0.3 + 响应速度×0.3。分配权重的权威 = 供应商管理#R10（实际分配权重 = 九级评级基础权重 × 健康态系数），分配域不另立公式"
     formal_spec: {key: order.allocation.weight.formula, formula: "health_score*0.4 + fulfillment_rate*0.3 + response_speed*0.3"}
     expected_value: "健康度评分×0.4+履约率×0.3+响应速度×0.3"
     verifiable_pattern: '权重 = 健康度评分×0\.4 \+ 履约率×0\.3 \+ 响应速度×0\.3'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.1 策略定义, quote: "权重 | `weighted` | 差异化供应商 | 按供应商权重值分配，权重 = 健康度评分×0.4 + 履约率×0.3 + 响应速度×0.3"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：三重问题——①权威撞车：分配权重的权威 = 供应商管理#R10『实际分配权重 = 基础权重（九级评级 25/20/15/12/8/6/4/2/1%）× 健康态系数（normal=100%/warning=50%/breaker=0）』，本条自造第二套公式；②与同文档#R05 撞：本条 0.4/0.3/0.3 与 #R05 的 40/30/30 系数同构但因子不同（本条把『健康度评分』当成因子之一，而健康评分本身就是那三因子的加权和 → 自指/重复计权）；③另立排序键：本条给了『权重值』这第二个排序键，与 供货映射#R05 的唯一排序键（priority ASC, supply_price ASC）冲突。取代口径：md 3.7.1『权重』策略改为指向《供应商管理》3.3，健康态只按 供应商管理#R10 折算权重系数、不另立排序。md 3.8.1 的公式已删（现 3.7.1）。 || 对应审计项：跨文档冲-11"}
 
   - id: R08
     rule_type: condition
@@ -122,33 +122,33 @@ rules:
 
   - id: R09
     rule_type: condition
-    description: 三重保护机制——分配降级（主策略失败降级轮询）、熔断跳过（熔断供应商排除候选集）、渠道切换（全部不可用则挂起告警）
-    formal_spec: {key: order.allocation.three_layer_protection, layers: ["分配降级", "熔断跳过", "渠道切换"]}
-    expected_value: "降级→轮询；熔断→排除；全不可用→挂起告警"
-    verifiable_pattern: '熔断供应商自动从候选集中排除，不参与分配'
+    description: 三层容错机制（分配引擎如何消费供应商状态）——①分配降级：主策略失败降级轮询（可配置，走规则启停）；②熔断跳过：供应商健康态=breaker 时其名下全部映射从候选集排除并按《供货映射》优先级升序顺延，不区分适配器，**引擎强制行为、零豁免、无 Toggle、不受规则热更新影响**；③候选耗尽：该平台SKU 全部映射均不可分配 → 订单置「分配失败」+告警，交《供应商分配订单》人工处理（不是「挂起」）
+    formal_spec: {key: order.allocation.three_layer_protection, layers: {分配降级: {trigger: 主策略匹配失败, action: 降级轮询, configurable: true}, 熔断跳过: {trigger: "supplier.health_status == breaker", action: "排除候选 + 按 priority ASC 顺延", configurable: false, toggle_exempt: true, exemption: none, adapter_agnostic: true, authority: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R15"}, 候选耗尽: {trigger: 该平台SKU全部映射不可分配, action: "order.status = allocation_failed + 告警 → 供应商分配订单人工处理", configurable: false, authority: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R16"}}}
+    expected_value: "降级→轮询（可配）；熔断→强制排除+顺延（零豁免）；候选耗尽→分配失败+告警"
+    verifiable_pattern: '熔断.{0,20}(强制|零豁免|不可配置)|breaker.{0,30}(排除|顺延)'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.5 三重保护机制, quote: "熔断跳过 | 供应商处于熔断状态 | 熔断供应商自动从候选集中排除，不参与分配"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.7.5 三层容错机制（分配引擎如何消费供应商状态）, quote: "熔断跳过 | 供应商健康态 = breaker | 该供应商名下全部映射变为不可分配，自动从候选集中排除；分配引擎按《供货映射》优先级升序顺延至下一档可分配映射，顺延不区分适配器 | 不可配置——引擎强制行为，零豁免……熔断跳过不是一条可启停的分配规则，不出现在 3.2 的规则链里，页面上没有对应的 Toggle，也不受 7.5「规则变更即时生效」的影响——运营无法通过任何配置关闭它。"}
     extracted_by: ai
-    confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎路由, suggested_action: accept}
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条与 熔断#R15/#R16 是『权威 → 消费方声明』关系，非重复：熔断域定义何时熔断与熔断后订单去向，本条声明分配引擎如何消费该健康态且不得设豁免", cluster: 分配引擎路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：改两处——①『熔断跳过』由原 API_R005/UP_R005 承载的『可关开关且默认关』改为引擎强制行为、零豁免、无 Toggle（configurable: false, toggle_exempt: true）。原设计双违 熔断#R15（无差别覆盖每一个供应商，exemption: none）——既默认禁用等于熔断保护默认不生效，又只覆盖 API/上游两类适配器、普通链 R001-R008 无对应条目（治理缺口）；且配合本文件#R12『规则变更即时生效』，运营可随时用 Toggle 架空 critical 熔断约束。②第三层『渠道切换 | 全部供应商不可用 | 挂起订单并触发告警』改为『候选耗尽 → 订单置分配失败 + 告警』——『挂起』不是订单分配状态机里的态（供应商分配订单#R01 五态无此项），终局统一为 allocation_failed（熔断#R16 on_all_unavailable / 供货映射#R16）。③本条与#R10 的边界已在 md 3.7.4 显式划清：#R10 管『规则未命中但候选非空』，本条第三层管『候选耗尽』，二者不再互相矛盾。 || 对应审计项：跨文档冲-20/22 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R10
     rule_type: condition
-    description: 兜底策略——所有规则匹配失败时，按供应商健康分数排序选择最优供应商分配
-    formal_spec: {key: order.allocation.fallback_strategy, value: "sort_by_health_score_desc"}
-    expected_value: "按健康分数排序选最优"
-    verifiable_pattern: '按权重排序选择得分最高的可用供应商进行分配'
+    description: 兜底策略（仅适用于「规则未命中且候选集非空」）——8条规则链无一命中但《供货映射》仍有 ≥1 条可分配映射时，按《供货映射》排序键（优先级升序 → 同级供货价升序）取第一条命中即分配，订单不挂起；不另立「健康分数/权重」排序键。候选集耗尽不走本条，终局见本文件#R09 第三层（订单置分配失败 → 人工）
+    formal_spec: {key: order.allocation.fallback_strategy, scope: "rules_unmatched AND candidates_non_empty", sort_key: "priority ASC, supply_price ASC", sort_key_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R05", value: first_eligible_mapping, on_candidates_exhausted: "见本文件#R09 layers.候选耗尽 → order.status = allocation_failed + 告警", replaces: sort_by_health_score_desc, defines_own_sort_key: false}
+    expected_value: "规则未命中且候选非空 → 按 priority ASC, supply_price ASC 取第一条"
+    verifiable_pattern: '(兜底|fallback).{0,40}(优先级升序|priority ASC)'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.8.4 兜底策略, quote: "当所有策略匹配失败时，按权重排序选择得分最高的可用供应商进行分配，确保订单不因策略未命中而挂起。"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 3.7.4 兜底策略, quote: "本节的「兜底」只处理「规则未命中」，不处理「候选集耗尽」——两者是不同场景，终局不同。……规则未命中，候选集非空 | 8条规则链无一命中，但《供货映射》仍有 ≥1 条可分配映射 | 直接按《供货映射》3.3 的排序键（优先级升序 → 同级供货价升序）取第一条命中即分配，订单不挂起"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：改两处——①排序键：由 sort_by_health_score_desc（自立的健康分数/权重排序）改为指向 供货映射#R05 的唯一排序键 priority ASC, supply_price ASC；健康态只按 供应商管理#R10 折算权重系数，不另立排序。②适用面：原文『确保订单不因策略未命中而挂起』被当作无条件承诺，与 熔断#R16/供货映射#R16『全部映射不可分配 → 订单置分配失败 → 人工处理』互斥，也与同文档#R09 第三层（原『挂起告警』）自相矛盾。本次按审计建议收窄为『兜底仅在候选集非空时生效』，候选耗尽的终局交#R09，两条边界在 md 3.7.4 表格显式写死。 || 对应审计项：跨文档冲-11/20 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R11
     rule_type: enum
@@ -167,18 +167,18 @@ rules:
 
   - id: R12
     rule_type: condition
-    description: 规则变更即时生效，无需重启服务
-    formal_spec: {key: order.allocation_rule.hot_reload, value: true}
-    expected_value: "true"
+    description: 规则变更即时生效，无需重启服务；热更新的作用域**仅限 R001-R008 规则链**，不得波及本文件#R09 的「熔断跳过」与「候选耗尽」两层容错（二者非规则、无 Toggle、不可配置）
+    formal_spec: {key: order.allocation_rule.hot_reload, value: true, scope: "本文件#R01 的 R001-R008", excluded: [熔断跳过, 候选耗尽]}
+    expected_value: "true（作用域仅 R001-R008）"
     verifiable_pattern: '更新规则数据并即时生效，无需重启服务'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 更新规则数据并即时生效，无需重启服务。"}
+    source: {file: 01-平台端/09-订单风控/分配规则管理_功能概述.md, section: 7.5 需求（EARS格式）, quote: "系统 SHALL 更新规则数据并即时生效，无需重启服务，AND SHALL NOT 使 3.7.5 的「熔断跳过」与「候选耗尽」两层容错受该变更影响。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配规则热更新, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：补 scope/excluded 字段。原条无作用域限定，配合已废弃的 API_R005/UP_R005『熔断保护（可 Toggle、默认禁用）』，运营可用一个开关即时关掉熔断保护，把 熔断#R15 的 critical 约束（exemption: none）架空——审计跨文档冲-22 点名此放大效应。熔断跳过改为引擎强制后（#R09），本条显式排除该两层以封死复现路径。 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R13
     rule_type: condition

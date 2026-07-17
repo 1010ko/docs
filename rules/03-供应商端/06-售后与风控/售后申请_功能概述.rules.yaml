@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 争议优先级四档响应时限——低48h/中24h/高12h/紧急4h
-    formal_spec: {key: supplier_dispute.priority.response_sla, tiers: [{level: low, hours: 48}, {level: medium, hours: 24}, {level: high, hours: 12}, {level: urgent, hours: 4}]}
-    expected_value: "低48h|中24h|高12h|紧急4h"
+    formal_spec: {key: supplier_dispute.priority.response_sla, mechanism: operations_config, initial_default: {tiers: [{level: low, hours: 48}, {level: medium, hours: 24}, {level: high, hours: 12}, {level: urgent, hours: 4}]}}
+    expected_value: "运营配置项，初始默认 低48h|中24h|高12h|紧急4h"
     verifiable_pattern: '低.{0,5}48小时内响应.{0,10}中.{0,5}24小时内响应.{0,10}高.{0,5}12小时内响应.{0,10}紧急.{0,5}4小时内响应'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [dispute.supplier_timeout.by_product_type, dispute.supplier_timeout.default_hours], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: condition
@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: timing
     description: 平台核实响应时限48小时，超时后果统一声明——平台视角"升级为待裁决（平台介入）"=供应商视角"默认确认责任"，同一事件两面
-    formal_spec: {key: dispute.supplier_timeout.default_hours, event: supplier_no_response, within: 48, unit: hours}
-    expected_value: "48小时"
+    formal_spec: {key: dispute.supplier_timeout.default_hours, mechanism: operations_config, event: supplier_no_response, initial_default: 48, unit: hours}
+    expected_value: "运营配置项，初始默认 48小时"
     verifiable_pattern: '48小时内必须响应，否则默认确认责任'
     priority: critical
     status: manual_required
@@ -58,13 +58,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/05-商城运营/商城售后订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
     description: 平台判定时限（2026-07-16 裁决：24小时为准，与商城售后订单#R19对齐）——供应商提交核实结论后，平台24小时内最终判定；原72小时废弃
-    formal_spec: {key: supplier_dispute.platform_verdict.timeout_hours, value: 24}
-    expected_value: "24小时"
+    formal_spec: {key: supplier_dispute.platform_verdict.timeout_hours, mechanism: operations_config, initial_default: 24}
+    expected_value: "运营配置项，初始默认 24小时"
     verifiable_pattern: '平台24小时内最终判定'
     priority: normal
     status: deviated
@@ -73,13 +73,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 响应时限, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '平台24小时内最终判定' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '平台24小时内最终判定' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
     description: 申诉期限——7天内可发起申诉
-    formal_spec: {key: supplier_dispute.appeal.window_days, value: 7}
-    expected_value: "7天"
+    formal_spec: {key: supplier_dispute.appeal.window_days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7天"
     verifiable_pattern: '7天申诉期限内可发起申诉'
     priority: critical
     status: manual_required
@@ -88,13 +88,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: 争议率目标值≤0.23%（行业平均0.8%，目标值应优于行业平均）——原5节"≤2.3%"系十倍笔误已订正
-    formal_spec: {key: supplier_dispute.target.dispute_rate, operator: "<=", value: 0.0023}
-    expected_value: "≤0.23%（业务规则）vs ≤2.3%（业务目标）"
+    formal_spec: {key: supplier_dispute.target.dispute_rate, mechanism: operations_config, initial_default: 0.0023}
+    expected_value: "运营配置项，初始默认 ≤0.23%（业务规则）vs ≤2.3%（业务目标）"
     verifiable_pattern: '争议发生率目标≤0\.23%|争议率\(目标≤0\.23%\)'
     priority: normal
     status: manual_required
@@ -103,13 +103,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier_dispute.target.dispute_rate], preset_violation: null, quality_issue: null, cluster: 争议率目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '争议发生率目标≤0\\.23%|争议率\\(目标≤0\\.23%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '争议发生率目标≤0\\.23%|争议率\\(目标≤0\\.23%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: threshold
     description: 责任认定率目标≤6.7%
-    formal_spec: {key: supplier_dispute.target.liability_rate, operator: "<=", value: 0.067}
-    expected_value: "≤6.7%"
+    formal_spec: {key: supplier_dispute.target.liability_rate, mechanism: operations_config, initial_default: 0.067}
+    expected_value: "运营配置项，初始默认 ≤6.7%"
     verifiable_pattern: '责任认定率目标≤6\.7%|责任认定率\(目标≤6\.7%\)'
     priority: normal
     status: manual_required
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 责任认定, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '责任认定率目标≤6\\.7%|责任认定率\\(目标≤6\\.7%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '责任认定率目标≤6\\.7%|责任认定率\\(目标≤6\\.7%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R09
     rule_type: enum

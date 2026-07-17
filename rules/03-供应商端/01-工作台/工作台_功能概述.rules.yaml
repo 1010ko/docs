@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: threshold
     description: 供应商货款结算周期默认 T+7 自然日（从订单完成时刻起算）——周期档位权威=平台端结算规则六档，系统参数"默认结算周期7天"同源（原"工作日"表述订正）
-    formal_spec: {key: supplier.settlement.cycle.default, value: T+7, day_type: 自然日, authority: "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R02"}
-    expected_value: "T+7 自然日"
+    formal_spec: {key: supplier.settlement.cycle.default, mechanism: operations_config, initial_default: T+7, day_type: 自然日, authority: "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R02"}
+    expected_value: "运营配置项，初始默认 T+7 自然日"
     verifiable_pattern: 'T\+7.*自然日'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#(settlement.cycle.days)", "01-平台端/10-财务管理/结算规则_功能概述.rules.yaml#R11"], preset_violation: null, quality_issue: null, cluster: 供应商结算周期, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: formula
@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: timing
     description: 结算数据联动刷新频率为T+1（非实时）
-    formal_spec: {key: supplier_dashboard.settlement_data.refresh_delay, value: "T+1"}
-    expected_value: "T+1"
+    formal_spec: {key: supplier_dashboard.settlement_data.refresh_delay, mechanism: operations_config, initial_default: "T+1"}
+    expected_value: "运营配置项，初始默认 T+1"
     verifiable_pattern: '结算 \| `settlement.balance` / `settlement.frozen` \| T\+1'
     priority: normal
     status: manual_required
@@ -103,13 +103,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台数据刷新, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '结算 \\| `settlement.balance` / `settlement.frozen` \\| T\\+1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '结算 \\| `settlement.balance` / `settlement.frozen` \\| T\\+1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: threshold
     description: 待办事项列表展示数量5条，按紧急程度排序
-    formal_spec: {key: supplier_dashboard.todo_list.display_count, operator: "=", value: 5}
-    expected_value: "5"
+    formal_spec: {key: supplier_dashboard.todo_list.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: '展示数量 \| 5 条，按紧急程度排序'
     priority: low
     status: manual_required
@@ -118,13 +118,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '展示数量 \\| 5 条，按紧急程度排序' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '展示数量 \\| 5 条，按紧急程度排序' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R09
     rule_type: threshold
     description: 商品销售TOP5排行榜展示数量5条
-    formal_spec: {key: supplier_dashboard.top_products.display_count, operator: "=", value: 5}
-    expected_value: "5"
+    formal_spec: {key: supplier_dashboard.top_products.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: '商品销售 TOP5.{0,20}展示数量 \| 5 条'
     priority: low
     status: manual_required
@@ -133,13 +133,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '商品销售 TOP5.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '商品销售 TOP5.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: threshold
     description: 库存预警列表展示数量5条
-    formal_spec: {key: supplier_dashboard.inventory_warning.display_count, operator: "=", value: 5}
-    expected_value: "5"
+    formal_spec: {key: supplier_dashboard.inventory_warning.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: '库存预警.{0,20}展示数量 \| 5 条'
     priority: low
     status: manual_required
@@ -148,7 +148,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商工作台展示数量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '库存预警.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '库存预警.{0,20}展示数量 \\| 5 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
   - id: R11
     rule_type: condition
     description: 供应商端金额类汇总（今日交易额/可结算金额/钱包余额构成）禁跨币种直接加总——按币种分组或按公示汇率换算并标注口径（铁律③实例化；R03/R05的sum口径受此约束）

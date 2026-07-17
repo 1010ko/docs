@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: threshold
     description: 最近订单固定展示最近5条
-    formal_spec: {key: merchant_dashboard.recent_orders.display_count, value: 5}
-    expected_value: "5"
+    formal_spec: {key: merchant_dashboard.recent_orders.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: '共展示最近5条订单|最近5条订单的状态和关键信息'
     priority: normal
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 最近订单, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '共展示最近5条订单|最近5条订单的状态和关键信息' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '共展示最近5条订单|最近5条订单的状态和关键信息' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: enum

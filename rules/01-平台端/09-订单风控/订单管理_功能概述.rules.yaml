@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: timing
     description: 订单待确认状态30分钟超时未确认，自动流转为待重新分配
-    formal_spec: {key: order.pending_confirmation.timeout_minutes, event: "pending_confirmation", within: 30, unit: "min", on_timeout: "reallocate_pending"}
-    expected_value: "30分钟超时→待重新分配"
+    formal_spec: {key: order.pending_confirmation.timeout_minutes, mechanism: operations_config, event: pending_confirmation, initial_default: 30, unit: min, on_timeout: reallocate_pending}
+    expected_value: "运营配置项，初始默认 30分钟"
     verifiable_pattern: '30min超时未确认.*待重新分配'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: condition
@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 分配引擎三层容错检查顺序——分配降级→熔断跳过→渠道切换（权威定义：分配规则管理#R09）
-    formal_spec: {key: order.allocation.protection_order, value: ["分配降级", "熔断跳过", "渠道切换"]}
-    expected_value: "分配降级→熔断跳过→渠道切换"
-    verifiable_pattern: '三层容错检查（分配降级→熔断跳过→渠道切换'
+    description: 分配引擎三层容错检查顺序——分配降级→熔断跳过→候选耗尽（权威定义：分配规则管理#R09）；本条只声明检查顺序，各层的触发条件/动作/可配置性以权威条为准
+    formal_spec: {key: order.allocation.protection_order, value: ["分配降级", "熔断跳过", "候选耗尽"], authority: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R09", role: consumer_view}
+    expected_value: "分配降级→熔断跳过→候选耗尽"
+    verifiable_pattern: '三层容错检查（分配降级→熔断跳过→候选耗尽'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三层容错检查（分配降级→熔断跳过→渠道切换，权威定义见分配规则管理 3.8.5）→ 最终选择 → 生成供应商订单"}
+    source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.4 分配引擎决策流程, quote: "三层容错检查（分配降级→熔断跳过→候选耗尽，权威定义见分配规则管理 3.7.5）→ 最终选择 → 生成供应商订单"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R09", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配引擎, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值，跟随权威条 分配规则管理#R09）：①第三层名『渠道切换』→『候选耗尽』，其终局由『挂起订单+告警』改为『订单置分配失败+告警』（『挂起』不是订单分配状态机中的态，见 供应商分配订单#R01；权威 熔断#R16）；②权威节号 3.8.5 → 3.7.5（分配规则管理 md 因废弃原 3.3 API规则 / 3.4 上游商品分配规则两节，3.8.x 整体上移为 3.7.x）。检查顺序本身不变。本条非本组主改动，属权威条改名的连带同步。 || critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R08
     rule_type: condition
@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: threshold
     description: 单次导出数据量上限50000条，超出提示缩小筛选范围
-    formal_spec: {key: order.export.max_count, operator: "<=", value: 50000}
-    expected_value: "≤50000条"
+    formal_spec: {key: order.export.max_count, mechanism: operations_config, initial_default: 50000}
+    expected_value: "运营配置项，初始默认 50000条"
     verifiable_pattern: '单次导出数据量 ≤ 50000 条'
     priority: normal
     status: deviated
@@ -133,13 +133,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 50000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 50000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: timing
     description: 导出文件保留24小时，超时自动删除
-    formal_spec: {key: order.export.file_retention_hours, value: 24}
-    expected_value: "24小时"
+    formal_spec: {key: order.export.file_retention_hours, mechanism: operations_config, initial_default: 24}
+    expected_value: "运营配置项，初始默认 24小时"
     verifiable_pattern: '导出文件保留 24 小时，超时自动删除'
     priority: normal
     status: deviated
@@ -148,7 +148,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '导出文件保留 24 小时，超时自动删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '导出文件保留 24 小时，超时自动删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: threshold

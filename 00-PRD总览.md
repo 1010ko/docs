@@ -965,15 +965,6 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | VIRTUAL_API | API商品 | `virtual_api` | 通过供应商API接口自动履约的商品 |
 | SERVICE | 服务类商品 | `service` | 人工处理类服务商品 |
 
-### 11.10 履约方式字典（系统枚举）
-
-| 编码 | 名称 | 标识 | 说明 |
-|------|------|------|------|
-| CARD_DELIVERY | 卡密交付 | `card_delivery` | 供应商提供卡密，平台转交消费者 |
-| DIRECT_CHARGE | 直充开通 | `direct_charge` | 供应商直接为消费者账号充值/开通 |
-| API_CALLBACK | API回调 | `api_callback` | 供应商API接口自动履约并回调结果 |
-| MANUAL_PROCESS | 人工处理 | `manual_process` | 运营或供应商人工处理履约 |
-
 ### 11.11 订单类型字典（系统枚举）
 
 | 编码 | 名称 | 标识 | 付款方 | 履约对象 |

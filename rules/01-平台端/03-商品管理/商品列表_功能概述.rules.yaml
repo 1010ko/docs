@@ -66,7 +66,7 @@ rules:
   - id: R04
     rule_type: condition
     description: 批量上架自动跳过已上架状态的商品
-    formal_spec: {key: product.batch_on_sale.skip_condition, operator: "=", value: "status == on_sale"}
+    formal_spec: {key: product.batch_on_sale.skip_condition, operator: "=", value: "status == on_shelf"}
     expected_value: "跳过status=在售的商品"
     verifiable_pattern: 'batchOnSale.*skip|已上架.*跳过'
     priority: normal
@@ -76,7 +76,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'batchOnSale.*skip|已上架.*跳过' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'batchOnSale.*skip|已上架.*跳过' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审：formal_spec.value 的坏码名 'status == on_sale' 改为 'status == on_shelf'——on_sale 不在 R01 权威枚举(draft/on_shelf/off_shelf)内，系 80c1506(5态→3态)漏改。注：key 名 product.batch_on_sale.* 仍含 on_sale 字样（与 R05 的 product.batch_off_shelf.* 不对称），改 key 影响精确配对通道，未自行改名，待裁。环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R05
     rule_type: condition
@@ -194,6 +194,6 @@ rules:
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 1.1 功能定义, quote: "平台商品（SPU/SKU）由平台自建——平台掌握\"卖什么\"。原模型中\"供应商在商品中心三步向导建 SPU/SKU、平台审核后上架\"已废弃…由此，平台自建商品不经商品审核模块——平台自己建的，不审自己"}
     extracted_by: manual
     confidence: 1.0
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 与本文件 R01 所依据的商品列表 9.1 存在残留冲突：9.1 状态表 draft→在售 触发条件仍写作「审核通过 / 执行上架操作」，按本条应仅由上架操作触发；因 9.1 属「代码为权威」保护内容，本轮未改动，待用户裁决", cluster: 商品创建权, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品创建权, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（权力结构）。与商品审核#R16 互为镜像，人工核对一致性"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "md 9.1 状态表触发条件已核（商品列表_功能概述.md:668-669）：draft=「平台在本页「新建商品」」/ on_shelf=「平台执行上架操作」，无审核环节", verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（权力结构）。与商品审核#R16 互为镜像，人工核对一致性。2026-07-17 增量重审：原挂的 🛑（称 9.1 触发条件仍写「审核通过 / 执行上架操作」）已清除——该表述在 md 中不存在（grep 零命中），9.1 早已改为「平台执行上架操作」并附 2026-07-17 触发条件修正说明，标记系陈旧"}

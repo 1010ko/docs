@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 操作日志保留天数由参数管理log.retention.days控制，默认180天
-    formal_spec: {key: operation_log.retention.days.default, value: 180, param_key: "log.retention.days"}
-    expected_value: "180天"
+    formal_spec: {key: operation_log.retention.days.default, mechanism: operations_config, initial_default: 180, param_key: "log.retention.days"}
+    expected_value: "运营配置项，初始默认 180天"
     verifiable_pattern: '保留天数由参数管理 `log\.retention\.days` 控制（默认180天）'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志存储规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: enum
@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: threshold
     description: 高频操作异常判定——同一操作人1分钟内操作次数超过阈值（默认20次）
-    formal_spec: {key: operation_log.anomaly.high_frequency.threshold, value: 20, window_seconds: 60}
-    expected_value: "1分钟>20次"
+    formal_spec: {key: operation_log.anomaly.high_frequency.threshold, mechanism: operations_config, initial_default: 20, window_seconds: 60}
+    expected_value: "运营配置项，初始默认 1分钟内>20次"
     verifiable_pattern: '同一操作人在1分钟内操作次数超过阈值（默认20次）'
     priority: normal
     status: deviated
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 操作日志异常判定, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '同一操作人在1分钟内操作次数超过阈值（默认20次）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '同一操作人在1分钟内操作次数超过阈值（默认20次）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: condition

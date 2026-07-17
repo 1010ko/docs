@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: timing
     description: 勾选"记住我"后登录成功保持7天免密登录，未勾选则为浏览器会话级
-    formal_spec: {key: merchant.login.remember_me.days, value: 7}
-    expected_value: "7天"
+    formal_spec: {key: merchant.login.remember_me.days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7天"
     verifiable_pattern: '保持7天免密登录|设置7天有效期的持久化会话'
     priority: normal
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 登录会话, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '保持7天免密登录|设置7天有效期的持久化会话' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '保持7天免密登录|设置7天有效期的持久化会话' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: condition

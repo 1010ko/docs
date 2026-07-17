@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 商户结算周期T+7，平台佣金率5.5%，支付费率0.6%（引用视图，结算参数权威=商户订单文档）
-    formal_spec: {key: merchant_order.settlement.cycle_days, operator: "=", value: 7}
-    expected_value: "T+7，佣金5.5%，支付费0.6%"
+    formal_spec: {key: merchant_order.settlement.cycle_days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7（T+7）"
     verifiable_pattern: 'T\+7.*5\.5%.*0\.6%'
     priority: critical
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "商户订单_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户结算体系, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: condition

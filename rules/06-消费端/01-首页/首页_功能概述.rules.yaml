@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: timing
     description: Banner轮播自动切换间隔5秒，支持左右滑动切换
-    formal_spec: {key: consumer_home.banner.auto_rotate_interval_seconds, operator: "=", value: 5}
-    expected_value: "5秒"
+    formal_spec: {key: consumer_home.banner.auto_rotate_interval_seconds, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5秒"
     verifiable_pattern: '自动轮播间隔5秒'
     priority: low
     status: deviated
@@ -103,7 +103,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 首页Banner, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '自动轮播间隔5秒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '自动轮播间隔5秒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: condition

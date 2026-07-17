@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: threshold
     description: 机器人连续应答失败计数failCount达到2次，自动发送系统消息建议转人工客服
-    formal_spec: {key: customer_service.bot.fail_count_threshold, operator: ">=", value: 2}
-    expected_value: "2"
+    formal_spec: {key: customer_service.bot.fail_count_threshold, mechanism: operations_config, initial_default: 2}
+    expected_value: "运营配置项，初始默认 2"
     verifiable_pattern: 'failCount\s*>=\s*2|failCount\s*≥\s*2'
     priority: normal
     status: manual_required
@@ -13,13 +13,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-自动转人工, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'failCount\\s*>=\\s*2|failCount\\s*≥\\s*2' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'failCount\\s*>=\\s*2|failCount\\s*≥\\s*2' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: timing
     description: 工单SLA响应时效——P0级紧急问题<2小时响应，P1级一般问题<8小时响应
-    formal_spec: {key: customer_service.ticket.sla_hours, P0: 2, P1: 8}
-    expected_value: "P0<2h，P1<8h"
+    formal_spec: {key: customer_service.ticket.sla_hours, mechanism: operations_config, initial_default: {P0: 2, P1: 8}}
+    expected_value: "运营配置项，初始默认 P0<2h，P1<8h"
     verifiable_pattern: 'P0.*<\s*2\s*小时.*P1.*<\s*8\s*小时'
     priority: normal
     status: deviated
@@ -28,7 +28,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客服-工单SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'P0.*<\\s*2\\s*小时.*P1.*<\\s*8\\s*小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'P0.*<\\s*2\\s*小时.*P1.*<\\s*8\\s*小时' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: enum

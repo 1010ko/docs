@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 供应商结算周期全局兜底默认7天（对应T+7档）——周期体系权威=结算规则六档按规则可配置；商户侧独立权威merchant_order.settlement.cycle_days
-    formal_spec: {key: settlement.cycle.days, operator: "=", value: 7}
-    expected_value: "7"
+    formal_spec: {key: settlement.cycle.days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7天"
     verifiable_pattern: 'settlement\.cycle\.days.*7'
     priority: critical
     status: manual_required
@@ -28,13 +28,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与商户结算周期 merchant_order.settlement.cycle_days（T+7，见01-平台端/06-商户管理）数值相同但实体归属未明确是否为同一参数，需模式C核对是否为同一全局参数的两处引用", cluster: 系统参数-结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: timing
     description: 订单未支付自动取消时间参数值为30分钟
-    formal_spec: {key: order.timeout.minutes, operator: "=", value: 30, unit: minute}
-    expected_value: "30"
+    formal_spec: {key: order.timeout.minutes, mechanism: operations_config, initial_default: 30, unit: minute}
+    expected_value: "运营配置项，初始默认 30分钟"
     verifiable_pattern: 'order\.timeout\.minutes.*30'
     priority: critical
     status: manual_required
@@ -43,13 +43,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与企业用户采购订单超时取消规则（enterprise_purchase_order.timeout_cancel.minutes=30分钟，见01-平台端/07-企业用户管理）为同一数值同一概念，疑为同一参数在两文档重复表述，需模式C判重合并", cluster: 系统参数-订单, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: threshold
     description: 单个商品最大允许退货次数为3次
-    formal_spec: {key: order.max.refund.count, operator: "<=", value: 3}
-    expected_value: "3"
+    formal_spec: {key: order.max.refund.count, mechanism: operations_config, initial_default: 3}
+    expected_value: "运营配置项，初始默认 3次"
     verifiable_pattern: 'order\.max\.refund\.count.*3'
     priority: normal
     status: deviated
@@ -58,7 +58,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-订单, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'order\\.max\\.refund\\.count.*3' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'order\\.max\\.refund\\.count.*3' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: enum
@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: threshold
     description: 供应商熔断阈值参数值为0.80，履约率低于该值时触发熔断
-    formal_spec: {key: supplier.breaker.threshold, operator: "<", value: 0.80}
-    expected_value: "0.80"
+    formal_spec: {key: supplier.breaker.threshold, mechanism: operations_config, initial_default: 0.80}
+    expected_value: "运营配置项，初始默认 0.80"
     verifiable_pattern: 'supplier\.breaker\.threshold.*0\.8'
     priority: critical
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-供应商, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
@@ -108,8 +108,8 @@ rules:
   - id: R08
     rule_type: threshold
     description: 密码错误允许重试次数参数值为5次
-    formal_spec: {key: auth.password.retry.limit, operator: "=", value: 5}
-    expected_value: "5"
+    formal_spec: {key: auth.password.retry.limit, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5次"
     verifiable_pattern: 'auth\.password\.retry\.limit.*5'
     priority: critical
     status: manual_required
@@ -118,13 +118,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R09
     rule_type: threshold
     description: 操作日志总保留天数参数值为180天（分层保留：活跃期见 log.active.days=90）
-    formal_spec: {key: log.retention.days, operator: "=", value: 180}
-    expected_value: "180"
+    formal_spec: {key: log.retention.days, mechanism: operations_config, initial_default: 180}
+    expected_value: "运营配置项，初始默认 180天"
     verifiable_pattern: 'log\.retention\.days.*180'
     priority: normal
     status: deviated
@@ -133,13 +133,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-安全, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'log\\.retention\\.days.*180' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'log\\.retention\\.days.*180' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: threshold
     description: 每个商户每日API调用配额参数值为10000
-    formal_spec: {key: api.daily.quota, operator: "=", value: 10000}
-    expected_value: "10000"
+    formal_spec: {key: api.daily.quota, mechanism: operations_config, initial_default: 10000}
+    expected_value: "运营配置项，初始默认 10000次/日"
     verifiable_pattern: 'api\.daily\.quota.*10000'
     priority: critical
     status: manual_required
@@ -148,13 +148,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-API, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: threshold
     description: 默认缓存失效时间参数值为3600秒
-    formal_spec: {key: cache.expire.seconds, operator: "=", value: 3600}
-    expected_value: "3600"
+    formal_spec: {key: cache.expire.seconds, mechanism: operations_config, initial_default: 3600}
+    expected_value: "运营配置项，初始默认 3600秒"
     verifiable_pattern: 'cache\.expire\.seconds.*3600'
     priority: normal
     status: deviated
@@ -163,13 +163,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-运维, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'cache\\.expire\\.seconds.*3600' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'cache\\.expire\\.seconds.*3600' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: threshold
     description: 通用文件上传兜底上限10MB——仅场景未配置上传策略时生效；各场景上限权威=资源服务UploadPolicy({service}_{module})
-    formal_spec: {key: file.upload.max.size, operator: "=", value: 10485760}
-    expected_value: "10485760"
+    formal_spec: {key: file.upload.max.size, mechanism: operations_config, initial_default: 10485760}
+    expected_value: "运营配置项，初始默认 10485760字节（10MB）"
     verifiable_pattern: 'file\.upload\.max\.size.*10485760'
     priority: normal
     status: deviated
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-运维, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'file\\.upload\\.max\\.size.*10485760' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'file\\.upload\\.max\\.size.*10485760' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R13
     rule_type: threshold
@@ -257,8 +257,8 @@ rules:
   - id: R18
     rule_type: threshold
     description: 操作日志活跃保留天数90天——超期自动归档（归档后仍可查询），与log.retention.days=180总保留期构成分层保留
-    formal_spec: {key: log.active.days, operator: "=", value: 90}
-    expected_value: "90"
+    formal_spec: {key: log.active.days, mechanism: operations_config, initial_default: 90}
+    expected_value: "运营配置项，初始默认 90天"
     verifiable_pattern: 'log\.active\.days.*90'
     priority: normal
     status: deviated
@@ -267,4 +267,4 @@ rules:
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 日志保留, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'log\\.active\\.days.*90' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE 'log\\.active\\.days.*90' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}

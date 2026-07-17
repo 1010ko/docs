@@ -134,9 +134,9 @@ rules:
     source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 1.1 背景, quote: "平台自建的商品（SPU/SKU）不经本模块审核——平台自己建的，不审自己…平台创建的供货项不经本模块审核——平台在供货目录建完直接生效"}
     extracted_by: manual
     confidence: 1.0
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 跨文档残留：商品列表 9.1 状态表中 draft→在售 的触发条件仍写作「审核通过 / 执行上架操作」，与本条冲突；因该节属用户指定「代码为权威」保护内容，本轮未改动，待用户裁决", cluster: 审核对象, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核对象, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增。人工核验：平台创建商品/供货项的接口不得写入审核队列"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "md 9.1 状态表触发条件已核（商品列表_功能概述.md:668-669）：draft=「平台在本页「新建商品」」/ on_shelf=「平台执行上架操作」，无审核环节；商品表单 md 2.7/4.2/5.8/6.1/7.1 的审核前提已于本轮同步删除", verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增。人工核验：平台创建商品/供货项的接口不得写入审核队列。2026-07-17 增量重审：原挂的 🛑（称商品列表 9.1 触发条件仍写「审核通过 / 执行上架操作」）已清除——该表述在 md 中不存在（grep 零命中），标记系陈旧；同轮修掉了真正的对手方残留 商品表单#R06「审核通过后自动上架」（跨文档冲-08）"}
 
   - id: R17
     rule_type: condition

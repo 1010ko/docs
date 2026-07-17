@@ -108,8 +108,8 @@ rules:
   - id: R08
     rule_type: threshold
     description: 固定费率默认值3%（真实默认值——正文明确写"默认"，已从示例列挪出至说明列）
-    formal_spec: {key: settlement_rule.fixed_rate.default, value: 0.03}
-    expected_value: "3%"
+    formal_spec: {key: settlement_rule.fixed_rate.default, mechanism: operations_config, initial_default: 0.03}
+    expected_value: "运营配置项，初始默认 3%"
     verifiable_pattern: '固定费率 \| 按品类统一比例 \| 默认3%'
     priority: critical
     status: manual_required
@@ -118,7 +118,7 @@ rules:
     confidence: 0.5
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 该值位于表格"示例"列下（表头：费率类型|说明|示例），按抽取准则示例列数据不应抽取；但单元格正文用词是"默认3%"而非"如3%"等示例措辞，与3.4节明确标注"示例"的费率（话费充值5%）写法不同，是否为真实默认值需人工裁决, cluster: 结算计算, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R09
     rule_type: condition

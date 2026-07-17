@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: timing
     description: 待确认订单30分钟内必须确认接单，超时自动退回平台重新分配
-    formal_spec: {key: order.pending_confirmation.timeout_minutes, event: "pending_cfm", within: 30, unit: "min", on_timeout: "reallocate"}
-    expected_value: "30分钟超时→退回重新分配"
+    formal_spec: {key: order.pending_confirmation.timeout_minutes, mechanism: operations_config, event: "pending_cfm", initial_default: 30, unit: "min", on_timeout: "reallocate"}
+    expected_value: "运营配置项，初始默认 30分钟超时→退回重新分配"
     verifiable_pattern: '30 分钟内必须确认接单，超时自动退回平台重新分配'
     priority: critical
     status: manual_required
@@ -28,13 +28,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.pending_confirmation.timeout_minutes)", conflict_with: [], preset_violation: null, quality_issue: 与平台端定义数值一致（30分钟），无冲突，属跨端复述, cluster: 订单确认时限, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: timing
     description: 确认接单后24小时内必须完成发货（提交卡密），超时标记为超时并影响供应商评级
-    formal_spec: {key: order.ship_sla.hours, operator: "<=", value: 24, unit: hour}
-    expected_value: "24小时"
+    formal_spec: {key: order.ship_sla.hours, mechanism: operations_config, initial_default: 24, unit: hour}
+    expected_value: "运营配置项，初始默认 24小时"
     verifiable_pattern: '确认接单后 24 小时内必须完成发货|24 小时内未发货.{0,10}标记为超时'
     priority: critical
     status: manual_required
@@ -43,13 +43,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商发货SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: threshold
     description: 供应商拒绝订单每次健康评分下降约5分，影响后续订单分配权重
-    formal_spec: {key: supplier_order.reject.health_score_penalty, operator: "=", value: -5}
-    expected_value: "-5分"
+    formal_spec: {key: supplier_order.reject.health_score_penalty, mechanism: operations_config, initial_default: -5}
+    expected_value: "运营配置项，初始默认 -5分"
     verifiable_pattern: '频繁拒绝将降低健康评分（每次 -5 分）|健康评分下降（每次拒单约 -5 分）'
     priority: critical
     status: manual_required
@@ -58,7 +58,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 与order.allocation.supplier_health_score.formula（fulfillment_rate*40+response_time*30+sla_rate*30加权公式）关系未明确——本条-5分是否叠加于该公式之上或是公式内某因子的具体量化，需人工确认避免重复扣分, cluster: 供应商健康评分, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: enum
@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: formula
     description: 供应商预计收入计算——商品总额×95%（暗示平台佣金率5%）
-    formal_spec: {key: supplier_order.expected_income.formula, expr: "expected_income = total_amount * 0.95"}
-    expected_value: "总额×95%"
+    formal_spec: {key: supplier_order.expected_income.formula, mechanism: operations_config, expr: "expected_income = total_amount * (1 - commission_rate)", initial_default: {commission_rate: 0.05}}
+    expected_value: "运营配置项，初始默认佣金率 5%（总额×95%）"
     verifiable_pattern: '预计收入 \| 总额×95%（供应商净收入）'
     priority: critical
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 隐含平台对供应商佣金率5%，与商户订单模块佣金率5.5%+支付费率0.6%（不同实体：商户非供应商）不构成直接冲突，但两处佣金率均建议统一登记进结算规则主文档, cluster: 供应商结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: enum

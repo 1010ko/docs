@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 单次导出数据量上限100000条，超出提示缩小日期范围
-    formal_spec: {key: digital_report.export.max_records, value: 100000}
-    expected_value: "≤100000条"
+    formal_spec: {key: digital_report.export.max_records, mechanism: operations_config, initial_default: 100000}
+    expected_value: "运营配置项，初始默认 100000条"
     verifiable_pattern: '单次导出数据量 ≤ 100000 条'
     priority: normal
     status: deviated
@@ -73,7 +73,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表导出, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 100000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '单次导出数据量 ≤ 100000 条' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: enum
@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: timing
     description: 页面加载完成后自动加载近30天的经营数据
-    formal_spec: {key: digital_report.default_load_range_days, value: 30}
-    expected_value: "近30天"
+    formal_spec: {key: digital_report.default_load_range_days, mechanism: operations_config, initial_default: 30}
+    expected_value: "运营配置项，初始默认 近30天"
     verifiable_pattern: '系统 SHALL 自动加载近 30 天的经营数据'
     priority: normal
     status: deviated
@@ -103,13 +103,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '系统 SHALL 自动加载近 30 天的经营数据' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '系统 SHALL 自动加载近 30 天的经营数据' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: timing
     description: 收入支出趋势图展示近6个月数据
-    formal_spec: {key: digital_report.trend_chart.income_expense.range_months, value: 6}
-    expected_value: "近6个月"
+    formal_spec: {key: digital_report.trend_chart.income_expense.range_months, mechanism: operations_config, initial_default: 6}
+    expected_value: "运营配置项，初始默认 近6个月"
     verifiable_pattern: 'X 轴 \| 近 6 个月'
     priority: low
     status: manual_required
@@ -118,7 +118,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 数字报表展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'X 轴 \\| 近 6 个月' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'X 轴 \\| 近 6 个月' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
   - id: R09
     rule_type: condition
     description: 数字报表全模块金额类指标与导出字段禁跨币种直接加总——按币种分组统计，或按公示汇率换算为本位币并在报表头标注换算口径与汇率时点（铁律③实例化）

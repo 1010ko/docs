@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 商户订单结算周期为T+7（订单完成后7天结算）
-    formal_spec: {key: merchant_order.settlement.cycle_days, operator: "=", value: 7}
-    expected_value: "T+7"
+    formal_spec: {key: merchant_order.settlement.cycle_days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7（T+7）"
     verifiable_pattern: 'T\+7'
     priority: critical
     status: manual_required
@@ -43,13 +43,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: formula
     description: 商户结算金额 = 订单金额 - 平台佣金(5.5%) - 支付费率(0.6%)
-    formal_spec: {key: merchant_order.settlement.formula, operator: "=", expression: "order_amount * (1 - 0.055 - 0.006)"}
-    expected_value: "订单金额×(1-5.5%-0.6%)"
+    formal_spec: {key: merchant_order.settlement.formula, expression: "order_amount * (1 - commission_rate - payment_fee_rate)", mechanism: operations_config, initial_default: {commission_rate: 0.055, payment_fee_rate: 0.006}}
+    expected_value: "运营配置项，初始默认 佣金5.5%+支付费0.6%（公式结构不变）"
     verifiable_pattern: '5\.5%.*0\.6%|佣金.*支付费.*商户实收'
     priority: critical
     status: manual_required
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单结算, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: condition

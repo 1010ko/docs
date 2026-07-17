@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 登录失败锁定机制——连续失败5次触发锁定，锁定时长30秒，登录成功后失败次数清零
-    formal_spec: {key: consumer_login.failure_lockout, max_failures: 5, lockout_seconds: 30, reset_on_success: true}
-    expected_value: "5次/30秒"
+    formal_spec: {key: consumer_login.failure_lockout, mechanism: operations_config, initial_default: {max_failures: 5, lockout_seconds: 30}, reset_on_success: true}
+    expected_value: "运营配置项，初始默认 5次/30秒"
     verifiable_pattern: '最大失败次数 \| 5次.*锁定时长 \| 30秒.*计数重置 \| 登录成功后清零'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端登录认证, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: condition
@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: threshold
     description: 短信验证码规则——6位纯数字，5分钟有效期，60秒发送间隔，同一手机号每日最多发送10条
-    formal_spec: {key: consumer_register.sms_code.rules, length: 6, ttl_minutes: 5, resend_interval_seconds: 60, daily_limit: 10}
-    expected_value: "6位/5分钟/60秒/每日10条"
+    formal_spec: {key: consumer_register.sms_code.rules, length: 6, mechanism: operations_config, initial_default: {ttl_minutes: 5, resend_interval_seconds: 60, daily_limit: 10}}
+    expected_value: "6位（固定格式）；有效期/发送间隔/每日上限为运营配置项，初始默认 5分钟/60秒/10条"
     verifiable_pattern: '验证码长度 \| 6位.*有效期 \| 5分钟.*发送间隔 \| 60秒.*每日上限 \| 10条'
     priority: critical
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端注册验证码, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：有效期/发送间隔/每日上限由 PRD 常量改为运营配置项，PRD 侧只留 initial_default；6位长度为格式规格不动"}
 
   - id: R07
     rule_type: condition

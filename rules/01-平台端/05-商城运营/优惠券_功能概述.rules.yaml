@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: threshold
     description: 优惠券适用范围选择"指定商品"时，已选商品数量最多可选择100个
-    formal_spec: {key: coupon.product_selector.max_selection, operator: "<=", value: 100}
-    expected_value: "100"
+    formal_spec: {key: coupon.product_selector.max_selection, mechanism: operations_config, initial_default: 100}
+    expected_value: "运营配置项，初始默认 100"
     verifiable_pattern: '最多可选择100个商品'
     priority: normal
     status: deviated
@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券适用范围, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '最多可选择100个商品' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '最多可选择100个商品' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: threshold
@@ -153,8 +153,8 @@ rules:
   - id: R11
     rule_type: timing
     description: 已发放但未使用的优惠券，在到期前3天向持有用户发送到期提醒通知
-    formal_spec: {key: coupon.expiry_reminder.days_before, event: 到期, within: 3, unit: day}
-    expected_value: "到期前3天"
+    formal_spec: {key: coupon.expiry_reminder.days_before, mechanism: operations_config, event: "到期", initial_default: 3, unit: day}
+    expected_value: "运营配置项，初始默认 3天"
     verifiable_pattern: '到期前3天.*提醒'
     priority: normal
     status: deviated
@@ -163,7 +163,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 优惠券过期处理, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '到期前3天.*提醒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '到期前3天.*提醒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: enum

@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 充值支付验证——短信验证码6位有效期60秒；支付密码6位，连续错误5次锁定15分钟；验证通过后15分钟内小额再充免验证，小额阈值走系统参数配置（consumer.recharge.verify_free_amount，运营可调不硬编码）
-    formal_spec: {key: consumer.recharge.verification, sms_code: {digits: 6, ttl_seconds: 60}, pay_password: {digits: 6, lock_after_failures: 5, lock_minutes: 15}, verify_free: {window_minutes: 15, amount_threshold_source: system_param, param_key: consumer.recharge.verify_free_amount}}
-    expected_value: "短信60秒/密码5次锁15分钟"
+    formal_spec: {key: consumer.recharge.verification, sms_code: {digits: 6}, pay_password: {digits: 6}, mechanism: operations_config, initial_default: {sms_code_ttl_seconds: 60, pay_password_lock_after_failures: 5, pay_password_lock_minutes: 15, verify_free_window_minutes: 15}, verify_free: {amount_threshold_source: system_param, param_key: consumer.recharge.verify_free_amount}}
+    expected_value: "短信/密码位数为固定格式；有效期、锁定次数与时长、小额免验证窗口均为运营配置项，初始默认 60秒/5次/15分钟/15分钟"
     verifiable_pattern: '短信验证码 \| 发送6位数字验证码.*有效期60秒.*支付密码 \| 输入6位数字支付密码.*连续错误5次锁定15分钟'
     priority: critical
     status: manual_required
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端充值支付验证, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：短信有效期/支付密码锁定次数与时长/小额免验证窗口由 PRD 常量改为运营配置项，PRD 侧只留 initial_default；位数格式不动"}
 
   - id: R06
     rule_type: condition

@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: threshold
     description: 频次限制规则——同一用户60秒内≤3笔，超限触发人工审核
-    formal_spec: {key: payment.risk.frequency.user_60s, operator: "<=", value: 3, window_seconds: 60, exceed_action: "review"}
-    expected_value: "60秒内≤3笔→审核"
+    formal_spec: {key: payment.risk.frequency.user_60s, mechanism: operations_config, initial_default: 3, window_seconds: 60, exceed_action: review}
+    expected_value: "运营配置项，初始默认 60秒内≤3笔"
     verifiable_pattern: '60秒内.*3笔'
     priority: critical
     status: manual_required
@@ -58,13 +58,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
     description: 频次限制规则——同一IP 60秒内≤5笔，超限触发拦截
-    formal_spec: {key: payment.risk.frequency.ip_60s, operator: "<=", value: 5, window_seconds: 60, exceed_action: "block"}
-    expected_value: "60秒内≤5笔→拦截"
+    formal_spec: {key: payment.risk.frequency.ip_60s, mechanism: operations_config, initial_default: 5, window_seconds: 60, exceed_action: block}
+    expected_value: "运营配置项，初始默认 60秒内≤5笔"
     verifiable_pattern: '60秒内.*5笔'
     priority: critical
     status: manual_required
@@ -73,13 +73,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
     description: 频次限制规则——同一设备24小时内≤10笔，超限触发人工审核
-    formal_spec: {key: payment.risk.frequency.device_24h, operator: "<=", value: 10, window_hours: 24, exceed_action: "review"}
-    expected_value: "24小时内≤10笔→审核"
+    formal_spec: {key: payment.risk.frequency.device_24h, mechanism: operations_config, initial_default: 10, window_hours: 24, exceed_action: review}
+    expected_value: "运营配置项，初始默认 24小时内≤10笔"
     verifiable_pattern: '24小时内.*10笔'
     priority: critical
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控频次规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: threshold
     description: 设备指纹规则——同一设备多账号≥3个账号，触发预警通知
-    formal_spec: {key: payment.risk.device_fingerprint.multi_account_threshold, operator: ">=", value: 3, action: "notify"}
-    expected_value: "同设备≥3账号→预警通知"
+    formal_spec: {key: payment.risk.device_fingerprint.multi_account_threshold, mechanism: operations_config, initial_default: 3, action: notify}
+    expected_value: "运营配置项，初始默认 ≥3账号触发预警"
     verifiable_pattern: '同一设备多账号.*3个账号'
     priority: normal
     status: deviated
@@ -133,13 +133,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控设备规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '同一设备多账号.*3个账号' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '同一设备多账号.*3个账号' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: threshold
     description: 风险等级评分分级——低风险0-30分放行，中风险31-70分人工审核，高风险71-100分自动拦截
-    formal_spec: {key: payment.risk.score.bands, bands: [["low", 0, 30, "release"], ["medium", 31, 70, "review"], ["high", 71, 100, "block"]]}
-    expected_value: "0-30放行/31-70审核/71-100拦截"
+    formal_spec: {key: payment.risk.score.bands, mechanism: operations_config, initial_default: {low: [0, 30], medium: [31, 70], high: [71, 100]}}
+    expected_value: "运营配置项，初始默认 0-30放行/31-70审核/71-100拦截"
     verifiable_pattern: '0-30分.*31-70分.*71-100分'
     priority: critical
     status: manual_required
@@ -148,13 +148,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控评分分级, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: timing
     description: 人工审核超时30分钟未处理，系统自动放行交易并记录超时放行日志
-    formal_spec: {key: payment.risk.manual_review.timeout_minutes, event: "review_pending", within: 30, unit: "min", on_timeout: "auto_release_and_log"}
-    expected_value: "30分钟超时自动放行"
+    formal_spec: {key: payment.risk.manual_review.timeout_minutes, mechanism: operations_config, event: review_pending, initial_default: 30, unit: min, on_timeout: auto_release_and_log}
+    expected_value: "运营配置项，初始默认 30分钟"
     verifiable_pattern: '30分钟内未处理.*自动放行'
     priority: critical
     status: manual_required
@@ -163,7 +163,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 风控评分分级, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: condition

@@ -77,33 +77,33 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 上架设置二选一：立即上架/暂不上架
-    formal_spec: {key: product.form.publish_setting, allowed: ["立即上架", "暂不上架"]}
+    description: 上架设置二选一：立即上架（保存后直接置为在售 on_shelf，平台自建不经审核）/暂不上架（停留 draft，仅存资源库）。2026-07-17 裁决：原说明「审核通过后自动上架」废弃——它预设了平台自建商品有审核环节，与权威 商品列表#R13 / 商品审核#R16「平台自己建的，不审自己」冲突
+    formal_spec: {key: product.form.publish_setting, allowed: ["立即上架", "暂不上架"], semantics: {立即上架: "draft→on_shelf 保存即生效，无审核环节", 暂不上架: "停留 draft"}, authority: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R13"}
     expected_value: "立即上架|暂不上架"
     verifiable_pattern: '立即上架|暂不上架'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.7 上架设置, quote: "立即上架 | 审核通过后自动上架 | 暂不上架 | 仅保存到资源库，不上架销售"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 2.7 上架设置, quote: "立即上架 | 保存后直接置为在售（on_shelf）——平台自建商品不经审核 | 暂不上架 | 仅保存到资源库（停留草稿），不上架销售"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品表单市场配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '立即上架|暂不上架' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '立即上架|暂不上架' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审：「审核通过后自动上架」的审核前提删除，挂 authority 指向 商品列表#R13（跨文档冲-08 裁决产物）。环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
 
   - id: R07
     rule_type: enum
-    description: 商品状态机五态（表单侧引用，权威=商品列表#R01）：草稿→待审核→在售/审核驳回，在售可转已下架
-    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf]}
-    expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
-    verifiable_pattern: 'draft|pending_review|review_rejected|on_sale|off_shelf'
+    description: 商品状态机3态（表单侧引用，权威=商品列表#R01，代码为权威源 platform-front product-list 的 ProductStatus 类型）：草稿→在售，在售⇄已下架。2026-07-17 裁决：原5态(draft/pending_review/review_rejected/on_sale/off_shelf)废弃——pending_review/review_rejected 是「供应商建商品→平台审→上架」旧模型的残留，该模型已废弃（平台自建商品不经审核，见商品列表#R13 / 商品审核#R16）；审核状态已拆为独立维度、挂在供应商发起的供货项变更申请上（product.audit_status.enum，见商品审核#R01），不再塞进 product.status.enum；on_sale 更名 on_shelf 对齐权威码名
+    formal_spec: {key: product.status.enum, allowed: [draft, on_shelf, off_shelf]}
+    expected_value: "draft/on_shelf/off_shelf"
+    verifiable_pattern: 'draft|on_shelf|off_shelf'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | draft | 商品信息已保存但未提交 | 待审核 | pending_review | 已提交，等待审核 | 在售 | on_sale | 商品已发布，可销售"}
+    source: {file: 01-平台端/03-商品管理/商品表单_功能概述.md, section: 6.1 商品状态, quote: "草稿 | draft | 商品信息已保存但未提交，仅平台可见 | 在售 | on_shelf | 商品已发布，对企业用户/商户可见 | 已下架 | off_shelf | 商品已下架，停止销售"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审：由5态收口为3态并与权威 商品列表#R01 对齐（跨文档冲-07 裁决产物）。critical 规则要求 test_pass，测试映射机制未接入，人工核验补测试"}
 
   - id: R08
     rule_type: condition

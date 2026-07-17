@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: timing
     description: 双触发完成逻辑（2026-07-17 裁决：取消 pending_complete 中间态）——两条触发路径均由 delivered 直达 completed；手动路径为消费者主动确认到账，自动路径为 delivered 超过24小时未操作 T+1 自动确认
-    formal_spec: {key: mall_order.consumer_status.dual_trigger_complete, manual: "delivered→completed(消费者确认到账)", auto: "delivered→completed(超过24小时未操作)"}
-    expected_value: "手动确认或24小时自动确认，均由 delivered 直达 completed"
+    formal_spec: {key: mall_order.consumer_status.dual_trigger_complete, manual: "delivered→completed(消费者确认到账)", auto: "delivered→completed(超过T+1窗口未操作)", mechanism: operations_config, initial_default: {auto_confirm_hours: 24}}
+    expected_value: "手动确认或T+1自动确认（运营配置项，初始默认 24小时），均由 delivered 直达 completed"
     verifiable_pattern: '消费者主动确认 → `delivered` → `completed`.*T\+1自动确认 → `delivered` 超过24小时未操作 → 自动变为 `completed`'
     priority: critical
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：T+1 自动确认窗口（24小时）由 PRD 常量改为运营配置项，PRD 侧只留 initial_default；双触发状态机拓扑不动"}
 
   - id: R04
     rule_type: condition

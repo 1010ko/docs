@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 日志保留周期最近90天，超期自动归档/删除
-    formal_spec: {key: merchant_operation_log.retention.days, operator: "=", value: 90}
-    expected_value: "90天"
+    formal_spec: {key: merchant_operation_log.retention.days, mechanism: operations_config, initial_default: 90}
+    expected_value: "运营配置项，初始默认 90天"
     verifiable_pattern: '保留周期\s*\|\s*最近90天'
     priority: normal
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作日志留存, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '保留周期\\s*\\|\\s*最近90天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '保留周期\\s*\\|\\s*最近90天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: enum

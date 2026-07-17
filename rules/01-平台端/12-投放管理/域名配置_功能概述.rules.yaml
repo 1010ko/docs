@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: SSL证书状态阈值——剩余有效期>30天为正常，≤30天且>7天为即将过期，≤7天为紧急过期，已过期为expired
-    formal_spec: {key: campaign_domain.ssl_status.thresholds, bands: [["valid", 30, null], ["expiring", 7, 30], ["urgent", 0, 7], ["expired", null, 0]]}
-    expected_value: ">30天正常 / 7-30天即将过期 / ≤7天紧急过期 / 0天已过期"
+    formal_spec: {key: campaign_domain.ssl_status.thresholds, mechanism: operations_config, initial_default: {bands: [["valid", 30, null], ["expiring", 7, 30], ["urgent", 0, 7], ["expired", null, 0]]}}
+    expected_value: "运营配置项，初始默认 >30天正常/7-30天即将过期/≤7天紧急过期/0天已过期"
     verifiable_pattern: '剩余有效期 ≤ 30天.*系统 SHALL 将SSL状态标记为"即将过期".*剩余有效期 ≤ 7天.*系统 SHALL 将SSL状态标记为"紧急过期"'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 域名SSL状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: condition

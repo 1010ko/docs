@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: timing
     description: 申诉期限——已拒绝退款7天内可发起申诉，超时申诉按钮置灰不可点击
-    formal_spec: {key: supplier_dispute.appeal.window_days, value: 7}
-    expected_value: "7天"
+    formal_spec: {key: supplier_dispute.appeal.window_days, mechanism: operations_config, initial_default: 7}
+    expected_value: "运营配置项，初始默认 7天"
     verifiable_pattern: '7天申诉期限|申诉理由.{0,10}且当前时间在申诉期限（7天）内'
     priority: critical
     status: manual_required
@@ -58,13 +58,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "售后申请_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 申诉, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
     description: 退款率目标值——≤1.8%
-    formal_spec: {key: supplier_refund.target.refund_rate, operator: "<=", value: 0.018}
-    expected_value: "≤1.8%"
+    formal_spec: {key: supplier_refund.target.refund_rate, mechanism: operations_config, initial_default: 0.018}
+    expected_value: "运营配置项，初始默认 ≤1.8%"
     verifiable_pattern: '退款率\(目标≤1\.8%\)'
     priority: normal
     status: deviated
@@ -73,7 +73,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '退款率\\(目标≤1\\.8%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '退款率\\(目标≤1\\.8%\\)' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: formula

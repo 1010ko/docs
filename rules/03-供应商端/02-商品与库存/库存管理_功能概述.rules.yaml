@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 手动供货模式库存上限50件，超出需更换供货模式
-    formal_spec: {key: supplier_inventory.manual_mode.stock_limit, operator: "<=", value: 50}
-    expected_value: "50"
+    formal_spec: {key: supplier_inventory.manual_mode.stock_limit, mechanism: operations_config, initial_default: 50}
+    expected_value: "运营配置项，初始默认 50"
     verifiable_pattern: '手动供货模式库存上限为 50 件'
     priority: critical
     status: manual_required
@@ -28,7 +28,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商库存供货模式, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: enum
@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: threshold
     description: 卡密失效时间默认值为当前时间+30天
-    formal_spec: {key: inventory.card.expiry_default_days, operator: "=", value: 30, unit: day}
-    expected_value: "30天"
+    formal_spec: {key: inventory.card.expiry_default_days, mechanism: operations_config, initial_default: 30, unit: day}
+    expected_value: "运营配置项，初始默认 30天"
     verifiable_pattern: '默认值：当前时间 \+ 30天|默认30天后失效'
     priority: normal
     status: manual_required
@@ -133,7 +133,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '默认值：当前时间 \\+ 30天|默认30天后失效' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '默认值：当前时间 \\+ 30天|默认30天后失效' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: condition

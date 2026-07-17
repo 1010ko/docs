@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: timing
     description: 待支付订单创建后30分钟内未完成支付，系统自动取消订单（无退款流程）
-    formal_spec: {key: enterprise_purchase_order.timeout_cancel.minutes, event: 订单创建, within: 30, unit: minute}
-    expected_value: "30分钟"
+    formal_spec: {key: enterprise_purchase_order.timeout_cancel.minutes, event: 订单创建, mechanism: operations_config, initial_default: 30, unit: minute}
+    expected_value: "运营配置项，初始默认 30分钟"
     verifiable_pattern: '30\s*分钟内未完成支付.*自动取消|30min超时'
     priority: critical
     status: manual_required
@@ -88,13 +88,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购订单超时, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: 履约失败订单重试履约上限为3次，超过3次仍失败需人工介入
-    formal_spec: {key: enterprise_purchase_order.retry.max_count, operator: "<=", value: 3}
-    expected_value: "3次"
+    formal_spec: {key: enterprise_purchase_order.retry.max_count, mechanism: operations_config, initial_default: 3}
+    expected_value: "运营配置项，初始默认 3次"
     verifiable_pattern: '重试次数上限为\s*3\s*次'
     priority: critical
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "重试次数上限3次在正文有明确规定，但8.2节'重试(≤3次)'ASCII图仅展示单次箭头，未体现计数器逻辑，核验时需确认后端是否有独立重试计数字段", cluster: 采购订单超时, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: condition

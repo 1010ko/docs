@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: formula
     description: 健康评分公式——履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30，与order.allocation.supplier_health_score.formula一致，但与同域supplier.health_score.formula（40%履约率+30%响应时间+20%库存充足率+10%投诉率）不一致
-    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}
-    expected_value: "fulfillment_rate*40 + response_time*30 + sla_rate*30"
+    formal_spec: {key: order.allocation.supplier_health_score.formula, mechanism: operations_config, initial_default: {weights: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}}
+    expected_value: "运营配置项，初始默认 fulfillment_rate*40 + response_time*30 + sla_rate*30"
     verifiable_pattern: '履约成功率\(近30天\)×40.{0,10}平均响应时间\(近100次\)×30.{0,10}SLA达标率×30'
     priority: critical
     status: manual_required
@@ -73,13 +73,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: ["01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#(supplier.health_score.formula)"], preset_violation: null, quality_issue: 库存充足率/投诉率因子在本公式中消失，SLA达标率替代——供应商健康评分存在两套并存公式（40/30/20/10四因子 vs 40/30/30三因子），本文档确认三因子版本，需人工裁决唯一权威公式, cluster: 供应商健康评分, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: timing
     description: 冷却期30分钟结束后系统自动尝试恢复，与平台端半开探测间隔默认30分钟一致
-    formal_spec: {key: supplier.fuse.half_open.interval, default: "30min", min: "5min"}
-    expected_value: "默认30分钟"
+    formal_spec: {key: supplier.fuse.half_open.interval, mechanism: operations_config, initial_default: "30min", min: "5min"}
+    expected_value: "运营配置项，初始默认30分钟"
     verifiable_pattern: '冷却期（30分钟）结束后系统自动尝试恢复'
     priority: critical
     status: manual_required
@@ -88,13 +88,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.half_open.interval)", conflict_with: [], preset_violation: null, quality_issue: "与平台端默认值一致，无冲突，属跨端交叉验证", cluster: 供应商熔断恢复, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: "『即将恢复数』统计口径——恢复方式为自动恢复且冷却期剩余时间≤1小时的渠道数"
-    formal_spec: {key: supplier_fuse.dashboard.upcoming_recovery_threshold_hours, operator: "<=", value: 1}
-    expected_value: "1小时"
+    formal_spec: {key: supplier_fuse.dashboard.upcoming_recovery_threshold_hours, mechanism: operations_config, initial_default: 1}
+    expected_value: "运营配置项，初始默认 1小时"
     verifiable_pattern: '恢复方式为.{0,5}自动恢复.{0,5}且冷却期剩余时间≤1小时的渠道数'
     priority: normal
     status: deviated
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商熔断统计口径, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '恢复方式为.{0,5}自动恢复.{0,5}且冷却期剩余时间≤1小时的渠道数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '恢复方式为.{0,5}自动恢复.{0,5}且冷却期剩余时间≤1小时的渠道数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: condition

@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 单个企业操作员数量上限50人（可配置）
-    formal_spec: {key: enterprise_operator.count.max, operator: "<=", value: 50}
-    expected_value: "50"
+    formal_spec: {key: enterprise_operator.count.max, mechanism: operations_config, initial_default: 50}
+    expected_value: "运营配置项，初始默认 50"
     verifiable_pattern: '操作员数量上限.{0,10}50人'
     priority: normal
     status: deviated
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业操作员数量限制, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '操作员数量上限.{0,10}50人' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '操作员数量上限.{0,10}50人' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: condition

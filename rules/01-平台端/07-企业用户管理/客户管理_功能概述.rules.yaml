@@ -138,8 +138,8 @@ rules:
   - id: R10
     rule_type: threshold
     description: 客户批量操作最多支持100条记录
-    formal_spec: {key: customer.batch_operation.max_records, operator: "<=", value: 100}
-    expected_value: "≤100"
+    formal_spec: {key: customer.batch_operation.max_records, mechanism: operations_config, initial_default: 100}
+    expected_value: "运营配置项，初始默认 100条"
     verifiable_pattern: '批量操作最多支持100条记录'
     priority: normal
     status: deviated
@@ -148,7 +148,7 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 客户批量操作, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '批量操作最多支持100条记录' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '批量操作最多支持100条记录' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: condition

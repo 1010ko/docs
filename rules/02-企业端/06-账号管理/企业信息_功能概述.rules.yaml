@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: timing
     description: 合同到期前30天触发黄色预警提示
-    formal_spec: {key: enterprise_profile.contract_expiry_warning.days_before, operator: "=", value: 30, unit: day}
-    expected_value: "30天"
+    formal_spec: {key: enterprise_profile.contract_expiry_warning.days_before, mechanism: operations_config, initial_default: 30, unit: day}
+    expected_value: "运营配置项，初始默认 30天"
     verifiable_pattern: '合同到期前30天|合同到期日距今≤30天'
     priority: normal
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 企业资质合同状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '合同到期前30天|合同到期日距今≤30天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '合同到期前30天|合同到期日距今≤30天' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: threshold

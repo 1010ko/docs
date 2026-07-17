@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 日退款率预警阈值——>5%标黄，>10%标红
-    formal_spec: {key: order.refund.rate_alert.daily_count_rate, warn: 0.05, danger: 0.10}
-    expected_value: ">5%标黄，>10%标红"
+    formal_spec: {key: order.refund.rate_alert.daily_count_rate, mechanism: operations_config, initial_default: {warn: 0.05, danger: 0.1}}
+    expected_value: "运营配置项，初始默认 >5%标黄，>10%标红"
     verifiable_pattern: '>5%.*标黄预警.*>10%.*标红预警'
     priority: critical
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: formula
@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 日退款金额率预警阈值——>8%标黄，>15%标红
-    formal_spec: {key: order.refund.rate_alert.daily_amount_rate, warn: 0.08, danger: 0.15}
-    expected_value: ">8%标黄，>15%标红"
+    formal_spec: {key: order.refund.rate_alert.daily_amount_rate, mechanism: operations_config, initial_default: {warn: 0.08, danger: 0.15}}
+    expected_value: "运营配置项，初始默认 >8%标黄，>15%标红"
     verifiable_pattern: '>8%.*标黄预警.*>15%.*标红预警'
     priority: critical
     status: manual_required
@@ -73,13 +73,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
     description: 商品退款率预警阈值——某商品退款笔数/该商品订单总数 >15% 标红预警
-    formal_spec: {key: order.refund.rate_alert.product_rate, danger: 0.15}
-    expected_value: ">15%标红"
+    formal_spec: {key: order.refund.rate_alert.product_rate, mechanism: operations_config, initial_default: {danger: 0.15}}
+    expected_value: "运营配置项，初始默认 >15%标红"
     verifiable_pattern: '某商品退款笔数 / 某商品订单总数 × 100% \| >15% 标红预警'
     priority: critical
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款率预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: condition
@@ -153,8 +153,8 @@ rules:
   - id: R11
     rule_type: timing
     description: SLA超时规则——待审核标准处理2小时，>2h标黄，>4h标红
-    formal_spec: {key: order.refund.sla.pending_review, standard_hours: 2, warn_hours: 2, danger_hours: 4}
-    expected_value: "标准2h，>2h黄，>4h红"
+    formal_spec: {key: order.refund.sla.pending_review, mechanism: operations_config, initial_default: {standard_hours: 2, warn_hours: 2, danger_hours: 4}}
+    expected_value: "运营配置项，初始默认 标准2h/黄2h/红4h"
     verifiable_pattern: '待审核 \| 2小时 \| >2h 标黄，>4h 标红'
     priority: critical
     status: manual_required
@@ -163,13 +163,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: timing
     description: SLA超时规则——审核中标准处理4小时，>4h标黄，>8h标红
-    formal_spec: {key: order.refund.sla.reviewing, standard_hours: 4, warn_hours: 4, danger_hours: 8}
-    expected_value: "标准4h，>4h黄，>8h红"
+    formal_spec: {key: order.refund.sla.reviewing, mechanism: operations_config, initial_default: {standard_hours: 4, warn_hours: 4, danger_hours: 8}}
+    expected_value: "运营配置项，初始默认 标准4h/黄4h/红8h"
     verifiable_pattern: '审核中 \| 4小时 \| >4h 标黄，>8h 标红'
     priority: critical
     status: manual_required
@@ -178,13 +178,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R13
     rule_type: timing
     description: SLA超时规则——退款中标准处理24小时，>24h标黄，>48h标红
-    formal_spec: {key: order.refund.sla.refunding, standard_hours: 24, warn_hours: 24, danger_hours: 48}
-    expected_value: "标准24h，>24h黄，>48h红"
+    formal_spec: {key: order.refund.sla.refunding, mechanism: operations_config, initial_default: {standard_hours: 24, warn_hours: 24, danger_hours: 48}}
+    expected_value: "运营配置项，初始默认 标准24h/黄24h/红48h"
     verifiable_pattern: '退款中 \| 24小时 \| >24h 标黄，>48h 标红'
     priority: critical
     status: manual_required
@@ -193,13 +193,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款SLA, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R14
     rule_type: threshold
     description: 待处理退款数预警——>10标黄，>20标红
-    formal_spec: {key: order.refund.pending_count_alert, warn: 10, danger: 20}
-    expected_value: ">10黄，>20红"
+    formal_spec: {key: order.refund.pending_count_alert, mechanism: operations_config, initial_default: {warn: 10, danger: 20}}
+    expected_value: "运营配置项，初始默认 >10黄，>20红"
     verifiable_pattern: '>10 标黄，>20 标红'
     priority: normal
     status: manual_required
@@ -208,13 +208,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 退款统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '>10 标黄，>20 标红' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '>10 标黄，>20 标红' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R15
     rule_type: timing
     description: 同一笔退款2小时内不可重复催单
-    formal_spec: {key: order.refund.urge.cooldown_hours, value: 2}
-    expected_value: "2小时冷却"
+    formal_spec: {key: order.refund.urge.cooldown_hours, mechanism: operations_config, initial_default: 2}
+    expected_value: "运营配置项，初始默认 2小时"
     verifiable_pattern: '同一笔退款2小时内不可重复催单'
     priority: normal
     status: deviated
@@ -223,7 +223,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 催单交互, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '同一笔退款2小时内不可重复催单' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '同一笔退款2小时内不可重复催单' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R16
     rule_type: timing

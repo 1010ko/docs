@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: threshold
     description: 待办事项列表默认展示5条，按紧急程度排序
-    formal_spec: {key: dashboard.todo.display_count, operator: "==", value: 5}
-    expected_value: "5"
+    formal_spec: {key: dashboard.todo.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: 'todo.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'todo.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'todo.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行\n2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: enum
@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: threshold
     description: 商品销售TOP10列表固定展示10条
-    formal_spec: {key: dashboard.top_products.display_count, operator: "==", value: 10}
-    expected_value: "10"
+    formal_spec: {key: dashboard.top_products.display_count, mechanism: operations_config, initial_default: 10}
+    expected_value: "运营配置项，初始默认 10"
     verifiable_pattern: 'top.{0,10}10|TOP10'
     priority: normal
     status: manual_required
@@ -43,7 +43,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'top.{0,10}10|TOP10' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'top.{0,10}10|TOP10' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行\n2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: condition
@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 系统公告固定展示4条
-    formal_spec: {key: dashboard.announcements.display_count, operator: "==", value: 4}
-    expected_value: "4"
+    formal_spec: {key: dashboard.announcements.display_count, mechanism: operations_config, initial_default: 4}
+    expected_value: "运营配置项，初始默认 4"
     verifiable_pattern: 'announcement.{0,20}(slice|limit|top)\(?4\)?'
     priority: normal
     status: manual_required
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'announcement.{0,20}(slice|limit|top)\\(?4\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'announcement.{0,20}(slice|limit|top)\\(?4\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行\n2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: enum
@@ -93,8 +93,8 @@ rules:
   - id: R07
     rule_type: threshold
     description: 最近操作时间线固定展示5条
-    formal_spec: {key: dashboard.recent_actions.display_count, operator: "==", value: 5}
-    expected_value: "5"
+    formal_spec: {key: dashboard.recent_actions.display_count, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 5"
     verifiable_pattern: 'recentAction.{0,20}(slice|limit|top)\(?5\)?'
     priority: normal
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台辅助信息展示量, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'recentAction.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'recentAction.{0,20}(slice|limit|top)\\(?5\\)?' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行\n2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: enum
@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: timing
     description: 商品销售TOP10数据来源每日更新
-    formal_spec: {key: dashboard.top_products.refresh_interval, value: "daily"}
-    expected_value: "每日更新"
+    formal_spec: {key: dashboard.top_products.refresh_interval, mechanism: operations_config, initial_default: "daily"}
+    expected_value: "运营配置项，初始默认 每日更新"
     verifiable_pattern: 'daily|每日更新'
     priority: low
     status: manual_required
@@ -133,7 +133,7 @@ rules:
     confidence: 0.7
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 工作台图表配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'daily|每日更新' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'daily|每日更新' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行\n2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
   - id: R10
     rule_type: condition
     description: 工作台金额类统计（本月交易额/TOP10销售金额）禁跨币种直接加总——按币种分组展示，或按公示汇率换算为本位币并标注换算口径（铁律③实例化）

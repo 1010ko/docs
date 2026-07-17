@@ -86,15 +86,15 @@ rules:
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 3.2.1 与消费端订单状态的映射, quote: "平台端 `paid` + `processing` **两态**合并对应消费端 **单一** `paid`——「发放中」是平台/供应商侧的履约进度，对消费者不可见。\n平台端 `pending_complete`（待完成）对应消费端 `delivered`（已发货），**不是**消费端的 `completed`。平台需要该中间态驱动结算与 T+1 超时任务，消费者无需感知。\n消费端 `dispute` / `refunding` / `refunded` 三态**在本状态机中无对应**——这三态的订单由「商城售后订单管理」模块独立管理，不在商城订单列表展示（沿用 2026-07-16 裁决）。"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "有意的双向镜像规则（两端文档各写一份互相引用），非重复缺陷；用户 2026-07-17 裁决的平台端6态清单未含争议中/退款中/已退款，按『由售后模块管理、有意不入商城订单状态机』处理，若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "有意的双向镜像规则（两端文档各写一份互相引用），非重复缺陷；用户 2026-07-17 裁决仅给出平台端6态清单本身，未提及争议中/退款中/已退款三态的归属——『由售后模块管理、有意不入商城订单状态机』是文档作者的推导，非用户原话（2026-07-17 已将 md 3.2.1 该注记从『待确认疑点』降级为明确标注的推导注记），若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R07
     rule_type: timing
     description: 「待完成」订单 T+1 自动完成——消费者确认到账，或订单处于 pending_complete 超过 24 小时(T+1) 未操作，系统自动置为 completed
-    formal_spec: {key: mall_order.pending_complete.auto_complete_timeout, event: "order.status==pending_complete", within: 24, unit: hour, then: "status=completed", manual_trigger: 消费者确认到账}
-    expected_value: "24小时(T+1)自动完成"
+    formal_spec: {key: mall_order.pending_complete.auto_complete_timeout, mechanism: operations_config, event: "order.status==pending_complete", initial_default: 24, unit: hour, then: "status=completed", manual_trigger: "消费者确认到账"}
+    expected_value: "运营配置项，初始默认 24小时(T+1)"
     verifiable_pattern: 'pending_complete.*24.*completed|T\+1.*自动完成'
     priority: critical
     status: pending
@@ -103,7 +103,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与消费端 R03「双触发完成逻辑」同一 24 小时口径，但两端起点态不同（平台 pending_complete vs 消费端 delivered），按 R06 视角差映射二者指同一时刻，非重复缺陷；待人工确认是否合并为单一权威规则", cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: condition

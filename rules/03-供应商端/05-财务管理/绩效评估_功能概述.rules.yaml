@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: formula
     description: 综合健康评分公式——履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30
-    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}
-    expected_value: "履约成功率×40+平均响应时间×30+SLA达标率×30"
+    formal_spec: {key: order.allocation.supplier_health_score.formula, mechanism: operations_config, initial_default: {weights: "fulfillment_rate*40 + response_time*30 + sla_rate*30"}}
+    expected_value: "运营配置项，初始默认 履约成功率×40+平均响应时间×30+SLA达标率×30"
     verifiable_pattern: '履约成功率.{0,5}×.{0,5}40.{0,10}响应时间.{0,5}×.{0,5}30.{0,10}SLA达标率.{0,5}×.{0,5}30'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/分配规则管理_功能概述.rules.yaml#R05", conflict_with: [supplier.health_score.formula], preset_violation: null, quality_issue: null, cluster: 供应商评分公式, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: formula
@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 健康评分≥80为正常状态，分配权重100%
-    formal_spec: {key: supplier_perf.status.normal.min_score, operator: ">=", value: 80, weight: "100%"}
-    expected_value: "≥80分，权重100%"
+    formal_spec: {key: supplier_perf.status.normal.min_score, mechanism: operations_config, initial_default: 80, weight: "100%"}
+    expected_value: "运营配置项，初始默认 ≥80分，权重100%"
     verifiable_pattern: '≥80.{0,10}正常.{0,10}100%'
     priority: critical
     status: manual_required
@@ -73,13 +73,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
     description: 健康评分50-79为警告状态，降低分配权重至50%
-    formal_spec: {key: supplier_perf.status.warning.range, min: 50, max: 79, weight: "50%"}
-    expected_value: "50-79分，权重50%"
+    formal_spec: {key: supplier_perf.status.warning.range, mechanism: operations_config, initial_default: {min: 50, max: 79}, weight: "50%"}
+    expected_value: "运营配置项，初始默认 50-79分，权重50%"
     verifiable_pattern: '50-79.{0,10}警告.{0,10}50%'
     priority: critical
     status: manual_required
@@ -88,13 +88,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: 健康评分<50或连续失败≥5次为熔断状态，分配权重0%，暂停分配4小时
-    formal_spec: {key: supplier_perf.status.break.trigger, score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}
-    expected_value: "<50或连续失败≥5次，权重0%，暂停30分钟"
+    formal_spec: {key: supplier_perf.status.break.trigger, mechanism: operations_config, initial_default: {score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}}
+    expected_value: "运营配置项，初始默认 <50或连续失败≥5次，权重0%，暂停30分钟"
     verifiable_pattern: '<50 或 连续失败≥5次.{0,10}熔断.{0,10}0%.{0,10}暂停分配4小时'
     priority: critical
     status: manual_required
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.fuse.level.2, supplier.fuse.level.3], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: enum
@@ -123,8 +123,8 @@ rules:
   - id: R09
     rule_type: threshold
     description: 绩效目标值——履约及时率目标≥95%
-    formal_spec: {key: supplier_perf.target.fulfillment_timeliness_rate, operator: ">=", value: 0.95}
-    expected_value: "≥95%"
+    formal_spec: {key: supplier_perf.target.fulfillment_timeliness_rate, mechanism: operations_config, initial_default: 0.95}
+    expected_value: "运营配置项，初始默认 ≥95%"
     verifiable_pattern: '履约及时率.{0,20}≥95%'
     priority: normal
     status: deviated
@@ -133,13 +133,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '履约及时率.{0,20}≥95%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '履约及时率.{0,20}≥95%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R10
     rule_type: threshold
     description: 绩效目标值——履约成功率目标≥99%
-    formal_spec: {key: supplier_perf.target.fulfillment_success_rate, operator: ">=", value: 0.99}
-    expected_value: "≥99%"
+    formal_spec: {key: supplier_perf.target.fulfillment_success_rate, mechanism: operations_config, initial_default: 0.99}
+    expected_value: "运营配置项，初始默认 ≥99%"
     verifiable_pattern: '履约成功率.{0,20}≥99%'
     priority: normal
     status: deviated
@@ -148,13 +148,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '履约成功率.{0,20}≥99%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '履约成功率.{0,20}≥99%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: threshold
     description: 绩效目标值——平均响应时间目标≤5分钟
-    formal_spec: {key: supplier_perf.target.avg_response_time_minutes, operator: "<=", value: 5}
-    expected_value: "≤5min"
+    formal_spec: {key: supplier_perf.target.avg_response_time_minutes, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 ≤5min"
     verifiable_pattern: '平均响应时间.{0,20}≤5min'
     priority: normal
     status: deviated
@@ -163,13 +163,13 @@ rules:
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '平均响应时间.{0,20}≤5min' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '平均响应时间.{0,20}≤5min' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: threshold
     description: 绩效目标值——质量评级目标A及以上
-    formal_spec: {key: supplier_perf.target.quality_grade_min, value: "A"}
-    expected_value: "A及以上"
+    formal_spec: {key: supplier_perf.target.quality_grade_min, mechanism: operations_config, initial_default: "A"}
+    expected_value: "运营配置项，初始默认 A及以上"
     verifiable_pattern: '质量评级.{0,20}A及以上'
     priority: normal
     status: deviated
@@ -178,7 +178,7 @@ rules:
     confidence: 0.78
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效目标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '质量评级.{0,20}A及以上' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '质量评级.{0,20}A及以上' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R13
     rule_type: enum

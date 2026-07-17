@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: threshold
     description: 商品库存标签按销量分档——>500热销/>200畅销/≤200现货
-    formal_spec: {key: purchase_center.stock_badge.thresholds, bands: [["hot", 500, null], ["popular", 200, 500], ["instock", 0, 200]]}
-    expected_value: ">500热销/>200畅销/≤200现货"
+    formal_spec: {key: purchase_center.stock_badge.thresholds, mechanism: operations_config, initial_default: {bands: [["hot", 500, null], ["popular", 200, 500], ["instock", 0, 200]]}}
+    expected_value: "运营配置项，初始默认 >500热销/>200畅销/≤200现货"
     verifiable_pattern: '>\s*500\s*热销.*>\s*200\s*畅销.*≤\s*200\s*现货'
     priority: normal
     status: manual_required
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心商品展示, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '>\\s*500\\s*热销.*>\\s*200\\s*畅销.*≤\\s*200\\s*现货' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '>\\s*500\\s*热销.*>\\s*200\\s*畅销.*≤\\s*200\\s*现货' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: condition
@@ -153,8 +153,8 @@ rules:
   - id: R11
     rule_type: threshold
     description: 库存率进度条颜色分档——>60%绿色/20%~60%黄色/<20%红色
-    formal_spec: {key: purchase_center.inventory_ratio.color_bands, bands: [["green", 60, 100], ["yellow", 20, 60], ["red", 0, 20]]}
-    expected_value: ">60%绿/20-60%黄/<20%红"
+    formal_spec: {key: purchase_center.inventory_ratio.color_bands, mechanism: operations_config, initial_default: {bands: [["green", 60, 100], ["yellow", 20, 60], ["red", 0, 20]]}}
+    expected_value: "运营配置项，初始默认 >60%绿/20-60%黄/<20%红"
     verifiable_pattern: '>60%\s*绿色.*20%~60%\s*黄色.*<20%\s*红色'
     priority: normal
     status: manual_required
@@ -163,13 +163,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '>60%\\s*绿色.*20%~60%\\s*黄色.*<20%\\s*红色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '>60%\\s*绿色.*20%~60%\\s*黄色.*<20%\\s*红色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: timing
     description: 已采购库存商品剩余有效期小于30天时显示红色剩余天数预警
-    formal_spec: {key: purchase_center.inventory_expiry_warning.days, operator: "<", value: 30, unit: day}
-    expected_value: "30天"
+    formal_spec: {key: purchase_center.inventory_expiry_warning.days, mechanism: operations_config, initial_default: 30, unit: day}
+    expected_value: "运营配置项，初始默认 30天"
     verifiable_pattern: '剩余有效期\s*<30\s*天的商品显示红色剩余天数'
     priority: normal
     status: deviated
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 采购中心库存, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '剩余有效期\\s*<30\\s*天的商品显示红色剩余天数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '剩余有效期\\s*<30\\s*天的商品显示红色剩余天数' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R13
     rule_type: enum

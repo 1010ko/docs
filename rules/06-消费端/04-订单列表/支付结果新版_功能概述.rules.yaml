@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: timing
     description: 支付结果页每3秒轮询一次localStorage支付结果，最多10次（共30秒），超时按失败处理
-    formal_spec: {key: payment_result.polling.params, interval_seconds: 3, max_attempts: 10}
-    expected_value: "3秒/10次"
+    formal_spec: {key: payment_result.polling.params, mechanism: operations_config, initial_default: {interval_seconds: 3, max_attempts: 10}}
+    expected_value: "运营配置项，初始默认 3秒/10次"
     verifiable_pattern: 'setInterval\(3000|maxPollingAttempts\s*=\s*10'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付结果-轮询, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: formula

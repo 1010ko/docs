@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: timing
     description: 订单确认页15分钟结算会话倒计时，归零自动取消并跳转回商品详情页/首页
-    formal_spec: {key: order_confirm.session_timeout.minutes, operator: "=", value: 15, unit: minute}
-    expected_value: "15"
+    formal_spec: {key: order_confirm.session_timeout.minutes, mechanism: operations_config, initial_default: 15, unit: minute}
+    expected_value: "运营配置项，初始默认 15分钟"
     verifiable_pattern: '15\s*分钟倒计时'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与系统参数 order.timeout.minutes=30分钟（01-平台端/14-系统管理/系统参数_功能概述.rules.yaml#R03）为相近概念但阶段不同（本倒计时发生在订单提交前的结算会话，非已生成订单的未支付超时），建议模式C核对是否需要口径统一说明", cluster: 订单确认-倒计时, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: condition
@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: threshold
     description: 倒计时剩余≤5分钟（300秒）切换橙色警告样式
-    formal_spec: {key: order_confirm.countdown.warning_threshold_seconds, operator: "<=", value: 300}
-    expected_value: "300"
+    formal_spec: {key: order_confirm.countdown.warning_threshold_seconds, mechanism: operations_config, initial_default: 300}
+    expected_value: "运营配置项，初始默认 300秒（5分钟）"
     verifiable_pattern: '剩余.*[≤<=]\s*5\s*分钟.*警告'
     priority: low
     status: deviated
@@ -88,13 +88,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-倒计时, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '剩余.*[≤<=]\\s*5\\s*分钟.*警告' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '剩余.*[≤<=]\\s*5\\s*分钟.*警告' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: 倒计时剩余≤1分钟（60秒）切换红色危险样式并闪烁
-    formal_spec: {key: order_confirm.countdown.danger_threshold_seconds, operator: "<=", value: 60}
-    expected_value: "60"
+    formal_spec: {key: order_confirm.countdown.danger_threshold_seconds, mechanism: operations_config, initial_default: 60}
+    expected_value: "运营配置项，初始默认 60秒（1分钟）"
     verifiable_pattern: '剩余.*[≤<=]\s*1\s*分钟.*危险'
     priority: low
     status: deviated
@@ -103,7 +103,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单确认-倒计时, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '剩余.*[≤<=]\\s*1\\s*分钟.*危险' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '剩余.*[≤<=]\\s*1\\s*分钟.*危险' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: condition

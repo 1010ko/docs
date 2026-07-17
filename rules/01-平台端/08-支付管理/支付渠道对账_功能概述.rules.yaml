@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: timing
     description: 日对账执行时机——T+1上午（默认06:00-09:00），数据范围为前一日00:00-23:59的交易
-    formal_spec: {key: payment.channel_recon.cycle.daily, execute_at: "T+1 06:00-09:00", data_range: "prev_day_00:00-23:59"}
-    expected_value: "T+1 06:00-09:00"
+    formal_spec: {key: payment.channel_recon.cycle.daily, mechanism: operations_config, initial_default: "T+1 06:00-09:00", data_range: "prev_day_00:00-23:59"}
+    expected_value: "运营配置项，初始默认 T+1 06:00-09:00"
     verifiable_pattern: 'T\+1 上午.*06:00-09:00'
     priority: critical
     status: manual_required
@@ -58,7 +58,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账周期, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
@@ -78,8 +78,8 @@ rules:
   - id: R06
     rule_type: threshold
     description: 容差阈值默认±0.01%（每10,000元容许±1元误差），外币容差放宽至±0.05%
-    formal_spec: {key: payment.channel_recon.tolerance.default, value: 0.0001, fx_value: 0.0005}
-    expected_value: "±0.01%（外币±0.05%）"
+    formal_spec: {key: payment.channel_recon.tolerance.default, mechanism: operations_config, initial_default: 0.0001, fx_initial_default: 0.0005}
+    expected_value: "运营配置项，初始默认 ±0.01%（外币±0.05%）"
     verifiable_pattern: '±0\.01%.*±0\.05%'
     priority: critical
     status: manual_required
@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 对账容差规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: formula

@@ -3,8 +3,8 @@ rules:
   - id: R01
     rule_type: threshold
     description: 渠道降级触发条件——响应时间 > 3s 或失败率 > 5%
-    formal_spec: {key: payment.route_channel.degradation.trigger, condition: "response_time_ms > 3000 OR failure_rate > 0.05"}
-    expected_value: "响应时间>3s 或 失败率>5%"
+    formal_spec: {key: payment.route_channel.degradation.trigger, mechanism: operations_config, initial_default: {response_time_ms: 3000, failure_rate: 0.05}}
+    expected_value: "运营配置项，初始默认 响应时间>3s 或 失败率>5%"
     verifiable_pattern: '3s.*5%|响应时间.*>.*3s'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R02
     rule_type: condition
@@ -48,8 +48,8 @@ rules:
   - id: R04
     rule_type: threshold
     description: 渠道健康度评级——响应时间：优秀≤200ms/良好200-500ms/一般500ms-3s/异常>3s
-    formal_spec: {key: payment.route_channel.health.response_time_bands, bands: [["excellent", 0, 200], ["good", 200, 500], ["normal", 500, 3000], ["error", 3000, null]]}
-    expected_value: "≤200ms/200-500ms/500ms-3s/>3s"
+    formal_spec: {key: payment.route_channel.health.response_time_bands, mechanism: operations_config, initial_default: {excellent: [0, 200], good: [200, 500], normal: [500, 3000], error: [3000, null]}}
+    expected_value: "运营配置项，初始默认 ≤200ms/200-500ms/500ms-3s/>3s"
     verifiable_pattern: '200ms.*500ms.*3s'
     priority: critical
     status: manual_required
@@ -58,13 +58,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 渠道健康度, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
     description: 渠道健康度评级——成功率：优秀≥99.5%/良好99%-99.5%/一般95%-99%/异常<95%
-    formal_spec: {key: payment.route_channel.health.success_rate_bands, bands: [["excellent", 0.995, 1], ["good", 0.99, 0.995], ["fair", 0.95, 0.99], ["poor", 0, 0.95]]}
-    expected_value: "≥99.5%/99%-99.5%/95%-99%/<95%"
+    formal_spec: {key: payment.route_channel.health.success_rate_bands, mechanism: operations_config, initial_default: {excellent: [0.995, 1], good: [0.99, 0.995], fair: [0.95, 0.99], poor: [0, 0.95]}}
+    expected_value: "运营配置项，初始默认 ≥99.5%/99%-99.5%/95%-99%/<95%"
     verifiable_pattern: '99\.5%.*99%.*95%'
     priority: critical
     status: manual_required
@@ -73,7 +73,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 同文档8.1状态机以"响应时间>3s或失败率>5%"作为error判定，与本表95%-99.5%分档口径不完全一致，需人工核对是否为同一状态机, cluster: 渠道健康度, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: enum
@@ -183,8 +183,8 @@ rules:
   - id: R13
     rule_type: threshold
     description: 降级条件默认值——超时阈值默认3秒，失败率阈值默认5%，可手动修改
-    formal_spec: {key: payment.route_channel.degradation.default_thresholds, timeout_seconds: 3, failure_rate: 0.05}
-    expected_value: "超时3秒/失败率5%"
+    formal_spec: {key: payment.route_channel.degradation.default_thresholds, mechanism: operations_config, initial_default: {timeout_seconds: 3, failure_rate: 0.05}}
+    expected_value: "运营配置项，初始默认 超时3秒/失败率5%"
     verifiable_pattern: '默认3秒.*默认5%'
     priority: normal
     status: deviated
@@ -193,7 +193,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: payment.route_channel.degradation.trigger, conflict_with: [], preset_violation: null, quality_issue: 与R01同一数值组，此处标注为"默认值可改"而R01为固定判定条件，需确认二者是否为同一参数, cluster: 降级链, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '默认3秒.*默认5%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '默认3秒.*默认5%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
   - id: R14
     rule_type: condition
     description: 渠道状态映射——路由总台聚合态由支付渠道双维状态投影：enabled+healthy→normal；enabled+(degraded|abnormal|offline)→error；disabled→disabled；未接入→unconfigured

@@ -88,7 +88,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则匹配, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '数值1-99，越小优先级越高' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '数值1-99，越小优先级越高' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 判不准：值域1-99是契约还是运营配置项，进异常项等裁决，本轮不改"}
 
   - id: R07
     rule_type: enum
@@ -138,8 +138,8 @@ rules:
   - id: R10
     rule_type: timing
     description: 数字商品即时发货规则——响应超时30秒，超时未响应计入失败并触发重试
-    formal_spec: {key: auto_fulfillment.digital_rule.timeout_seconds, value: 30}
-    expected_value: "30秒"
+    formal_spec: {key: auto_fulfillment.digital_rule.timeout_seconds, mechanism: operations_config, initial_default: 30}
+    expected_value: "运营配置项，初始默认 30秒"
     verifiable_pattern: '响应超时：30秒'
     priority: normal
     status: deviated
@@ -148,13 +148,13 @@ rules:
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则1数字商品, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '响应超时：30秒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '响应超时：30秒' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R11
     rule_type: threshold
     description: 数字商品即时发货规则——失败重试次数3次
-    formal_spec: {key: auto_fulfillment.digital_rule.retry_count, value: 3}
-    expected_value: "3次"
+    formal_spec: {key: auto_fulfillment.digital_rule.retry_count, mechanism: operations_config, initial_default: 3}
+    expected_value: "运营配置项，初始默认 3次"
     verifiable_pattern: '重试次数：3次'
     priority: normal
     status: deviated
@@ -163,13 +163,13 @@ rules:
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则1数字商品, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '重试次数：3次' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '重试次数：3次' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: timing
     description: 卡密商品分批发货规则——卡密保留时间10分钟
-    formal_spec: {key: auto_fulfillment.card_rule.reserve_minutes, value: 10}
-    expected_value: "10分钟"
+    formal_spec: {key: auto_fulfillment.card_rule.reserve_minutes, mechanism: operations_config, initial_default: 10}
+    expected_value: "运营配置项，初始默认 10分钟"
     verifiable_pattern: '卡密保留时间：10分钟'
     priority: critical
     status: manual_required
@@ -178,7 +178,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 规则2卡密商品, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R13
     rule_type: enum
@@ -288,8 +288,8 @@ rules:
   - id: R20
     rule_type: threshold
     description: 履约统计指标预警——当日成功履约率<80%触发预警
-    formal_spec: {key: auto_fulfillment.stats.success_rate_alert, operator: "<", value: 0.8}
-    expected_value: "<80%预警"
+    formal_spec: {key: auto_fulfillment.stats.success_rate_alert, mechanism: operations_config, initial_default: 0.8}
+    expected_value: "运营配置项，初始默认 <80%预警"
     verifiable_pattern: '成功率.{0,10}<80%预警'
     priority: normal
     status: deviated
@@ -298,13 +298,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '成功率.{0,10}<80%预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '成功率.{0,10}<80%预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R21
     rule_type: threshold
     description: 履约统计指标预警——自动化率（自动履约占总履约比例）<60%触发预警
-    formal_spec: {key: auto_fulfillment.stats.automation_rate_alert, operator: "<", value: 0.6}
-    expected_value: "<60%预警"
+    formal_spec: {key: auto_fulfillment.stats.automation_rate_alert, mechanism: operations_config, initial_default: 0.6}
+    expected_value: "运营配置项，初始默认 <60%预警"
     verifiable_pattern: '自动化率.{0,10}<60%预警'
     priority: normal
     status: deviated
@@ -313,13 +313,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '自动化率.{0,10}<60%预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '自动化率.{0,10}<60%预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R22
     rule_type: threshold
     description: 履约统计指标预警——待处理数>100触发预警
-    formal_spec: {key: auto_fulfillment.stats.pending_count_alert, operator: ">", value: 100}
-    expected_value: ">100预警"
+    formal_spec: {key: auto_fulfillment.stats.pending_count_alert, mechanism: operations_config, initial_default: 100}
+    expected_value: "运营配置项，初始默认 >100预警"
     verifiable_pattern: '待处理数.{0,10}>100预警'
     priority: normal
     status: manual_required
@@ -328,13 +328,13 @@ rules:
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '待处理数.{0,10}>100预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '待处理数.{0,10}>100预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R23
     rule_type: threshold
     description: 履约统计指标预警——处理中数量>50触发预警
-    formal_spec: {key: auto_fulfillment.stats.processing_count_alert, operator: ">", value: 50}
-    expected_value: ">50预警"
+    formal_spec: {key: auto_fulfillment.stats.processing_count_alert, mechanism: operations_config, initial_default: 50}
+    expected_value: "运营配置项，初始默认 >50预警"
     verifiable_pattern: '处理中.{0,10}>50预警'
     priority: normal
     status: manual_required
@@ -343,13 +343,13 @@ rules:
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '处理中.{0,10}>50预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '处理中.{0,10}>50预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R24
     rule_type: threshold
     description: 履约统计指标预警——平均处理时长>10分钟触发预警
-    formal_spec: {key: auto_fulfillment.stats.avg_duration_alert_minutes, operator: ">", value: 10}
-    expected_value: ">10min预警"
+    formal_spec: {key: auto_fulfillment.stats.avg_duration_alert_minutes, mechanism: operations_config, initial_default: 10}
+    expected_value: "运营配置项，初始默认 >10min预警"
     verifiable_pattern: '平均处理时长.{0,10}>10min预警'
     priority: normal
     status: manual_required
@@ -358,7 +358,7 @@ rules:
     confidence: 0.82
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约统计预警, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '平均处理时长.{0,10}>10min预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '平均处理时长.{0,10}>10min预警' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R25
     rule_type: condition

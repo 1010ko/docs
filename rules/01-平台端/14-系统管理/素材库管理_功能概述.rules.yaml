@@ -18,8 +18,8 @@ rules:
   - id: R02
     rule_type: threshold
     description: 图片单张文件大小上限10MB
-    formal_spec: {key: material.image.size_max_mb, value: 10}
-    expected_value: "≤10MB"
+    formal_spec: {key: material.image.size_max_mb, mechanism: operations_config, initial_default: 10}
+    expected_value: "运营配置项，初始默认 10MB"
     verifiable_pattern: '图片 \| `image` \| jpg/png/gif/webp/svg \| 单张 ≤ 10MB'
     priority: normal
     status: manual_required
@@ -28,13 +28,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '图片 \\| `image` \\| jpg/png/gif/webp/svg \\| 单张 ≤ 10MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '图片 \\| `image` \\| jpg/png/gif/webp/svg \\| 单张 ≤ 10MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R03
     rule_type: threshold
     description: 视频单个文件大小上限200MB
-    formal_spec: {key: material.video.size_max_mb, value: 200}
-    expected_value: "≤200MB"
+    formal_spec: {key: material.video.size_max_mb, mechanism: operations_config, initial_default: 200}
+    expected_value: "运营配置项，初始默认 200MB"
     verifiable_pattern: '视频 \| `video` \| mp4/mov/webm \| 单个 ≤ 200MB'
     priority: normal
     status: manual_required
@@ -43,13 +43,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '视频 \\| `video` \\| mp4/mov/webm \\| 单个 ≤ 200MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '视频 \\| `video` \\| mp4/mov/webm \\| 单个 ≤ 200MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R04
     rule_type: threshold
     description: 文档单个文件大小上限50MB
-    formal_spec: {key: material.document.size_max_mb, value: 50}
-    expected_value: "≤50MB"
+    formal_spec: {key: material.document.size_max_mb, mechanism: operations_config, initial_default: 50}
+    expected_value: "运营配置项，初始默认 50MB"
     verifiable_pattern: '文档 \| `document` \| pdf/doc/xls/ppt/zip \| 单个 ≤ 50MB'
     priority: normal
     status: manual_required
@@ -58,13 +58,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '文档 \\| `document` \\| pdf/doc/xls/ppt/zip \\| 单个 ≤ 50MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '文档 \\| `document` \\| pdf/doc/xls/ppt/zip \\| 单个 ≤ 50MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R05
     rule_type: threshold
     description: 音频单个文件大小上限20MB
-    formal_spec: {key: material.audio.size_max_mb, value: 20}
-    expected_value: "≤20MB"
+    formal_spec: {key: material.audio.size_max_mb, mechanism: operations_config, initial_default: 20}
+    expected_value: "运营配置项，初始默认 20MB"
     verifiable_pattern: '音频 \| `audio` \| mp3/wav/aac \| 单个 ≤ 20MB'
     priority: normal
     status: manual_required
@@ -73,13 +73,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材类型约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '音频 \\| `audio` \\| mp3/wav/aac \\| 单个 ≤ 20MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE '音频 \\| `audio` \\| mp3/wav/aac \\| 单个 ≤ 20MB' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
     description: 文件夹最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符
-    formal_spec: {key: material.folder.max_depth, value: 3, sibling_max: 200, name_length_range: [1, 50]}
-    expected_value: "最大3级/同级≤200个/名称1-50字符"
+    formal_spec: {key: material.folder.max_depth, mechanism: operations_config, initial_default: 3, sibling_max: {mechanism: operations_config, initial_default: 200}, name_length_range: [1, 50]}
+    expected_value: "层级深度/同级数量：运营配置项，初始默认 3级/200个；名称长度1-50字符不配置化（写死）"
     verifiable_pattern: '最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符'
     priority: normal
     status: deviated
@@ -88,13 +88,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材文件夹约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '最大层级深度3级（根目录算第0级），同级文件夹数量上限200个，文件夹名称长度1-50字符' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
     description: 标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色
-    formal_spec: {key: material.tag.constraints, name_length_range: [1, 20], max_per_material: 20, total_max: 1000, preset_colors: 12}
-    expected_value: "名称1-20字符/单素材≤20标签/总数≤1000/12种预设色"
+    formal_spec: {key: material.tag.constraints, name_length_range: [1, 20], max_per_material: {mechanism: operations_config, initial_default: 20}, total_max: {mechanism: operations_config, initial_default: 1000}, preset_colors: 12}
+    expected_value: "单素材标签数/标签总数：运营配置项，初始默认 20/1000；名称长度1-20字符与12种预设色不配置化（写死）"
     verifiable_pattern: '标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色'
     priority: normal
     status: deviated
@@ -103,13 +103,13 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材标签约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '标签名称长度1-20字符，单个素材最多绑定20个标签，标签总数上限1000个，支持12种预设颜色' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R08
     rule_type: threshold
     description: 版本管理——替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚，版本对比仅限图片类型
-    formal_spec: {key: material.version.retain_max, value: 10, compare_scope: "image_only"}
-    expected_value: "保留最近10个版本，仅图片支持版本对比"
+    formal_spec: {key: material.version.retain_max, mechanism: operations_config, initial_default: 10, compare_scope: "image_only"}
+    expected_value: "保留版本数：运营配置项，初始默认 10个；仅图片支持版本对比"
     verifiable_pattern: '替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）'
     priority: normal
     status: deviated
@@ -118,7 +118,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材版本管理, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '替换文件自动生成新版本，保留最近10个历史版本，支持一键回滚到历史版本，支持版本对比（仅图片类型）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R09
     rule_type: condition
@@ -153,8 +153,8 @@ rules:
   - id: R11
     rule_type: threshold
     description: 回收站规则——软删除后保留30天，超过30天由定时任务自动彻底删除
-    formal_spec: {key: material.recycle_bin.retention_days, value: 30, auto_purge: true}
-    expected_value: "30天后自动彻底删除"
+    formal_spec: {key: material.recycle_bin.retention_days, mechanism: operations_config, initial_default: 30, auto_purge: true}
+    expected_value: "运营配置项，初始默认 30天后自动彻底删除"
     verifiable_pattern: '软删除后保留30天，超过30天由定时任务自动彻底删除'
     priority: normal
     status: deviated
@@ -163,7 +163,7 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材回收站, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '软删除后保留30天，超过30天由定时任务自动彻底删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '软删除后保留30天，超过30天由定时任务自动彻底删除' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R12
     rule_type: condition
@@ -198,8 +198,8 @@ rules:
   - id: R14
     rule_type: threshold
     description: 上传弹窗支持并发上传5个文件，超出排队等待
-    formal_spec: {key: material.upload.concurrent_max, value: 5}
-    expected_value: "并发5个文件"
+    formal_spec: {key: material.upload.concurrent_max, mechanism: operations_config, initial_default: 5}
+    expected_value: "运营配置项，初始默认 并发5个文件"
     verifiable_pattern: '点击"开始上传"后逐个上传，支持并发5个文件，超出排队等待'
     priority: normal
     status: deviated
@@ -208,13 +208,13 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '点击\"开始上传\"后逐个上传，支持并发5个文件，超出排队等待' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '点击\"开始上传\"后逐个上传，支持并发5个文件，超出排队等待' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R15
     rule_type: threshold
     description: URL导入单次最多支持10个URL
-    formal_spec: {key: material.url_import.max_urls, value: 10}
-    expected_value: "≤10个"
+    formal_spec: {key: material.url_import.max_urls, mechanism: operations_config, initial_default: 10}
+    expected_value: "运营配置项，初始默认 10个"
     verifiable_pattern: '支持输入多个URL（单次最多10个）'
     priority: normal
     status: deviated
@@ -223,7 +223,7 @@ rules:
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 素材上传, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '支持输入多个URL（单次最多10个）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '支持输入多个URL（单次最多10个）' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R16
     rule_type: threshold
