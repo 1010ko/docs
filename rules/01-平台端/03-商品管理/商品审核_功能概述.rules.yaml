@@ -2,18 +2,48 @@ prd_source: 01-平台端/03-商品管理/商品审核_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商品（SPU）状态机5态引用视图——权威源=商品列表 9.1（2026-07-16 裁决），本文档仅详展审核环节（pending_review/review_rejected）进出跳迁
-    formal_spec: {key: product.status.enum, allowed: [draft, pending_review, review_rejected, on_sale, off_shelf], authority: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01"}
-    expected_value: "draft/pending_review/review_rejected/on_sale/off_shelf"
-    verifiable_pattern: "draft|pending_review|review_rejected|on_sale|off_shelf"
+    description: 审核状态3态（待审核/审核通过/审核驳回）——独立于商品状态维度，非同一状态机；商品状态3态权威源=商品列表 9.1（代码为权威）
+    formal_spec: {key: product.audit_status.enum, allowed: [pending_review, approved, review_rejected]}
+    expected_value: "pending_review/approved/review_rejected"
+    verifiable_pattern: "pending_review|review_rejected"
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 8.2 状态流转说明, quote: "草稿 | draft | 商品创建后的初始状态 | 供应商/平台运营 | 待审核（提交审核）\n待审核 | pending_review | ...\n审核驳回 | review_rejected | ...\n在售 | on_sale | ...\n已下架 | off_shelf | ..."}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 3.2 审核状态与操作规则, quote: "待审核 | 通过 / 驳回 / 查看详情 | 支持批量通过、批量驳回\n审核通过 | 查看详情 | 不支持\n审核驳回 | 查看详情 / 重新提交 | 不支持"}
     extracted_by: ai
-    confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品列表_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
+    confidence: 0.95
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 修正：原写作「商品状态机5态引用视图」并 duplicate_of 商品列表#R01，实为两个独立维度，已解除重复标记。critical 测试映射机制未接入，人工核验补测试"}
+
+  - id: R13
+    rule_type: condition
+    description: 审核期间商品状态维持draft不变；审核通过后商品状态才转on_shelf；审核驳回不改变商品状态，重新提交仅把审核状态重置回待审核
+    formal_spec: {key: product.audit_status.independent_from_product_status, value: true}
+    expected_value: "true"
+    verifiable_pattern: null
+    priority: critical
+    status: active
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.1 商品状态与审核状态的关系（引用）, quote: "提交审核期间商品状态维持 draft 不变，仅审核状态流转；审核通过后商品状态才由 draft 转为 on_shelf；审核驳回不改变商品状态"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep字符串规则；与商品列表#R12 互为镜像，人工核对两文档一致性"}
+
+  - id: R14
+    rule_type: enum
+    description: "🛑待裁决：审核状态码名 PRD 与真前端不一致——PRD 用 pending_review/review_rejected，platform-front product-review 模块用 pending_audit/rejected"
+    formal_spec: {key: product.audit_status.code_naming, prd: [pending_review, review_rejected], code: [pending_audit, rejected]}
+    expected_value: "待用户裁决"
+    verifiable_pattern: null
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.2 审核环节跳迁, quote: "待审核 | pending_review | 供应商提交审核申请"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: edit}
+    stale_count: 0
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "platform-front/apps/admin/src/views/products/product-review/index.vue:44,76 (pendingAudit/rejected); :196-203 statusColor map (pending_audit/rejected)", verified_at: null, stale_source: null, note: "商品审核模块不在用户指定的「代码为权威」5模块内（那5个是商品列表/商城商品列表/全球化配置/上传策略/存储供应商），故未自行按代码改 PRD。两侧择一或双向映射需用户裁决"}
 
   - id: R02
     rule_type: condition
