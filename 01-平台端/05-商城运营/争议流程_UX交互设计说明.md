@@ -8,8 +8,6 @@
 > **原型版本**: prototype-v2026.07.13
 > **关联文档**:
 > - [商城售后订单_功能概述.md](./商城售后订单_功能概述.md) — 业务功能与状态机定义
-> - [FuloMax_交互设计规范_v2.0.md](../../03-规范文档/03-交互规范/FuloMax_交互设计规范_v2.0.md) — 全局交互规范
-> - [FuloMax_UI设计规范_v3.0.md](../../03-规范文档/02-UI设计规范/FuloMax_UI页面设计规范_v3.0.md) — 视觉设计规范
 > **原型页面**: `prototype/admin/refund-management.html`（列表页）、`prototype/admin/aftersale-order-detail.html`（详情页）
 
 ---
