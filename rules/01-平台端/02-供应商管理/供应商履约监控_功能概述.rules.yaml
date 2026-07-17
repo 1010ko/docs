@@ -122,15 +122,15 @@ rules:
 
   - id: R09
     rule_type: enum
-    description: 订单来源枚举四值（普通订单normal/API订单api/分销订单dist/商户订单merchant）——原「订单类型」更名为「订单来源」，值域不变；该字段与承接供应商的适配器正交，不可互相推导
+    description: 【已废弃】订单来源枚举四值（普通订单normal/API订单api/分销订单dist/商户订单merchant）——2026-07-17 用户裁决整条作废：①该字段与适配器冗余（其 quote 把 normal⇒卡密库、api⇒接口 焊死，正是适配器要消灭的重复维度）；②dist 是 v4.0 已删的分销商端化石。订单类型的权威 = 01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05（按谁买谁付钱分：商城/企业用户/采购/商户）；履约手段看承接供应商的适配器声明的库存来源（本文件#R06），不在订单上另挂字段
     formal_spec: {key: fulfillment.order.source, allowed: [normal, api, dist, merchant], renamed_from: 订单类型, orthogonal_to: adapter}
     expected_value: "normal|api|dist|merchant"
     verifiable_pattern: 'normal|api|dist|merchant'
     priority: normal
-    status: pending
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 3.2 订单来源与履约手段, quote: "普通订单 | normal | 发卡密 / 人工履约 | 库存来源=卡密库……API 订单 | api | 调用接口 + 回调追踪 | 库存来源=接口……分销订单 | dist | 分销渠道履约 | 按承接供应商的库存来源……商户订单 | merchant | 商户端履约 | 按承接供应商的库存来源"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "⚠️ 同名异义风险：本枚举的 api 值与「库存来源=接口」高度相关但非同一维度——3.2 表把 normal↔卡密库、api↔接口 一一对应，却又对 dist/merchant 写「按承接供应商的库存来源」，即『订单来源』究竟是订单渠道属性还是履约手段的马甲，md 未澄清；若前者，则 normal 订单也可能由接口类供应商承接，表中的一一对应即失效", cluster: 履约订单来源, suggested_action: edit}
     stale_count: 0
-    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：3.2 表在 84cbb04 前即存在（原名订单类型）但从未抽规则，本次随该表改写补抽；quality_issue 的维度混淆需裁决后再定 active"}
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 用户裁决【整条作废】。本条系本轮增量重审从 3.2 表补抽的 pending（该表 84cbb04 前即存在、原名『订单类型』、从未抽过规则），抽出后即暴露两处硬伤，用户裁定不修不留、整条毙掉：\n① 【与适配器冗余】quote 原文把 normal⇒『库存来源=卡密库』、api⇒『库存来源=接口』一一焊死，却又对 dist/merchant 写『按承接供应商的库存来源』——两种口径不可能同时成立。若『订单来源』真是订单渠道属性，则 normal 订单完全可能由接口类供应商承接，前两行的对应即失效；若它是履约手段的马甲，则它与适配器就是同一件事的两个字段，正是本轮适配器返工要消灭的那类冗余。用户同批裁决删除《订单管理》「API订单」统计卡，同一理由。\n② 【dist 是化石】『分销订单』随分销商端在 v4.0 整端删除（00-PRD总览.md:842 版本记录：『删除区域代理端』『删除冗余文档：…分销商订单管理、分销商端采购订单…』『适用范围从5端→4端（移除 Agent）』），本条把已删概念重新抽成了规则。注意勿与 01-平台端/05-商城运营/用户管理_功能概述.rules.yaml#R02 的 distribution_activity 混淆——那是『用户从分销活动注册来』的获客渠道，与订单类型同名异义，不受本裁决影响。\n取代：订单类型权威 = 01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05（按谁买谁付钱分：商城/企业用户/采购/商户）；履约手段 = 承接供应商适配器声明的库存来源（本文件#R06），不在订单上另挂字段。\n遗留（另开处理，不在本裁决范围）：工作台_功能概述.md:44/186 订单趋势图仍含『分销订单』数据集、数字报表_功能概述.md:89/122 仍有『商城分销』分析——同属 v4.0 已删端的图表残留。"}
