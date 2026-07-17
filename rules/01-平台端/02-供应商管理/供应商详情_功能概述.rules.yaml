@@ -59,3 +59,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商详情交互, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE 'supplier-form\\.html.{0,10}id' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+
+  - id: R05
+    rule_type: condition
+    description: 供应商详情「供货目录」Tab 为只读展示——不提供新增供货项入口；供货项创建入口只在平台端「供货目录」模块（权威=供货目录#R04 仅平台可创建）
+    formal_spec: {key: supplier.detail.supply_catalog_tab.readonly, value: true, create_entry_forbidden: true, create_entry_location: "01-平台端/02-供应商管理/供货目录", authority: "01-平台端/02-供应商管理/供货目录_功能概述.rules.yaml#R04"}
+    expected_value: "Tab 只读，无新增入口"
+    verifiable_pattern: '供货目录.{0,20}(只读|不提供新增)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商详情_功能概述.md, section: 5.1 供应商详情展示, quote: "\\[WHEN 管理员切换至\"供货目录\"Tab] 系统 SHALL 展示该供应商的供货项列表，且不提供新增供货项入口（创建入口只在平台端「供货目录」模块）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项创建权力, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增：合并裁决在本文档 md 明确了「创建入口唯一落位」，但本文件既有 4 条规则未覆盖该入口约束（供货目录#R04 管的是「供应商不能建」，本条管的是「平台侧入口只在供货目录模块」，非重复）"}

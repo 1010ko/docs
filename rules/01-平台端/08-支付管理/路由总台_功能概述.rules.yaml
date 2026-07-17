@@ -142,13 +142,13 @@ rules:
     expected_value: "0-100，精度0.01%"
     verifiable_pattern: '0-100.*精度0\.01%'
     priority: normal
-    status: deviated
-    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "手续费率 | 数字输入 | ✅ | 百分比，0-100，精度0.01%，如：0.60"}
+    status: stale
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗（该节已被 2026-07-17 裁决判为错误描述）, quote: "手续费率 | 数字输入 | ✅ | 百分比，0-100，精度0.01%，如：0.60"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
-    stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '0-100.*精度0\\.01%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    stale_count: 1
+    verification: {method: "grep_match", command: "grep -rnE '0-100.*精度0\\.01%' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-17 增量重审标 stale：本规则源自 md 7.5.1「新增支付方式弹窗」，该节已被同文档 10.2.4 的 2026-07-17 裁决明确推翻——『本模块不创建支付方式，只把已有的方式绑定到国家』『不录入方式名称/编码/类型，更不录入费率』『费率随渠道走，不随方式走』。取代者：R09（真实现 AddCountryMethodRequest{countryCode, platformMethod} 仅两字段）；手续费率归支付渠道模块。md 7.5.1 原文未随裁决删除（裁决只改了 10.2.4），属残留待清理——见异常项"}
 
   - id: R11
     rule_type: threshold
@@ -157,13 +157,13 @@ rules:
     expected_value: "1-99，默认1"
     verifiable_pattern: '1-99.*默认1'
     priority: normal
-    status: deviated
-    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗, quote: "排序优先级 | 数字输入 | ❌ | 1-99，数字越小越优先，默认1"}
+    status: stale
+    source: {file: 01-平台端/08-支付管理/路由总台_功能概述.md, section: 7.5.1 新增支付方式弹窗（该节已被 2026-07-17 裁决判为错误描述）, quote: "排序优先级 | 数字输入 | ❌ | 1-99，数字越小越优先，默认1"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
-    stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '1-99.*默认1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/08-支付管理/支付方式_功能概述.rules.yaml#R10"], preset_violation: null, quality_issue: null, cluster: 支付方式表单校验, suggested_action: accept}
+    stale_count: 1
+    verification: {method: "grep_match", command: "grep -rnE '1-99.*默认1' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-17 增量重审标 stale：本规则源自 md 7.5.1「新增支付方式弹窗」，该节已被同文档 10.2.4 的 2026-07-17 裁决推翻（本模块不创建支付方式）。且『排序优先级』属支付方式模块字段，其值域已由 1-99 改为 1-999——取代者 01-平台端/08-支付管理/支付方式_功能概述.rules.yaml#R10。md 7.5.1 原文未随裁决删除，属残留待清理——见异常项"}
 
   - id: R12
     rule_type: threshold

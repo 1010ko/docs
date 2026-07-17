@@ -71,7 +71,7 @@ rules:
     verifiable_pattern: 'batchAudit.*skip|跳过.*待审核'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的商品，并在提示中说明跳过数量。"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的申请，并在提示中说明跳过数量。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量审核, suggested_action: accept}
@@ -101,7 +101,7 @@ rules:
     verifiable_pattern: 'reject.*count|驳回.*次数'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改商品信息 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改变更申请 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核驳回, suggested_action: accept}
@@ -137,3 +137,33 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 跨文档残留：商品列表 9.1 状态表中 draft→在售 的触发条件仍写作「审核通过 / 执行上架操作」，与本条冲突；因该节属用户指定「代码为权威」保护内容，本轮未改动，待用户裁决", cluster: 审核对象, suggested_action: accept}
     stale_count: 0
     verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增。人工核验：平台创建商品/供货项的接口不得写入审核队列"}
+
+  - id: R17
+    rule_type: condition
+    description: 同类型申请互斥——同一供货项同一审核类型同时最多存在 1 条待审核申请；该期间供应商端对应操作按钮置灰
+    formal_spec: {key: product_audit.pending_request.uniqueness, unique_key: [supply_item_id, audit_type], max_pending: 1, on_violation: "供应商端按钮置灰（阻止提交）"}
+    expected_value: "同一供货项+同一审核类型 最多1条待审核"
+    verifiable_pattern: '同类型.{0,10}互斥|pending.{0,20}unique'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "同类型申请互斥：同一供货项同一审核类型同时最多存在 1 条待审核申请；供应商端对应操作按钮在此期间置灰。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核队列约束, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增：随审核对象重定义（只审供应商发起的变更）新增的队列唯一性约束，原库未覆盖。跨端影响：供应商端「我的供货项」按钮置灰逻辑需同步（边界外）"}
+
+  - id: R18
+    rule_type: condition
+    description: 审核期间供货项被平台移除/停用时，其关联的待审核变更申请自动失效并通知供应商
+    formal_spec: {key: product_audit.pending_request.auto_invalidate, trigger: "supply_item removed OR supply_item disabled by platform", action: [invalidate_pending_request, notify_supplier]}
+    expected_value: "供货项失效则待审核申请自动失效并通知"
+    verifiable_pattern: '待审核.{0,20}失效|auto.{0,10}invalidate'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "供货项失效：审核期间供货项被平台移除/停用时，关联的待审核变更申请自动失效并通知供应商。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「停用」的落点待明确：供货目录 9.1 供货项状态只有 active/inactive（下架），并无「停用」态；此处「移除/停用」需裁决是指 供货项下架 还是 所属供应商 inactive/terminated", cluster: 审核队列约束, suggested_action: edit}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增：原库未覆盖的审核申请生命周期约束"}

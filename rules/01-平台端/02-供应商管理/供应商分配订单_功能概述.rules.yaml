@@ -134,3 +134,63 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配并发控制, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+
+  - id: R10
+    rule_type: condition
+    description: 适配器不影响候选资格与排序，仅决定分配成功后的履约手段——库存来源=接口 与 库存来源=卡密库 的供货项在候选池中平等参与同一套排序，不因适配器区分处理路径
+    formal_spec: {key: supplier.allocation.adapter_neutrality, adapter_affects: [fulfillment_means], adapter_not_affects: [candidate_eligibility, sort_order, fulfillment_rate_metric], applies_to: "全部适配器"}
+    expected_value: "适配器只决定履约手段，不决定候选资格与排序"
+    verifiable_pattern: 'adapter|inventory_source'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 1.1 功能定位（覆盖全部供应商）/ 7.6 需求（EARS格式）, quote: "候选中同时包含 库存来源=接口 与 库存来源=卡密库 的供货项，二者在候选池中平等参与排序，不因适配器区分处理路径。库存来源只决定分配成功后的履约手段（接口 调接口 / 卡密库 发卡密），不改变分配流程。……适配器 | 该供货项所属供应商的适配器名称（如 manual / xxx-api，候选后端下发）；仅影响履约手段，不影响候选资格与排序"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 供货映射_功能概述.rules.yaml#R01（映射可来自不同适配器）/#R05（排序）/#R06（六判据）相关但非重复——该三条各自定义基数/排序/判据，本条定义『适配器中立』这一横切不变式，是本次返工的核心裁决点，md 正文三处重申", cluster: 订单分配适配器中立, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：cc94f1d 已改 md 未落此规则。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R11
+    rule_type: condition
+    description: 不可分配的候选默认从候选卡片列表隐藏；管理员可勾选"显示不可分配的候选"查看，此时置灰禁选并标注未满足的判据（如"供应商已熔断"/"接口连接失效"/"供货项已下架"/"已达日限量"）
+    formal_spec: {key: supplier.allocation.ineligible_candidate.display, default: hidden, toggle: "显示不可分配的候选", when_shown: {disabled: true, annotate_reason: true}, reason_source: "供货映射_功能概述.md 3.4 六判据"}
+    expected_value: "默认隐藏，可勾选显示（置灰+标注原因）"
+    verifiable_pattern: '(hidden|隐藏).{0,30}不可分配'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 3.3 供应商候选筛选逻辑, quote: "不可分配的候选：默认从候选卡片列表中隐藏；管理员可勾选\"显示不可分配的候选\"查看（置灰禁选，并标注未满足的判据，如\"供应商已熔断\"\"接口连接失效\"），用于人工判断为何该订单分配失败。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "标注文案为平台端管理文案，若纳入 P01 多语言口径需配置化——本条只约束『置灰+标注原因』行为，不锁定字面量", cluster: 订单分配库存门禁, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）"}
+
+  - id: R12
+    rule_type: condition
+    description: 某平台SKU 无任何生效映射时，系统展示空候选并提示前往「供货映射」配置供货来源（订单不得静默失败）
+    formal_spec: {key: supplier.allocation.no_mapping.empty_candidates, condition: "count(active mappings for platform_sku) == 0", action: "展示空候选 + 提示配置供货映射"}
+    expected_value: "无生效映射 → 空候选 + 引导提示"
+    verifiable_pattern: '(空候选|empty).{0,30}(映射|mapping)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.6 需求（EARS格式）, quote: "某平台SKU 无任何生效映射，THEN 系统 SHALL 展示空候选并提示\"该商品尚未配置供货映射，请先在「供货映射」配置供货来源\"。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "提示文案为平台端管理文案，P01 多语言口径下应配置化，本条不锁定字面量", cluster: 订单分配空态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）"}
+
+  - id: R13
+    rule_type: condition
+    description: 管理员选择的候选并非优先级最小的可分配候选时，该覆盖选择须在分配说明中留痕（人工介入留痕）
+    formal_spec: {key: supplier.allocation.override_selection.audit_note, condition: "selected.priority != min(eligible.priority)", action: "记录于分配说明", actor: 待裁决}
+    expected_value: "覆盖选择 → 分配说明留痕"
+    verifiable_pattern: '(override|覆盖选择).{0,30}(留痕|note)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.4 分配供应商弹窗 / 7.6 需求（EARS格式）, quote: "管理员可覆盖选择其他候选（人工介入的意义），覆盖选择时需在分配说明中留痕。……管理员选择的候选并非优先级最小的可分配候选，THEN 系统 SHALL 在分配说明中记录该覆盖选择（人工介入留痕）。"}
+    extracted_by: ai
+    confidence: 0.7
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["R08"], preset_violation: null, quality_issue: "🛑 与本文件#R08 打架且 md 自身两处表述不一致：正文『覆盖选择时需在分配说明中留痕』读作【管理员必须填写】，EARS『系统 SHALL 在分配说明中记录』读作【系统自动写入】；#R08 则规定分配说明选填、不填也可提交。三者不能同时成立，formal_spec.actor 留空待裁", cluster: 订单分配弹窗字段, suggested_action: edit}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：落 pending 待裁，禁在裁决前自行选一种解读（硬原则7：裁决前禁改任何一边）"}

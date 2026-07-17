@@ -53,7 +53,7 @@ rules:
     verifiable_pattern: 'cancel.*pending|取消.*待支付'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.4.6 操作按钮（按状态动态显示）, quote: "待支付 | 取消订单、添加备注\n已支付 | 手动完成、取消订单、添加备注"}
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.4.6 操作按钮（按状态动态显示）, quote: "待支付 | 取消订单、添加备注\n已支付 | 手动完成、添加备注（已支付不可直接取消——2026-07-16 裁决与 7.6 操作矩阵统一，退单走售后/退款流程）\n发放中 | 手动完成、添加备注\n待完成 | 手动完成、添加备注（不等 T+1，运营可直接置为已完成）\n已完成 | 添加备注、打印订单\n已取消 | 无操作（显示已取消提示）"}
     extracted_by: ai
     confidence: 0.7
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单取消, suggested_action: accept}
@@ -89,3 +89,63 @@ rules:
     ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "有意的双向镜像规则（两端文档各写一份互相引用），非重复缺陷；用户 2026-07-17 裁决的平台端6态清单未含争议中/退款中/已退款，按『由售后模块管理、有意不入商城订单状态机』处理，若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+
+  - id: R07
+    rule_type: timing
+    description: 「待完成」订单 T+1 自动完成——消费者确认到账，或订单处于 pending_complete 超过 24 小时(T+1) 未操作，系统自动置为 completed
+    formal_spec: {key: mall_order.pending_complete.auto_complete_timeout, event: "order.status==pending_complete", within: 24, unit: hour, then: "status=completed", manual_trigger: 消费者确认到账}
+    expected_value: "24小时(T+1)自动完成"
+    verifiable_pattern: 'pending_complete.*24.*completed|T\+1.*自动完成'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.6 需求（EARS格式）, quote: "\\[WHEN 消费者确认到账 或 订单处于「待完成」超过24小时(T+1)] 系统 SHALL 将商城订单状态置为「已完成」(`completed`)，消费端同步展示为「已完成」。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "06-消费端/04-订单列表/订单列表_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "与消费端 R03「双触发完成逻辑」同一 24 小时口径，但两端起点态不同（平台 pending_complete vs 消费端 delivered），按 R06 视角差映射二者指同一时刻，非重复缺陷；待人工确认是否合并为单一权威规则", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}
+
+  - id: R08
+    rule_type: condition
+    description: 供应商完成卡密发放触发状态跃迁——商城订单由「发放中」(processing) 置为「待完成」(pending_complete)，消费端同步展示为「已发货」(delivered)
+    formal_spec: {key: mall_order.status.transition.card_issued, from: processing, to: pending_complete, trigger: 供应商完成卡密发放, consumer_projection: delivered}
+    expected_value: "processing → pending_complete（消费端 delivered）"
+    verifiable_pattern: 'processing.*pending_complete'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.6 需求（EARS格式）, quote: "\\[WHEN 供应商完成卡密发放] 系统 SHALL 将商城订单状态由「发放中」(`processing`) 置为「待完成」(`pending_complete`)，消费端同步展示为「已发货」(`delivered`)。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}
+
+  - id: R09
+    rule_type: condition
+    description: 管理员对「待完成」订单点击「手动完成」——不等待 T+1 直接置为 completed，并记录操作日志
+    formal_spec: {key: mall_order.manual_complete, allowed_from: [pending_complete], to: completed, bypass_timeout: true, audit_log_required: true}
+    expected_value: "待完成 → 已完成（跳过 T+1，记日志）"
+    verifiable_pattern: '手动完成|manualComplete'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 7.6 需求（EARS格式）, quote: "\\[WHEN 管理员在「待完成」订单点击「手动完成」] 系统 SHALL 不等待 T+1 直接将订单状态置为「已完成」，并记录操作日志。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "7.6 EARS 只写「待完成」可手动完成，但 7.4.6 操作按钮矩阵中「已支付」「发放中」也列出「手动完成」——allowed_from 是否应含 paid/processing 待裁决，本规则暂按 7.6 EARS 字面只收 pending_complete", cluster: 订单状态机, suggested_action: edit}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}
+
+  - id: R10
+    rule_type: data_flow
+    description: 履约13态 → 商城6态 聚合映射（三层映射表的下半段，上半段6↔8见R06）——wait_pay→pending；unassigned/pending_cfm/reallocate/fulfill_failed→paid；assigned/shipped→processing；pending_cpt→pending_complete；completed/completed_abnormal→completed；cancelled→cancelled；refunding/refunded→不进商城状态机（归售后模块）
+    formal_spec: {key: mall_order.fulfillment_to_platform.mapping, source_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R01", target_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02", mapping: {wait_pay: pending, unassigned: paid, pending_cfm: paid, assigned: processing, shipped: processing, pending_cpt: pending_complete, completed: completed, reallocate: paid, fulfill_failed: paid, completed_abnormal: completed, cancelled: cancelled}, unmapped: [refunding, refunded], unmapped_owner: 商城售后订单}
+    expected_value: "13态聚合为6态；refunding/refunded 归售后模块不入商城状态机"
+    verifiable_pattern: '`pending_cpt` \| \*\*待完成 `pending_complete`\*\*'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 履约 13 态 → 商城 6 态 → 消费端 8 态 三层映射, quote: "`wait_pay` | 待支付 `pending` | 待付款 | `pending_payment` | 支付、取消\n`unassigned` | 已支付 `paid` | ……\n`assigned` | 发放中 `processing` | ……\n`pending_cpt` | **待完成 `pending_complete`** | **已发货** | `delivered` | 确认到账（→ `completed`）\n……\n`refunding` | —（归售后模块） | 退款中 | `refunding` | 查看\n履约层 `assigned` / `shipped`（卡密未交付消费者）归入商城「发放中」……履约层 `pending_cpt`（卡密已发放待确认）= 商城「待完成」= 消费端「已发货」。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "映射源用简写码 pending_cfm/pending_cpt/reallocate，与权威源 01-平台端/09-订单风控 的全称码不一致（md 9 节自述『已知码名不一致，待裁决』）；码名统一前本规则的 key 值域随 md 简写码", cluster: 订单状态机, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}

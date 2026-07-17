@@ -194,3 +194,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 供应商管理#R22（config schema 驱动）为同一机制的表单侧落位，非重复——#R22 定义 schema 契约，本条定义表单渲染与切换行为", cluster: 供应商表单联动逻辑, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增：取代作废的#R08/#R09/#R11（原两组条件区）。⚠️ 策略反转点：切换适配器【清空】config，与原#R09『切换保留不清空』相反，实施时勿沿用旧行为。⚠️ bool→开关、url→格式校验 是本 PRD 补齐：真项目 storage-provider 原型侧只按 secret 布尔二分渲染控件（type 的 bool/url 未差异化，is_public 的 bool 被渲染成文本框），属其缺口。适配器创建后不可改的实现方式对齐 storage-provider：靠 UpdateRequest 结构上无该字段（非断言式校验），UI 置灰只是呼应。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R14
+    rule_type: condition
+    description: 连接测试的表单侧契约——仅所选适配器 库存来源=接口 时在 config 区展示「测试连接」按钮（=卡密库 时不展示，该操作不适用）；点击后先校验 config 必填项，通过后发起测试并将连接状态置"连接中"，成功→展示"连接成功"并置"正常"，失败→展示"连接失败：<原因>"并置"失败"；库存来源=接口 的供应商保存成功且未测过 → 连接状态初始化为"待连接"
+    formal_spec: {key: supplier.form.connection_test, button_visible_when: "adapter.inventory_source == interface", precheck: "config required 字段校验通过", on_start: "connection_status = connecting", on_success: "connection_status = normal", on_failure: "connection_status = failed", on_save_untested: "connection_status = pending", state_machine_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R11"}
+    expected_value: "仅接口类展示；测试前校验必填；结果驱动连接状态"
+    verifiable_pattern: '(test.{0,10}connection|测试连接)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商表单_功能概述.md, section: 5.2c 连接测试, quote: "所选适配器 库存来源=接口，THEN 系统 SHALL 在 config 区展示\"测试连接\"按钮……所选适配器 库存来源=卡密库，THEN 系统 SHALL 不展示\"测试连接\"按钮（该操作不适用）……管理员点击\"测试连接\"，THEN 系统 SHALL 先校验 config 区必填项，通过后发起连接测试并将连接状态置为\"连接中\"……库存来源=接口 的供应商保存成功且未进行过连接测试，THEN 系统 SHALL 将其连接状态初始化为\"待连接\""}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 供应商管理#R11（连接状态7态机）/#R24（库存来源派生 test_connection_available）相关但非重复——#R11 定义状态与转换、#R24 定义该能力是否存在，本条定义表单侧触发时序与前置校验（『测试前先校验 config 必填项』为本条独有，他处未约束）", cluster: 供应商表单连接测试, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：md 5.2c 为 cc94f1d 新增整节，规则库未跟"}

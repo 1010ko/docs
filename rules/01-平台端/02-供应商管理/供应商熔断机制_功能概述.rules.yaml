@@ -209,3 +209,33 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R01", conflict_with: [], preset_violation: null, quality_issue: "评分与权重数值复用供应商管理文档的supplier.rating.S~D分级（见该文件R01-R05），本条仅新增\"熔断状态\"关联列，非完全重复", cluster: 熔断健康评分联动, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-16 扫描修复：3.6五级评级熔断关联表随裁决废弃——评级(九级,供应商管理#R10)只影响分配权重，熔断联动以健康态80/50判定线(供应商管理#R08)为权威；duplicate_of原带『(评分/权重部分)』尾缀已规范化，且目标R01已rejected(双双废弃自洽)"}
+
+  - id: R15
+    rule_type: condition
+    description: 熔断域无差别覆盖全部适配器的供应商——熔断阈值、熔断等级、半开探测、恢复策略按同一套规则执行，不因适配器豁免；库存来源=接口 的供应商即使连接状态=正常，履约失败率达阈值照常熔断（连接状态是分配前置校验，不构成熔断豁免）；3.7.6 等级差异化阈值依据月流水，与适配器无关
+    formal_spec: {key: supplier.fuse.adapter_agnostic_coverage, applies_to: 全部适配器, same_for_all: [thresholds, levels, half_open_probe, recovery_strategy], exemption: none, connection_status_is_not_exemption: true, connection_status_role: dispatch_precheck, fuse_driven_by: [failure_rate, response_time, consecutive_failures], tier_adjustment_basis: monthly_revenue}
+    expected_value: "全部适配器同一套熔断规则；连接正常≠熔断豁免"
+    verifiable_pattern: '(breaker|熔断).{0,40}(adapter|适配器)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 1.1 背景（覆盖全部供应商，与适配器无关）/ 7.6 需求（EARS格式）, quote: "本模块无差别覆盖平台的每一个供应商——无论其适配器的库存来源是接口还是卡密库，同样会被熔断、被降权，熔断阈值、熔断等级、半开探测、恢复策略按同一套规则执行，不因适配器而豁免或另算。……连接状态 ≠ 熔断，别拿前者当后者用……接口连得上、但履约老失败的供应商，照样熔断。……库存来源=接口 的供应商 连接状态=正常 但其履约失败率达到熔断阈值 THEN 系统 SHALL 照常触发熔断（连接状态是分配前置校验，不构成熔断豁免）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 供应商管理#R26（治理全覆盖）/ 履约监控#R07（监控口径全覆盖）为同一横切裁决的三侧落位，各自约束不同域，非重复；与 供应商管理#R13/供货映射#R06 的关系是『熔断产出健康态 → 该二条消费健康态』，不是重复", cluster: 治理全覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：本条是本次供应商体系合并的核心治理缺口关闭点（原上游体系供应商只有连接状态、无熔断）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R16
+    rule_type: data_flow
+    description: 熔断后订单去向=按《供货映射》优先级顺延（取代已废弃的"自动切换到备选供应商"，见本文件#R03）——供应商健康态=breaker 时其名下全部映射变为不可分配，分配引擎按优先级升序顺延至该平台SKU 下一档可分配映射；顺延不区分适配器；该SKU 全部映射均不可分配时订单置"分配失败"交《供应商分配订单》人工处理；三级熔断额外召回已分配未履约订单重走该流程
+    formal_spec: {key: supplier.fuse.order_fallthrough, source: "supplier.health_status == breaker", sink: "next eligible mapping by priority ASC", authority: "供货映射_功能概述.md 3.4/3.5", adapter_agnostic: true, exhausted_action: "订单置分配失败 → 供应商分配订单人工处理", level3_extra: recall_unfulfilled_orders, single_point_risk: "某平台SKU 仅1档映射时无处顺延，直接分配失败", replaces: "本文件#R03（自动切换到备选供应商）"}
+    expected_value: "breaker → 按映射优先级顺延；无档可顺延 → 分配失败"
+    verifiable_pattern: '(fallthrough|顺延).{0,30}(priority|优先级)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商熔断机制_功能概述.md, section: 3.8 熔断后的订单去向：按供货映射优先级顺延 / 7.6 需求（EARS格式）, quote: "原「自动切换到备选供应商」的表述已废弃——\"备选供应商\"是《供应商关联》主/备二档模型的遗留词，该模型已收敛为《供货映射》的通用优先级（主=0、备=1）。……1. 该供应商名下的全部映射在《供货映射》3.4 判据下变为不可分配；2. 分配引擎按优先级升序顺延至该平台SKU 下的下一档可分配映射（见《供货映射》3.5）；3. 顺延不区分适配器……4. 该平台SKU 下全部映射均不可分配时，订单置为\"分配失败\"，交《供应商分配订单》人工处理；5. 三级熔断额外召回已分配未履约订单重新走上述流程"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "取代本文件#R03（已 rejected，2026-07-16 裁决 3.1 整节废弃）；与 供货映射#R05（排序）/#R07（日限量顺延）同指顺延机制的不同触发源（熔断 vs 日限量），共用同一套优先级排序，非重复", cluster: 熔断订单顺延, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：md 3.8 为 cc94f1d 新增整节，规则库未跟。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}

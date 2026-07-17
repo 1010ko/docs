@@ -104,3 +104,33 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项生效规则, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：审核范围收窄——只审供应商发起的变更，不审新品上架（见本文件#R05）。审核动作落位在《商品管理/商品审核》（该文档边界外，由商品域 agent 同步）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R08
+    rule_type: condition
+    description: 接口拉取以「供应商编码 + API码」为幂等键——已存在则更新，不重复创建
+    formal_spec: {key: supply_item.api_sync.idempotency_key, value: [supplier_code, api_code], on_exists: update, on_absent: create}
+    expected_value: "供应商编码+API码 幂等"
+    verifiable_pattern: '幂等|idempot'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 8.3 并发与幂等性, quote: "幂等性保证：提交按钮点击后立即禁用，防止重复提交；接口拉取以「供应商编码 + API码」为幂等键——已存在则更新，不重复创建。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项入库方式, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增：合并裁决时 #R06 只覆盖了入库方式枚举，未落幂等键。与 供货映射#R15（映射唯一键 平台SKU+供货项）为不同实体的幂等约束，非重复"}
+
+  - id: R09
+    rule_type: condition
+    description: 新增供货项弹窗中「API码」为条件字段——仅当所选供应商 库存来源=接口 时显示并必填；库存来源=卡密库 时隐藏且不校验
+    formal_spec: {key: supply_item.form.api_code.conditional_required, condition: "adapter.inventory_source == interface", when_true: {visible: true, required: true}, when_false: {visible: false, validated: false}}
+    expected_value: "库存来源=接口→显示必填；=卡密库→隐藏不校验"
+    verifiable_pattern: 'api_?code.{0,30}(required|必填)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 7.5 需求（EARS格式）, quote: "\\[WHEN 管理员在新增弹窗选择了 库存来源=接口 的供应商] 系统 SHALL 显示并必填\"API码\"字段。……\\[WHEN 管理员在新增弹窗选择了 库存来源=卡密库 的供应商] 系统 SHALL 隐藏\"API码\"字段且不校验。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项表单校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增：本文件既有规则只覆盖 API状态（#R02）与入库方式（#R06），未覆盖新增弹窗的 API码 条件必填。库存来源派生口径见 供应商管理#R24"}

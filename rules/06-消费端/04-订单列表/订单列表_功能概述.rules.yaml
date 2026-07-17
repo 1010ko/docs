@@ -83,10 +83,10 @@ rules:
     verifiable_pattern: 'card_invalid.*wrong_product.*amount_error.*other'
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（9节）选择争议类型（6选1）\n（10.2节）争议类型选择：radio + chip样式，6种争议类型带emoji图标"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（10.2节）争议类型选择：radio + chip样式，4种争议类型带emoji图标（与3.5节\"4选1\"一致——原\"6种\"无对应枚举定义系笔误，2026-07-16 修正），选中态 `.active` 金色高亮\n（9节，残留未修）选择争议类型（6选1）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表争议, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "md 9 节业务流程图仍写「选择争议类型（6选1）」，2026-07-16 的『6→4 笔误修正』只落到 10.2 节未落到 9 节，属残留自相矛盾——本规则按 3.5/7/10.2 三处一致的 4 选 1 为准；9 节残留见异常项", cluster: 消费端订单列表争议, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
@@ -164,3 +164,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "用户 2026-07-17 裁决的平台端6态清单未含争议中/退款中/已退款，本规则按『由售后模块管理、有意不入商城订单状态机』处理（依据平台端文档 1.1/3.1/10 节多处『售后订单已迁移至商城售后订单管理模块独立管理』），若实为遗漏需另行裁决", cluster: 跨端订单状态映射, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+
+  - id: R12
+    rule_type: condition
+    description: dispute/refunding/refunded 三态不单独设 Tab——dispute 订单若落在当前 Tab 切片下，在 Tab 角标位显示红色「!」提示徽标（CSS 类 .tab-badge）；refunding/refunded 无徽标，仅在「全部订单」Tab 中展示
+    formal_spec: {key: consumer.order_list.tab.dispute_states_display, no_dedicated_tab: [dispute, refunding, refunded], dispute_badge: {selector: ".tab-badge", text: "!", color: red, condition: 当前Tab切片下存在dispute订单}, refunding_refunded_visible_in: [all]}
+    expected_value: "三态无独立Tab；dispute 有红色!徽标；refunding/refunded 仅在全部订单可见"
+    verifiable_pattern: 'tab-badge'
+    priority: normal
+    status: pending
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.3 Tab状态映射（争议状态注记）, quote: "**争议状态**：`dispute` 状态订单未单独设 Tab，但若当前 Tab 切片下存在 `dispute` 订单，会在 Tab 角标位置显示红色 `!` 提示徽标（CSS 类 `.tab-badge`）。`refunding` / `refunded` 同样不单独设 Tab，仅在\"全部订单\"中展示。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 R04 部分重叠：R04 的 description 已述『dispute/refunding/refunded 不单独设Tab，仅在全部订单展示』，但其 formal_spec.tabs 只列 5 个 Tab 的过滤条件，未把该口径结构化，且『dispute 红色!徽标 .tab-badge』全库无任何规则覆盖。本规则把这半段补成机器可比对形态。可选处理：①保留本规则与 R04 互补；②并入 R04.formal_spec 后废弃本条。倾向②（同一 Tab 契约不宜拆两处），待人工裁决", cluster: 消费端订单列表Tab, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；待核验"}

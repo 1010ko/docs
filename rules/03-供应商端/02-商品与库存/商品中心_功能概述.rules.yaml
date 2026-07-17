@@ -213,3 +213,48 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "载体页面（商品发布三步向导）已废弃，规则无适用对象；铁律①④本身不因本次改动失效，需确认已被平台端文档覆盖", cluster: 商品发布地区语言模型, suggested_action: reject}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并：整条作废留档。⚠️ 铁律①④的覆盖是否有缺口需人工核对平台端商品列表/供货目录两篇文档"}
+
+  - id: R15
+    rule_type: condition
+    description: 同类型待审核变更申请互斥——供货项已存在同类型（price_change/mode_change/off_shelf_request）待审核申请时，系统置灰对应操作按钮并提示"已有待审核的{类型}申请"，不允许重复提交
+    formal_spec: {key: supplier.supply_item.change_request.same_type_exclusive, operator: "=", value: true, scope_per: [supply_item_id, change_type], on_violation: 置灰按钮+提示}
+    expected_value: "同供货项同类型至多1条待审核申请"
+    verifiable_pattern: '已有待审核的|pendingChangeRequest'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4 需求（EARS 格式）, quote: "[WHEN 供货项已存在同类型待审核变更申请] 系统 SHALL 置灰对应操作按钮并提示\"已有待审核的{类型}申请\"。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: "P01（提示语\"已有待审核的{类型}申请\"为用户可见文案，须走多语言配置，不可写死中文字面量）", quality_issue: null, cluster: 变更审核, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；待核验"}
+
+  - id: R16
+    rule_type: condition
+    description: 变更审核被驳回的处理——审核列表显示"查看驳回原因"按钮，供货项维持原值不变，供应商可修改后重新提交
+    formal_spec: {key: supplier.supply_item.change_request.rejected_behavior, keep_original_value: true, show_reject_reason: true, resubmit_allowed: true}
+    expected_value: "维持原值 + 可查看驳回原因 + 可重新提交"
+    verifiable_pattern: '查看驳回原因|rejectReason'
+    priority: normal
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 7.4 需求（EARS 格式）, quote: "[WHEN 变更审核被驳回] 系统 SHALL 在审核列表显示\"查看驳回原因\"按钮，维持原值不变，供应商可修改后重新提交。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「维持原值」与 R04（价格审核期间维持原价）/R05（模式变更审核通过后生效）语义一致，本规则补齐『驳回后』这一分支（前二者只覆盖『审核期间』与『通过后』），非重复", cluster: 变更审核, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；待核验"}
+
+  - id: R17
+    rule_type: condition
+    description: 供货项销售区域唯一——供货项归属唯一地区（铁律①），币种随地区推导，不自带多币种价格表
+    formal_spec: {key: supplier.supply_item.region.cardinality, operator: "=", value: 1, currency_derived_from: region, multi_currency_price_table: false}
+    expected_value: "一供货项一地区，币种由地区推导"
+    verifiable_pattern: 'region|regionCode'
+    priority: critical
+    status: pending
+    source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.6 业务规则, quote: "销售区域 | 供货项归属唯一地区（铁律①），币种随地区推导"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与预置 P02（一商品一区域一币种）同向，非违反——本规则是 P02 在供应商端供货项层的落地。原覆盖该口径的 R12 已随「发布商品向导」删除而 rejected，本规则接替其位置（源改为 3.6 业务规则，该节未删）", cluster: 供货项定义, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}

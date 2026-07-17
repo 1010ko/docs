@@ -374,3 +374,18 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "跨端引用：与 03-供应商端/00-登陆/登录_功能概述.md 为同一份凭据的两侧表述（平台侧=签发，供应商端侧=使用），需供应商端 agent 同步认领本对应关系（边界外）", cluster: 供应商适配器模型, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增（含 2026-07-17 方向修正）：证据源 03-供应商端/00-登陆/登录_功能概述.md:39『供应商后台登录是供应商进入 FuloMax 平台供应商管理系统的唯一入口……确保只有经平台授权的供应商可进入系统后台』——故方向是平台签发、供应商登入我方，不是我方去登对方门户。该字段【不是新增】：原《供应商表单》2.5『供应商账号/登录用户名』即是它，被 manual 适配器 config 收编，固定表单区取消。『确认密码』随之取消（schema 未声明的字段不渲染；对齐 storage-provider：secret 字段无二次确认）。『API 供应商不需要登录』为 2026-07-17 用户补充裁决。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R26
+    rule_type: condition
+    description: 治理全覆盖，与适配器无关（横切裁决）——评级 / 健康评分 / 履约监控 / 熔断 / 分配权重 / 结算 对全部供应商同一套，不因适配器而豁免或另算；原上游体系无熔断/评级/监控的缺口就此关闭。平台只有一套供应商体系，「上游供应商 / 自建供应商」只是口语叫法、不是数据模型字段
+    formal_spec: {key: supplier.governance.adapter_agnostic, domains: [rating, health_score, fulfillment_monitoring, circuit_breaker, allocation_weight, settlement], applies_to: 全部供应商, exemption: none, single_system: true, closes_gap: "原 04-上游管理 体系供应商无熔断/评级/监控"}
+    expected_value: "六域治理对全部供应商同一套，零豁免"
+    verifiable_pattern: 'adapter|适配器'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1.3 config（动态表单，schema 驱动）/ 1.1 背景, quote: "⭐ 治理全覆盖，与适配器无关：评级 / 健康评分 / 履约监控 / 熔断 / 分配权重 / 结算对全部供应商同一套，不因适配器而豁免或另算。原上游体系无熔断/评级/监控的缺口就此关闭。……平台只有一套供应商体系，原「上游管理 / 上游供应商」（即原 API 供应商）已并入本模块，不再是独立体系。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条是横切声明（伞规则），其各域落位分别为 履约监控#R07（监控口径）/ 熔断机制#R15（熔断规则）/ 本文件#R10（九级评级对全部供应商）；结算域在本批范围外、无对应落位规则——若需闭环需在结算相关 PRD 补抽", cluster: 治理全覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：cc94f1d 已在 md 立此横切裁决，规则库只落了各域细则、未落伞规则。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}

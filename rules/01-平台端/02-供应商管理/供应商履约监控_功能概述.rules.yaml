@@ -74,3 +74,63 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约异常上报, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '供应商取消履约|商品库存不足|系统对接失败|供应商未响应' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+
+  - id: R06
+    rule_type: condition
+    description: 履约手段由承接供应商适配器声明的库存来源决定——库存来源=卡密库→从卡密库发卡/人工履约；库存来源=接口→调用接口+回调追踪。手段差异仅存在于「履约执行」这一步，其余环节两类完全相同
+    formal_spec: {key: fulfillment.means_by_inventory_source, mapping: {card_pool: "发卡密/人工履约", interface: "调用接口+回调追踪"}, differs_only_at: 履约执行, derived_from: "供应商管理_功能概述.rules.yaml#R24（适配器声明库存来源）", replaces: "supplier.fulfillment_mode（已作废，见 供应商管理#R12）"}
+    expected_value: "card_pool→发卡密 / interface→调接口+回调"
+    verifiable_pattern: 'inventory_source|库存来源'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 3.2 订单来源与履约手段 / 3.3 核心业务链路, quote: "本表原名「订单类型与履约方式」。「履约方式」字段已整体废弃（见《供应商管理》3.1.4），本表中描述\"怎么履约\"的那一列称履约手段，其取值由承接供应商适配器声明的库存来源决定。……③ 履约执行 ── 库存来源=卡密库：从卡密库发卡 / 人工履约；库存来源=接口：调用接口 + 回调追踪；仅此一步有手段差异"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "以 供应商管理#R24 为库存来源的定义源，本条是其在履约域的落位（手段映射），非重复", cluster: 履约手段与适配器, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：cc94f1d 已改 md 未落此规则。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R07
+    rule_type: condition
+    description: 履约监控无差别覆盖全部适配器的供应商——履约状态机、超时预警、异常上报能力对两类完全相同；履约成功率/平均响应时间/SLA 达标率按同一套口径计算并回流《供应商管理》3.4 健康评分与《供应商熔断机制》，不因适配器豁免或另算。API 回调追踪是接口类的额外追踪能力，不是监控豁免
+    formal_spec: {key: fulfillment.monitoring.adapter_agnostic_coverage, applies_to: 全部适配器, same_for_all: [status_machine, timeout_alert, exception_report, fulfillment_rate, avg_response_time, sla_rate], exemption: none, extra_for_interface: [api_call_detail, callback_tracking], flows_back_to: ["供应商管理_功能概述.md#3.4 健康评分", "供应商熔断机制_功能概述.md"]}
+    expected_value: "全部适配器同一套监控与统计口径，零豁免"
+    verifiable_pattern: '(fulfillment_rate|履约成功率).{0,40}(sla|SLA)'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 1.1 背景（覆盖全部供应商，与适配器无关）/ 7.5 需求（EARS格式）, quote: "本模块无差别覆盖平台的每一个供应商——无论用哪个适配器，履约成功率、响应时间、SLA 达标率按同一套口径计算，不因适配器而豁免或另算。……系统计算供应商的履约成功率/平均响应时间/SLA 达标率，THEN 系统 SHALL 对全部适配器的供应商采用同一套口径，并回流至《供应商管理》3.4 健康评分与《供应商熔断机制》。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 供应商管理#R26（治理全覆盖）为同一横切裁决的两侧落位：#R26 是全域声明，本条是履约域的具体口径承诺（含回流指向），非重复", cluster: 治理全覆盖, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：本条是本次供应商体系合并的核心治理缺口关闭点（原上游体系供应商无履约监控）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R08
+    rule_type: condition
+    description: 库存来源=卡密库 的订单在履约监控中：回调状态展示"—"，隐藏 API 调用详情区与回调记录区，改展示发卡记录区（发出卡密标识脱敏/发卡时间/库存扣减记录）
+    formal_spec: {key: fulfillment.detail.section_visibility_by_inventory_source, card_pool: {callback_status: "—", hidden: [api_call_detail, callback_record], shown: [card_issue_record]}, interface: {shown: [api_call_detail, callback_record], hidden: [card_issue_record]}, card_issue_record_fields: [发出卡密标识（脱敏）, 发卡时间, 库存扣减记录]}
+    expected_value: "卡密库→发卡记录区；接口→API详情+回调记录区"
+    verifiable_pattern: '(callback|回调).{0,30}(card_pool|卡密库)'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 7.4.1 履约详情弹窗 / 7.5 需求（EARS格式）, quote: "回调状态 | 待回调(黄)/已回调(绿)/回调失败(红)/回调超时(粉)；库存来源=卡密库 时展示\"—\"……订单由库存来源=卡密库 的供应商承接，THEN 系统 SHALL 将回调状态展示为\"—\"，隐藏 API 调用详情与回调记录区，改展示发卡记录区。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「发出卡密标识（脱敏）」的脱敏口径 md 未给具体规格，与 供应商管理#R23 的 config secret 脱敏是两回事（卡密非 config 字段），实施前需补脱敏规格", cluster: 履约手段与适配器, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）"}
+
+  - id: R09
+    rule_type: enum
+    description: 订单来源枚举四值（普通订单normal/API订单api/分销订单dist/商户订单merchant）——原「订单类型」更名为「订单来源」，值域不变；该字段与承接供应商的适配器正交，不可互相推导
+    formal_spec: {key: fulfillment.order.source, allowed: [normal, api, dist, merchant], renamed_from: 订单类型, orthogonal_to: adapter}
+    expected_value: "normal|api|dist|merchant"
+    verifiable_pattern: 'normal|api|dist|merchant'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/02-供应商管理/供应商履约监控_功能概述.md, section: 3.2 订单来源与履约手段, quote: "普通订单 | normal | 发卡密 / 人工履约 | 库存来源=卡密库……API 订单 | api | 调用接口 + 回调追踪 | 库存来源=接口……分销订单 | dist | 分销渠道履约 | 按承接供应商的库存来源……商户订单 | merchant | 商户端履约 | 按承接供应商的库存来源"}
+    extracted_by: ai
+    confidence: 0.75
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "⚠️ 同名异义风险：本枚举的 api 值与「库存来源=接口」高度相关但非同一维度——3.2 表把 normal↔卡密库、api↔接口 一一对应，却又对 dist/merchant 写「按承接供应商的库存来源」，即『订单来源』究竟是订单渠道属性还是履约手段的马甲，md 未澄清；若前者，则 normal 订单也可能由接口类供应商承接，表中的一一对应即失效", cluster: 履约订单来源, suggested_action: edit}
+    stale_count: 0
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增（模式A 步骤2 漏抽）：3.2 表在 84cbb04 前即存在（原名订单类型）但从未抽规则，本次随该表改写补抽；quality_issue 的维度混淆需裁决后再定 active"}
