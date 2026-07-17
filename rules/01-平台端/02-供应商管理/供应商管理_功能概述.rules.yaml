@@ -362,18 +362,18 @@ rules:
 
   - id: R25
     rule_type: condition
-    description: manual 适配器 config 的两个字段（账号/密码）= 平台为该供应商开通的供应商端登录凭据，同一份凭据非两套；方向为【平台签发→供应商登进 FuloMax 供应商端】，非平台去登供应商的门户，故 config 不设 portal_url 类字段。推论：xxx-api 适配器 config 只装接口凭据、无账号密码，接口类供应商【不需要供应商端登录】（机器对接）；登录账号不提到通用层，只留在 manual 适配器 config 里
-    formal_spec: {key: adapter.manual.config_is_supplier_portal_credential, fields: [username, password], direction: "platform_issues → supplier_logs_into_fulomax_supplier_portal", same_credential_as: "03-供应商端/00-登陆/登录_功能概述.md", forbidden_fields: [portal_url], api_adapter_has_no_login: true, login_not_promoted_to_common_layer: true, absorbed_from: "《供应商表单》2.5 账户信息区（供应商账号/供应商密码）"}
-    expected_value: "manual config{账号,密码} ≡ 供应商端登录凭据；api 适配器无登录"
-    verifiable_pattern: 'username|password|供应商端登录'
+    description: 两类供应商（自建/上游）都登供应商端，供应商端不按适配器切分；但登录凭据来路不同——manual 的账号/密码由【供应商列表的「设置账号密码」独立操作】管，不进 config-schema；xxx-api 的登录字段由【该适配器在其 config-schema 里自行声明】，与端点/密钥同处 config。方向为【平台签发→供应商登进 FuloMax 供应商端】，非平台去登供应商的门户，故 config 不设 portal_url 类字段
+    formal_spec: {key: supplier.portal_login.credential_source, portal_serves: [manual, xxx-api], manual_source: "供应商列表『设置账号密码』独立操作（非 config 字段）", api_source: "该适配器 config-schema 声明的登录字段", direction: "platform_issues → supplier_logs_into_fulomax_supplier_portal", same_credential_as: "03-供应商端/00-登陆/登录_功能概述.md", forbidden_fields: [portal_url], manual_config_has_no_credential_fields: true}
+    expected_value: "两类都登；manual 凭据走列表独立操作，xxx-api 凭据走其 config-schema"
+    verifiable_pattern: '设置账号密码|供应商端登录'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1.1 关键洞察：manual 与 api 的 config 性质相同, quote: "⭐ **manual 适配器 config 的两个字段 = 平台为该供应商开通的供应商端登录凭据**（`username` / `password`）。"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: "3.1.1 关键洞察：自建与上游都是供应商，差别只在适配器", quote: "⭐ **两类供应商都登供应商端**——[供应商端](../../03-供应商端/00-登陆/登录_功能概述.md)服务上游 + 自建两类，不按适配器切分。但**登录凭据的来路不同**："}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "跨端引用：与 03-供应商端/00-登陆/登录_功能概述.md 为同一份凭据的两侧表述（平台侧=签发，供应商端侧=使用），需供应商端 agent 同步认领本对应关系（边界外）", cluster: 供应商适配器模型, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增（含 2026-07-17 方向修正）：证据源 03-供应商端/00-登陆/登录_功能概述.md:39『供应商后台登录是供应商进入 FuloMax 平台供应商管理系统的唯一入口……确保只有经平台授权的供应商可进入系统后台』——故方向是平台签发、供应商登入我方，不是我方去登对方门户。该字段【不是新增】：原《供应商表单》2.5『供应商账号/登录用户名』即是它，被 manual 适配器 config 收编，固定表单区取消。『确认密码』随之取消（schema 未声明的字段不渲染；对齐 storage-provider：secret 字段无二次确认）。『API 供应商不需要登录』为 2026-07-17 用户补充裁决。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 用户裁决【推翻本条上一版的两个主张】：①原写『manual config 的两字段=供应商端登录凭据、被 config 收编』——错。用户原话『只有自建 设置账号密码』『列表里有个单独的设置账号密码的操作』，账号密码从未进 config，收编一说不成立，manual 的 config-schema 不含凭据字段。②原写『推论：接口类供应商不需要登录』且标注为『2026-07-17 用户补充裁决』——错且属冒名。用户原话『供应商端 等于上游供应商和自建供应商』，两类都登；该推论系上一轮 agent 自行推出（其 description 原文即自称『推论』），md 3.1.1 中被升格成『用户裁决』标签，本次连同 md 一并摘除。上游登录凭据落点由用户裁定：『上游的登录凭据在它的 config 里（xxx-api 的 configSchema）』，另两个候选（两类都有设置账号密码操作 / 上游账号由别的途径给）经用户明确排除。方向证据源 03-供应商端/00-登陆/登录_功能概述.md:39『供应商后台登录是供应商进入 FuloMax 平台供应商管理系统的唯一入口』——平台签发、供应商登入我方，非我方去登对方门户。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
 
   - id: R26
     rule_type: condition
