@@ -2,8 +2,8 @@ prd_source: 01-平台端/02-供应商管理/供应商详情_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供应商运营状态四态引用视图——pending(待审核)/active(正常)/inactive(暂停)/terminated(已终止)，权威源=供应商管理 9.1；详情页信息卡片同时展示独立的健康态字段（normal/warning/breaker，见供应商管理 9.2）与连接状态字段（7态，仅履约方式=API，见供应商管理 9.3；=手动 时展示"—"）
-    formal_spec: {key: supplier.detail.operation_status, allowed: [pending, active, inactive, terminated], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", display_extra: [health_status, "connection_status(仅 fulfillment_mode==api)"]}
+    description: 供应商运营状态四态引用视图——pending(待审核)/active(正常)/inactive(暂停)/terminated(已终止)，权威源=供应商管理 9.1；详情页信息卡片同时展示独立的健康态字段（normal/warning/breaker，见供应商管理 9.2）与连接状态字段（7态，仅适配器库存来源=接口，见供应商管理 9.3；库存来源=卡密库 时展示"—"）
+    formal_spec: {key: supplier.detail.operation_status, allowed: [pending, active, inactive, terminated], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", display_extra: [adapter, code, health_status, "connection_status(仅 adapter.inventory_source==interface)"]}
     expected_value: "pending|active|inactive|terminated（引用视图）+健康态展示"
     verifiable_pattern: 'pending|active|inactive|terminated'
     priority: critical
@@ -13,7 +13,7 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商状态机跨文档冲突, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：display_extra 增列 connection_status（原上游供应商独立详情页撤销后，其连接状态展示并入本页，仅履约方式=API 时展示）。critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：connection_status 展示条件由 fulfillment_mode==api 改为 adapter.inventory_source==interface（该字段废弃，见 供应商管理#R12）；display_extra 增列 adapter 与 code（信息卡片新增展示项）。运营状态四态引用视图本身不变。 || 历史沿革：2026-07-17 合并裁决 display_extra 增列 connection_status（原上游供应商独立详情页撤销后其连接状态展示并入本页）。critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: enum

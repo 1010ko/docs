@@ -152,13 +152,13 @@ rules:
 
   - id: R11
     rule_type: enum
-    description: 供应商连接状态7态（待连接pending/连接中connecting/成功success/失败failed/正常normal/失效invalid/测试testing）——第三个独立字段，仅履约方式=API 时存在；履约方式=手动 时该字段不适用
-    formal_spec: {key: supplier.connection_status.enum, allowed: [pending, connecting, success, failed, normal, invalid, testing], applies_when: "supplier.fulfillment_mode == api", independent_of: [operation_status, health_status]}
+    description: 供应商连接状态7态（待连接pending/连接中connecting/成功success/失败failed/正常normal/失效invalid/测试testing）——第三个独立字段，仅所属适配器声明 库存来源=接口(interface) 时存在；库存来源=卡密库(card_pool) 时该字段不适用（展示"—"）
+    formal_spec: {key: supplier.connection_status.enum, allowed: [pending, connecting, success, failed, normal, invalid, testing], applies_when: "adapter.inventory_source == interface", independent_of: [operation_status, health_status]}
     expected_value: "待连接/连接中/成功/失败/正常/失效/测试"
     verifiable_pattern: 'pending|connecting|success|failed|normal|invalid|testing'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 9.3 连接状态（第三个独立字段，仅履约方式=API）, quote: "待连接 | pending | 初始状态，未进行连接测试 | 供应商新建（履约方式=API） | 连接中\n连接中 | connecting | 正在进行连接测试 | 点击测试连接/批量连接测试 | 成功/失败\n成功 | success | 连接测试成功（临时状态） | 连接测试通过 | 正常\n失败 | failed | 连接测试失败 | 连接测试未通过 | 连接中（重新测试）\n正常 | normal | 连接正常，可用于订单履约 | 成功状态验证通过 | 失效\n失效 | invalid | 连接异常，无法履约 | 连接检测失败/超时/连续履约失败 | 连接中（修复后测试）\n测试 | testing | 处于调试测试模式，不参与正式分配 | 管理员手动设置 | 正常/失效"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 9.3 连接状态（第三个独立字段，仅库存来源=接口的适配器）, quote: "待连接 | pending | 初始状态，未进行连接测试 | 供应商新建（适配器库存来源=接口） | 连接中\n连接中 | connecting | 正在进行连接测试 | 点击测试连接/批量连接测试 | 成功/失败\n成功 | success | 连接测试成功（临时状态） | 连接测试通过 | 正常\n失败 | failed | 连接测试失败 | 连接测试未通过 | 连接中（重新测试）\n正常 | normal | 连接正常，可用于订单履约 | 成功状态验证通过 | 失效\n失效 | invalid | 连接异常，无法履约 | 连接检测失败/超时/连续履约失败 | 连接中（修复后测试）\n测试 | testing | 处于调试测试模式，不参与正式分配 | 管理员手动设置 | 正常/失效"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 连接状态机, suggested_action: accept}
@@ -167,63 +167,63 @@ rules:
 
   - id: R12
     rule_type: enum
-    description: 供应商履约方式2值（api/manual）——供应商唯一的类型分野，取代原「供应商类型：供应商/API供应商」与「供货方式：API商品/正常商品」两个同义维度；API 时展开接口配置条件区，manual 时该区隐藏且不校验
-    formal_spec: {key: supplier.fulfillment_mode.enum, allowed: [api, manual], replaces: ["supplier.type(供应商/API供应商)", "supplier.supply_method(API商品/正常商品)"], conditional_section: {api: interface_config_required, manual: interface_config_hidden_and_unvalidated}}
+    description: 【已废弃】供应商履约方式2值（api/manual）——本条整体作废：该供应商级字段是凭空造的抽象，不存在。供应商的差异全部落在「选了哪个适配器 adapter + 其 config」上，权威见本文件#R21/#R22
+    formal_spec: {key: supplier.fulfillment_mode.enum, allowed: [api, manual]}
     expected_value: "api/manual"
     verifiable_pattern: 'fulfillment_mode|履约方式'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1 供应商分类体系, quote: "维度合并（2026-07-17 裁决）：原「按供应商类型：供应商 / API供应商」与「按供货方式：API商品 / 正常商品」说的是同一件事（同一供应商不可能\"类型=API供应商\"而\"供货方式=正常商品\"），两者合并为唯一的类型分野「履约方式」（API / 手动）。原两个维度的表述均废弃。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商分类体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：本次合并的核心字段。原《上游供应商》1.1「与普通供应商体系相互独立」的表述同批废弃——API 类是供应商的一个履约方式取值，不是独立体系。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：整条作废（rejected）。理由（用户裁决）：①API/手动 的区别本就在供货项级——原型 supplier/inventory.html 的 productType(api/normal) 与 supplyMode(manual/deduction/auto_deduction) 早已挂在 SKU 级且相互独立（实测存在 productType=api + supplyMode=manual 的组合）；②履约拿到卡密之后完全一样（用户原话：『上游给我响应了卡密，和供应商那边给我卡密有区别吗，我都要发送邮件给用户』），无分叉；③『上游供应商/自建供应商』只是口语叫法，不该是数据模型里的字段。取代者：#R21（适配器模型）。凡引用 supplier.fulfillment_mode 的规则同批改判据为 adapter.inventory_source（见#R11/#R13/#R17）。⚠️ source.quote 为【返工前原文】，其载体段落已随本次改写从 md 移除，随条废弃不再修（同本文件#R20 先例：作废条的 source 残值不追修）"}
 
   - id: R13
     rule_type: condition
-    description: 供应商参与订单分配的前置校验（AND）——①运营状态=active ②健康态≠breaker ③履约方式=api 时连接状态=normal（履约方式=manual 时本条不适用，不得因此判其不可分配）
-    formal_spec: {key: supplier.dispatch_eligibility, operator: AND, conditions: ["operation_status == active", "health_status != breaker", "fulfillment_mode == api ? connection_status == normal : true"]}
+    description: 供货项参与订单分配的前置校验（AND）——①其供应商运营状态=active ②其供应商健康态≠breaker ③【该供货项的库存来源=接口拉取时】才校验其供应商连接状态=normal（库存来源=卡密库 时本条不适用，不得因此判其不可分配）。库存来源由所属供应商的适配器声明派生，不单独存
+    formal_spec: {key: supplier.dispatch_eligibility, operator: AND, conditions: ["operation_status == active", "health_status != breaker", "supply_item.inventory_source == interface ? connection_status == normal : true"], inventory_source_derivation: "由该供货项所属供应商的 adapter 声明派生（manual→card_pool / xxx-api→interface），供货项级不单独存"}
     expected_value: "三判据全满足方可参与分配"
     verifiable_pattern: 'dispatch.{0,15}eligib|参与分配.{0,20}(且|AND)'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.6 连接状态判定规则（仅履约方式=API）, quote: "分配前置校验（合并后统一口径）：供应商参与订单分配需同时满足——1. 运营状态 = 正常（active）；且 2. 健康态 ≠ 熔断（breaker）；且 3. 履约方式=API 时，连接状态 = 正常（normal）；履约方式=手动 时本条不适用。"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.6 连接状态判定规则（仅库存来源=接口的适配器）, quote: "分配前置校验（返工后统一口径）：某供货项参与订单分配需同时满足——1. 其所属供应商 运营状态 = 正常（active）；且 2. 其所属供应商 健康态 ≠ 熔断（breaker）；且 3. 该供货项的库存来源 = 接口拉取时，才校验其供应商的 连接状态 = 正常（normal）；库存来源 = 卡密库时本条不适用。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "供货映射_功能概述.rules.yaml#R06", conflict_with: [], preset_violation: null, quality_issue: "与供货映射#R06 的判据③④⑤为同一约束的供应商级表述；#R06 为映射级完整六判据（额外含映射审核态、供货项状态、日限量），以#R06 为分配裁决的完整权威，本条为供应商侧定义源", cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：取代 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R03（'连接状态==normal AND 运营状态==active'，该文件随 04-上游管理 撤销而删除）。变更点：①原运营状态2态（active/inactive）收敛为本文件#R08 四态；②连接状态校验由无条件改为仅 fulfillment_mode==api 时适用；③补入健康态≠breaker 判据（原上游体系无熔断，此为本次治理缺口的关闭点）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值，规则仍有效、内容变了）：判据③的落点由「供应商是什么类」改为「这批货实际怎么拿」——上一轮写的『履约方式=手动 时不校验连接状态』判据错了，改为『该供货项的库存来源=接口拉取时才校验』。库存来源由适配器声明派生（见#R24）。 || 历史沿革：2026-07-17 供应商体系合并裁决：取代 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R03（'连接状态==normal AND 运营状态==active'，该文件随 04-上游管理 撤销而删除）。变更点：①原运营状态2态（active/inactive）收敛为本文件#R08 四态；②连接状态校验由无条件改为仅 fulfillment_mode==api 时适用；③补入健康态≠breaker 判据（原上游体系无熔断，此为本次治理缺口的关闭点）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
 
   - id: R14
     rule_type: threshold
-    description: 接口超时时间取值范围5-300秒，默认30秒（仅履约方式=API）
+    description: 【已废弃】接口超时时间取值范围5-300秒，默认30秒（仅履约方式=API）——本条整体作废：原「接口配置」固定字段表已随适配器模式废弃，「超时时间」降格为某个 xxx-api 适配器 config-schema 里的一个 key（由该适配器自行声明），不再是 PRD 层对全部供应商成立的固定约束
     formal_spec: {key: supplier.interface.timeout_seconds, operator: between, min: 5, max: 300, default: 30, applies_when: "supplier.fulfillment_mode == api"}
     expected_value: "5-300秒，默认30"
     verifiable_pattern: 'timeout.{0,20}(5|300|30)'
     priority: normal
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 接口配置规则（条件区，仅履约方式=API）, quote: "超时时间 | 5-300秒，默认30秒"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "03-供应商端/07-账户设置/API回调配置_功能概述.rules.yaml 曾标注本条与其回调超时'方向与场景不同（平台调用上游 vs 供应商回调平台），非同一参数但同为接口超时概念，建议确认是否应统一'——该待确认项随本条 key 更名（upstream_supplier→supplier）仍然存在，未在本次合并中裁决", cluster: 接口配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R04 迁入。key 更名 upstream_supplier.timeout_seconds→supplier.interface.timeout_seconds，取值范围与默认值不变，新增 applies_when 条件。注意：03-供应商端/07-账户设置/API回调配置#R? 的 ai_review 中引用了旧 key 路径 '01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R04'，该引用已失效，需供应商端 agent 同步改指本条（边界外）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：整条作废（rejected）——接口配置区不再是「仅履约方式=API 时出现的固定条件区」，而是「由所选适配器的 config-schema 决定渲染什么」。超时时间是否存在、值域多少，由各 xxx-api 适配器自行在其 schema 里声明，PRD 不写死。⚠️ 遗留待裁决：本条原有的跨端待确认项（与供应商端 API回调配置 的回调超时是否应统一）随本条作废而悬空，若后续某适配器仍需 5-300 约束需在该适配器 schema 层重新立规。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理#R04 迁入。注意：03-供应商端/07-账户设置/API回调配置#R? 的 ai_review 中引用了旧 key 路径 '01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R04'，该引用已失效，需供应商端 agent 同步改指本条（边界外）。⚠️ source.quote 为【返工前原文】，其载体段落已随本次改写从 md 移除，随条废弃不再修（同本文件#R20 先例：作废条的 source 残值不追修）"}
 
   - id: R15
     rule_type: enum
-    description: 接口重试策略5种可选项（不重试/重试1次/重试2次/重试3次/指数退避重试，仅履约方式=API）
+    description: 【已废弃】接口重试策略5种可选项（不重试/重试1次/重试2次/重试3次/指数退避重试，仅履约方式=API）——本条整体作废：原「接口配置」固定字段表已随适配器模式废弃，「重试策略」降格为某个 xxx-api 适配器 config-schema 里的一个 key（由该适配器自行声明），不再是 PRD 层对全部供应商成立的固定约束
     formal_spec: {key: supplier.interface.retry_policy.enum, allowed: [no_retry, retry_1, retry_2, retry_3, exponential_backoff], applies_when: "supplier.fulfillment_mode == api"}
     expected_value: "5种重试策略"
     verifiable_pattern: 'retry|重试'
     priority: normal
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 接口配置规则（条件区，仅履约方式=API）, quote: "重试策略 | 不重试/重试1次/重试2次/重试3次/指数退避重试"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 接口配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R05 迁入，key 更名 upstream_supplier.*→supplier.interface.*，枚举不变，新增 applies_when 条件"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：整条作废（rejected）——同#R14，重试策略降格为 xxx-api 适配器 config-schema 里的一个 key，由该适配器自行声明，PRD 层不再写死5值枚举。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理#R05 迁入。⚠️ source.quote 为【返工前原文】，其载体段落已随本次改写从 md 移除，随条废弃不再修（同本文件#R20 先例：作废条的 source 残值不追修）"}
 
   - id: R16
     rule_type: condition
@@ -242,48 +242,48 @@ rules:
 
   - id: R17
     rule_type: condition
-    description: 履约方式=API 且连接状态为"正常"的供应商不允许直接删除，需先暂停（运营状态置 inactive）
-    formal_spec: {key: supplier.delete.constraint_connection_status, operator: "!=", value: normal, applies_when: "supplier.fulfillment_mode == api"}
+    description: 适配器库存来源=接口 且连接状态为"正常"的供应商不允许直接删除，需先暂停（运营状态置 inactive）
+    formal_spec: {key: supplier.delete.constraint_connection_status, operator: "!=", value: normal, applies_when: "adapter.inventory_source == interface"}
     expected_value: "连接状态!=normal 方可删除"
     verifiable_pattern: '连接状态.{0,10}正常.{0,20}不允许删除'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.7 删除约束, quote: "履约方式=API 且连接状态为\"正常\"的供应商不允许直接删除，需先暂停（运营状态置 inactive）"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.7 删除约束, quote: "库存来源=接口 且连接状态为\"正常\"的供应商不允许直接删除，需先暂停（运营状态置 inactive）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商删除约束, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R07 迁入。key 更名 upstream_supplier.*→supplier.*；新增 applies_when（手动类无连接状态，本约束不适用）；'需先停用'的目标状态由原上游2态的 inactive 明确为本文件#R08 四态中的 inactive"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：applies_when 由 supplier.fulfillment_mode==api 改为 adapter.inventory_source==interface（该字段废弃，见#R12）。约束语义不变。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理#R07 迁入。key 更名 upstream_supplier.*→supplier.*；'需先停用'的目标状态由原上游2态的 inactive 明确为本文件#R08 四态中的 inactive"}
 
   - id: R18
     rule_type: format
-    description: 供应商编码格式约束（大写字母+下划线，3-30字符，全局唯一）；仅履约方式=API 时必填
-    formal_spec: {key: supplier.code.format, operator: regex, value: '^[A-Z_]{3,30}$', unique: true, required_when: "supplier.fulfillment_mode == api"}
+    description: 供应商 code 格式约束（大写字母+下划线，3-30字符，全局唯一）；【全部供应商必填】——平台自己起、唯一即可，不从词表选、不由后端给候选
+    formal_spec: {key: supplier.code.format, operator: regex, value: '^[A-Z_]{3,30}$', unique: true, required: always, authored_by: platform}
     expected_value: "^[A-Z_]{3,30}$"
     verifiable_pattern: '\[A-Z_\]\{3,30\}|大写字母.{0,10}下划线'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 接口配置规则（条件区，仅履约方式=API）, quote: "供应商编码：履约方式=API 的供应商必填「供应商编码」（大写字母+下划线，3-30字符，全局唯一，如 CMCC_OFFICIAL），用于接口拉取供货项时的来源标识。"}
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 config 规则（动态表单，由适配器的 config-schema 驱动）, quote: "供应商 code：所有供应商必填（不再是 API 类专属），平台自己起、全局唯一，格式为大写字母+下划线、3-30 字符（如 CMCC_OFFICIAL）。接口拉取供货项时同时用作来源标识。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 接口配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '\\[A-Z_\\]\\{3,30\\}' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R08 迁入。key 更名 upstream_supplier.code.format→supplier.code.format，正则不变；新增 required_when 条件（手动类无需编码）"}
+    verification: {method: "grep_match", command: "grep -rnE '\\[A-Z_\\]\\{3,30\\}' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：由「仅 API 类必填」升为「全部供应商必填」——适配器模式下 code 是通用唯一标识。正则与唯一性不变。为什么平台自起而非后端给候选：手动类供应商很多、共用同一个 manual 适配器，若 code 也要后端给，等于新签一个供应商就要发一次版（用户裁决）。⚠️ 注意：真项目 storage-provider 无 code 字段且 name 不唯一（仅主键 id 唯一），本条的 code 唯一约束是 FuloMax 侧的【新增约束】，非照抄。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理#R08 迁入" }
 
   - id: R19
     rule_type: format
-    description: API Key展示前6位+****+后4位脱敏，API Secret全程脱敏；编辑模式下留空表示不修改
+    description: 【已废弃】API Key展示前6位+****+后4位脱敏，API Secret全程脱敏；编辑模式下留空表示不修改——本条整体作废：API Key/API Secret 作为 PRD 层固定字段已不存在（降格为 xxx-api 适配器 config-schema 里的 key）。脱敏与留空语义升为通用 secret 字段契约，见本文件#R23
     formal_spec: {key: supplier.interface.masking.api_key, operator: "=", pattern: "prefix6+****+suffix4", api_secret: full_mask, edit_blank_means_unchanged: true, applies_when: "supplier.fulfillment_mode == api"}
     expected_value: "ak-3f8d****c2a1 / sk-****"
     verifiable_pattern: '\*{4}|mask'
     priority: normal
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 接口配置规则（条件区，仅履约方式=API）, quote: "API Key | 展示前6位+****+后4位 | ak-3f8d****c2a1\nAPI Secret | 全程脱敏 | sk-****"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 接口配置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R09 迁入。key 更名 upstream_supplier.masking.*→supplier.interface.masking.*，脱敏规则不变；新增 applies_when 条件与编辑模式留空口径（源自《供应商表单》3.3 编辑模式差异）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决：整条作废（rejected）——取代者=#R23（config secret 字段通用契约）。原条绑定的两个固定字段（API Key/API Secret）在适配器模式下不存在；脱敏不再按「前6位+****+后4位」这类字段特化规则，而是按 config-schema 的 secret:true 标记逐字段统一脱敏。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理#R09 迁入。⚠️ source.quote 为【返工前原文】，其载体段落已随本次改写从 md 移除，随条废弃不再修（同本文件#R20 先例：作废条的 source 残值不追修）"}
 
   - id: R20
     rule_type: enum
@@ -299,3 +299,78 @@ rules:
     ai_review: {verifiability: medium, duplicate_of: "本文件#R08", conflict_with: ["本文件#R08"], preset_violation: null, quality_issue: null, cluster: 供应商状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决后废弃（merged）：原 01-平台端/04-上游管理/上游供应商_功能概述.rules.yaml#R02，与本文件#R08 同 key 双 active（2态 vs 四态）。合并后上游体系撤销，供应商只有一套运营状态——四态为权威，2态整条废弃；source 所指 PRD 文件《上游供应商_功能概述.md》已随 04-上游管理 目录删除，ev/vp 残值随条废弃不再修"}
+
+  - id: R21
+    rule_type: enum
+    description: 供应商模型=适配器模式（返工后权威）——供应商 = 选适配器 adapter + 唯一标识 code/name + 动态 config；无类型枚举、无子类、无分野字段。adapter 候选由后端下发（只列代码里已实现的适配器），创建后不可改；一个适配器可有多个实例（N 个手动类供应商共用同一个 manual 适配器）
+    formal_spec: {key: supplier.model.adapter_pattern, layers: {common: [code, name, contact_name, contact_phone, status], adapter: [adapter], dynamic: [config]}, adapter_candidates: {source: backend, rule: "只列代码里已实现的适配器"}, immutable_after_create: [adapter], multi_instance_per_adapter: true, replaces: ["supplier.fulfillment_mode", "supplier.type", "supplier.supply_method", "supplier.supply_mode", "supplier.cooperation_type", "supplier.entity_type"]}
+    expected_value: "adapter + code/name + 动态 config 三层"
+    verifiable_pattern: 'adapter'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1 供应商模型（适配器模式）, quote: "供应商没有\"分类体系\"——没有类型枚举、没有子类、没有分野字段。供应商之间的差异全部落在「选了哪个适配器」+「该适配器的 config 填了什么」上。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增：本次返工的核心字段，取代作废的#R12（履约方式）。形态对齐真项目 storage-provider（backend/app/resource + admin-bff resource_provider.go）：type 创建后不可改是靠 UpdateRequest 结构上无该字段实现（非断言式校验）；一个 type 多实例属实（storage-provider 仅主键 id 唯一）。⚠️ 偏离 storage-provider 处：①storage-provider 无 code 字段、name 不唯一，本模型的 code 唯一是新增约束（见#R18）；②适配器候选清单在 storage-provider 侧其实是前端硬编码（注册表不暴露 List 接口），本条要求「后端下发候选」是新增要求，需后端补 List 接口。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R22
+    rule_type: enum
+    description: config 由所选适配器的 config-schema 驱动动态渲染——GET config-schema?adapter=<adapter> 返回 fields[]，每项为 ResourceConfigFieldSpec 五元组{key,label,type,required,secret}；type 值域 string|secret|url|bool；required 仅创建时强制
+    formal_spec: {key: supplier.config.schema_driven, endpoint: "GET config-schema?adapter=<adapter>", field_spec: {key: string, label: string, type: {allowed: [string, secret, url, bool]}, required: bool, secret: bool}, required_enforced_when: create_only, on_adapter_switch: "重新取 schema 并清空已填 config"}
+    expected_value: "{key,label,type,required,secret} 五元组，type∈string|secret|url|bool"
+    verifiable_pattern: 'ConfigFieldSpec|config-schema'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 config 规则（动态表单，由适配器的 config-schema 驱动）, quote: "取数：GET config-schema?adapter=<adapter> → { fields: [] }。选定适配器后按返回的 fields 顺序渲染；切换适配器（仅创建态可切）重新取 schema 并清空 config。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增：逐字对齐真项目 pb 的 ResourceConfigFieldSpec（backend/app/admin-bff/api/adminbff/v1/resource.proto 与 backend/app/resource/api/protos/v1/provider.proto 的 ConfigFieldSpec）。⚠️ type 值域以 Go 侧为准（backend/app/resource/internal/pkg/storage/configschema.go 的 ConfigField.Type 注释含 bool），两处 proto 注释均漏写 bool 而实际 is_public 就用了 bool——本条按 Go 取 4 值。⚠️ storage-provider 原型侧只按 secret 布尔二分渲染控件（bool/url 未差异化，是其缺口），本条要求 bool→开关、url→格式校验，属本 PRD 补齐。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R23
+    rule_type: condition
+    description: config 中 secret=true 字段的通用契约（四条）——①明文永不回传（读时按 schema 的 secret 标记逐字段脱敏）②编辑态留空=不修改（value 恒空、placeholder 为脱敏串，留空的字段不进载荷）③编辑态不校验 required ④后端逐键合并（只覆盖载荷给出的 key，未给出的保留原值），非整体替换
+    formal_spec: {key: supplier.config.secret_contract, never_return_plaintext: true, edit_blank_means_unchanged: true, edit_skips_required_validation: true, merge_strategy: per_key_merge, forbidden: "前端不得把留空的 secret 字段以空串传入（后端对给出的 key 一律覆盖，空串会把凭据清空）"}
+    expected_value: "永不明文回传 + 留空=不改 + 编辑不校验required + 逐键合并"
+    verifiable_pattern: 'secret|mask|留空.{0,10}不修改'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.5 config 规则（动态表单，由适配器的 config-schema 驱动）, quote: "1. 永不明文回传 —— 读接口对 secret=true 的字段逐个脱敏；明文只进不出；2. 编辑留空 = 不改 —— 编辑态该字段 value 恒空、placeholder 显示脱敏串；提交时留空的 secret 字段不进载荷；3. 编辑态不校验 required —— 因为留空是合法的\"不修改\"语义；4. 后端逐键合并（不是整体替换）"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增：取代作废的#R19（固定字段脱敏）。对齐真项目 backend/app/resource/internal/service/provider.go UpdateProvider 的逐键合并实现（其注释明说『此前是整体替换』）。⚠️ 已知契约陷阱（真项目实测）：admin-bff 对 config 是无脑 map 透传、不判空不识别 secret；后端 Update 路径不跑 ValidateConfig。因此『留空=不改』纯靠前端过滤保证——前端若误传空串会把凭据清成空串。⚠️ 真项目 proto 注释与实现打架（UpdateStorageProviderRequest.config 注释仍写『给出则整体替换』而实现已是逐键 merge），本条以 Go 实现为准。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R24
+    rule_type: enum
+    description: 适配器声明其库存来源2值（接口 interface / 卡密库 card_pool）——manual 适配器→card_pool，xxx-api 适配器→interface。供货项的「库存从哪来」不单独存，按其所属供应商的适配器派生。库存来源决定：是否有连接状态字段、是否有测试连接、是否有接口拉取入口、分配前置校验是否校验连接状态
+    formal_spec: {key: adapter.inventory_source.enum, allowed: [interface, card_pool], declared_by: adapter_backend_metadata, mapping: {manual: card_pool, "xxx-api": interface}, derives: {connection_status_exists: "inventory_source == interface", test_connection_available: "inventory_source == interface", api_sync_intake_available: "inventory_source == interface", dispatch_checks_connection: "inventory_source == interface"}, not_stored_on: supply_item}
+    expected_value: "interface/card_pool，由适配器声明，供货项级不存"
+    verifiable_pattern: 'inventory_source|库存来源'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1.2 适配器（adapter）, quote: "供货项的「库存从哪来」不单独存——它所属供应商的适配器就决定了（manual 适配器 = 从卡密库取，xxx-api 适配器 = 调接口）。供货项级不设「库存来源」字段，需要时按所属供应商的适配器派生。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条是#R13 判据③、#R11 applies_when、#R17 applies_when、供货目录#R06 api_sync 约束的共同判据源；四处均引用本条，非重复", cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增：用于取代作废的 supplier.fulfillment_mode 作为一切『货怎么拿』类判据的落点。⚠️ 【需用户裁决】真项目 storage-provider 的适配器元数据【只有 config-schema，没有任何 capability/来源声明】（也无 test-connection RPC）——『适配器声明库存来源』是本 PRD 的新增机制，非照抄。备选方案是硬编码 adapter=='manual' 判断，但那正是用户要消除的 if-else，故取声明式。⚠️ 勿与供货项『入库方式』（intake_method: manual/import/api_sync，见供货目录#R06）混淆：入库方式=这条记录怎么建出来的（独立字段，保留），库存来源=货从哪拿（适配器派生）；二者正交——xxx-api 适配器的供货项也可以是『平台代建』建出来的。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+
+  - id: R25
+    rule_type: condition
+    description: manual 适配器 config 的两个字段（账号/密码）= 平台为该供应商开通的供应商端登录凭据，同一份凭据非两套；方向为【平台签发→供应商登进 FuloMax 供应商端】，非平台去登供应商的门户，故 config 不设 portal_url 类字段。推论：xxx-api 适配器 config 只装接口凭据、无账号密码，接口类供应商【不需要供应商端登录】（机器对接）；登录账号不提到通用层，只留在 manual 适配器 config 里
+    formal_spec: {key: adapter.manual.config_is_supplier_portal_credential, fields: [username, password], direction: "platform_issues → supplier_logs_into_fulomax_supplier_portal", same_credential_as: "03-供应商端/00-登陆/登录_功能概述.md", forbidden_fields: [portal_url], api_adapter_has_no_login: true, login_not_promoted_to_common_layer: true, absorbed_from: "《供应商表单》2.5 账户信息区（供应商账号/供应商密码）"}
+    expected_value: "manual config{账号,密码} ≡ 供应商端登录凭据；api 适配器无登录"
+    verifiable_pattern: 'username|password|供应商端登录'
+    priority: critical
+    status: manual_required
+    source: {file: 01-平台端/02-供应商管理/供应商管理_功能概述.md, section: 3.1.1 关键洞察：manual 与 api 的 config 性质相同, quote: "⭐ **manual 适配器 config 的两个字段 = 平台为该供应商开通的供应商端登录凭据**（`username` / `password`）。"}
+    extracted_by: manual
+    confidence: 1.0
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "跨端引用：与 03-供应商端/00-登陆/登录_功能概述.md 为同一份凭据的两侧表述（平台侧=签发，供应商端侧=使用），需供应商端 agent 同步认领本对应关系（边界外）", cluster: 供应商适配器模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决 新增（含 2026-07-17 方向修正）：证据源 03-供应商端/00-登陆/登录_功能概述.md:39『供应商后台登录是供应商进入 FuloMax 平台供应商管理系统的唯一入口……确保只有经平台授权的供应商可进入系统后台』——故方向是平台签发、供应商登入我方，不是我方去登对方门户。该字段【不是新增】：原《供应商表单》2.5『供应商账号/登录用户名』即是它，被 manual 适配器 config 收编，固定表单区取消。『确认密码』随之取消（schema 未声明的字段不渲染；对齐 storage-provider：secret 字段无二次确认）。『API 供应商不需要登录』为 2026-07-17 用户补充裁决。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}

@@ -17,23 +17,23 @@ rules:
 
   - id: R02
     rule_type: enum
-    description: 供货项API状态7态引用视图——同一连接状态在供货项级的投影，权威源=供应商连接状态机；仅所属供应商履约方式=API 时存在，=手动 时该字段不适用
-    formal_spec: {key: supplier.connection_status.enum, allowed: [pending, connecting, success, failed, normal, invalid, testing], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R11", applies_when: "supplier.fulfillment_mode == api"}
+    description: 供货项API状态7态引用视图——同一连接状态在供货项级的投影，权威源=供应商连接状态机；仅所属供应商适配器声明 库存来源=接口 时存在，库存来源=卡密库 时该字段不适用
+    formal_spec: {key: supplier.connection_status.enum, allowed: [pending, connecting, success, failed, normal, invalid, testing], authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R11", applies_when: "adapter.inventory_source == interface"}
     expected_value: "待连接/连接中/成功/失败/正常/失效/测试"
     verifiable_pattern: 'pending|connecting|success|failed|normal|invalid|testing'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.3 API状态（引用视图，仅履约方式=API）, quote: "供货项的 API状态 = 其所属供应商的连接状态在供货项级的投影，权威源见《供应商管理_功能概述.md》9.3（7态：待连接/连接中/成功/失败/正常/失效/测试）。本文档不重复维护该状态机。履约方式=手动 的供货项无此字段。"}
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 9.3 API状态（引用视图，仅库存来源=接口）, quote: "供货项的 API状态 = **其所属供应商的连接状态**在供货项级的投影，权威源见《供应商管理_功能概述.md》9.3（7态：待连接/连接中/成功/失败/正常/失效/测试）。本文档不重复维护该状态机。库存来源=卡密库 的供货项无此字段。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: "供应商管理_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: "与供应商管理#R11 为同一状态机的不同粒度投影，两文档一致无冲突，以供应商管理为权威定义源", cluster: 连接状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：由 01-平台端/04-上游管理/上游商品列表_功能概述.rules.yaml#R02 迁入。authority 指针从已删除的 04-上游管理/上游供应商#R01 改指 02-供应商管理/供应商管理#R11；新增 applies_when 条件（履约方式=手动 时字段不适用）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：applies_when 由 supplier.fulfillment_mode==api 改为 adapter.inventory_source==interface（该字段废弃，见 供应商管理#R12/#R24）。7态枚举与投影语义不变。 || 历史沿革：2026-07-17 合并裁决由 04-上游管理/上游商品列表#R02 迁入，authority 指针改指 供应商管理#R11"}
 
   - id: R03
     rule_type: threshold
     description: 批量连接测试2秒后按结果变更为"正常"或"失败"；选中项含手动类供货项时自动跳过
-    formal_spec: {key: supply_item.batch_connect.delay_seconds, operator: "=", value: 2, skip_when: "supplier.fulfillment_mode == manual"}
+    formal_spec: {key: supply_item.batch_connect.delay_seconds, operator: "=", value: 2, skip_when: "adapter.inventory_source == card_pool"}
     expected_value: "2秒"
     verifiable_pattern: '2\s*(秒|s|000ms)'
     priority: normal
@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 供货项入库方式3值（平台代建manual/批量导入import/接口拉取api_sync），三者为同一实体的来源标记不产生行为差异；接口拉取仅对履约方式=API 的供应商可用
-    formal_spec: {key: supply_item.intake_method.enum, allowed: [manual, import, api_sync], semantics: source_tag_only, api_sync_requires: "supplier.fulfillment_mode == api"}
+    description: 供货项入库方式3值（平台代建manual/批量导入import/接口拉取api_sync），三者为同一实体的来源标记不产生行为差异；接口拉取仅对适配器 库存来源=接口 的供应商可用。⚠️ 入库方式是【独立字段、保留】，不是适配器的冗余——manual 适配器下「平台代建」与「批量导入」都成立，适配器区分不了这两个；只有「接口拉取」入口是否可用受适配器能力约束
+    formal_spec: {key: supply_item.intake_method.enum, allowed: [manual, import, api_sync], semantics: source_tag_only, stored: true, api_sync_requires: "adapter.inventory_source == interface", orthogonal_to: "adapter.inventory_source（入库方式=这条记录怎么建出来的；库存来源=货从哪拿。xxx-api 适配器的供货项也可以是平台代建建出来的）"}
     expected_value: "manual/import/api_sync"
     verifiable_pattern: 'manual|import|api_sync'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.2 入库方式（同一实体的三个入口）, quote: "平台代建 | manual | 全部供应商 | 平台针对某供应商逐个创建供货项 | 直接生效\n批量导入 | import | 全部供应商 | 平台按模板导表批量创建 | 直接生效\n接口拉取 | api_sync | 仅履约方式=API 的供应商 | 从供应商接口同步供货项（含 API码/成本价/库存） | 直接生效"}
+    source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.2 入库方式（同一实体的三个入口）, quote: "平台代建 | `manual` | 全部供应商 | 平台针对某供应商逐个创建供货项 | **直接生效**\n批量导入 | `import` | 全部供应商 | 平台按模板导表批量创建 | **直接生效**\n接口拉取 | `api_sync` | **仅库存来源=接口 的供应商** | 从供应商接口同步供货项（含 API码/成本价/库存） | **直接生效**"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项入库方式, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：入库方式为来源标记，三者产出同一实体，后续映射/分配/履约/结算行为完全一致"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：api_sync_requires 由 supplier.fulfillment_mode==api 改为 adapter.inventory_source==interface。⭐ 本字段【不作废、保留】——经核，入库方式不是适配器的冗余产物：manual 适配器下「平台代建」和「批量导入」都成立，适配器区分不了这两个；只有「接口拉取」受适配器能力约束。⚠️ 与「库存来源」正交，勿混（见 供应商管理#R24）。 || 历史沿革：2026-07-17 合并裁决新增，三者产出同一实体，后续映射/分配/履约/结算行为完全一致"}
 
   - id: R07
     rule_type: enum

@@ -2,8 +2,8 @@ prd_source: 01-平台端/02-供应商管理/供货映射_功能概述.md
 rules:
   - id: R01
     rule_type: data_flow
-    description: 供货项与平台SKU为N:1映射关系（多个供货项可映射到同一平台SKU，供货项可来自不同供应商、不同履约方式）
-    formal_spec: {key: supply_mapping.cardinality, operator: "=", value: "N:1", source_scope: "任意供应商、任意履约方式"}
+    description: 供货项与平台SKU为N:1映射关系（多个供货项可映射到同一平台SKU，供货项可来自不同供应商、不同适配器）
+    formal_spec: {key: supply_mapping.cardinality, operator: "=", value: "N:1", source_scope: "任意供应商、任意适配器"}
     expected_value: "N:1"
     verifiable_pattern: 'mapping.*many.*to.*one|N:1'
     priority: critical
@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: condition
-    description: 映射可分配性六判据（AND）——①映射审核=active ②供货项状态=已上架 ③供应商运营状态=active ④供应商健康态≠breaker ⑤供应商履约方式=API 时连接状态=normal（=手动 时本条不适用）⑥当日已接单量<日最大接单量（0=不限）
-    formal_spec: {key: supply_mapping.dispatch_eligibility, operator: AND, conditions: ["mapping.audit_status == active", "supply_item.status == active", "supplier.operation_status == active", "supplier.health_status != breaker", "supplier.fulfillment_mode == api ? supplier.connection_status == normal : true", "daily_order_count < daily_max_orders || daily_max_orders == 0"]}
+    description: 映射可分配性六判据（AND）——①映射审核=active ②供货项状态=已上架 ③供应商运营状态=active ④供应商健康态≠breaker ⑤【当该供货项的库存来源=接口时】其供应商连接状态=normal（库存来源=卡密库 时本条不适用，不得因此判其不可分配）⑥当日已接单量<日最大接单量（0=不限）
+    formal_spec: {key: supply_mapping.dispatch_eligibility, operator: AND, conditions: ["mapping.audit_status == active", "supply_item.status == active", "supplier.operation_status == active", "supplier.health_status != breaker", "supply_item.inventory_source == interface ? supplier.connection_status == normal : true", "daily_order_count < daily_max_orders || daily_max_orders == 0"], inventory_source_derivation: "由该供货项所属供应商的 adapter 声明派生（manual→card_pool / xxx-api→interface），供货项级不单独存；见 供应商管理_功能概述.rules.yaml#R24"}
     expected_value: "六判据全满足方可分配"
     verifiable_pattern: 'dispatch.{0,15}eligib|参与分配.{0,20}(且|AND)'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "1 | 映射审核状态 = 已生效（active）\n2 | 供货项状态 = 已上架\n3 | 供货项所属供应商 运营状态 = 正常（active）\n4 | 供货项所属供应商 健康态 ≠ 熔断（breaker）\n5 | 当供应商 履约方式=API 时：连接状态 = 正常（normal）；履约方式=手动 时本条不适用\n6 | 该映射当日已接单量 < 日最大接单量（0=不限）"}
+    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "1 | 映射审核状态 = 已生效（active）\n2 | 供货项状态 = 已上架\n3 | 供货项所属供应商 运营状态 = 正常（active）\n4 | 供货项所属供应商 健康态 ≠ 熔断（breaker）\n5 | **当该供货项的库存来源=接口时**：其供应商 连接状态 = 正常（normal）；**库存来源=卡密库 时本条不适用**，不得因此判其不可分配\n6 | 该映射当日已接单量 < 日最大接单量（0=不限）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "取代原 04-上游管理/上游供应商#R03 与 SKU映射列表#R06 的双判据（connection_status==normal AND operation_status==active）——该双判据仅覆盖上游体系且把运营状态误设为2态；合并后运营状态收敛为四态、连接状态降为仅 API 类适用的条件项，并补入健康态与供货项状态判据", cluster: 分配路由, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "取代原 04-上游管理/上游供应商#R03 与 SKU映射列表#R06 的双判据（connection_status==normal AND operation_status==active）——该双判据仅覆盖上游体系且把运营状态误设为2态；合并后运营状态收敛为四态、连接状态降为仅【库存来源=接口】的供货项适用的条件项，并补入健康态与供货项状态判据", cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：合并 01-平台端/04-上游管理/SKU映射列表_功能概述.rules.yaml#R06 与 上游供应商_功能概述.rules.yaml#R03（两条原为同一约束的重复表述，两文件均随 04-上游管理 撤销而删除）。判据从2条扩为6条：原'运营状态2态'收敛为四态 active；原'连接状态==normal'无条件校验改为仅 supplier.fulfillment_mode==api 时校验（手动类无接口，不得因此被判不可分配）；新增健康态≠breaker 与供货项已上架判据。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决：合并 01-平台端/04-上游管理/SKU映射列表_功能概述.rules.yaml#R06 与 上游供应商_功能概述.rules.yaml#R03（两条原为同一约束的重复表述，两文件均随 04-上游管理 撤销而删除）。判据从2条扩为6条：原'运营状态2态'收敛为四态 active；原'连接状态==normal'无条件校验改为条件校验；新增健康态≠breaker 与供货项已上架判据。 || 2026-07-17 适配器模式返工裁决（判据⑤原地改值）：判据⑤由 supplier.fulfillment_mode==api 改为 supply_item.inventory_source==interface——上一轮『履约方式=手动 时不校验连接状态』的判据错了，落点应是「这批货实际怎么拿」而非「供应商是什么类」。库存来源由所属供应商的适配器声明派生，供货项级不单独存。本条为映射级完整六判据，与 供应商管理#R13（供应商侧三判据）同源，以本条为分配裁决的完整权威。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
 
   - id: R07
     rule_type: condition
@@ -107,13 +107,13 @@ rules:
 
   - id: R08
     rule_type: condition
-    description: 分配引擎只查供货映射单表取得候选，不再查询"商品直挂供应商的主/备"——原两条取数路径（API类查SKU映射/手动类查商品直挂主备）合并为一条
+    description: 分配引擎只查供货映射单表取得候选，不再查询"商品直挂供应商的主/备"——原两条取数路径（接口类查SKU映射/卡密库类查商品直挂主备）合并为一条
     formal_spec: {key: supply_mapping.dispatch.single_source_of_truth, value: true, data_sources_count: 1, forbidden_source: "product.direct_linked_supplier(primary/backup)"}
     expected_value: "取数路径数=1"
     verifiable_pattern: '只查.{0,10}(一张表|供货映射)|单表'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "单表裁决（2026-07-17）：分配引擎只查本表。原两条取数路径——\"查 SKU映射表\"（API 类）与\"查商品直挂的主/备供应商\"（手动类）——已合并为一条。"}
+    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "⭐ **单表裁决（2026-07-17）**：分配引擎**只查本表**。原两条取数路径——\"查 SKU映射表\"（接口类）与\"查商品直挂的主/备供应商\"（卡密库类）——**已合并为一条**。"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
@@ -227,15 +227,15 @@ rules:
 
   - id: R16
     rule_type: condition
-    description: 熔断/暂停/连接失效导致某映射不可分配时，分配引擎按优先级升序顺延至下一档可分配映射；顺延不区分履约方式；全部映射不可分配则订单置分配失败
-    formal_spec: {key: supply_mapping.routing.fallthrough, order: "priority ASC", ignores: [fulfillment_mode], on_all_unavailable: "order.status = allocation_failed"}
+    description: 熔断/暂停/连接失效导致某映射不可分配时，分配引擎按优先级升序顺延至下一档可分配映射；顺延不区分适配器；全部映射不可分配则订单置分配失败
+    formal_spec: {key: supply_mapping.routing.fallthrough, order: "priority ASC", ignores: [adapter, inventory_source], on_all_unavailable: "order.status = allocation_failed"}
     expected_value: "按优先级顺延，全不可用则分配失败"
     verifiable_pattern: '顺延|fallthrough|下一优先级'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.5 供货项被熔断/失效时的顺延, quote: "按优先级顺延 —— 当某供货项因判据 3~5 不满足（供应商被熔断 / 暂停 / API 连接失效）而不可分配时，分配引擎自动顺延至下一优先级的映射。顺延不区分履约方式：优先级 0 是 API 类、优先级 1 是手动类也照常顺延，反之亦然。"}
+    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.5 供货项被熔断/失效时的顺延, quote: "**按优先级顺延** —— 当某供货项因判据 3~5 不满足（供应商被熔断 / 暂停 / 接口连接失效）而不可分配时，分配引擎**自动顺延至下一优先级的映射**。顺延不区分适配器：优先级 0 是接口类、优先级 1 是卡密库类也照常顺延，反之亦然。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并裁决新增：取代原「熔断触发时自动切换到备选供应商」表述（该表述随主/备模型废弃，对应 02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R03，已为 rejected）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 适配器模式返工裁决（原地改值）：ignores 由 [fulfillment_mode] 改为 [adapter, inventory_source]（该字段废弃，见 供应商管理#R12）。顺延语义不变。 || 历史沿革：2026-07-17 合并裁决新增，取代原「熔断触发时自动切换到备选供应商」表述（随主/备模型废弃，对应 供应商熔断机制#R03，已为 rejected）。critical 规则要求 test_pass，本次未接入测试，人工核验并补测试"}
