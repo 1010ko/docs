@@ -63,8 +63,8 @@ rules:
   - id: R05
     rule_type: formula
     description: 供应商健康评分公式（分配域消费口径，权威在《供应商管理》3.4）——健康评分 = 履约成功率(近30天)×40 + 平均响应时间(近100次)×30 + SLA达标率×30，三因子先按运营配置的归一化锚点折算 0-100 分再加权。分配域只消费不另定义；健康评分的因子/系数/锚点若需调整，改《供应商管理》
-    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "fulfillment_rate*40 + response_time*30 + sla_rate*30", authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R27", authority_prd: "01-平台端/02-供应商管理/供应商管理_功能概述.md 3.4 健康评分计算公式", normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", role: consumer_view, defined_here: false}
-    expected_value: "履约成功率×40+响应时间×30+SLA达标率×30（权威=供应商管理 3.4）"
+    formal_spec: {key: order.allocation.supplier_health_score.formula, formula: "见权威 #R27（权重为运营配置项，本视图不锁具体数值）", weights_initial_default_ref: "supplier.health_score.formula#R27 initial_default", authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R27", authority_prd: "01-平台端/02-供应商管理/供应商管理_功能概述.md 3.4 健康评分计算公式", normalization_anchors_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R07", role: consumer_view, defined_here: false}
+    expected_value: "健康评分 = 三因子加权（权重为运营配置项，权威=供应商管理#R27，初始默认 40/30/30）"
     verifiable_pattern: '履约成功率.{0,6}×40.{0,20}响应时间.{0,6}×30.{0,20}SLA达标率×30'
     priority: critical
     status: manual_required
