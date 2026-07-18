@@ -2,8 +2,8 @@ prd_source: 05-商户端/03-订单管理/订单列表_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户端订单6态为展示聚合视图——权威=平台端商户订单八态：pending←pending、processing←paid+processing（failed为发放失败展示细分）、completed←completed+settled、refunded←refunded、cancelled←cancelled，disputing独立标签展示
-    formal_spec: {key: merchant_portal.order.display_status, authority: "01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01", mapping: {pending: [pending], processing: [paid, processing], completed: [completed, settled], refunded: [refunded], cancelled: [cancelled]}, failed_is_display_substate_of: processing, disputing_display: 独立标签}
+    description: 商户端订单6态为展示聚合视图——权威=平台端商户订单九态（含 failed 真状态，2026-07-18 裁决7）：pending←pending、processing←paid+processing、failed←failed、completed←completed+settled、refunded←refunded、cancelled←cancelled，disputing独立标签展示
+    formal_spec: {key: merchant_portal.order.display_status, authority: "01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R01", mapping: {pending: [pending], processing: [paid, processing], failed: [failed], completed: [completed, settled], refunded: [refunded], cancelled: [cancelled]}, disputing_display: 独立标签}
     expected_value: "6态"
     verifiable_pattern: 'pending.*processing.*completed.*failed.*refunded.*cancelled'
     priority: critical
@@ -17,13 +17,13 @@ rules:
 
   - id: R02
     rule_type: data_flow
-    description: 商户端展示状态转换矩阵（原型TRANSITIONS，展示层）——底层跃迁以平台端商户订单八态为权威，本矩阵为商户可操作动作的展示层约束
-    formal_spec: {key: merchant_order.merchant_view.status.transitions, edges: [{from: pending, to: processing, trigger: 去支付}, {from: pending, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 系统自动(API调用成功)}, {from: processing, to: failed, trigger: 系统自动(API调用失败)}, {from: failed, to: processing, trigger: 重试}, {from: failed, to: cancelled, trigger: 取消}, {from: completed, to: refunded, trigger: 申请退款}]}
+    description: 商户端展示状态转换矩阵（展示层）——底层跃迁以平台端商户订单权威状态机为准，本矩阵为商户可操作动作的展示层约束；2026-07-18 裁决3：completed 申请退款不再直连 refunded，改为转平台审核→争议中(disputing)→管理员确认→refunded
+    formal_spec: {key: merchant_order.merchant_view.status.transitions, edges: [{from: pending, to: processing, trigger: 去支付}, {from: pending, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 系统自动(API调用成功)}, {from: processing, to: failed, trigger: 系统自动(API调用失败)}, {from: failed, to: processing, trigger: 重试}, {from: failed, to: cancelled, trigger: 取消}, {from: completed, to: disputing, trigger: 申请退款(转平台审核)}, {from: disputing, to: refunded, trigger: 管理员确认}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "严格对齐原型 `orders.html` 的 `TRANSITIONS` 定义。终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。\npending | processing | 去支付\npending | cancelled | 取消\nprocessing | completed | 系统自动（API调用成功）\nprocessing | failed | 系统自动（API调用失败）\nfailed | processing | 重试\nfailed | cancelled | 取消\ncompleted | refunded | 申请退款"}
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 3.2 状态可达性矩阵（TRANSITIONS）, quote: "严格对齐原型 `orders.html` 的 `TRANSITIONS` 定义。终态（isTerminal=true）：`completed`、`refunded`、`cancelled`；中间态：`pending`、`processing`、`failed`。\npending | processing | 去支付\npending | cancelled | 取消\nprocessing | completed | 系统自动（API调用成功）\nprocessing | failed | 系统自动（API调用失败）\nfailed | processing | 重试\nfailed | cancelled | 取消\ncompleted | disputing | 申请退款（转平台审核）\ndisputing | refunded | 管理员确认"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/06-商户管理/商户订单_功能概述.rules.yaml#R02"], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
@@ -92,13 +92,13 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 申请退款需校验订单状态为completed，提交后状态变更为refunded并退回金额至账户余额
-    formal_spec: {key: merchant_order.merchant_view.refund.allowed_status, operator: "=", value: completed}
-    expected_value: "completed"
-    verifiable_pattern: '校验订单状态为completed.*提交后将状态变更为refunded并退回金额'
+    description: 申请退款需校验订单状态为completed，提交后不直接退款——订单转平台审核进入争议中(disputing)，经管理员确认后状态变更为refunded并退回金额至账户余额（2026-07-18 裁决3：商户退款必须平台介入，权威=平台端商户订单 completed→disputing→refunded）
+    formal_spec: {key: merchant_order.merchant_view.refund.flow, allowed_status: completed, effect: [提交转平台审核, 进争议中disputing, 管理员确认后refunded并退款], direct_refund: false}
+    expected_value: "completed→(申请退款转平台审核)→disputing→(管理员确认)→refunded，禁直连refunded"
+    verifiable_pattern: '校验订单状态为completed.*转平台审核.*争议中.*管理员确认.*refunded'
     priority: critical
     status: manual_required
-    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击申请退款] 系统 SHALL 校验订单状态为completed，弹出退款申请弹窗，提交后将状态变更为refunded并退回金额。"}
+    source: {file: 05-商户端/03-订单管理/订单列表_功能概述.md, section: 7.x 需求（EARS格式）, quote: "[WHEN 商户操作员点击申请退款] 系统 SHALL 校验订单状态为completed，弹出退款申请弹窗，提交后将订单转平台审核并进入「争议中」，经管理员确认后状态变更为refunded并退回金额。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单资金操作, suggested_action: accept}

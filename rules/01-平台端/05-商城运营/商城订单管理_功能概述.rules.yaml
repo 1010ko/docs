@@ -2,16 +2,16 @@ prd_source: 01-平台端/05-商城运营/商城订单管理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 订单履约状态机13态（待支付/未分配/待确认/已分配/已发货/待完成/已完成/待重新分配/履约失败/已完成异常/已取消/退款中/已退款）——本文档9节仅为引用，权威源为 01-平台端/09-订单风控/订单管理_功能概述.md；非本文档3.2的商城订单6态
-    formal_spec: {key: order.fulfillment_status.enum, authority: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml", allowed: [wait_pay, unassigned, pending_cfm, assigned, shipped, pending_cpt, completed, reallocate, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    description: 订单履约状态机13态（待支付/未分配/待确认/已分配/已发货/待完成/已完成/待重新分配/履约失败/已完成异常/已取消/退款中/已退款）——本文档9节仅为引用，权威源为 01-平台端/09-订单风控/订单管理_功能概述.md；非本文档3.2的商城订单6态。2026-07-18 裁决：三个简写码已换全称码 pending_confirmation/pending_complete/reallocate_pending，与权威源及供应商端对齐
+    formal_spec: {key: order.fulfillment_status.enum, authority: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml", allowed: [wait_pay, unassigned, pending_confirmation, assigned, shipped, pending_complete, completed, reallocate_pending, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
     expected_value: "13态"
-    verifiable_pattern: "wait_pay|unassigned|pending_cfm|assigned|shipped|pending_cpt|reallocate|fulfill_failed|completed_abnormal|refunding"
+    verifiable_pattern: "wait_pay|unassigned|pending_confirmation|assigned|shipped|pending_complete|reallocate_pending|fulfill_failed|completed_abnormal|refunding"
     priority: critical
     status: manual_required
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 9. 状态机定义, quote: "本节 ≠ 3.2 的商城订单 6 态。以下 13 态是订单履约状态机（供应商分配/履约维度），权威源为 01-平台端/09-订单风控/订单管理_功能概述.md，本节仅为在商城订单场景下的引用。\n待支付 | `wait_pay` | ...\n未分配 | `unassigned` | ...\n（等13态完整定义见状态说明表）"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "码名不一致（既存问题，非2026-07-17裁决范围）：本节沿用简写码 pending_cfm/pending_cpt/reallocate，权威源与供应商端已统一为全称码 pending_confirmation/pending_complete/reallocate_pending；且本文档3.2新增的「待完成」采用全称码 pending_complete，与本节 pending_cpt 同义不同码，同文档内并存易混淆，建议后续统一裁决", cluster: 订单状态机, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "码名不一致已消解（2026-07-18 裁决）：本节三个简写码 pending_cfm/pending_cpt/reallocate 已逐字替换为全称码 pending_confirmation/pending_complete/reallocate_pending，与权威源、供应商端及本文档3.2的 pending_complete 统一", cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
@@ -137,15 +137,15 @@ rules:
 
   - id: R10
     rule_type: data_flow
-    description: 履约13态 → 商城6态 聚合映射（三层映射表的下半段，上半段6↔8见R06）——wait_pay→pending；unassigned/pending_cfm/reallocate/fulfill_failed→paid；assigned/shipped→processing；pending_cpt→pending_complete；completed/completed_abnormal→completed；cancelled→cancelled；refunding/refunded→不进商城状态机（归售后模块）
-    formal_spec: {key: mall_order.fulfillment_to_platform.mapping, source_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R01", target_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02", mapping: {wait_pay: pending, unassigned: paid, pending_cfm: paid, assigned: processing, shipped: processing, pending_cpt: pending_complete, completed: completed, reallocate: paid, fulfill_failed: paid, completed_abnormal: completed, cancelled: cancelled}, unmapped: [refunding, refunded], unmapped_owner: 商城售后订单}
+    description: 履约13态 → 商城6态 聚合映射（三层映射表的下半段，上半段6↔8见R06）——wait_pay→pending；unassigned/pending_confirmation/reallocate_pending/fulfill_failed→paid；assigned/shipped→processing；pending_complete→pending_complete；completed/completed_abnormal→completed；cancelled→cancelled；refunding/refunded→不进商城状态机（归售后模块）
+    formal_spec: {key: mall_order.fulfillment_to_platform.mapping, source_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R01", target_authority: "01-平台端/05-商城运营/商城订单管理_功能概述.rules.yaml#R02", mapping: {wait_pay: pending, unassigned: paid, pending_confirmation: paid, assigned: processing, shipped: processing, pending_complete: pending_complete, completed: completed, reallocate_pending: paid, fulfill_failed: paid, completed_abnormal: completed, cancelled: cancelled}, unmapped: [refunding, refunded], unmapped_owner: 商城售后订单}
     expected_value: "13态聚合为6态；refunding/refunded 归售后模块不入商城状态机"
-    verifiable_pattern: '`pending_cpt` \| \*\*待完成 `pending_complete`\*\*'
+    verifiable_pattern: 'pending_complete.*待完成|待完成.*pending_complete'
     priority: critical
     status: pending
     source: {file: 01-平台端/05-商城运营/商城订单管理_功能概述.md, section: 履约 13 态 → 商城 6 态 → 消费端 8 态 三层映射, quote: "`wait_pay` | 待支付 `pending` | 待付款 | `pending_payment` | 支付、取消\n`unassigned` | 已支付 `paid` | ……\n`assigned` | 发放中 `processing` | ……\n`pending_cpt` | **待完成 `pending_complete`** | **已发货** | `delivered` | 确认到账（→ `completed`）\n……\n`refunding` | —（归售后模块） | 退款中 | `refunding` | 查看\n履约层 `assigned` / `shipped`（卡密未交付消费者）归入商城「发放中」……履约层 `pending_cpt`（卡密已发放待确认）= 商城「待完成」= 消费端「已发货」。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "映射源用简写码 pending_cfm/pending_cpt/reallocate，与权威源 01-平台端/09-订单风控 的全称码不一致（md 9 节自述『已知码名不一致，待裁决』）；码名统一前本规则的 key 值域随 md 简写码", cluster: 订单状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 增量重审新增；critical 规则要求 test_pass，未接入测试映射，待人工核验并补测试"}

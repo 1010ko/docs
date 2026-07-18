@@ -197,18 +197,18 @@ rules:
 
   - id: R14
     rule_type: condition
-    description: 同一订单在可争议时间内最多允许发起3次争议
+    description: "[已废止 2026-07-18 裁决4：二次争议不成立] 原「同一订单在可争议时间内最多允许发起3次争议」——与消费端状态机 completed 终态、无 completed→dispute 二次入口矛盾（模式C 全库对账 C36）。裁决：completed 是终态，删本规则；「最多3次」语义归 R15 补充举证次数"
     formal_spec: {key: dispute.per_order.max_count, operator: "<=", value: 3}
     expected_value: "最多3次"
     verifiable_pattern: '最多3次|maxDisputeCount.*3'
     priority: normal
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/05-商城运营/商城售后订单_功能概述.md, section: 14.5.3 撤回后规则, quote: "同一订单在可争议时间内，允许再次发起争议（最多3次）"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 争议限制, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 裁决4 判 rejected：二次争议不成立，completed 终态无二次入口", cluster: 争议限制, suggested_action: reject}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '最多3次|maxDisputeCount.*3' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "rejected，不再核验"}
 
   - id: R15
     rule_type: condition

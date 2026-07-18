@@ -17,18 +17,18 @@ rules:
 
   - id: R02
     rule_type: formula
-    description: 履约成功率 = 近30天已完成订单数 /（已完成+分配失败）× 100%
-    formal_spec: {key: supplier.allocation.fulfillment_rate.formula, formula: "已完成订单数/(已完成+分配失败)×100%", window: "近30天"}
-    expected_value: "已完成/(已完成+分配失败)×100%"
+    description: 分配成功率（平台整体分配统计级）= 近30天已完成订单数 /（已完成+分配失败）× 100%——分母含平台侧「分配失败」订单，衡量平台分配链路成功率，非单供应商指标。2026-07-18 模式C指标分家：与单供应商级「履约成功率」（健康评分三因子之一，供应商管理#R27）分家改名，避免同名异义
+    formal_spec: {key: order.allocation.success_rate, formula: "已完成订单数/(已完成+分配失败)×100%", window: "近30天", level: platform_allocation_stat, denominator_includes: 分配失败, renamed_from: supplier.allocation.fulfillment_rate.formula, distinct_from: "supplier.health_score.formula 的履约成功率因子（单供应商级，保留原名）"}
+    expected_value: "已完成/(已完成+分配失败)×100%（平台级，改名分配成功率）"
     verifiable_pattern: 'completed.{0,20}(failed|allocat).{0,10}100'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.1 统计卡片, quote: "履约成功率 | 反映整体履约质量 | 近30天已完成订单/（已完成+分配失败）×100%"}
+    source: {file: 01-平台端/02-供应商管理/供应商分配订单_功能概述.md, section: 7.1 统计卡片, quote: "分配成功率 | 反映整体分配链路质量 | 近30天已完成订单/（已完成+分配失败）×100%"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单分配统计指标, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 模式C指标分家：原名『履约成功率』与单供应商级健康因子『履约成功率』同名异义（本条作用在平台整体分配统计级、分母含平台侧分配失败；健康因子作用在单供应商级），改名『分配成功率』(key: order.allocation.success_rate) 分家；供应商级仍保留『履约成功率』", cluster: 订单分配统计指标, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE 'completed.{0,20}(failed|allocat).{0,10}100' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行"}
+    verification: {method: "grep_match", command: "grep -rnE 'completed.{0,20}(failed|allocat).{0,10}100' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "环境性失败: pattern 含禁用 token 或 .. 穿越，已拒绝执行 || 2026-07-18 模式C指标分家：key 由 supplier.allocation.fulfillment_rate.formula 改为 order.allocation.success_rate，指标名『履约成功率』→『分配成功率』；md 7.1 统计卡片 + 统计概览 已同步"}
 
   - id: R03
     rule_type: threshold

@@ -2,28 +2,28 @@ prd_source: 05-商户端/06-权限管理/操作员列表_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户操作员状态三态——启用(active)/停用(inactive)/已删除(deleted)
-    formal_spec: {key: merchant_operator.status.enum, allowed: [active, inactive, deleted]}
-    expected_value: "3态"
-    verifiable_pattern: 'active.*inactive.*deleted'
+    description: 商户操作员账号状态二值——启用(enabled)/停用(disabled)；删除为物理删除动作非状态值（2026-07-18 用户裁决：与全库操作员口径对齐，删除是操作不是状态，删掉 deleted 态）
+    formal_spec: {key: merchant_operator.status.enum, allowed: [enabled, disabled], delete_is_physical: true}
+    expected_value: "enabled|disabled（删除非状态）"
+    verifiable_pattern: 'enabled.*disabled|物理删除'
     priority: critical
     status: manual_required
-    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | active | 操作员可正常登录和使用系统 | 新增操作员/停用后启用 | 停用\n停用 | inactive | 操作员无法登录系统 | 启用状态点击停用 | 启用、已删除\n已删除 | deleted | 操作员数据已永久删除 | 停用状态点击删除 | 无（终态）"}
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "启用 | enabled | 操作员可正常登录和使用系统 | 新增操作员/停用后启用 | 停用\n停用 | disabled | 操作员无法登录系统 | 启用状态点击停用 | 启用、（删除为物理删除动作，非状态转换）"}
     extracted_by: ai
-    confidence: 0.85
+    confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: data_flow
-    description: 商户操作员状态转换——active↔inactive；inactive→deleted（终态）
-    formal_spec: {key: merchant_operator.status.transitions, edges: [{from: active, to: inactive, trigger: 停用}, {from: inactive, to: active, trigger: 启用}, {from: inactive, to: deleted, trigger: 删除}]}
+    description: 商户操作员状态流转仅 启用↔停用；删除为物理删除动作（仅停用状态可删除，删除后不可恢复），非流转边（2026-07-18 用户裁决：对齐全库口径）
+    formal_spec: {key: merchant_operator.status.transitions, edges: [{from: enabled, to: disabled, trigger: 停用}, {from: disabled, to: enabled, trigger: 启用}], delete: {precondition: disabled, action: physical_delete, reversible: false}}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义, quote: "启用(active) ──停用──▶ 停用(inactive) ──启用──▶ 启用(active)；停用(inactive) ──删除──▶ 已删除(deleted)"}
+    source: {file: 05-商户端/06-权限管理/操作员列表_功能概述.md, section: 9. 状态机定义, quote: "启用(enabled) ──停用──▶ 停用(disabled) ──启用──▶ 启用(enabled)；删除（物理删除，非状态——商户超级管理员删除并二次确认后移除记录）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户操作员状态机, suggested_action: accept}
@@ -33,8 +33,8 @@ rules:
   - id: R03
     rule_type: condition
     description: 仅停用状态操作员可删除，删除后永久不可恢复
-    formal_spec: {key: merchant_operator.delete.constraint, operator: "=", value: inactive}
-    expected_value: "仅inactive可删除"
+    formal_spec: {key: merchant_operator.delete.constraint, operator: "=", value: disabled}
+    expected_value: "仅disabled可删除"
     verifiable_pattern: '仅停用状态的操作员可删除，删除后不可恢复'
     priority: critical
     status: manual_required

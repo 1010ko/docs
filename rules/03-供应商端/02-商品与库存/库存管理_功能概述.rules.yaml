@@ -92,18 +92,18 @@ rules:
 
   - id: R07
     rule_type: condition
-    description: 同一商品下的卡密内容不可重复
-    formal_spec: {key: inventory.card.uniqueness_scope, operator: unique_within, scope: product}
-    expected_value: "同一商品内唯一"
-    verifiable_pattern: '同一商品下的卡密内容不可重复'
+    description: 同一SKU下的卡密内容不可重复（2026-07-18 用户裁决8：作用域由商品级改为SKU级，对齐平台端；一商品可挂多SKU，商品级唯一口径不成立）
+    formal_spec: {key: inventory.card.uniqueness_scope, operator: unique_within, scope: sku}
+    expected_value: "同一SKU内唯一"
+    verifiable_pattern: '同一SKU下的卡密内容不可重复'
     priority: normal
     status: deviated
-    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "卡密唯一性 | 同一商品下的卡密内容不可重复"}
+    source: {file: 03-供应商端/02-商品与库存/库存管理_功能概述.md, section: 3.6 业务规则, quote: "卡密唯一性 | 同一SKU下的卡密内容不可重复"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.card.uniqueness_scope)", conflict_with: [], preset_violation: null, quality_issue: 平台端scope为SKU维度，本文档为商品维度，粒度描述略有差异但业务语义基本一致，非强冲突, cluster: 供应商卡密规则, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品库存管理_功能概述.rules.yaml#(inventory.card.uniqueness_scope)", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供应商卡密规则, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: "grep -rnE '同一商品下的卡密内容不可重复' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+    verification: {method: "grep_match", command: "grep -rnE '同一SKU下的卡密内容不可重复' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern；2026-07-18 裁决8：scope 由 product 改 sku，与平台端商品库存管理#(inventory.card.uniqueness_scope) 对齐，原不一致标注移除"}
 
   - id: R08
     rule_type: condition

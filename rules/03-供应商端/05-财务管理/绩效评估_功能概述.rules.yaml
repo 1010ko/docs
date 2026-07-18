@@ -32,18 +32,18 @@ rules:
 
   - id: R03
     rule_type: enum
-    description: 供应商绩效状态机五值枚举——未评估(unrated)/正常(normal)/警告(warning)/熔断(break)/恢复中(recovering)
-    formal_spec: {key: supplier_perf.status.enum, allowed: [unrated, normal, warning, break, recovering]}
-    expected_value: "unrated|normal|warning|break|recovering"
+    description: 供应商绩效状态机五值（展示态/过程态视角）——unrated(未评估)/normal(正常)/warning(警告)/break(熔断)/recovering(恢复中)。存储层健康态存储权威=三值 [normal, warning, breaker]（供应商管理#R08，分配引擎按 breaker 写死）；本五态为绩效展示派生：unrated=尚未产生首次评分（展示态，无对应存储健康态）、break=存储态 breaker 的展示名、recovering=breaker→normal 恢复过程的细分展示态。存储三态、展示可细分，本枚举不自称存储权威（2026-07-18 裁决5）
+    formal_spec: {key: supplier_perf.status.enum, allowed: [unrated, normal, warning, break, recovering], layer: display, storage_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", storage_allowed: [normal, warning, breaker], mapping: {unrated: 无存储健康态_未评分, normal: normal, warning: warning, break: breaker, recovering: breaker}}
+    expected_value: "展示五态 unrated/normal/warning/break/recovering；存储三态 normal/warning/breaker"
     verifiable_pattern: 'unrated.*normal.*warning.*break.*recovering'
     priority: critical
     status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 8 状态机定义-状态说明, quote: "未评估 | unrated ... 正常 | normal ... 警告 | warning ... 熔断 | break ... 恢复中 | recovering"}
     extracted_by: ai
     confidence: 0.88
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 裁决5：原『五值枚举』与存储三态 [normal,warning,breaker] 的关系澄清为展示派生（本条 layer: display），非并列存储权威；break↔breaker 为展示名/存储码之别，unrated/recovering 为过程展示态，故与供应商管理#R08 不再互为枚举冲突", cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-18 裁决5：降为展示态派生，存储权威指 供应商管理#R08 三值，md 8 状态说明表已加『存储三态、展示可细分』注"}
 
   - id: R04
     rule_type: condition
@@ -62,39 +62,39 @@ rules:
 
   - id: R05
     rule_type: threshold
-    description: 健康评分≥80为正常状态，分配权重100%
-    formal_spec: {key: supplier_perf.status.normal.min_score, mechanism: operations_config, initial_default: 80, weight: "100%"}
-    expected_value: "运营配置项，初始默认 ≥80分，权重100%"
+    description: 健康评分≥80为正常(normal)状态，健康态系数100%——实际分配权重=评级基础权重×健康态系数，权威 供应商管理#R10（2026-07-18 模式C术语澄清：本列是健康态系数本身，非最终分配权重）
+    formal_spec: {key: supplier_perf.status.normal.min_score, mechanism: operations_config, initial_default: 80, health_coefficient: "100%", effective_weight_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R10"}
+    expected_value: "运营配置项，初始默认 ≥80分，健康态系数100%"
     verifiable_pattern: '≥80.{0,10}正常.{0,10}100%'
     priority: critical
     status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "≥80 | 正常 | 100% | 正常分配订单"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.S, supplier.rating.A], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 模式C术语澄清：原与 supplier.rating.S/A 的『值冲突』系术语混用假象——本条 100% 是健康态系数（乘子），rating.S/A 是评级基础权重（被乘数），两轴正交、相乘得最终分配权重（供应商管理#R10），非同一指标竞争。conflict_with 已清空", cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R06
     rule_type: threshold
-    description: 健康评分50-79为警告状态，降低分配权重至50%
-    formal_spec: {key: supplier_perf.status.warning.range, mechanism: operations_config, initial_default: {min: 50, max: 79}, weight: "50%"}
-    expected_value: "运营配置项，初始默认 50-79分，权重50%"
+    description: 健康评分50-79为警告(warning)状态，健康态系数50%——实际分配权重=评级基础权重×健康态系数，权威 供应商管理#R10（2026-07-18 模式C术语澄清：本列是健康态系数本身，非最终分配权重）
+    formal_spec: {key: supplier_perf.status.warning.range, mechanism: operations_config, initial_default: {min: 50, max: 79}, health_coefficient: "50%", effective_weight_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R10"}
+    expected_value: "运营配置项，初始默认 50-79分，健康态系数50%"
     verifiable_pattern: '50-79.{0,10}警告.{0,10}50%'
     priority: critical
     status: manual_required
     source: {file: 03-供应商端/05-财务管理/绩效评估_功能概述.md, section: 3.3 健康评分与分配权重关系, quote: "50-79 | 警告 | 50% | 降低分配权重"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [supplier.rating.B, supplier.rating.C], preset_violation: null, quality_issue: null, cluster: 绩效状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 模式C术语澄清：原与 supplier.rating.B/C 的『值冲突』系术语混用假象——本条 50% 是健康态系数（乘子），rating.B/C 是评级基础权重（被乘数），两轴正交、相乘得最终分配权重（供应商管理#R10）。conflict_with 已清空", cluster: 绩效状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 | 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
 
   - id: R07
     rule_type: threshold
-    description: 健康评分<50或连续失败≥5次为熔断状态，分配权重0%，暂停分配4小时
-    formal_spec: {key: supplier_perf.status.break.trigger, mechanism: operations_config, initial_default: {score_below: 50, consecutive_failures_gte: 5, weight: "0%", pause_hours: 4}}
-    expected_value: "运营配置项，初始默认 <50或连续失败≥5次，权重0%，暂停4小时"
+    description: 健康评分<50或连续失败≥5次为熔断(存储态 breaker)状态，健康态系数0（实际分配权重=评级基础权重×0=0），暂停分配4小时——权威 供应商管理#R10（2026-07-18 模式C术语澄清：本列是健康态系数本身，非最终分配权重）
+    formal_spec: {key: supplier_perf.status.break.trigger, mechanism: operations_config, initial_default: {score_below: 50, consecutive_failures_gte: 5, health_coefficient: "0", pause_hours: 4}, effective_weight_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R10"}
+    expected_value: "运营配置项，初始默认 <50或连续失败≥5次，健康态系数0，暂停4小时"
     verifiable_pattern: '<50 或 连续失败≥5次.{0,10}熔断.{0,10}0%.{0,10}暂停分配4小时'
     priority: critical
     status: manual_required

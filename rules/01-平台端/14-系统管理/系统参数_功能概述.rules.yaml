@@ -77,18 +77,18 @@ rules:
 
   - id: R06
     rule_type: threshold
-    description: 供应商熔断阈值参数值为0.80，履约率低于该值时触发熔断
-    formal_spec: {key: supplier.breaker.threshold, mechanism: operations_config, initial_default: 0.80}
-    expected_value: "运营配置项，初始默认 0.80"
-    verifiable_pattern: 'supplier\.breaker\.threshold.*0\.8'
+    description: 【已废弃】供应商熔断阈值全局单值0.80——2026-07-18 裁决1整条作废：熔断触发口径的唯一权威=《供应商熔断机制》3.7 熔断等级四档（预警≥5% / 一级≥10% / 二级≥20% / 三级≥30%，各档动作、时长、按供应商等级差异化，见 供应商熔断机制#R06/#R07/#R08/#R09）。原全局单指标单门限与四档分级为同名异义（全局参数级 vs 熔断等级级），并存即双权威，本参数删除、不再作为独立判据
+    formal_spec: {key: supplier.breaker.threshold, deprecated: true, authority: "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R06/#R07/#R08/#R09"}
+    expected_value: "（已废弃）熔断口径见《供应商熔断机制》3.7 四档"
+    verifiable_pattern: null
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/14-系统管理/系统参数_功能概述.md, section: 3.2 业务参数清单, quote: "供应商熔断阈值 | `supplier.breaker.threshold` | 0.80 | 履约率低于该值时触发熔断"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 系统参数-供应商, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R06", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R07", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R08", "01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#R09"], preset_violation: null, quality_issue: null, cluster: 系统参数-供应商, suggested_action: reject}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-17 P04 裁决：本值由 PRD 常量改为运营配置项，PRD 侧只留 initial_default"}
+    verification: {method: manual, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-18 裁决1：整条作废（rejected 保号）。熔断触发口径唯一权威=《供应商熔断机制》3.7 分级四档（失败率≥5/10/20/30% 各自动作+时长+按供应商等级差异化）。原 supplier.breaker.threshold 全局单值 0.80 删除——与四档为同名异义（全局参数级 vs 熔断等级级），并存即双权威。md 3.2 表行已改为废弃指针。 || 历史沿革：2026-07-17 P04 裁决曾把本值转 operations_config，本轮直接作废"}
 
   - id: R07
     rule_type: threshold

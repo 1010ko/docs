@@ -2,13 +2,13 @@ prd_source: 01-平台端/06-商户管理/商户订单_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 商户订单权威状态机八态（独立采购/分发实体，含结算生命周期）——pending/paid/processing/completed/settled/cancelled/disputing/refunded；3.2 列表展示为聚合视图（settled并入已完成、pending不进列表）
-    formal_spec: {key: merchant_order.status.enum, allowed: [pending, paid, processing, completed, settled, cancelled, disputing, refunded]}
-    expected_value: "8态"
-    verifiable_pattern: 'pending.*paid.*processing.*completed.*settled.*cancelled.*disputing.*refunded'
+    description: 商户订单权威状态机九态（独立采购/分发实体，含结算生命周期）——pending/paid/processing/failed/completed/settled/cancelled/disputing/refunded；failed 为履约失败真状态（2026-07-18 裁决7）；3.2 列表展示为聚合视图（settled并入已完成、pending不进列表）
+    formal_spec: {key: merchant_order.status.enum, allowed: [pending, paid, processing, failed, completed, settled, cancelled, disputing, refunded]}
+    expected_value: "9态"
+    verifiable_pattern: 'pending.*paid.*processing.*failed.*completed.*settled.*cancelled.*disputing.*refunded'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待处理 | `pending` | ... | 已支付、已关闭\n已支付 | `paid` | ... | 处理中、已关闭\n处理中 | `processing` | ... | 已完成\n已完成 | `completed` | ... | 已结算、争议中\n已结算 | `settled` | ... | —\n已关闭 | `cancelled` | ... | —\n争议中 | `disputing` | ... | 已退款\n已退款 | `refunded` | ... | —"}
+    source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "待处理 | `pending` | ... | 已支付、已关闭\n已支付 | `paid` | ... | 处理中、已关闭\n处理中 | `processing` | ... | 已完成、失败\n失败 | `failed` | ... | 处理中(重试)、已关闭(取消退款)\n已完成 | `completed` | ... | 已结算、争议中\n已结算 | `settled` | ... | —\n已关闭 | `cancelled` | ... | —\n争议中 | `disputing` | ... | 已退款\n已退款 | `refunded` | ... | —"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}
@@ -17,13 +17,13 @@ rules:
 
   - id: R02
     rule_type: data_flow
-    description: 商户订单状态流转——待处理→已支付/已关闭；已支付→处理中/已关闭；处理中→已完成；已完成→已结算/争议中；争议中→已退款
-    formal_spec: {key: merchant_order.status.transitions, edges: [{from: pending, to: paid, trigger: 支付成功}, {from: pending, to: cancelled, trigger: 取消}, {from: paid, to: processing, trigger: 分配供应商}, {from: paid, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 履约成功}, {from: completed, to: settled, trigger: T+7结算周期到达}, {from: completed, to: disputing, trigger: 商户发起争议}, {from: disputing, to: refunded, trigger: 退款处理完成}]}
+    description: 商户订单状态流转——待处理→已支付/已关闭；已支付→处理中/已关闭；处理中→已完成/失败；失败→处理中(重试)/已关闭(取消退款)；已完成→已结算/争议中；争议中→已退款（failed 边 2026-07-18 裁决7 补入，非孤岛）
+    formal_spec: {key: merchant_order.status.transitions, edges: [{from: pending, to: paid, trigger: 支付成功}, {from: pending, to: cancelled, trigger: 取消}, {from: paid, to: processing, trigger: 分配供应商}, {from: paid, to: cancelled, trigger: 取消}, {from: processing, to: completed, trigger: 履约成功}, {from: processing, to: failed, trigger: 履约失败}, {from: failed, to: processing, trigger: 重试}, {from: failed, to: cancelled, trigger: 取消退款}, {from: completed, to: settled, trigger: T+7结算周期到达}, {from: completed, to: disputing, trigger: 商户发起争议}, {from: disputing, to: refunded, trigger: 退款处理完成}]}
     expected_value: "见edges"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义, quote: "待处理 ──支付──▶ 已支付 ──分配──▶ 处理中 ──完成──▶ 已完成 ──T+7结算──▶ 已结算；争议中(disputing) ──▶ 已退款(refunded)"}
+    source: {file: 01-平台端/06-商户管理/商户订单_功能概述.md, section: 8. 状态机定义, quote: "待处理 ──支付──▶ 已支付 ──分配──▶ 处理中 ──完成──▶ 已完成 ──T+7结算──▶ 已结算；处理中 ──履约失败──▶ 失败(failed) ──重试──▶ 处理中 / ──取消退款──▶ 已关闭；争议中(disputing) ──▶ 已退款(refunded)"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单状态机, suggested_action: accept}

@@ -2,9 +2,9 @@ prd_source: 03-供应商端/06-售后与风控/退款处理_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 退款状态机五值枚举——待确认(pending_confirm)/审核中(reviewing)/已退款(refunded)/已拒绝(rejected)/申诉中(appealing)
-    formal_spec: {key: supplier_refund.status.enum, allowed: [pending_confirm, reviewing, refunded, rejected, appealing]}
-    expected_value: "pending_confirm|reviewing|refunded|rejected|appealing"
+    description: 退款状态机五值枚举——待确认(pending_confirm)/审核中(reviewing)/已退款(refunded)/已拒绝(rejected)/申诉中(appealing)；本条为平台端退款单7态权威源的供应商可见投影（2026-07-18 用户裁决6）
+    formal_spec: {key: supplier_refund.status.enum, allowed: [pending_confirm, reviewing, refunded, rejected, appealing], authority: "01-平台端/09-订单风控/退款监控_功能概述.rules.yaml#R01", mapping: {pending: pending_confirm, reviewing: reviewing, approved: reviewing, refunding: reviewing, completed: refunded, rejected: rejected, cancelled: null}, mapping_note: "approved/refunding 为平台内部处理态，供应商不可见，合并映射到 reviewing；cancelled 在平台审核前发生，退款单未进入供应商队列，无对应记录；appealing 为供应商侧发起的申诉子流程，平台7态权威源当前未显式建模，跨端对应待后续裁决（不在本次范围内）"}
+    expected_value: "pending_confirm|reviewing|refunded|rejected|appealing（= 平台端退款监控#R01 7态的供应商视图）"
     verifiable_pattern: 'pending_confirm.*reviewing.*refunded.*rejected.*appealing'
     priority: critical
     status: manual_required
@@ -13,7 +13,7 @@ rules:
     confidence: 0.88
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与售后申请_功能概述.rules.yaml#R09争议状态机（5态：pending/processing/negotiating/resolved/closed）为不同业务对象（本条为退款审批，对方为争议处理），非同一实体但存在业务关联，建议后续核对协同关系", cluster: 退款状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试；2026-07-18 裁决6：加 authority 指针 + mapping"}
 
   - id: R02
     rule_type: condition

@@ -2,9 +2,9 @@ prd_source: 02-企业端/01-采购管理/采购订单_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 企业用户视角采购订单可见状态三态——待付款(pending)/已支付(paid)/已完成(completed)，为平台端完整状态机的子集视图（履约失败态对企业用户不可见）
-    formal_spec: {key: enterprise_purchase_order.consumer_view.status.enum, allowed: [pending_pay, paid, completed], projection_of: enterprise_purchase_order.status.enum, mapping: {pending_pay: 待付款, paid: 已支付, stocking: 已支付, completed: 已完成, failed: 已支付(不可见透明重试), cancelled: 已取消}}
-    expected_value: "pending/paid/completed"
+    description: 企业用户视角采购订单可见状态四态——待付款(pending_pay)/已支付(paid)/已完成(completed)/已取消(cancelled)，为平台端完整状态机的子集视图（履约失败态对企业用户不可见；cancelled 超时/取消场景对企业用户展示为已取消，见 mapping 与 MD 9节投影注，2026-07-18 补 allowed 与 mapping 对齐）
+    formal_spec: {key: enterprise_purchase_order.consumer_view.status.enum, allowed: [pending_pay, paid, completed, cancelled], projection_of: enterprise_purchase_order.status.enum, mapping: {pending_pay: 待付款, paid: 已支付, stocking: 已支付, completed: 已完成, failed: 已支付(不可见透明重试), cancelled: 已取消}}
+    expected_value: "pending_pay/paid/completed/cancelled"
     verifiable_pattern: "status\\s*===\\s*'pending_pay'.*status\\s*===\\s*'paid'.*status\\s*===\\s*'completed'"
     priority: critical
     status: manual_required

@@ -17,8 +17,8 @@ rules:
 
   - id: R02
     rule_type: timing
-    description: 待确认订单30分钟内必须确认接单，超时自动退回平台重新分配
-    formal_spec: {key: order.pending_confirmation.timeout_minutes, mechanism: operations_config, event: "pending_cfm", initial_default: 30, unit: "min", on_timeout: "reallocate"}
+    description: 待确认订单30分钟内必须确认接单，超时自动退回平台重新分配（2026-07-18 裁决5：event/on_timeout 内嵌简写码改全称码，对齐平台端权威13态）
+    formal_spec: {key: order.pending_confirmation.timeout_minutes, mechanism: operations_config, event: "pending_confirmation", initial_default: 30, unit: "min", on_timeout: "reallocate_pending"}
     expected_value: "运营配置项，初始默认 30分钟超时→退回重新分配"
     verifiable_pattern: '30 分钟内必须确认接单，超时自动退回平台重新分配'
     priority: critical

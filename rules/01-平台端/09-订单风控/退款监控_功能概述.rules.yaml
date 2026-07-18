@@ -2,7 +2,7 @@ prd_source: 01-平台端/09-订单风控/退款监控_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 退款状态7值枚举（待审核/审核中/已批准/已拒绝/退款中/已完成/已取消）
+    description: 退款状态7值枚举（待审核/审核中/已批准/已拒绝/退款中/已完成/已取消）；本条为退款单状态机唯一权威源，供应商端退款处理#R01 的5态为其投影视图（2026-07-18 用户裁决6）
     formal_spec: {key: order.refund.status.enum, allowed: [pending, reviewing, approved, rejected, refunding, completed, cancelled]}
     expected_value: "pending|reviewing|approved|rejected|refunding|completed|cancelled"
     verifiable_pattern: 'pending|reviewing|approved|rejected|refunding|completed|cancelled'

@@ -2,18 +2,18 @@ prd_source: 03-供应商端/04-履约管理/熔断机制_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供应商端熔断处理流程状态机六值（操作流程视角）——normal/warning/breaking/recovering(恢复中)/appealing(申诉中)/recovered；与健康态三值字段（normal/warning/breaker，权威）分层：三值为数据层健康态，本六态为供应商端处理流程的过程态展开（recovering/appealing/recovered 为 breaker→normal 恢复过程的细分）
-    formal_spec: {key: supplier.fuse.status.enum, allowed: [normal, warning, breaking, recovering, appealing, recovered]}
-    expected_value: "normal/warning/breaking/recovering/appealing/recovered"
+    description: 供应商端熔断处理流程状态机六值（展示态/过程态视角）——normal/warning/breaking/recovering(恢复中)/appealing(申诉中)/recovered。存储层健康态存储权威=三值 [normal, warning, breaker]（供应商管理#R08，分配引擎按 breaker 写死）；本六态为供应商端处理流程的展示派生：breaking=存储态 breaker 的展示名，recovering/appealing/recovered 为 breaker→normal 恢复过程的细分展示态。存储三态、展示可细分，本枚举不自称存储权威（2026-07-18 裁决5）
+    formal_spec: {key: supplier.fuse.status.enum, allowed: [normal, warning, breaking, recovering, appealing, recovered], layer: display, storage_authority: "01-平台端/02-供应商管理/供应商管理_功能概述.rules.yaml#R08", storage_allowed: [normal, warning, breaker], mapping: {normal: normal, warning: warning, breaking: breaker, recovering: breaker, appealing: breaker, recovered: normal}}
+    expected_value: "展示六态 normal/warning/breaking/recovering/appealing/recovered；存储三态 normal/warning/breaker"
     verifiable_pattern: '正常 \| normal.*警告 \| warning.*熔断中 \| breaking.*即将恢复 \| recovering.*申诉中 \| appealing.*已恢复 \| recovered'
     priority: critical
     status: manual_required
     source: {file: 03-供应商端/04-履约管理/熔断机制_功能概述.md, section: 8. 状态机定义（状态说明表）, quote: "正常 | normal | 商品渠道正常接收订单分配 | 健康评分≥80且未触发任何阈值 | 警告\n警告 | warning | 分配权重降低50% | 健康评分50-79或第1/2次失败 | 正常、熔断中\n熔断中 | breaking | 暂停订单分配，进入冷却期 | 健康评分<50或连续失败≥3次 | 即将恢复、申诉中\n即将恢复 | recovering | 冷却期结束，系统尝试自动恢复 | 冷却期结束且触发条件消除 | 已恢复、熔断中\n申诉中 | appealing | 供应商提交申诉，等待平台审核 | 供应商点击申诉恢复并提交 | 已恢复、熔断中\n已恢复 | recovered | 商品渠道恢复正常分配 | 自动恢复测试成功或申诉审核通过 | 正常"}
     extracted_by: ai
     confidence: 0.8
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/02-供应商管理/供应商熔断机制_功能概述.rules.yaml#(supplier.fuse.level.*)"], preset_violation: null, quality_issue: 平台端定义为三级熔断等级体系（level.warning/level.1/level.2/level.3，按失败率/响应时间百分比阈值判定），本文档为六态显式状态机（含申诉appealing独立态），两套模型描述同一"供应商渠道熔断"概念但结构完全不同，需人工裁决统一模型, cluster: 供应商熔断状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "2026-07-18 裁决5：原标记与 supplier.fuse.level.* 的『两套模型冲突』已澄清——本六态是数据层健康态三值 [normal,warning,breaker] 的展示派生（layer: display），非与存储态并列的第二套权威；breaking↔breaker 为展示名/存储码之别，appealing/recovering/recovered 为恢复过程展示态。conflict_with 已清空", cluster: 供应商熔断状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试 || 2026-07-18 裁决5：降为展示态派生，存储权威指 供应商管理#R08 三值，md 8 状态说明表已加『存储三态、展示可细分』注"}
 
   - id: R02
     rule_type: data_flow
