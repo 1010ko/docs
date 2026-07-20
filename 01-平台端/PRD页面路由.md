@@ -40,11 +40,11 @@
 |:---|:---|:---|:---|
 | 商品列表 | `admin/product-list.html` | `03-商品管理/商品列表_功能概述.md` | 含新建/编辑/详情弹窗 |
 | 商品表单 | `admin/product-form.html` | `03-商品管理/商品表单_功能概述.md` | 独立页面，含多规格配置 |
-| 商品审核 | `admin/product-audit.html` | `03-商品管理/商品审核_功能概述.md` | 含审核详情弹窗 |
+| 供货变更审核 | `admin/product-audit.html` | `02-供应商管理/供货变更审核_功能概述.md` | 审供应商发起的供货项变更；含审核详情弹窗（原「商品审核」，2026-07-18 归位供应商管理） |
 | 商品销售 | `admin/product-sales.html` | `03-商品管理/商品销售_功能概述.md` | 含编辑弹窗 |
 | 品牌管理 | `admin/brand-management.html` | `03-商品管理/品牌管理_功能概述.md` | 品牌列表，含新建/编辑/启用禁用 |
 | 分类管理 | `admin/product-category.html` | `03-商品管理/分类管理_功能概述.md` | 树形分类，含编辑弹窗 |
-| 全球化配置 | `admin/globalization-config.html` | `03-商品管理/全球化配置_功能概述.md` | 多语言/多时区 |
+| 全球化配置 | `admin/globalization-config.html` | `14-系统管理/全球化配置_功能概述.md` | 多语言/多时区（2026-07-18 归位系统管理） |
 | 商品库存管理 | `admin/inventory-management.html` | `03-商品管理/商品库存管理_功能概述.md` | 原型待新建 |
 
 ---
