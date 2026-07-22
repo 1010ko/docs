@@ -1,4 +1,4 @@
-prd_source: 01-平台端/02-供应商管理/供货映射_功能概述.md
+prd_source: 01-平台端/03-商品管理/供货映射_功能概述.md
 rules:
   - id: R01
     rule_type: data_flow
@@ -8,7 +8,7 @@ rules:
     verifiable_pattern: 'mapping.*many.*to.*one|N:1'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.1 映射模型, quote: "映射基数 | 供货项 : 平台SKU = N:1 —— 一个平台SKU 可挂 N 个供货项；一个供货项映射到一个平台SKU"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.1 映射模型, quote: "映射基数 | 供货项 : 平台SKU = N:1 —— 一个平台SKU 可挂 N 个供货项；一个供货项映射到一个平台SKU"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射关系, suggested_action: accept}
@@ -23,7 +23,7 @@ rules:
     verifiable_pattern: 'pending|active|rejected'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 9.1 映射审核状态机（映射条目级）, quote: "待审核 | pending | 新建/修改映射提交后的初始状态，不参与分配 | 新建映射提交 / 编辑映射提交 | 已生效 / 已驳回\n已生效 | active | 审核通过，映射生效，参与订单分配 | 审核通过 | （删除）\n已驳回 | rejected | 审核未通过，映射不生效 | 审核驳回 | （删除 / 重新提交）"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 9.1 映射审核状态机（映射条目级）, quote: "待审核 | pending | 新建/修改映射提交后的初始状态，不参与分配 | 新建映射提交 / 编辑映射提交 | 已生效 / 已驳回\n已生效 | active | 审核通过，映射生效，参与订单分配 | 审核通过 | （删除）\n已驳回 | rejected | 审核未通过，映射不生效 | 审核驳回 | （删除 / 重新提交）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射审核状态机, suggested_action: accept}
@@ -38,7 +38,7 @@ rules:
     verifiable_pattern: 'priority.{0,20}(default|默认).{0,5}0'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.2 主/备 → 通用优先级（迁移口径）, quote: "主供应商 | 商品的主要供货来源，优先级最高 | 优先级 = 0 | 该商品直挂的主供应商 → 拆为「供货项 + 映射」，映射优先级置 0\n备选供应商 | 主供应商不可用时的备用来源 | 优先级 = 1 | 该商品直挂的备选供应商 → 拆为「供货项 + 映射」，映射优先级置 1"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.2 主/备 → 通用优先级（迁移口径）, quote: "主供应商 | 商品的主要供货来源，优先级最高 | 优先级 = 0 | 该商品直挂的主供应商 → 拆为「供货项 + 映射」，映射优先级置 0\n备选供应商 | 主供应商不可用时的备用来源 | 优先级 = 1 | 该商品直挂的备选供应商 → 拆为「供货项 + 映射」，映射优先级置 1"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射优先级, suggested_action: accept}
@@ -53,7 +53,7 @@ rules:
     verifiable_pattern: '0.{0,10}(不限|unlimited)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.1 映射模型, quote: "日最大接单量 | 0=不限，用于控制该映射的接单上限"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.1 映射模型, quote: "日最大接单量 | 0=不限，用于控制该映射的接单上限"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射日限量, suggested_action: accept}
@@ -68,7 +68,7 @@ rules:
     verifiable_pattern: 'priority.{0,10}ASC|优先级.{0,10}升序'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "按优先级升序排序；优先级相同时，按供货价从低到高排序"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "按优先级升序排序；优先级相同时，按供货价从低到高排序"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
@@ -83,7 +83,7 @@ rules:
     verifiable_pattern: 'dispatch.{0,15}eligib|参与分配.{0,20}(且|AND)'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "1 | 映射审核状态 = 已生效（active）\n2 | 供货项状态 = 已上架\n3 | 供货项所属供应商 运营状态 = 正常（active）\n4 | 供货项所属供应商 健康态 ≠ 熔断（breaker）\n5 | **当该供货项的库存来源=接口时**：其供应商 连接状态 = 正常（normal）；**库存来源=卡密库 时本条不适用**，不得因此判其不可分配\n6 | 该映射当日已接单量 < 日最大接单量（0=不限）"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "1 | 映射审核状态 = 已生效（active）\n2 | 供货项状态 = 已上架\n3 | 供货项所属供应商 运营状态 = 正常（active）\n4 | 供货项所属供应商 健康态 ≠ 熔断（breaker）\n5 | **当该供货项的库存来源=接口时**：其供应商 连接状态 = 正常（normal）；**库存来源=卡密库 时本条不适用**，不得因此判其不可分配\n6 | 该映射当日已接单量 < 日最大接单量（0=不限）"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "取代原 04-上游管理/上游供应商#R03 与 SKU映射列表#R06 的双判据（connection_status==normal AND operation_status==active）——该双判据仅覆盖上游体系且把运营状态误设为2态；合并后运营状态收敛为四态、连接状态降为仅【库存来源=接口】的供货项适用的条件项，并补入健康态与供货项状态判据", cluster: 分配路由, suggested_action: accept}
@@ -98,7 +98,7 @@ rules:
     verifiable_pattern: '日限|daily.{0,10}limit'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "依次尝试：命中即分配；该映射的日最大接单量已达上限则跳过，尝试下一条"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "依次尝试：命中即分配；该映射的日最大接单量已达上限则跳过，尝试下一条"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
@@ -113,7 +113,7 @@ rules:
     verifiable_pattern: '只查.{0,10}(一张表|供货映射)|单表'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "⭐ **单表裁决（2026-07-17）**：分配引擎**只查本表**。原两条取数路径——\"查 SKU映射表\"（接口类）与\"查商品直挂的主/备供应商\"（卡密库类）——**已合并为一条**。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.3 分配路由逻辑（分配引擎的唯一取数口径）, quote: "⭐ **单表裁决（2026-07-17）**：分配引擎**只查本表**。原两条取数路径——\"查 SKU映射表\"（接口类）与\"查商品直挂的主/备供应商\"（卡密库类）——**已合并为一条**。"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}
@@ -128,7 +128,7 @@ rules:
     verifiable_pattern: '可关联.{0,15}active'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "active | 合作中 | 可\npending | 待审核 | 不可（未准入）\ninactive | 已暂停 | 不可\nterminated | 已终止 | 不可（终态）"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.4 映射可分配性判据, quote: "active | 合作中 | 可\npending | 待审核 | 不可（未准入）\ninactive | 已暂停 | 不可\nterminated | 已终止 | 不可（终态）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射关联资格, suggested_action: accept}
@@ -143,7 +143,7 @@ rules:
     verifiable_pattern: '待配置|生效|已取消'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 9.2 平台SKU 供货配置状态（SKU 级视图，非独立状态机）, quote: "待配置 | 该平台SKU 下生效映射数 = 0 | 尚未配置任何供货项，无法参与分配，列表标红\"未配供货\"\n生效 | 该平台SKU 下生效映射数 ≥ 1 | 已有供货来源，可参与分配\n已取消 | 该平台SKU 下曾有生效映射，现全部被删除/驳回 | 等价于回到\"待配置\"，仅在审计日志中区分"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 9.2 平台SKU 供货配置状态（SKU 级视图，非独立状态机）, quote: "待配置 | 该平台SKU 下生效映射数 = 0 | 尚未配置任何供货项，无法参与分配，列表标红\"未配供货\"\n生效 | 该平台SKU 下生效映射数 ≥ 1 | 已有供货来源，可参与分配\n已取消 | 该平台SKU 下曾有生效映射，现全部被删除/驳回 | 等价于回到\"待配置\"，仅在审计日志中区分"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与本文件#R02（映射条目级审核状态机）粒度不同、非冲突：#R10 是平台SKU 级派生视图，#R02 是映射条目自身状态。合并前两者分散在两篇文档中易被误判为同名异义冲突，现明确粒度", cluster: 映射审核状态机, suggested_action: accept}
@@ -158,7 +158,7 @@ rules:
     verifiable_pattern: '至少.{0,10}1.{0,10}(个|条)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 未选择任何记录时点击批量操作] 系统 SHALL 弹出提示\"请先选择需要操作的记录\"。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 未选择任何记录时点击批量操作] 系统 SHALL 弹出提示\"请先选择需要操作的记录\"。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射批量操作, suggested_action: accept}
@@ -173,7 +173,7 @@ rules:
     verifiable_pattern: '确认|confirm'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员点击已配供货项行的\"移除\"] 系统 SHALL 弹出确认提示，确认后从该SKU 的映射中移除该供货项。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员点击已配供货项行的\"移除\"] 系统 SHALL 弹出确认提示，确认后从该SKU 的映射中移除该供货项。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射编辑交互, suggested_action: accept}
@@ -188,7 +188,7 @@ rules:
     verifiable_pattern: '排除已(关联|映射|挂)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员在编辑弹窗搜索添加供货项] 系统 SHALL 显示匹配的可用供货项并排除已挂到本SKU 的供货项。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员在编辑弹窗搜索添加供货项] 系统 SHALL 显示匹配的可用供货项并排除已挂到本SKU 的供货项。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射编辑交互, suggested_action: accept}
@@ -203,7 +203,7 @@ rules:
     verifiable_pattern: '未做任何修改'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员未做任何修改直接保存] 系统 SHALL 显示\"未做任何修改\"提示。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员未做任何修改直接保存] 系统 SHALL 显示\"未做任何修改\"提示。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射编辑交互, suggested_action: accept}
@@ -218,7 +218,7 @@ rules:
     verifiable_pattern: '已映射至本平台SKU|unique.{0,20}(sku|mapping)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员为同一平台SKU 与同一供货项重复建立映射] 系统 SHALL 拒绝并提示\"该供货项已映射至本平台SKU\"。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.7 需求（EARS格式）, quote: "\\[WHEN 管理员为同一平台SKU 与同一供货项重复建立映射] 系统 SHALL 拒绝并提示\"该供货项已映射至本平台SKU\"。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 映射关系, suggested_action: accept}
@@ -233,7 +233,7 @@ rules:
     verifiable_pattern: '顺延|fallthrough|下一优先级'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/02-供应商管理/供货映射_功能概述.md, section: 3.5 供货项被熔断/失效时的顺延, quote: "**按优先级顺延** —— 当某供货项因判据 3~5 不满足（供应商被熔断 / 暂停 / 接口连接失效）而不可分配时，分配引擎**自动顺延至下一优先级的映射**。顺延不区分适配器：优先级 0 是接口类、优先级 1 是卡密库类也照常顺延，反之亦然。"}
+    source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 3.5 供货项被熔断/失效时的顺延, quote: "**按优先级顺延** —— 当某供货项因判据 3~5 不满足（供应商被熔断 / 暂停 / 接口连接失效）而不可分配时，分配引擎**自动顺延至下一优先级的映射**。顺延不区分适配器：优先级 0 是接口类、优先级 1 是卡密库类也照常顺延，反之亦然。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 分配路由, suggested_action: accept}

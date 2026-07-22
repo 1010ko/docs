@@ -48,7 +48,7 @@ rules:
   - id: R04
     rule_type: condition
     description: 分配引擎路由逻辑——全部已支付订单走同一条规则链（本文件#R01 的 R001-R008），不按订单类型（是否API订单/是否含上游商品）或供应商适配器分叉；候选集唯一来自《供货映射》单表，本域不自带取数路径、不另立排序键
-    formal_spec: {key: order.allocation_rule.routing_logic, value: single_chain, chain: "本文件#R01 (R001-R008)", applies_to: 全部已支付订单, adapter_agnostic: true, forbidden_forks: [is_api_order, contains_upstream_product, supplier_adapter], candidate_source_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R08", sort_key_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R05", scope: "规则链只在供货映射候选集之上生效（筛选与排序偏好）"}
+    formal_spec: {key: order.allocation_rule.routing_logic, value: single_chain, chain: "本文件#R01 (R001-R008)", applies_to: 全部已支付订单, adapter_agnostic: true, forbidden_forks: [is_api_order, contains_upstream_product, supplier_adapter], candidate_source_authority: "01-平台端/03-商品管理/供货映射_功能概述.rules.yaml#R08", sort_key_authority: "01-平台端/03-商品管理/供货映射_功能概述.rules.yaml#R05", scope: "规则链只在供货映射候选集之上生效（筛选与排序偏好）"}
     expected_value: "规则链条数=1；取数路径数=1（供货映射）"
     verifiable_pattern: '(单链|single_chain)|不按.{0,10}适配器.{0,10}分'
     priority: critical
@@ -138,7 +138,7 @@ rules:
   - id: R10
     rule_type: condition
     description: 兜底策略（仅适用于「规则未命中且候选集非空」）——8条规则链无一命中但《供货映射》仍有 ≥1 条可分配映射时，按《供货映射》排序键（优先级升序 → 同级供货价升序）取第一条命中即分配，订单不挂起；不另立「健康分数/权重」排序键。候选集耗尽不走本条，终局见本文件#R09 第三层（订单置分配失败 → 人工）
-    formal_spec: {key: order.allocation.fallback_strategy, scope: "rules_unmatched AND candidates_non_empty", sort_key: "priority ASC, supply_price ASC", sort_key_authority: "01-平台端/02-供应商管理/供货映射_功能概述.rules.yaml#R05", value: first_eligible_mapping, on_candidates_exhausted: "见本文件#R09 layers.候选耗尽 → order.status = allocation_failed + 告警", replaces: sort_by_health_score_desc, defines_own_sort_key: false}
+    formal_spec: {key: order.allocation.fallback_strategy, scope: "rules_unmatched AND candidates_non_empty", sort_key: "priority ASC, supply_price ASC", sort_key_authority: "01-平台端/03-商品管理/供货映射_功能概述.rules.yaml#R05", value: first_eligible_mapping, on_candidates_exhausted: "见本文件#R09 layers.候选耗尽 → order.status = allocation_failed + 告警", replaces: sort_by_health_score_desc, defines_own_sort_key: false}
     expected_value: "规则未命中且候选非空 → 按 priority ASC, supply_price ASC 取第一条"
     verifiable_pattern: '(兜底|fallback).{0,40}(优先级升序|priority ASC)'
     priority: critical
