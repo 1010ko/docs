@@ -3,17 +3,17 @@ rules:
   - id: R01
     rule_type: enum
     description: 订单履约状态13值枚举，覆盖从待支付到已退款的完整链路
-    formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_confirmation, assigned, shipped, pending_complete, completed, reallocate_pending, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    formal_spec: {key: order.fulfillment_status.enum, allowed: ['unassigned', 'pending_confirmation', 'reallocate_pending', 'assigned', 'shipped', 'pending_complete', 'fulfilled', 'fulfill_failed'], coarse_mapping: {unassigned: 待履约, pending_confirmation: 分配中, reallocate_pending: 分配中, assigned: 分配中, shipped: 分配中, pending_complete: 分配中, fulfilled: 发放完成, fulfill_failed: 失败}}
     expected_value: "13种状态"
     verifiable_pattern: 'wait_pay.*unassigned.*pending_confirmation.*assigned.*shipped.*pending_complete.*completed'
     priority: critical
-    status: manual_required
+    status: active
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.1 订单全生命周期状态机, quote: "订单履约状态共 13 种，覆盖从待支付到已退款的完整链路"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 2.2 裁决=C案·两层并存 + 映射表】order 由 order_status(交易线7态) + fulfillment_status(履约线8态) 两个独立字段表达；粗线 4 态（待履约/取货·供应商分配中/发放完成/失败，基线#R07）= 对外与统计口径，细分 8 态 = 内部机口径，由「归属粗线」列显式映射。本条原记录的 13 态是**交易线与履约线混排**的已废模型（含 wait_pay/refunding/cancelled 等交易态）。⚠️ 码名修正：履约完成态为 `fulfilled` 非 `completed`——后者是交易线的码。原 note：critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: timing
@@ -67,13 +67,13 @@ rules:
     expected_value: "普通|采购|API|商户"
     verifiable_pattern: '商城订单.*企业用户订单.*采购订单.*商户订单'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 01-平台端/09-订单风控/订单管理_功能概述.md, section: 3.2 三种订单类型与来源, quote: "商城订单 | 普通 | 消费者在商城直接购买 | 消费者个人支付 | 消费者本人"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: 标题为"三种订单类型"但表格实际列出4种（含商户订单），措辞与实际数量不一致, cluster: 订单类型, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 2.1 裁决=A案·三值+source 正交】order_type 收敛为 mall/enterprise/merchant 三值，「api」不是订单类型而是入口渠道 source（web/api）。核实：《订单管理》§3.2 已于 2026-07-18 改为三值 × source 正交表（「订单类型收敛为 mall/enterprise/merchant 三类…source（入口渠道）只有商户 = api」），本条记录的四值 normal/enterprise/api/merchant 为改写前的旧值域，source 引句已不在现文。权威 = _公共/订单体系建模基线.rules.yaml#R02。本条转 rejected 留档。原 note：critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R06
     rule_type: condition

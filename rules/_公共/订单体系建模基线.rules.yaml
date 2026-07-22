@@ -22,13 +22,13 @@ rules:
     expected_value: "mall/enterprise/merchant"
     verifiable_pattern: 'order_type.*`mall`\(商城/消费者\)\s*/\s*`enterprise`\(企业采购\)\s*/\s*`merchant`\(商户\)'
     priority: critical
-    status: pending
+    status: active
     source: {file: _公共/订单体系建模基线.md, section: 2.1 orders（统一订单主表）, quote: "**order_type** | `mall`(商城/消费者) / `enterprise`(企业采购) / `merchant`(商户) …（可扩展）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "同一 key order.type.enum 两处不同值域：本基线三值(mall/enterprise/merchant，source另建正交维度)，订单管理_功能概述#R05 四值合一(normal/enterprise/api/merchant，把渠道api混进类型)；本基线明确声称是唯一权威且各订单文档只应引用不应重述，需人工裁决何者作废", cluster: 订单类型, suggested_action: edit}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 2.1 裁决=A案】三值 + source 正交获裁决通过，转 active；与本条冲突的 订单管理#R05（四值）已转 rejected"}
 
   - id: R03
     rule_type: enum

@@ -3,17 +3,17 @@ rules:
   - id: R01
     rule_type: enum
     description: 订单履约状态13值枚举（复用平台端统一订单状态机，全称码）——原简写码 pending_cfm/pending_cpt/reallocate 已全文替换为 pending_confirmation/pending_complete/reallocate_pending，跨端 code 字符串统一
-    formal_spec: {key: order.fulfillment_status.enum, allowed: [wait_pay, unassigned, pending_confirmation, assigned, shipped, pending_complete, completed, reallocate_pending, fulfill_failed, completed_abnormal, cancelled, refunding, refunded]}
+    formal_spec: {key: order.fulfillment_status.enum, allowed: ['unassigned', 'pending_confirmation', 'reallocate_pending', 'assigned', 'shipped', 'pending_complete', 'fulfilled', 'fulfill_failed']}
     expected_value: "13态全称码，与平台端订单管理#R01一致"
     verifiable_pattern: 'pending_confirmation.*assigned.*shipped.*pending_complete.*completed.*reallocate_pending'
     priority: critical
-    status: manual_required
+    status: active
     source: {file: 03-供应商端/03-订单管理/订单管理_功能概述.md, section: 9. 状态机定义（状态说明表）, quote: "待确认 | `pending_cfm` | 已匹配供应商，等待确认接单（30min超时） | ✅ | 已分配、待重新分配\n已分配 | `assigned` | ...\n待完成 | `pending_cpt` | ...\n待重新分配 | `reallocate` | 供应商未确认，等待重新分配"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#(order.fulfillment_status.enum)"], preset_violation: null, quality_issue: null, cluster: 订单状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 2.2 裁决=C案·两层并存 + 映射表】order 由 order_status(交易线7态) + fulfillment_status(履约线8态) 两个独立字段表达；粗线 4 态（待履约/取货·供应商分配中/发放完成/失败，基线#R07）= 对外与统计口径，细分 8 态 = 内部机口径，由「归属粗线」列显式映射。本条原记录的 13 态是**交易线与履约线混排**的已废模型（含 wait_pay/refunding/cancelled 等交易态）。⚠️ 码名修正：履约完成态为 `fulfilled` 非 `completed`——后者是交易线的码。原 note：（本条为引用视图，authority = 01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R01）critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R02
     rule_type: timing
