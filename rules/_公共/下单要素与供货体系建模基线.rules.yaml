@@ -1,0 +1,331 @@
+prd_source: _公共/下单要素与供货体系建模基线.md
+rules:
+  - id: R01
+    rule_type: enum
+    description: 下单要素原子字段恒为7个（内置）——账号/区服/角色/邮箱/手机号/收件人姓名/留言
+    formal_spec: {key: order_element.atom.enum, allowed: [account, server, role, email, phone, recipient_name, note]}
+    expected_value: "7原子：账号/区服/角色/邮箱/手机号/收件人姓名/留言"
+    verifiable_pattern: '账号.*区服.*角色.*邮箱.*手机号.*收件人姓名.*留言'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 2. 原子字段（7个，内置）, quote: "| 账号 | 文本 | 可配纯数字 |\n| 区服 | 单选 | 选项 ← 所选游戏条目的服列表 |\n| 角色 | 单选（运行时查） | 依赖 账号+区服（内置） |\n| 邮箱 | 文本 | 邮箱格式 |\n| 手机号 | 文本 | 可配地区格式（菲 11 位等） |\n| 收件人姓名 | 文本 | ≥2 词 |\n| 留言 | 文本域 | ≤300，选填 |"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 原子字段, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: condition
+    description: 原子字段数恒为7，不因游戏/供应商增长而膨胀；真出新业务原子须走配置级扩展，非运营自建字段的口子
+    formal_spec: {key: order_element.atom.count_fixed, operator: "=", value: 7, extension_mechanism: "config_add_row", forbidden_actor: operations}
+    expected_value: "恒7个，扩展走配置级"
+    verifiable_pattern: '原子恒\s*7\s*个|真出新业务原子.*配置级加一行'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 2. 原子字段（7个，内置）, quote: "**原子恒 7 个**：区服选项来自游戏条目的服列表（§5），「后面会很多」的问题就此消失——增长的只有服列表内容和前端文案，不长字段。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 原子字段, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 下单要素组合（履约层）全集恒为8种，系统内置，运营不可增删改
+    formal_spec: {key: order_element.combination.enum, allowed: [1, 2, 3, 4, 5, 6, 7, 8], semantics: {"1": "零字段", "2": "邮箱", "3": "账号", "4": "账号+区服", "5": "账号+角色", "6": "账号+区服+角色", "7": "手机号", "8": "收件人套装（姓名+手机[+邮箱]+留言）"}}
+    expected_value: "8种组合内置"
+    verifiable_pattern: '零字段.*邮箱.*账号.*账号\+区服.*账号\+角色.*账号\+区服\+角色.*手机号.*收件人套装'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 3. 组合 = 模板（8种，内置）, quote: "| 1 | 零字段 | Kinguin / G2A / CW / Razer·PIN 全部卡密 key |\n| 2 | 邮箱 | Razer Gold 自家充值 |\n| 3 | 账号 | Razer「其余支持游戏」一大批 |\n| 4 | 账号+区服 | 直充主力（有服游戏） |\n| 5 | 账号+角色 | 少数无服带角色游戏 |\n| 6 | 账号+区服+角色 | Ragnarok 系等 |\n| 7 | 手机号 | 电信直充（键名怪癖归适配器） |\n| 8 | 收件人套装（姓名+手机[+邮箱]+留言） | Giftaway 全部 eGift |"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 组合模板, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: condition
+    description: 组合是形状不是游戏；新游戏99%落进已有组合(#3/#4/#6)，不产生新组合；真出第9种走配置级扩展不改机制
+    formal_spec: {key: order_element.combination.extension_mechanism, mechanism: "config_add_row", not_mechanism_change: true}
+    expected_value: "第9种=配置级加一行，不改机制"
+    verifiable_pattern: '真出第\s*9\s*种.*配置级加一行.*不改机制'
+    priority: normal
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 3. 组合 = 模板（8种，内置）, quote: "新游戏 99% 落进 #3/#4/#6，**不产生新组合**；真出第 9 种 = 配置级加一行，不改机制。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 组合模板, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: enum
+    description: 交付层3种形态，系统自动加，运营不配
+    formal_spec: {key: order_element.delivery_layer.enum, allowed: ["发码到邮箱", "上游代送", "充进账号"]}
+    expected_value: "发码到邮箱/上游代送/充进账号"
+    verifiable_pattern: '发码到邮箱.*上游代送.*充进账号'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 4. 交付层（3种形态，系统自动加，运营不配）, quote: "| 发码到邮箱 | `收件邮箱` **必填**（已登录预填账号邮箱可改，未登录必填） | 全部卡密 / key / PIN |\n| 上游代送 | = 上游收件人套装本身（与履约层重合，**不重复出现**） | Giftaway eGift |\n| 充进账号 | 无交付字段；**未登录时 + `联系邮箱`，必填**（lin 拍板「必」）——订单通知 / guest 查单 | 全部直充 / 话费 |"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交付层, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: data_flow
+    description: 交付形态由组合派生只读——组合#1→发码到邮箱；#8→上游代送；#2~#7→充进账号，运营不选不配
+    formal_spec: {key: order_element.delivery_layer.derivation, derived_from: order_element.combination.enum, mapping: {"1": "发码到邮箱", "2": "充进账号", "3": "充进账号", "4": "充进账号", "5": "充进账号", "6": "充进账号", "7": "充进账号", "8": "上游代送"}, editable_by_operations: false}
+    expected_value: "#1→发码到邮箱；#8→上游代送；#2~#7→充进账号"
+    verifiable_pattern: '组合\s*#1\s*→\s*发码到邮箱.*#8\s*→\s*上游代送.*#2~#7\s*→\s*充进账号'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 4. 交付层（3种形态，系统自动加，运营不配）, quote: "**交付形态由组合派生，只读**：组合 #1 → 发码到邮箱；#8 → 上游代送；#2~#7 → 充进账号。运营不选、不配。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交付层, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: condition
+    description: guest必填规则——发码到邮箱的收件邮箱、充进账号未登录时的联系邮箱，均必填
+    formal_spec: {key: order_element.guest_required_fields, required_when_guest: {"发码到邮箱": "收件邮箱", "充进账号": "联系邮箱"}}
+    expected_value: "均必填"
+    verifiable_pattern: '收件邮箱.*充进账号未登录时的.*联系邮箱.*均.*必填'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 4. 交付层（3种形态，系统自动加，运营不配）, quote: "**guest 必填规则（已拍）**：发码到邮箱的 `收件邮箱`、充进账号未登录时的 `联系邮箱`，均**必填**。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 交付层, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 留言原子字段≤300字符，选填
+    formal_spec: {key: order_element.atom.note.max_length, operator: "<=", value: 300, required: false}
+    expected_value: "≤300，选填"
+    verifiable_pattern: '留言.*文本域.*300.*选填'
+    priority: normal
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 2. 原子字段（7个，内置）, quote: "| 留言 | 文本域 | ≤300，选填 |"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 原子字段, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 收件人姓名原子字段≥2词
+    formal_spec: {key: order_element.atom.recipient_name.min_words, operator: ">=", value: 2}
+    expected_value: "≥2词"
+    verifiable_pattern: '收件人姓名.*文本.*≥\s*2\s*词'
+    priority: normal
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 2. 原子字段（7个，内置）, quote: "| 收件人姓名 | 文本 | ≥2 词 |"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 原子字段, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 商品下单要素表单创建即定死（第一个定死）——不随挂新货源自动变；后续货源要素需一样或更少才可直接挂，需更多则挂不上，唯一出路是运营显式升级表单
+    formal_spec: {key: product.order_element.first_lock, locked_at: form_creation, mutable_by: "explicit_upgrade_only", new_supplier_requirement: {subset_or_equal: "can_attach", superset: "blocked_until_upgrade"}}
+    expected_value: "创建即定死，新货源子集/相等可挂，超集须显式升级"
+    verifiable_pattern: '表单创建即定.*不随挂新货源自动变.*要得更多.*挂不上'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 7. 平台商品：第一个定死，标准只被人改, quote: "表单创建即定（无论预选确认还是手点），**不随挂新货源自动变**；\n后续货源：要得**一样或更少** → 直接挂（多收的不传他家）；要得**更多** → 挂不上，唯一出路 = 运营**显式升级**商品表单（加字段**只影响新单，老单照快照**）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 定死规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: condition
+    description: 显式减字段前须校验删后所有已绑货源的声明仍⊆表单；任一家会缺料则拒删并列出该家
+    formal_spec: {key: product.order_element.remove_field_validation, precondition: "for_all(bound_supply_item.declaration ⊆ form_after_removal)", on_violation: {action: reject, list_offenders: true}}
+    expected_value: "缺料任一家 → 拒删并列出该家"
+    verifiable_pattern: '删字段前校验.*所有已绑货源.*仍\s*⊆\s*表单.*拒删并列出该家'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 7. 平台商品：第一个定死，标准只被人改, quote: "**显式减字段（2026-07-22 lin 拍板）**：删字段前校验「删后**所有已绑货源**的声明仍 ⊆ 表单」——任一家会缺料 → **拒删并列出该家**；通过则口径同升级（新单生效、老单照快照）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 定死规则, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: condition
+    description: 挂载映射时机器自动校验三项——①该家声明⊆商品表单（缺料拒绝）②游戏标签一致（防跨游戏误绑）③价差预警（供货价远超售价=阻断级）
+    formal_spec: {key: supply_mapping.attach_validation.rules, checks: ["declaration_subset_of_form", "game_tag_match", "price_gap_warning_blocking"]}
+    expected_value: "3项自动校验，零人工"
+    verifiable_pattern: '该家声明\s*⊆\s*商品表单.*游戏标签一致.*价差预警.*阻断级'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 8.2 挂载时自动校验（机器，零人工）, quote: "1. **该家声明 ⊆ 商品表单**（缺料拒绝——该家要的要素商品没收，履约必失败）；\n2. **游戏标签一致**（防跨游戏误绑）；\n3. **价差预警**（供货价远超售价 = 阻断级，防面额错挂）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 挂载校验, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: 待归类供货项硬拦——不可映射、不可售；归类=认亲（选游戏条目，组合带出），一分钟操作
+    formal_spec: {key: supply_item.uncategorized.block, status: "待归类", blocked_actions: ["mapping", "sale"], resolve_action: "认亲（选游戏条目）"}
+    expected_value: "待归类 → 不可映射、不可售"
+    verifiable_pattern: '该供货项.*待归类.*硬拦.*不可映射.*不可售'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 6.1 供货目录「绑定模板」三档（已拍）, quote: "**待归类**：多模板家新 game_id 不在认亲表 → 该供货项**待归类**，硬拦：**不可映射、不可售**；归类 = 认亲（选游戏条目，组合随之带出），一分钟。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「待归类」与既有 supply_item.status.enum（供货目录_功能概述#R01: active/inactive 二态）关系未定义——是否是第三态、或叠加标记，见文档级问题清单", cluster: 待归类, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 商品上架前置——商品下至少一条供货映射审核状态=active，不满足则上架置灰/拒绝，提示「货源映射审核中」
+    formal_spec: {key: product.on_shelf.requires_active_mapping, operator: ">=", left: "count(supply_mapping where audit_status=='active')", right: 1, on_violation: {action: "block_on_shelf", prompt: "货源映射审核中"}}
+    expected_value: "≥1条active映射方可上架"
+    verifiable_pattern: '至少一条供货映射审核状态\s*=\s*active.*上架置灰.*拒绝.*货源映射审核中'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 8.5 商品上架前置：≥1 条 active 映射（2026-07-22 lin 拍板）, quote: "「**上架**」动作前置校验：商品下**至少一条供货映射审核状态 = active**。\n不满足 → 上架置灰 / 拒绝，提示「**货源映射审核中**」"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 上架前置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R15
+    rule_type: condition
+    description: 商品保存/提交发布不受映射约束，允许无货源先建商品（照常保存草稿/提交发布）
+    formal_spec: {key: product.create.allows_no_supply_source, operator: "=", value: true, applies_to: ["draft_save", "submit_publish"]}
+    expected_value: "允许无货源先建商品"
+    verifiable_pattern: '商品.*保存\s*/\s*提交发布不受映射约束.*允许无货源先建'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 8.5 商品上架前置：≥1 条 active 映射（2026-07-22 lin 拍板）, quote: "商品**保存 / 提交发布不受映射约束**（允许无货源先建，§7）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 上架前置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R16
+    rule_type: condition
+    description: 声明/认亲/对码不加审核流——高权限直接生效+留痕
+    formal_spec: {key: supply_item.declaration.no_approval_required, operator: "=", value: true, requires: ["high_privilege", "audit_trail"]}
+    expected_value: "无审核流，高权限直接生效+留痕"
+    verifiable_pattern: '声明\s*/\s*认亲\s*/\s*归类不加审核流.*高权限直接生效.*留痕'
+    priority: normal
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 6. 履约层声明：按供应商区分, quote: "**声明 / 认亲 / 归类不加审核流（已拍）**：高权限直接生效 + 留痕。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 声明机制, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R17
+    rule_type: condition
+    description: 订单级路由新增判据——买家所选选项（如区服）该家对码未覆盖时，路由跳过该家；另补一条兜底判据：供货项要素缺料（声明⊄商品表单）→不可分配
+    formal_spec: {key: order.allocation.mapping_code_coverage_required, condition: "buyer_selected_option covered_by supplier_code_mapping", on_false: "skip_supplier_in_routing", fallback_ineligibility: "supply_item.declaration ⊄ product.form"}
+    expected_value: "对码未覆盖→路由跳过该家；要素缺料→不可分配"
+    verifiable_pattern: '该家对码未覆盖\s*→\s*路由跳过该家.*要素缺料.*不可分配'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 8.4 订单级路由（可分配性判据新增，如实记）, quote: "**买家所选选项该家对码未覆盖 → 路由跳过该家**——可分配性判据新增一条（**这是对分配引擎的真实增改**：原判据均与订单内容无关，此条按单判定）。\n另补一条兜底判据：映射的供货项**要素缺料**（声明 ⊄ 商品表单，改绑模板等漂移场景）→ 不可分配。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条对分配引擎可分配性判据的真实增改，与《供货映射_功能概述》#R06 dispatch_eligibility（既有6条判据）非同一文件，未来该文件补抽时需并入而非重复定义", cluster: 订单级路由, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R18
+    rule_type: condition
+    description: 没有任何货源覆盖的服（区服选项），消费端不展示
+    formal_spec: {key: order_element.server.no_coverage_hides_option, condition: "server_option.covered_by_any_supply == false", effect: "hidden_from_consumer"}
+    expected_value: "无货源覆盖的服 → 消费端不展示"
+    verifiable_pattern: '没任何货源覆盖的服.*消费端不展示'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 5. 游戏条目 = 锚（轻量「游戏」菜单，唯一新增菜单）, quote: "**没任何货源覆盖的服，消费端不展示**。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 游戏条目, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R19
+    rule_type: condition
+    description: 区服列表不按商品地区过滤——买家可为任意服的账号充值，服选项全集=条目服列表，仅受「无货源覆盖的服不展示」约束
+    formal_spec: {key: game.server_list.not_filtered_by_product_region, operator: "=", value: true, only_constraint: "order_element.server.no_coverage_hides_option"}
+    expected_value: "不按商品地区裁剪服选项"
+    verifiable_pattern: '区服列表不按商品地区过滤.*买家可为.*任意服.*的账号充值'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 5. 游戏条目 = 锚（轻量「游戏」菜单，唯一新增菜单）, quote: "**区服列表不按商品地区过滤（2026-07-22 lin 拍板）**：商品的单一地区管卖给谁与挂牌币，**不裁剪服选项**——买家可为**任意服**的账号充值；服选项全集 = 条目服列表，仅受「无货源覆盖的服不展示」约束。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 游戏条目, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R20
+    rule_type: condition
+    description: presence=provider——仅「运行时查」类字段（如角色）按预路由动态出现；基础字段（账号/区服）不动态；支付提交时复核预路由，换家缺字段则提示补填
+    formal_spec: {key: order_element.field.presence_provider, applies_to: ["role"], not_applies_to: ["account", "server"], trigger: "选完区服→定候选家→该家要才显示", recheck_at: "payment_submit"}
+    expected_value: "角色类字段动态出现；基础字段恒定；支付时复核"
+    verifiable_pattern: 'presence:\s*provider.*仅.运行时查.类字段.*动态出现.*账号/区服等基础字段.*不动态'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 9. 前端：描述符，全动态, quote: "**`presence: provider`（2026-07-22 lin 拍）**：仅「运行时查」类字段（如角色）按预路由**动态出现**——选完区服 → 定候选家 → 该家要才显示；不路由到要角色的家，买家不填、也不调那家接口（可用性解耦）。**边界**：账号/区服等基础字段**不动态**（表单要稳；区服是路由的输入）。支付提交时复核预路由，换家且缺字段 → 提示补填（罕见兜底）。"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 前端描述符, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R21
+    rule_type: enum
+    description: 已废弃概念黑名单——以下旧概念全部废弃，任何PRD/原型/代码不得再以肯定语境出现（发货方式/数据模板×发货方式/字段集一致机制名/参数化游戏×组/主数据字典/对码工作台/翻译挂映射/按游戏建字段实体/模板挂游戏条目/运营自建模板库与字段库/详情页模板与关联模板/业务条目中间实体/label后台配置/数据模板实体）
+    formal_spec: {key: order_element.deprecated_concepts.blocklist, forbidden: ["发货方式", "数据模板×发货方式", "字段集一致（机制名）", "参数化游戏×组", "主数据字典", "对码工作台", "翻译挂在每对映射上", "按游戏建字段实体", "模板挂在游戏条目上", "运营自建模板库与字段库", "详情页模板/关联模板", "业务条目（中间实体）", "label后台配置", "数据模板实体"]}
+    expected_value: "以上14项禁止以肯定语境出现"
+    verifiable_pattern: '以下旧概念.*全部废弃.*任何 PRD.*原型.*代码不得再以肯定语境出现'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 13. 已废弃（累计，勿再出现）, quote: "以下旧概念**全部废弃**，任何 PRD / 原型 / 代码不得再以肯定语境出现："}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本条是负向黑名单（不允许出现的概念清单），非常规可判定断言；仅可用「全库对账」扫描是否有文档/代码仍以肯定语境使用清单内词汇来核验，非单一 grep 可判", cluster: 已废弃清单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R22
+    rule_type: condition
+    description: 供货项粒度=上游SKU（面额级），一档面额一条；声明按供应商×品类给出但落在每条供货项上，供货映射相应是平台SKU↔供货项逐档对
+    formal_spec: {key: supply_item.granularity, value: "per_denomination_sku", mapping_granularity: "platform_sku_to_supply_item_per_tier"}
+    expected_value: "一档面额一条"
+    verifiable_pattern: '供货项本身\s*=\s*上游\s*SKU（面额级），一档面额一条'
+    priority: critical
+    status: pending
+    source: {file: _公共/下单要素与供货体系建模基线.md, section: 6. 履约层声明：按供应商区分, quote: "**声明粒度 ≠ 供货项粒度（v1.0 口径重申，2026-07-22）**：声明按供应商×品类给出，但**供货项本身 = 上游 SKU（面额级），一档面额一条**（创世结晶 60 / 330 各一条）；品类级组合声明落在其下每条供货项上。供货映射相应是**平台 SKU ↔ 供货项逐档**对（§8.1 v1.0 单表），商品向导 Step④ 初挂按 SKU 逐档落映射。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项粒度, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

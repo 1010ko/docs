@@ -118,3 +118,78 @@ rules:
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: "grep -rnE '逐语言配置.*默认语言必填' /home/nb6/project/fulomax/backend", test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "code_workspace 内未命中 verifiable_pattern"}
+
+  - id: R09
+    rule_type: condition
+    description: 可售库存只读不可编辑（取代R03）——平台SKU不自存库存，编辑弹窗以只读展示可售库存派生值，不提供库存录入控件，亦不接受任何库存写入
+    formal_spec: {key: mall_product.sku.stock.editable, operator: "=", value: false}
+    expected_value: "只读，不可编辑，不接受写入"
+    verifiable_pattern: '可售库存.*只读.*不可编辑|SHALL 不提供库存录入控件.*SHALL NOT 接受任何库存写入'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "\\[WHEN 管理员打开编辑弹窗] 系统 SHALL 以只读展示「可售库存」派生值，SHALL 不提供库存录入控件，亦 SHALL NOT 接受任何库存写入。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: formula
+    description: 可售库存计算公式——该SKU全部active供货映射所指供货项可用库存汇总；权威口径见《商品表单_功能概述》2.5
+    formal_spec: {key: mall_product.sku.stock.formula, expression: "sum(supply_item.available_stock where supply_mapping.audit_status == 'active' and supply_mapping.sku_id == this.sku_id)", authority: "01-平台端/03-商品管理/商品表单_功能概述.md#2.5"}
+    expected_value: "sum(active供货映射→供货项可用库存)"
+    verifiable_pattern: '可售库存\s*=\s*该\s*SKU\s*下全部\s*active\s*供货映射所指供货项的可用库存汇总|该 SKU 全部 active 供货映射所指供货项可用库存汇总'
+    priority: critical
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 数据列表 表格列定义, quote: "**可售库存** | `col-stock` | 90px | **派生只读**：该 SKU 全部 active 供货映射所指供货项可用库存汇总；0标红、<500标橙。悬停展示各货源明细（供应商 + 供货项 + 各自库存）"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: threshold
+    description: 可售库存预警着色阈值——0标红，<500标橙（阈值属运营调参类数值，按预置原则P04不应写死，建议改为配置项）
+    formal_spec: {key: mall_product.sku.stock.warning_threshold, mechanism: operations_config, initial_default: {zero_red: 0, warn_orange_below: 500}}
+    expected_value: "0标红，<500标橙"
+    verifiable_pattern: '0标红.*<500标橙'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 数据列表 表格列定义, quote: "0标红、<500标橙。"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: "P04（运营调参类数值不得写死，应走配置）：0/500 是着色阈值，属预置原则scope『阈值』类目，不应作为PRD常量固定", quality_issue: null, cluster: 库存派生, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: threshold
+    description: 排序权重范围0~9,999，默认0，数字越大排名越靠前
+    formal_spec: {key: mall_product.sort_weight.range, operator: between, min: 0, max: 9999, default: 0}
+    expected_value: "0~9999，默认0"
+    verifiable_pattern: '排序权重.*0~9,999.*默认0'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 销售设置, quote: "排序权重 | 数字输入 | 否 | 0~9,999 | 数字越大排名越靠前，默认0"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 销售设置, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: data_flow
+    description: 查看详情弹窗可售库存展示各货源明细——供应商+供货项+各自库存+优先级
+    formal_spec: {key: mall_product.stock.source_breakdown, fields: ["supplier", "supply_item", "stock", "priority"], view: "viewModal"}
+    expected_value: "供应商/供货项/各自库存/优先级"
+    verifiable_pattern: '派生只读值\s*\+\s*各货源明细.*供应商\s*/\s*供货项\s*/\s*各自库存\s*/\s*优先级'
+    priority: normal
+    status: pending
+    source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 查看详情弹窗（viewModal）, quote: "**可售库存** | 派生只读值 + 各货源明细（供应商 / 供货项 / 各自库存 / 优先级） |"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}

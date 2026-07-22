@@ -1,0 +1,211 @@
+prd_source: _公共/订单体系建模基线.md
+rules:
+  - id: R01
+    rule_type: data_flow
+    description: 统一订单模型B——统一orders主表+order_type+统一order_items明细表+各类型延伸表，非按订单类型分表；商品明细/订单头共同字段/履约线三样共性各只存一份
+    formal_spec: {key: order.model.architecture, mechanism: "unified_table", components: ["orders", "order_items", "order_type_ext"], rejected_alternative: "per_type_split_tables"}
+    expected_value: "统一模型B（非分表A）"
+    verifiable_pattern: '统一订单模型\s*B.*统一\s*orders\s*主表.*统一\s*order_items.*order_type.*延伸表'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 1. 为什么是统一模型 B（不是分表 A）, quote: "三类订单「都是买东西、流程不同」，若分表则商品统计/商品销售需跨表 UNION 且加类型全线改 → 采用**统一订单模型 B**（统一 orders 主表 + 统一 order_items + order_type + 延伸表）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 统一订单模型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R02
+    rule_type: enum
+    description: 订单类型order_type三值——mall(商城/消费者)/enterprise(企业采购)/merchant(商户)，可扩展；与既有《订单管理》order.type.enum（normal/enterprise/api/merchant四值合一）存在口径冲突（本基线2026-07-18晚于并声称"只在本基线维护"该共性）
+    formal_spec: {key: order.type.enum, allowed: [mall, enterprise, merchant]}
+    expected_value: "mall/enterprise/merchant"
+    verifiable_pattern: 'order_type.*`mall`\(商城/消费者\)\s*/\s*`enterprise`\(企业采购\)\s*/\s*`merchant`\(商户\)'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 2.1 orders（统一订单主表）, quote: "**order_type** | `mall`(商城/消费者) / `enterprise`(企业采购) / `merchant`(商户) …（可扩展）"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R05"], preset_violation: null, quality_issue: "同一 key order.type.enum 两处不同值域：本基线三值(mall/enterprise/merchant，source另建正交维度)，订单管理_功能概述#R05 四值合一(normal/enterprise/api/merchant，把渠道api混进类型)；本基线明确声称是唯一权威且各订单文档只应引用不应重述，需人工裁决何者作废", cluster: 订单类型, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R03
+    rule_type: enum
+    description: 订单入口渠道source二值——web(后台/商城页面)/api(接口接入)，与order_type正交（企业采购=web批量买、商户=api，二者不可混为一维）
+    formal_spec: {key: order.source.enum, allowed: [web, api]}
+    expected_value: "web/api"
+    verifiable_pattern: '\*\*source\*\* \| `web`\(后台/商城页面\)\s*/\s*`api`\(接口接入\)'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 2.1 orders（统一订单主表）, quote: "**source** | `web`(后台/商城页面) / `api`(接口接入) —— 入口渠道"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单类型, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R04
+    rule_type: data_flow
+    description: 商品统计/商品销售唯一取数口径——一律group by order_items.product_id，跨全部order_type；加新订单类型统计SQL零改动
+    formal_spec: {key: order.stats.source_of_truth, source_table: "order_items", groupby: "product_id", cross_order_type: true, sql_change_on_new_type: false}
+    expected_value: "group by order_items.product_id，跨全类型"
+    verifiable_pattern: 'group by\s*order_items\.product_id.*跨全订单类型.*统计.*销售\s*SQL\s*零改动'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 5. 商品统计 / 商品销售取数口径, quote: "一律 **`group by order_items.product_id`（可带 order_type 维度）**，跨全订单类型。\n加新订单类型：只需新订单写入 order_items，统计/销售 SQL **零改动**。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品统计, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R05
+    rule_type: data_flow
+    description: order_items.element_values——下单要素值快照（JSON），成交时把买家实际填的每个要素值整体快照进本列，键=原子字段语义（含交付层字段）
+    formal_spec: {key: order_item.element_values, type: json, semantics: "下单要素值快照", keys: [account, server, role, email, phone, recipient_name, note], snapshot_scope: "per_order_item_at_transaction_time"}
+    expected_value: "JSON对象，键=原子字段语义"
+    verifiable_pattern: 'element_values.*下单要素值快照.*JSON.*买家实际填的.*每个要素值'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 2.2 order_items（统一订单明细表）, quote: "**存什么**：成交时把买家实际填的**每个下单要素值**整体快照进本列（JSON 对象，键 = 原子字段语义如 `account` / `server` / `role` / `email` / `phone` / `recipient_name` / `note`，含交付层字段）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: "_公共/下单要素与供货体系建模基线.rules.yaml#R01（本条为落地字段定义，R01为原子字段枚举本身，非重复）", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单快照, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R06
+    rule_type: condition
+    description: 选项类字段（如区服）快照须同时留规范码与下单时名称，服列表改名后历史单仍可读；不快照label文案
+    formal_spec: {key: order_item.element_values.option_encoding, fields: ["server"], store: ["code", "name_at_order_time"], excludes: "label_text"}
+    expected_value: "存规范码+下单时名称，不存label文案"
+    verifiable_pattern: '选项类字段.*区服.*同时留.*规范码.*与下单时名称'
+    priority: normal
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 2.2 order_items（统一订单明细表）, quote: "**选项类字段存码 + 名**：区服等来自游戏条目服列表的字段，快照 SHALL 同时留**规范码**与**下单时名称**（服列表改名后历史单仍可读）。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单快照, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R07
+    rule_type: enum
+    description: 履约状态fulfillment_status粗粒度4态（待履约→取货/供应商分配中→发放完成/失败），全订单类型共用（含上游供应商）；与既有《订单管理》13态order.fulfillment_status.enum口径冲突，本基线明言"13态不是通用的"
+    formal_spec: {key: order.fulfillment_status.enum, allowed: ["待履约", "取货/供应商分配中", "发放完成", "失败"], scope: "全order_type共用"}
+    expected_value: "待履约/取货-分配中/发放完成/失败"
+    verifiable_pattern: '待履约\s*→\s*取货/供应商分配中\s*→\s*发放完成\s*/\s*失败'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 3.2 履约状态 fulfillment_status（履约主线，全类型共用，含上游供应商）, quote: "`待履约 → 取货/供应商分配中 → 发放完成 / 失败`"}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: "01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R01", conflict_with: ["01-平台端/09-订单风控/订单管理_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "同一 key order.fulfillment_status.enum 两套完全不同值域与命名体系（本基线4态中文标签 vs 订单管理#R01 13态英文码 wait_pay/unassigned/.../refunded）；本基线称13态'只属经分配的消费者类'、'不是通用的'，暗示旧13态应改隶属 order_status 或废弃收窄，需人工裁决两文档如何统一", cluster: 履约状态, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R08
+    rule_type: condition
+    description: 所有订单类型收单后都要履约，商户订单同样走上游履约（不是"平台直接发个卡"），履约这条线（可能触发供应商分配）是共用后端
+    formal_spec: {key: order.merchant.fulfillment_via_supply_mapping, operator: "=", value: true, applies_to: ["mall", "enterprise", "merchant"]}
+    expected_value: "商户订单同样走上游履约"
+    verifiable_pattern: '商户订单同样走上游履约.*不是.平台直接发个卡.'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 3.2 履约状态 fulfillment_status（履约主线，全类型共用，含上游供应商）, quote: '**所有订单类型收单后都要履约**：平台按《供货映射》向上游/供应商取货 → 交付。**商户订单同样走上游履约**（不是"平台直接发个卡"）。'}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 履约状态, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R09
+    rule_type: condition
+    description: 商户订单无支付方式——余额扣款即成交；对消费者的支付/退款在商户自己网站处理，不进我方系统
+    formal_spec: {key: order.merchant.no_payment_method, operator: "=", value: true, settlement: "balance_deduction_on_success", downstream_payment_location: "merchant_own_site"}
+    expected_value: "无支付方式，余额扣款即成交"
+    verifiable_pattern: '\*\*无支付方式\*\*（余额扣款即成交）.*对消费者的支付/退款在.*商户自己网站.*处理.*不进我方系统'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 3.1 订单状态 order_status（交易主线，按order_type子集）, quote: "merchant 商户 | API下单→扣商户账户余额→（履约）→已完成 / 失败 / 退款 | **无支付方式**（余额扣款即成交）；对消费者的支付/退款在**商户自己网站**处理，不进我方系统"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商户订单, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R10
+    rule_type: condition
+    description: 核销/使用（独立）——发放完成=交付+收款，之后用户核销/使用卡密属独立"使用记录"，不掺进订单/履约状态机
+    formal_spec: {key: order.usage_record.independent, operator: "=", value: true, excluded_from: ["order_status", "fulfillment_status"]}
+    expected_value: "核销/使用记录独立，不进两条状态线"
+    verifiable_pattern: '核销/使用.*独立.*不掺进订单/履约状态'
+    priority: normal
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 3.3 核销 / 使用（独立，不进上面两条状态机）, quote: '之后用户**核销/使用**卡密（C 端自用；B 端企业发给其商城用户再用）属**独立"使用记录"**，不掺进订单/履约状态。'}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 核销使用, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R11
+    rule_type: enum
+    description: 商品(SKU)价格4档（2026-07-18用户裁定）——成本(不对外)/零售价(消费者mall)/采购价格(企业enterprise)/渠道价(商户merchant)；对齐动作：product_sku现有的"市场价（底价）"字段被本裁决取代移除
+    formal_spec: {key: product.sku.pricing_tier.enum, allowed: ["cost_price", "retail_price", "purchase_price", "channel_price"], external_visible: {cost_price: false, retail_price: "mall", purchase_price: "enterprise", channel_price: "merchant"}}
+    expected_value: "成本/零售价/采购价格/渠道价 4档"
+    verifiable_pattern: '商品\(SKU\)价格\s*\*\*4\s*档\*\*.*成本.*零售价.*采购价格.*渠道价'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 4. 多层定价（同商品对不同买方价格不同）, quote: "商品(SKU)价格 **4 档（2026-07-18 用户裁定）**：\n| 成本 | 成本价（仅平台内部核算/展示） | —（不对外） | 不用作成交价 |\n| 零售价（销售价） | 消费端零售价 | **消费者 mall** | ✅ |\n| 采购价格 | 企业采购价 | **企业用户 enterprise** | ✅ |\n| 渠道价 | 渠道价 | **商户 merchant(API)** | ✅ |"}
+    extracted_by: ai
+    confidence: 0.85
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "商品表单_功能概述.md §2.5/§2.6（对应 rules #R01 price_chain.order）截至本次核验仍含「市场价(底价)」并入价格校验链（成本价≤渠道价≤市场价≤商城售价），与本条「市场价/底价移除、改4档」的裁决未同步，PRD 正文层面就存在冲突未落地，非仅规则库口径分歧", cluster: 定价体系, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R12
+    rule_type: formula
+    description: order_items.unit_price=按买方order_type取对应档的成交价（mall→零售价、enterprise→采购价格、merchant→渠道价）
+    formal_spec: {key: order_item.unit_price.formula, mapping: {mall: "retail_price", enterprise: "purchase_price", merchant: "channel_price"}}
+    expected_value: "mall→零售价/enterprise→采购价格/merchant→渠道价"
+    verifiable_pattern: 'order_items\.unit_price\s*=\s*按买方\s*order_type\s*取对应档的成交价.*mall→零售价.*enterprise→采购价格.*merchant→渠道价'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 4. 多层定价（同商品对不同买方价格不同）, quote: "**order_items.unit_price = 按买方 order_type 取对应档的成交价**（mall→零售价、enterprise→采购价格、merchant→渠道价）；商品统计/销售按 order_items 汇总，天然带成交价，跨 order_type 一致。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 定价体系, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R13
+    rule_type: condition
+    description: product_sku 市场价/底价字段移除——代码product_sku原为平台成本价/商城售价/市场价(删)/批发价，改为4档(成本/零售价/采购价格/渠道价)，市场价/底价移除
+    formal_spec: {key: product.pricing.market_price_deprecated, operator: "=", value: true, removed_field: "市场价（底价）", replaced_by: "product.sku.pricing_tier.enum"}
+    expected_value: "市场价/底价移除"
+    verifiable_pattern: '代码\s*`product_sku`\s*现为.*市场价（删）.*→\s*改为上述\s*4\s*档.*市场价/底价移除'
+    priority: critical
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 4. 多层定价（同商品对不同买方价格不同）, quote: "**对齐动作**：代码 `product_sku` 现为 平台成本价/商城售价/**市场价（删）**/批发价 → 改为上述 4 档（成本/零售价/采购价格/渠道价），**市场价/底价移除**。"}
+    extracted_by: ai
+    confidence: 0.9
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: "同 R11：商品表单_功能概述.md 正文§2.5/§2.6截至核验时点仍保留「市场价(底价)」字段与其价格校验序列，本条与该文档冲突且尚未落地", cluster: 定价体系, suggested_action: edit}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+
+  - id: R14
+    rule_type: condition
+    description: 历史残留纠正——采购订单（企业采购）来源实为企业后台web批量买，source=web；只有商户订单是api（原《订单管理》3.2曾标企业采购为"API"）
+    formal_spec: {key: order.enterprise.source_correction, correct_value: {order_type: enterprise, source: web}, superseded_claim: "《订单管理》3.2标'API'"}
+    expected_value: "企业采购 source=web，非api"
+    verifiable_pattern: '企业采购是\*\*企业后台\s*web\s*批量买\*\*，source=web；只有\*\*商户\*\*是\s*api'
+    priority: normal
+    status: pending
+    source: {file: _公共/订单体系建模基线.md, section: 7. 本次一并纠正的历史残留, quote: '| 采购订单来源 | 《订单管理》3.2 标"API" | 企业采购是**企业后台 web 批量买**，source=web；只有**商户**是 api |'}
+    extracted_by: ai
+    confidence: 0.8
+    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 历史纠正, suggested_action: accept}
+    stale_count: 0
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
