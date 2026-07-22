@@ -122,7 +122,7 @@ rules:
   - id: R09
     rule_type: condition
     description: 可售库存只读不可编辑（取代R03）——平台SKU不自存库存，编辑弹窗以只读展示可售库存派生值，不提供库存录入控件，亦不接受任何库存写入
-    formal_spec: {key: mall_product.sku.stock.editable, operator: "=", value: false}
+    formal_spec: {key: product.sku.stock_qty.readonly_derived, operator: "=", value: false}
     expected_value: "只读，不可编辑，不接受写入"
     verifiable_pattern: '可售库存.*只读.*不可编辑|SHALL 不提供库存录入控件.*SHALL NOT 接受任何库存写入'
     priority: critical
@@ -130,14 +130,14 @@ rules:
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.4 需求（EARS格式）, quote: "\\[WHEN 管理员打开编辑弹窗] 系统 SHALL 以只读展示「可售库存」派生值，SHALL 不提供库存录入控件，亦 SHALL NOT 接受任何库存写入。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11 同 key（product.sku.stock_qty.readonly_derived），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。"}
 
   - id: R10
     rule_type: formula
     description: 可售库存计算公式——该SKU全部active供货映射所指供货项可用库存汇总；权威口径见《商品表单_功能概述》2.5
-    formal_spec: {key: mall_product.sku.stock.formula, expression: "sum(supply_item.available_stock where supply_mapping.audit_status == 'active' and supply_mapping.sku_id == this.sku_id)", authority: "01-平台端/03-商品管理/商品表单_功能概述.md#2.5"}
+    formal_spec: {key: product.sku.stock_qty.derivation_formula, expression: "sum(supply_item.available_stock where supply_mapping.audit_status == 'active' and supply_mapping.sku_id == this.sku_id)", authority: "01-平台端/03-商品管理/商品表单_功能概述.md#2.5"}
     expected_value: "sum(active供货映射→供货项可用库存)"
     verifiable_pattern: '可售库存\s*=\s*该\s*SKU\s*下全部\s*active\s*供货映射所指供货项的可用库存汇总|该 SKU 全部 active 供货映射所指供货项可用库存汇总'
     priority: critical
@@ -145,9 +145,9 @@ rules:
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 数据列表 表格列定义, quote: "**可售库存** | `col-stock` | 90px | **派生只读**：该 SKU 全部 active 供货映射所指供货项可用库存汇总；0标红、<500标橙。悬停展示各货源明细（供应商 + 供货项 + 各自库存）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R12", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存派生, suggested_action: accept}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R12 同 key（product.sku.stock_qty.derivation_formula），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。"}
 
   - id: R11
     rule_type: threshold

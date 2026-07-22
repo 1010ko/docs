@@ -1,7 +1,7 @@
 # 2026-07-17 裁决（供应商体系合并）：商品审核的**审核对象**由「新创建商品」重定义为「供应商发起的变更」（改价/改供货模式/下架）。
 # 「所有新创建商品须经平台审核」废弃——平台自建商品/供货项不审自己；「新品上架审核(new_product)」无提交方，一并废弃。
 # 审核状态 3 态（R01）、驳回必填原因（R02）、批量跳过（R03）、驳回无上限（R05）等审核机制本身不变——变的是审核什么。
-prd_source: 01-平台端/03-商品管理/商品审核_功能概述.md
+prd_source: 01-平台端/02-供应商管理/供货变更审核_功能概述.md
 rules:
   - id: R01
     rule_type: enum
@@ -11,7 +11,7 @@ rules:
     verifiable_pattern: "pending_review|review_rejected"
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 3.2 审核状态与操作规则, quote: "待审核 | 通过 / 驳回 / 查看详情 | 支持批量通过、批量驳回\n审核通过 | 查看详情 | 不支持\n审核驳回 | 查看详情 / 重新提交 | 不支持"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 3.2 审核状态与操作规则, quote: "待审核 | 通过 / 驳回 / 查看详情 | 支持批量通过、批量驳回\n审核通过 | 查看详情 | 不支持\n审核驳回 | 查看详情 / 重新提交 | 不支持"}
     extracted_by: ai
     confidence: 0.95
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: accept}
@@ -26,7 +26,7 @@ rules:
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.1 商品状态与审核状态的关系（引用）, quote: "两者是独立维度，不是同一个状态机…审核状态挂在供应商发起的供货项变更申请上，而商品状态描述的是平台自建商品（SPU）——二者已分属不同实体，平台自建商品不经本模块审核，其 draft → on_shelf 由平台上架操作触发"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.1 商品状态与审核状态的关系（引用）, quote: "两者是独立维度，不是同一个状态机…审核状态挂在供应商发起的供货项变更申请上，而商品状态描述的是平台自建商品（SPU）——二者已分属不同实体，平台自建商品不经本模块审核，其 draft → on_shelf 由平台上架操作触发"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: accept}
@@ -41,7 +41,7 @@ rules:
     verifiable_pattern: null
     priority: critical
     status: pending
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.2 审核环节跳迁, quote: "待审核 | pending_review | 供应商提交审核申请"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.2 审核环节跳迁, quote: "待审核 | pending_review | 供应商提交审核申请"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核状态, suggested_action: edit}
@@ -56,7 +56,7 @@ rules:
     verifiable_pattern: 'rejectReason.*required|驳回原因.*必填'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 7.3.4 驳回原因弹窗, quote: "驳回原因 | 是 | 文本域，如\"商品信息不完整、价格异常、资质文件缺失等\"\n提示: 驳回原因将同步通知供应商。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 7.3.4 驳回原因弹窗, quote: "驳回原因 | 是 | 文本域，如\"商品信息不完整、价格异常、资质文件缺失等\"\n提示: 驳回原因将同步通知供应商。"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核驳回, suggested_action: accept}
@@ -71,7 +71,7 @@ rules:
     verifiable_pattern: 'batchAudit.*skip|跳过.*待审核'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的申请，并在提示中说明跳过数量。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.3 异常分支说明, quote: "批量审核跳过：批量通过/驳回时自动跳过非\"待审核\"状态的申请，并在提示中说明跳过数量。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 批量审核, suggested_action: accept}
@@ -86,7 +86,7 @@ rules:
     verifiable_pattern: '上下架.*无需.*审核|toggleStatus.*noReview'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "平台侧上下架不经审核：平台对平台商品或供货项直接执行上下架，on_shelf ⇄ off_shelf 双向切换无需审核（本模块只审**供应商发起**的下架申请）。下架后企业用户即时失去该商品的采购/销售权限。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.3 异常分支说明, quote: "平台侧上下架不经审核：平台对平台商品或供货项直接执行上下架，on_shelf ⇄ off_shelf 双向切换无需审核（本模块只审**供应商发起**的下架申请）。下架后企业用户即时失去该商品的采购/销售权限。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态机, suggested_action: accept}
@@ -101,7 +101,7 @@ rules:
     verifiable_pattern: 'reject.*count|驳回.*次数'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改变更申请 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.3 异常分支说明, quote: "审核驳回循环：待审核 → 审核驳回 → 修改变更申请 → 重新提交 → 待审核。驳回次数无上限，每次驳回须填写驳回原因并同步通知供应商。"}
     extracted_by: ai
     confidence: 0.75
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核驳回, suggested_action: accept}
@@ -116,7 +116,7 @@ rules:
     verifiable_pattern: 'price_change|mode_change|off_shelf_request'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 3.1 审核对象与类型, quote: "价格变更 | `price_change` | 供应商申请调整供应价 | 原价 → 新价 | 1 个工作日\n供货模式变更 | `mode_change` | 供应商申请切换供货模式 | 原模式 → 新模式 | 1-2 个工作日\n下架 | `off_shelf_request` | 供应商申请供货项下架 | 生效 → 已下架 | 1-2 个工作日"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 3.1 审核对象与类型, quote: "价格变更 | `price_change` | 供应商申请调整供应价 | 原价 → 新价 | 1 个工作日\n供货模式变更 | `mode_change` | 供应商申请切换供货模式 | 原模式 → 新模式 | 1-2 个工作日\n下架 | `off_shelf_request` | 供应商申请供货项下架 | 生效 → 已下架 | 1-2 个工作日"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: "03-供应商端/02-商品与库存/商品中心_功能概述.rules.yaml#R03", conflict_with: [], preset_violation: null, quality_issue: "🛑 off_shelf_request 为 2026-07-17 新拟码名，待用户裁决；与供应商端商品中心#R03 为同一枚举的两端视图（平台侧=审核对象，供应商侧=可发起的变更类型），须双向一致", cluster: 审核对象, suggested_action: accept}
@@ -131,7 +131,7 @@ rules:
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 1.1 背景, quote: "平台自建的商品（SPU/SKU）不经本模块审核——平台自己建的，不审自己…平台创建的供货项不经本模块审核——平台在供货目录建完直接生效"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 1.1 背景, quote: "平台自建的商品（SPU/SKU）不经本模块审核——平台自己建的，不审自己…平台创建的供货项不经本模块审核——平台在供货目录建完直接生效"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核对象, suggested_action: accept}
@@ -146,7 +146,7 @@ rules:
     verifiable_pattern: '同类型.{0,10}互斥|pending.{0,20}unique'
     priority: normal
     status: pending
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "同类型申请互斥：同一供货项同一审核类型同时最多存在 1 条待审核申请；供应商端对应操作按钮在此期间置灰。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.3 异常分支说明, quote: "同类型申请互斥：同一供货项同一审核类型同时最多存在 1 条待审核申请；供应商端对应操作按钮在此期间置灰。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 审核队列约束, suggested_action: accept}
@@ -161,7 +161,7 @@ rules:
     verifiable_pattern: '待审核.{0,20}失效|auto.{0,10}invalidate'
     priority: normal
     status: pending
-    source: {file: 01-平台端/03-商品管理/商品审核_功能概述.md, section: 9.3 异常分支说明, quote: "供货项失效：审核期间供货项被平台移除/停用时，关联的待审核变更申请自动失效并通知供应商。"}
+    source: {file: 01-平台端/02-供应商管理/供货变更审核_功能概述.md, section: 9.3 异常分支说明, quote: "供货项失效：审核期间供货项被平台移除/停用时，关联的待审核变更申请自动失效并通知供应商。"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "「停用」的落点待明确：供货目录 9.1 供货项状态只有 active/inactive（下架），并无「停用」态；此处「移除/停用」需裁决是指 供货项下架 还是 所属供应商 inactive/terminated", cluster: 审核队列约束, suggested_action: edit}

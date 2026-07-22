@@ -128,7 +128,7 @@ rules:
     verifiable_pattern: null
     priority: critical
     status: active
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 铁律②（全平台权威）, quote: "任何面向用户展示的文本……均为多语言字段"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 铁律②（全平台权威）, quote: "任何面向用户展示的文本……均为多语言字段"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 支付方式多语言, suggested_action: accept}

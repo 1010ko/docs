@@ -1,4 +1,4 @@
-prd_source: 01-平台端/03-商品管理/全球化配置_功能概述.md
+prd_source: 01-平台端/14-系统管理/全球化配置_功能概述.md
 rules:
   - id: R01
     rule_type: condition
@@ -8,7 +8,7 @@ rules:
     verifiable_pattern: '自动取消.{0,10}默认语言'
     priority: normal
     status: deviated
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认语言唯一 | 同一时间只能有一个默认语言，设置新默认时自动取消旧默认"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认语言唯一 | 同一时间只能有一个默认语言，设置新默认时自动取消旧默认"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
@@ -23,7 +23,7 @@ rules:
     verifiable_pattern: '默认语言不可删除'
     priority: normal
     status: deviated
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认语言，THEN 系统 SHALL 阻止删除并提示\"默认语言不可删除，请先设置其他语言为默认\""}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认语言，THEN 系统 SHALL 阻止删除并提示\"默认语言不可删除，请先设置其他语言为默认\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
@@ -38,7 +38,7 @@ rules:
     verifiable_pattern: '默认语言不可禁用'
     priority: normal
     status: deviated
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认语言，THEN 系统 SHALL 阻止禁用并提示\"默认语言不可禁用\""}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认语言，THEN 系统 SHALL 阻止禁用并提示\"默认语言不可禁用\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
@@ -53,7 +53,7 @@ rules:
     verifiable_pattern: '自动取消.{0,10}默认币种'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认币种唯一 | 同一时间只能有一个默认币种，设置新默认时自动取消旧默认"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.5 默认值保护规则, quote: "默认币种唯一 | 同一时间只能有一个默认币种，设置新默认时自动取消旧默认"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
@@ -68,7 +68,7 @@ rules:
     verifiable_pattern: '默认币种不可删除'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认币种，THEN 系统 SHALL 阻止删除并提示\"默认币种不可删除，请先设置其他币种为默认\""}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试删除默认币种，THEN 系统 SHALL 阻止删除并提示\"默认币种不可删除，请先设置其他币种为默认\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
@@ -83,7 +83,7 @@ rules:
     verifiable_pattern: '默认币种不可禁用'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认币种，THEN 系统 SHALL 阻止禁用并提示\"默认币种不可禁用\""}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 7.4 需求（EARS格式）, quote: "管理员尝试禁用默认币种，THEN 系统 SHALL 阻止禁用并提示\"默认币种不可禁用\""}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
@@ -98,7 +98,7 @@ rules:
     verifiable_pattern: '0\.0001|0.{0,5}4.{0,5}位小数'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.3 币种与汇率 / 7.2.3 新增/编辑币种弹窗, quote: "所有币种汇率以人民币（CNY）为基准，支持 0-4 位小数精度 | 汇率（兑 CNY） | 数字输入 | 否 | 步长 0.0001"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.3 币种与汇率 / 7.2.3 新增/编辑币种弹窗, quote: "所有币种汇率以人民币（CNY）为基准，支持 0-4 位小数精度 | 汇率（兑 CNY） | 数字输入 | 否 | 步长 0.0001"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化币种保护, suggested_action: accept}
@@ -113,7 +113,7 @@ rules:
     verifiable_pattern: 'active|pending|inactive'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 8.2 区域特殊状态, quote: "待审核 | pending | 区域配置待审核，业务未开放 | 新建区域/重新提交审核 | 启用/禁用"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 8.2 区域特殊状态, quote: "待审核 | pending | 区域配置待审核，业务未开放 | 新建区域/重新提交审核 | 启用/禁用"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化区域状态机, suggested_action: accept}
@@ -128,7 +128,7 @@ rules:
     verifiable_pattern: '仅展示.{0,10}(启用|active)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "区域配置级联交互：区域配置中的默认语言下拉选项仅展示语言管理中状态为\"启用\"的语言；默认币种下拉选项仅展示币种配置中状态为\"启用\"的币种。"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "区域配置级联交互：区域配置中的默认语言下拉选项仅展示语言管理中状态为\"启用\"的语言；默认币种下拉选项仅展示币种配置中状态为\"启用\"的币种。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化区域级联, suggested_action: accept}
@@ -143,7 +143,7 @@ rules:
     verifiable_pattern: '跳过.{0,10}(受保护|默认)'
     priority: normal
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "批量操作保护：批量删除/禁用时，系统先过滤掉受保护项（默认语言/币种），仅对可操作项执行，并在操作结果中提示跳过了多少项。"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 10.2 特殊交互, quote: "批量操作保护：批量删除/禁用时，系统先过滤掉受保护项（默认语言/币种），仅对可操作项执行，并在操作结果中提示跳过了多少项。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全球化默认值保护, suggested_action: accept}
@@ -158,7 +158,7 @@ rules:
     verifiable_pattern: 'Region.*单一所属地区.*推导币种'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "每个商品归属唯一地区（backend Product.Region 单值字段），币种由地区推导（3.2 映射表）；多市场销售同款=各地区独立商品记录。"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "每个商品归属唯一地区（backend Product.Region 单值字段），币种由地区推导（3.2 映射表）；多市场销售同款=各地区独立商品记录。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
@@ -173,7 +173,7 @@ rules:
     verifiable_pattern: 'I18n.*多语言'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何面向用户展示的文本……均为多语言字段，按语言库已启用语言逐语言配置，默认语言必填、缺失降级展示默认语言……图片属给人看的内容，独立于文本管理（backend product_image 表）"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何面向用户展示的文本……均为多语言字段，按语言库已启用语言逐语言配置，默认语言必填、缺失降级展示默认语言……图片属给人看的内容，独立于文本管理（backend product_image 表）"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
@@ -188,7 +188,7 @@ rules:
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何金额类统计（财务/数字报表/网站概览/工作台交易额/结算汇总）必须按币种分组展示，或按全球化配置汇率（3.3）换算后标注换算口径——禁止不同币种金额直接相加。"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则, quote: "任何金额类统计（财务/数字报表/网站概览/工作台交易额/结算汇总）必须按币种分组展示，或按全球化配置汇率（3.3）换算后标注换算口径——禁止不同币种金额直接相加。"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 全局横切, suggested_action: accept}
@@ -202,7 +202,7 @@ rules:
     verifiable_pattern: 'i18n.*key.*default_zh'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（文案契约与i18n key规范）, quote: "i18n key 命名：<端>.<模块>.<场景> 三段小写下划线…规则库文案契约形态 = i18n: {key, default_zh} 双元组"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（文案契约与i18n key规范）, quote: "i18n key 命名：<端>.<模块>.<场景> 三段小写下划线…规则库文案契约形态 = i18n: {key, default_zh} 双元组"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
@@ -216,7 +216,7 @@ rules:
     verifiable_pattern: '端级受众分层|external_multilingual'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（端级受众分层）, quote: "消费端、官网、H5 触达页（发放领取页等）、商户端、企业端、供应商端为外部受众——界面文本按语言库多语言全覆盖；平台端（admin）为内部运营界面，豁免界面多语言"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（端级受众分层）, quote: "消费端、官网、H5 触达页（发放领取页等）、商户端、企业端、供应商端为外部受众——界面文本按语言库多语言全覆盖；平台端（admin）为内部运营界面，豁免界面多语言"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}
@@ -230,7 +230,7 @@ rules:
     verifiable_pattern: '启用集为唯一权威|config_authority'
     priority: critical
     status: manual_required
-    source: {file: 01-平台端/03-商品管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（第4条）, quote: "启用语言集（语言管理：新增/启用/禁用/设默认）与启用地区集（区域配置：含币种映射）均为本模块管理的运营配置资产…全库一切语言/地区引用以启用集为唯一权威…禁止实现为硬编码枚举"}
+    source: {file: 01-平台端/14-系统管理/全球化配置_功能概述.md, section: 3.0 全局横切规则（第4条）, quote: "启用语言集（语言管理：新增/启用/禁用/设默认）与启用地区集（区域配置：含币种映射）均为本模块管理的运营配置资产…全库一切语言/地区引用以启用集为唯一权威…禁止实现为硬编码枚举"}
     extracted_by: manual
     confidence: 1.0
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 多语言覆盖, suggested_action: accept}

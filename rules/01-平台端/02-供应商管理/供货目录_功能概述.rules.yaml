@@ -153,7 +153,7 @@ rules:
   - id: R11
     rule_type: condition
     description: 供货项粒度=上游SKU（面额级）——一档面额一条；组合声明按供应商×品类给出但落在该品类下每条面额级供货项上，供货映射仍是平台SKU↔供货项逐档对
-    formal_spec: {key: supply_item.granularity.unit, value: "sku_denomination_level", one_row_per_denomination: true}
+    formal_spec: {key: supply_item.granularity, value: "sku_denomination_level", one_row_per_denomination: true}
     expected_value: "一档面额一条供货项"
     verifiable_pattern: '面额级|一档面额一条'
     priority: critical
@@ -161,9 +161,9 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.5 「下单要素（模板）」三档来源, quote: "供货项粒度 = **上游 SKU（面额级）**——一档面额一条"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项粒度, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: "_公共/下单要素与供货体系建模基线.rules.yaml#R22", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项粒度, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 下单要素定稿v2 重申既有 v1.0 口径（未改值，防与声明粒度=供应商×品类混淆）"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 _公共/下单要素与供货体系建模基线.rules.yaml#R22 同 key（supply_item.granularity），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 下单要素定稿v2 重申既有 v1.0 口径（未改值，防与声明粒度=供应商×品类混淆）"}
 
   - id: R12
     rule_type: enum
@@ -191,9 +191,9 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.6 「待归类」状态（硬拦）, quote: "效果 | **不可映射**（不出现在《供货映射》候选中、挂载校验直接拒）、**不可售**（不参与分配；消费端自然无从展示）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 待归类状态, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "_公共/下单要素与供货体系建模基线.rules.yaml#R13", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 待归类状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 下单要素定稿v2 新增；与 供货映射_功能概述#R23（排除待归类出映射候选）为同一约束的两侧表述"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 _公共/下单要素与供货体系建模基线.rules.yaml#R13 同 key（supply_item.classification_status.pending_effect），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 下单要素定稿v2 新增；与 供货映射_功能概述#R23（排除待归类出映射候选）为同一约束的两侧表述"}
 
   - id: R14
     rule_type: condition
@@ -243,7 +243,7 @@ rules:
   - id: R17
     rule_type: data_flow
     description: 认亲表无独立录入页——由「归类」动作（含批量归类）产出，归类即认亲
-    formal_spec: {key: supply_item.identification_registry.no_manual_entry, value: true, produced_by: classification_action}
+    formal_spec: {key: identification_registry.no_manual_entry, value: true, produced_by: classification_action}
     expected_value: "归类即认亲，无独立录入入口"
     verifiable_pattern: '无独立录入入口|归类即认亲'
     priority: normal
@@ -258,7 +258,7 @@ rules:
   - id: R18
     rule_type: condition
     description: 认亲表不设独立编辑页——修正走「改归类」，随之触发该game_id下已挂映射重校验
-    formal_spec: {key: supply_item.identification_registry.correction_via_reclassify, value: true, no_independent_edit_page: true, side_effect: "triggers_mapping_revalidation"}
+    formal_spec: {key: identification_registry.correction_via_reclassify, value: true, no_independent_edit_page: true, side_effect: "triggers_mapping_revalidation"}
     expected_value: "认亲修正=改归类，无独立编辑页"
     verifiable_pattern: '不设独立编辑页|改归类'
     priority: normal
@@ -363,7 +363,7 @@ rules:
   - id: R25
     rule_type: condition
     description: 对码操作不加审核流——高权限直接生效+留痕
-    formal_spec: {key: supply_item.code_matching.no_audit_required, value: true}
+    formal_spec: {key: code_matching.no_audit_required, value: true}
     expected_value: "无审核流，直接生效+留痕"
     verifiable_pattern: '对码.{0,10}不加审核流'
     priority: normal
@@ -378,7 +378,7 @@ rules:
   - id: R26
     rule_type: condition
     description: 单模板整家（#1/#8）与不含区服的组合（#2/#3/#5/#7）无对码需求，不显示对码入口
-    formal_spec: {key: supply_item.code_matching.not_applicable_when, condition: "combination in [单模板整家#1,#8, 不含区服#2,#3,#5,#7]", entry_visible: false}
+    formal_spec: {key: code_matching.not_applicable_when, condition: "combination in [单模板整家#1,#8, 不含区服#2,#3,#5,#7]", entry_visible: false}
     expected_value: "无区服/单模板整家 → 不显示对码入口"
     verifiable_pattern: '无对码需求.{0,10}不显示入口'
     priority: normal
@@ -393,7 +393,7 @@ rules:
   - id: R27
     rule_type: enum
     description: 对码判定四情况——同码自动恒等(零人工)/私有码人工指认/未覆盖则该家订单级路由跳过（所有货源均未覆盖时消费端不展示该服）/他家多出的码可补录进游戏条目服列表并联动其他家覆盖率提醒
-    formal_spec: {key: supply_item.code_matching.rule.enum, allowed: [同码自动恒等, 人工指认, 未覆盖跳过, 补录进列表]}
+    formal_spec: {key: code_matching.rule.enum, allowed: [同码自动恒等, 人工指认, 未覆盖跳过, 补录进列表]}
     expected_value: "四种对码情况各自处理方式"
     verifiable_pattern: '自动恒等|人工指认|未覆盖|补录进列表'
     priority: critical

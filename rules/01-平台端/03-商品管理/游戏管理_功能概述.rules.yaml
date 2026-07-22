@@ -176,9 +176,9 @@ rules:
     source: {file: 01-平台端/03-商品管理/游戏管理_功能概述.md, section: 4.2 消费端可售联动（下游规则，本页不实现只声明）, quote: "**没任何货源覆盖的服，消费端不展示**（不给买家选没人能发的服；基线 §5/§12）；"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本页明确『下游规则，本页不实现只声明』——真正的实现权威在消费端/商品表单侧（本轮未处理），本条只固化游戏管理文档中声明的这一断言", cluster: 消费端联动, suggested_action: accept}
+    ai_review: {verifiability: medium, duplicate_of: "_公共/下单要素与供货体系建模基线.rules.yaml#R18", conflict_with: [], preset_violation: null, quality_issue: "本页明确『下游规则，本页不实现只声明』——真正的实现权威在消费端/商品表单侧（本轮未处理），本条只固化游戏管理文档中声明的这一断言", cluster: 消费端联动, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 新建文档"}
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 _公共/下单要素与供货体系建模基线.rules.yaml#R18 同 key（game.service_item.no_coverage_hidden_from_consumer），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 新建文档"}
 
   - id: R13
     rule_type: condition
@@ -228,7 +228,7 @@ rules:
   - id: R16
     rule_type: data_flow
     description: 认亲表(供应商+上游game_id→游戏条目+该品类组合)无独立录入页——由《供货目录》的「归类」动作（含批量归类）产出，归类即认亲；游戏条目详情本区只做查看
-    formal_spec: {key: game.identification_registry.no_manual_entry, value: true, produced_by: "supply_catalog.classification_action", view_only: true}
+    formal_spec: {key: identification_registry.no_manual_entry, value: true, produced_by: "supply_catalog.classification_action", view_only: true}
     expected_value: "认亲表数据来源=归类动作，本区仅查看"
     verifiable_pattern: '无独立录入页|归类即认亲'
     priority: normal
@@ -238,12 +238,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/02-供应商管理/供货目录_功能概述.rules.yaml#R17", conflict_with: [], preset_violation: null, quality_issue: "与《供货目录》#R17/#R18（认亲表无独立录入页/修正走改归类）为同一机制在两文档的两端表述（供货目录=写入端，游戏管理=展示端），非冲突", cluster: 认亲表, suggested_action: accept}
     stale_count: 0
-    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 新建文档"}
+    verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 01-平台端/02-供应商管理/供货目录_功能概述.rules.yaml#R17 同 key（identification_registry.no_manual_entry），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 新建文档"}
 
   - id: R17
     rule_type: condition
     description: 游戏条目详情的认亲记录区只读，不提供新增/编辑/删除入口；修正须经《供货目录》「改归类」完成
-    formal_spec: {key: game.identification_registry.readonly_no_crud, value: true, correction_via: "supply_catalog.reclassify_action"}
+    formal_spec: {key: identification_registry.readonly_no_crud, value: true, correction_via: "supply_catalog.reclassify_action"}
     expected_value: "认亲记录区无CRUD入口，修正走改归类"
     verifiable_pattern: '不提供新增 / 编辑 / 删除认亲记录的入口'
     priority: normal

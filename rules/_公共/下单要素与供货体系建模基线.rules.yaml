@@ -168,7 +168,7 @@ rules:
   - id: R12
     rule_type: condition
     description: 挂载映射时机器自动校验三项——①该家声明⊆商品表单（缺料拒绝）②游戏标签一致（防跨游戏误绑）③价差预警（供货价远超售价=阻断级）
-    formal_spec: {key: supply_mapping.attach_validation.rules, checks: ["declaration_subset_of_form", "game_tag_match", "price_gap_warning_blocking"]}
+    formal_spec: {key: supply_mapping.mount_validation.rules, checks: ["declaration_subset_of_form", "game_tag_match", "price_gap_warning_blocking"]}
     expected_value: "3项自动校验，零人工"
     verifiable_pattern: '该家声明\s*⊆\s*商品表单.*游戏标签一致.*价差预警.*阻断级'
     priority: critical
@@ -183,7 +183,7 @@ rules:
   - id: R13
     rule_type: condition
     description: 待归类供货项硬拦——不可映射、不可售；归类=认亲（选游戏条目，组合带出），一分钟操作
-    formal_spec: {key: supply_item.uncategorized.block, status: "待归类", blocked_actions: ["mapping", "sale"], resolve_action: "认亲（选游戏条目）"}
+    formal_spec: {key: supply_item.classification_status.pending_effect, status: "待归类", blocked_actions: ["mapping", "sale"], resolve_action: "认亲（选游戏条目）"}
     expected_value: "待归类 → 不可映射、不可售"
     verifiable_pattern: '该供货项.*待归类.*硬拦.*不可映射.*不可售'
     priority: critical
@@ -198,7 +198,7 @@ rules:
   - id: R14
     rule_type: condition
     description: 商品上架前置——商品下至少一条供货映射审核状态=active，不满足则上架置灰/拒绝，提示「货源映射审核中」
-    formal_spec: {key: product.on_shelf.requires_active_mapping, operator: ">=", left: "count(supply_mapping where audit_status=='active')", right: 1, on_violation: {action: "block_on_shelf", prompt: "货源映射审核中"}}
+    formal_spec: {key: product.on_shelf.active_mapping_min, operator: ">=", left: "count(supply_mapping where audit_status=='active')", right: 1, on_violation: {action: "block_on_shelf", prompt: "货源映射审核中"}}
     expected_value: "≥1条active映射方可上架"
     verifiable_pattern: '至少一条供货映射审核状态\s*=\s*active.*上架置灰.*拒绝.*货源映射审核中'
     priority: critical
@@ -228,7 +228,7 @@ rules:
   - id: R16
     rule_type: condition
     description: 声明/认亲/对码不加审核流——高权限直接生效+留痕
-    formal_spec: {key: supply_item.declaration.no_approval_required, operator: "=", value: true, requires: ["high_privilege", "audit_trail"]}
+    formal_spec: {key: supply_item.declaration.no_audit_required, operator: "=", value: true, requires: ["high_privilege", "audit_trail"]}
     expected_value: "无审核流，高权限直接生效+留痕"
     verifiable_pattern: '声明\s*/\s*认亲\s*/\s*归类不加审核流.*高权限直接生效.*留痕'
     priority: normal
@@ -243,7 +243,7 @@ rules:
   - id: R17
     rule_type: condition
     description: 订单级路由新增判据——买家所选选项（如区服）该家对码未覆盖时，路由跳过该家；另补一条兜底判据：供货项要素缺料（声明⊄商品表单）→不可分配
-    formal_spec: {key: order.allocation.mapping_code_coverage_required, condition: "buyer_selected_option covered_by supplier_code_mapping", on_false: "skip_supplier_in_routing", fallback_ineligibility: "supply_item.declaration ⊄ product.form"}
+    formal_spec: {key: supply_mapping.dispatch_eligibility.order_level_code_coverage, condition: "buyer_selected_option covered_by supplier_code_mapping", on_false: "skip_supplier_in_routing", fallback_ineligibility: "supply_item.declaration ⊄ product.form"}
     expected_value: "对码未覆盖→路由跳过该家；要素缺料→不可分配"
     verifiable_pattern: '该家对码未覆盖\s*→\s*路由跳过该家.*要素缺料.*不可分配'
     priority: critical
@@ -258,7 +258,7 @@ rules:
   - id: R18
     rule_type: condition
     description: 没有任何货源覆盖的服（区服选项），消费端不展示
-    formal_spec: {key: order_element.server.no_coverage_hides_option, condition: "server_option.covered_by_any_supply == false", effect: "hidden_from_consumer"}
+    formal_spec: {key: game.service_item.no_coverage_hidden_from_consumer, condition: "server_option.covered_by_any_supply == false", effect: "hidden_from_consumer"}
     expected_value: "无货源覆盖的服 → 消费端不展示"
     verifiable_pattern: '没任何货源覆盖的服.*消费端不展示'
     priority: critical
@@ -273,7 +273,7 @@ rules:
   - id: R19
     rule_type: condition
     description: 区服列表不按商品地区过滤——买家可为任意服的账号充值，服选项全集=条目服列表，仅受「无货源覆盖的服不展示」约束
-    formal_spec: {key: game.server_list.not_filtered_by_product_region, operator: "=", value: true, only_constraint: "order_element.server.no_coverage_hides_option"}
+    formal_spec: {key: game.server_list.not_filtered_by_product_region, operator: "=", value: true, only_constraint: "game.service_item.no_coverage_hidden_from_consumer"}
     expected_value: "不按商品地区裁剪服选项"
     verifiable_pattern: '区服列表不按商品地区过滤.*买家可为.*任意服.*的账号充值'
     priority: critical

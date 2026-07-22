@@ -6,7 +6,7 @@ prd_source: 03-供应商端/02-商品与库存/商品中心_功能概述.md
 rules:
   - id: R01
     rule_type: enum
-    description: 供货项状态2态——生效(active)/已下架(inactive)，权威源=供货目录#R01（供货项状态由平台端定义，本条为供应商端引用视图）；无 draft 态（平台在供货目录创建后直接生效，不经草稿）。2026-07-17 裁决：原5态(draft/pending_review/review_rejected/on_sale/off_shelf)废弃——前三态是「供应商建商品→提交审核」链路产物，该链路已整体废弃；pending_review/review_rejected 语义归入独立的审核状态维度（挂变更申请上，见商品审核#R01）。⚠️ 本轮曾误将 on_sale 更名 on_shelf 对齐《商品列表》SPU 状态口径——对齐错对象（供货项≠平台商品SPU），2026-07-17 用户裁决改回 active/inactive 对齐供货项权威源 供货目录#R01（理由：供货项状态=可否参与分配，非前台上下架）
+    description: 供货项状态2态——生效(active)/已下架(inactive)，权威源=供货目录#R01（供货项状态由平台端定义，本条为供应商端引用视图）；无 draft 态（平台在供货目录创建后直接生效，不经草稿）。2026-07-17 裁决：原5态(draft/pending_review/review_rejected/on_sale/off_shelf)废弃——前三态是「供应商建商品→提交审核」链路产物，该链路已整体废弃；pending_review/review_rejected 语义归入独立的审核状态维度（挂变更申请上，见供货变更审核#R01）。⚠️ 本轮曾误将 on_sale 更名 on_shelf 对齐《商品列表》SPU 状态口径——对齐错对象（供货项≠平台商品SPU），2026-07-17 用户裁决改回 active/inactive 对齐供货项权威源 供货目录#R01（理由：供货项状态=可否参与分配，非前台上下架）
     formal_spec: {key: supply_item.status.enum, allowed: [active, inactive], authority: "01-平台端/02-供应商管理/供货目录_功能概述.rules.yaml#R01"}
     expected_value: "active/inactive"
     verifiable_pattern: "active|inactive"
@@ -172,7 +172,7 @@ rules:
   - id: R10
     rule_type: condition
     description: 补库存（卡密录入/OCR/导入）直接生效，无需审核（与价格变更/供货模式变更/下架需审核形成对比）
-    formal_spec: {key: supply_item.stock_replenish.no_approval_required, operator: "=", value: true}
+    formal_spec: {key: supply_item.stock_replenish.no_audit_required, operator: "=", value: true}
     expected_value: "true"
     verifiable_pattern: '卡密录入/OCR/导入直接生效，无需审核|库存更新立即生效，无需审核'
     priority: normal

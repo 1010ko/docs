@@ -33,7 +33,7 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep的字符串规则，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变；与商品审核#R13 互为镜像。2026-07-22 增量重审：原 quote「商品状态与审核状态是两个独立维度：商品状态（9.1）3态...」在现文中已不存在（9 节改写），quote 已更新为 9 节现存的等价表述（审核状态与本状态机无联动），断言未变"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep的字符串规则，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变；与供货变更审核#R13 互为镜像。2026-07-22 增量重审：原 quote「商品状态与审核状态是两个独立维度：商品状态（9.1）3态...」在现文中已不存在（9 节改写），quote 已更新为 9 节现存的等价表述（审核状态与本状态机无联动），断言未变"}
 
   - id: R02
     rule_type: condition
@@ -68,7 +68,7 @@ rules:
   - id: R04
     rule_type: condition
     description: 批量上架自动跳过已上架状态的商品
-    formal_spec: {key: product.batch_on_sale.skip_condition, operator: "=", value: "status == on_shelf"}
+    formal_spec: {key: product.batch_on_shelf.skip_condition, operator: "=", value: "status == on_shelf"}
     expected_value: "跳过status=在售的商品"
     verifiable_pattern: 'batchOnSale.*skip|已上架.*跳过'
     priority: normal
@@ -198,7 +198,7 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品创建权, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "md 9.1 状态表触发条件已核（商品列表_功能概述.md:667-669）：draft=「平台在本页「新建商品」」/ on_shelf=「平台执行上架操作」，无审核环节", verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（权力结构）。与商品审核#R16 互为镜像，人工核对一致性。2026-07-22 增量重审：quote 更新为现文——原 quote 横跨1.1两个不相邻自然段（创建权 + 免审核），现只保留「创建权」这一个连续片段（免审核部分证据见1.3核心职责表「无需审核」，未重复引用）；requires_audit_on_create/edit 断言不变"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: "md 9.1 状态表触发条件已核（商品列表_功能概述.md:667-669）：draft=「平台在本页「新建商品」」/ on_shelf=「平台执行上架操作」，无审核环节", verified_at: null, stale_source: null, note: "2026-07-17 供应商体系合并新增——本次改动的核心裁决（权力结构）。与供货变更审核#R16 互为镜像，人工核对一致性。2026-07-22 增量重审：quote 更新为现文——原 quote 横跨1.1两个不相邻自然段（创建权 + 免审核），现只保留「创建权」这一个连续片段（免审核部分证据见1.3核心职责表「无需审核」，未重复引用）；requires_audit_on_create/edit 断言不变"}
 
   - id: R14
     rule_type: condition
@@ -211,14 +211,14 @@ rules:
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 7.6 单条操作, quote: "\\[WHEN 用户点击\"上架\"且商品下存在 ≥1 条审核状态 = active 的供货映射] 系统 SHALL 将商品状态变更为\"在售\"\n\\[WHEN 用户点击\"上架\"且商品下无任何 active 供货映射] 系统 SHALL 拒绝上架（入口置灰）并提示\"货源映射审核中\""}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 上架前置, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "_公共/下单要素与供货体系建模基线.rules.yaml#R14", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 上架前置, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 终拍五条新增——同 key 断言在商品表单文档另有独立条目（该文档 R14，覆盖向导内「立即上架」场景），两条互为镜像。批量场景另见 7.12 EARS 末条：「用户对下无任何active供货映射的商品执行『上架』（含批量上架），系统 SHALL 拒绝该商品上架...批量场景下其余商品照常执行」"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 _公共/下单要素与供货体系建模基线.rules.yaml#R14 同 key（product.on_shelf.active_mapping_min），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 终拍五条新增——同 key 断言在商品表单文档另有独立条目（该文档 R14，覆盖向导内「立即上架」场景），两条互为镜像。批量场景另见 7.12 EARS 末条：「用户对下无任何active供货映射的商品执行『上架』（含批量上架），系统 SHALL 拒绝该商品上架...批量场景下其余商品照常执行」"}
 
   - id: R15
     rule_type: condition
     description: 商品编辑弹窗中「库存数量」为只读派生值，不可编辑——权威见商品表单2.5（=该SKU全部active供货映射所指供货项可用库存汇总）
-    formal_spec: {key: product.form.sku.stock_qty.readonly_derived, value: true, editable_by: [], authority: "01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11"}
+    formal_spec: {key: product.sku.stock_qty.readonly_derived, value: true, editable_by: [], authority: "01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11"}
     expected_value: "只读，不可编辑"
     verifiable_pattern: '库存数量.{0,20}(只读派生|不可编辑)'
     priority: critical
@@ -228,12 +228,12 @@ rules:
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 库存单一来源, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 新增；同口径亦见 3.1 商品数据模型「库存信息：库存数量（派生只读）」与 3.4 价格体系末段"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R11 同 key（product.sku.stock_qty.readonly_derived），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 新增；同口径亦见 3.1 商品数据模型「库存信息：库存数量（派生只读）」与 3.4 价格体系末段"}
 
   - id: R16
     rule_type: enum
     description: 2026-07-22 定价模型改版——SKU价格改为4价档（成本/零售价/采购价格/渠道价，对齐订单体系建模基线第4节按买方order_type定价），原「市场价/底价」字段已移除，不再作为独立价格字段
-    formal_spec: {key: product.price_tier.enum, allowed: ["成本", "零售价", "采购价格", "渠道价"], removed: ["市场价(底价)"], mapping: {零售价: "消费者(mall)", 采购价格: "企业用户(enterprise)", 渠道价: "商户(merchant/API)", 成本: "不对外成交，仅平台内部核算"}}
+    formal_spec: {key: product.sku.pricing_tier.enum, allowed: ["成本", "零售价", "采购价格", "渠道价"], removed: ["市场价(底价)"], mapping: {零售价: "消费者(mall)", 采购价格: "企业用户(enterprise)", 渠道价: "商户(merchant/API)", 成本: "不对外成交，仅平台内部核算"}}
     expected_value: "成本/零售价/采购价格/渠道价（4档），市场价已移除"
     verifiable_pattern: '市场价.{0,10}(已移除|移除)'
     priority: critical
@@ -241,9 +241,9 @@ rules:
     source: {file: 01-平台端/03-商品管理/商品列表_功能概述.md, section: 3.4 价格体系, quote: "**建模基线对齐**：SKU 价格 **4 价档**（成本 / 零售价 / 采购价格 / 渠道价），权威见[订单体系建模基线第 4 节](../../_公共/订单体系建模基线.md#4-多层定价同商品对不同买方价格不同)。同一商品对不同买方（`order_type`）成交价不同：**零售价→消费者（mall）、采购价格→企业用户（enterprise）、渠道价→商户（merchant/API）、成本→仅平台内部核算不对外成交**。**市场价 / 底价已移除**，不再作为独立价格字段。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: ["01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 定价模型改版, suggested_action: edit}
+    ai_review: {verifiability: high, duplicate_of: "_公共/订单体系建模基线.rules.yaml#R11", conflict_with: ["01-平台端/03-商品管理/商品表单_功能概述.rules.yaml#R01"], preset_violation: null, quality_issue: null, cluster: 定价模型改版, suggested_action: edit}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 新增——**跨文档冲突**：本条与商品表单文档 R01（成本价≤渠道价≤市场价≤商城售价，仍用旧4档模型含市场价）直接矛盾，商品表单尚未按本文档的新定价模型改写，见文档级问题清单，需人工裁决以哪份为准并同步改另一份"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 key 分叉合并：本条与权威 _公共/订单体系建模基线.rules.yaml#R11 同 key（product.sku.pricing_tier.enum），为本文档侧的落地表述；断言以权威条为准，本条不独立漂移。2026-07-22 新增——**跨文档冲突**：本条与商品表单文档 R01（成本价≤渠道价≤市场价≤商城售价，仍用旧4档模型含市场价）直接矛盾，商品表单尚未按本文档的新定价模型改写，见文档级问题清单，需人工裁决以哪份为准并同步改另一份"}
 
   - id: R17
     rule_type: condition
