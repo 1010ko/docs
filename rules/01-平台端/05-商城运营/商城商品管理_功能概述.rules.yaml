@@ -37,13 +37,13 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999.*stock|库存.*9999999'
     priority: critical
-    status: stale
+    status: rejected
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 SKU信息, quote: "商城库存 | 数字输入 | 是 | ≥0，≤9,999,999 | 商城可用库存数量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: SKU库存校验, suggested_action: accept}
     stale_count: 1
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-22 lin 裁决「平台 SKU 不自存库存，可售库存 = active 供货映射所指供货项可用库存汇总」→ 本页「商城库存：数字输入、必填」表述已废止，source 引句在 PRD 中消失。本规则所约束的录入校验不再存在；替代规则（库存派生只读）待本轮抽规则 workflow 重抽"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "【2026-07-22 GATE 3.3 裁决=A案】转 rejected 归档：本条约束的「商城库存录入范围校验」随「平台 SKU 不自存库存」裁决整体消失，替代规则 #R09（只读不可编辑）/#R10（派生公式）已在库。rejected 保号不复用。原 note：2026-07-22 lin 裁决「平台 SKU 不自存库存，可售库存 = active 供货映射所指供货项可用库存汇总」→ 本页「商城库存：数字输入、必填」表述已废止，source 引句在 PRD 中消失。本规则所约束的录入校验不再存在；替代规则（库存派生只读）待本轮抽规则 workflow 重抽"}
 
   - id: R04
     rule_type: threshold
@@ -156,13 +156,13 @@ rules:
     expected_value: "0标红，<500标橙"
     verifiable_pattern: '0标红.*<500标橙'
     priority: normal
-    status: pending
+    status: active
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 数据列表 表格列定义, quote: "0标红、<500标橙。"}
     extracted_by: ai
     confidence: 0.8
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: "P04（运营调参类数值不得写死，应走配置）：0/500 是着色阈值，属预置原则scope『阈值』类目，不应作为PRD常量固定", quality_issue: null, cluster: 库存派生, suggested_action: edit}
     stale_count: 0
-    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: null}
+    verification: {method: test_pass, command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 4.2 裁决=A案】着色阈值 0/500 改配置项（mechanism: operations_config，保 initial_default），符合预置原则 P04；PRD 侧 0/500 保留为初始建议值而非硬编码常量。preset_violation 已按 A 案消解"}
 
   - id: R12
     rule_type: threshold

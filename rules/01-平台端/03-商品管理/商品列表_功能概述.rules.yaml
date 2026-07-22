@@ -33,7 +33,7 @@ rules:
     confidence: 1.0
     ai_review: {verifiability: low, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 商品状态, suggested_action: accept}
     stale_count: 0
-    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "结构性关系说明，非可grep的字符串规则，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变；与供货变更审核#R13 互为镜像。2026-07-22 增量重审：原 quote「商品状态与审核状态是两个独立维度：商品状态（9.1）3态...」在现文中已不存在（9 节改写），quote 已更新为 9 节现存的等价表述（审核状态与本状态机无联动），断言未变"}
+    verification: {method: "manual_required", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 5.3 裁决=A案】保留为结构性关系说明，接受不可自动核验（method 已是 manual_required）；不拆条——拆成两条会把「两个维度不是同一状态机」这个整体断言切碎，反而丢掉它要防的那件事。结构性关系说明，非可grep的字符串规则，人工核对两文档一致性。2026-07-17 联动口径随审核对象重定义改写，独立维度主张（formal_spec.key）保持不变；与供货变更审核#R13 互为镜像。2026-07-22 增量重审：原 quote「商品状态与审核状态是两个独立维度：商品状态（9.1）3态...」在现文中已不存在（9 节改写），quote 已更新为 9 节现存的等价表述（审核状态与本状态机无联动），断言未变"}
 
   - id: R02
     rule_type: condition
