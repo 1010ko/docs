@@ -22,13 +22,13 @@ rules:
     expected_value: "NORMAL/LOW/CRITICAL/OUT_OF_STOCK"
     verifiable_pattern: "NORMAL|LOW|CRITICAL|OUT_OF_STOCK"
     priority: critical
-    status: manual_required
+    status: active
     source: {file: 01-平台端/03-商品管理/商品库存管理_功能概述.md, section: 3.5 库存状态定义, quote: "正常 | `NORMAL` | 可用库存 ≥ 安全库存阈值…偏低 | `LOW` | 安全库存阈值 ÷ 2 ≤ 可用库存 < 安全库存阈值…紧急 | `CRITICAL`…售罄 | `OUT_OF_STOCK` | 可用库存 = 0"}
     extracted_by: ai
     confidence: 0.9
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "本文档 8.1『库存状态机』仍保留已被本条(3.5)声明废弃的×2倍数四态(sufficient/low/warning/empty)，构成文档内自相矛盾，见文档级问题清单，不影响本条 3.5 口径本身", cluster: 库存状态机, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试。2026-07-22 增量重审：quote 原样保留，仍存在于现文"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 GATE 3.2 收口=按 2026-07-16 既有裁决执行，无需新裁】文档内两套库存状态并存的矛盾已消除：§8.1 旧状态机（sufficient/low/warning/empty，×2 分档）系 2026-07-16 那轮漏删的残留，本次删除并改为指向 §3.5；权威 = §3.5 四态 NORMAL/LOW/CRITICAL/OUT_OF_STOCK（÷2 分档，与 inventory ComputeStatus 实现一致）。另修该文档章节编号错乱（重复 ## 8./## 10. 标题、10 节子节标成 9.x、13 节子节标成 10.x）与目录缺项。原 note：critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试。2026-07-22 增量重审：quote 原样保留，仍存在于现文"}
 
   - id: R03
     rule_type: enum

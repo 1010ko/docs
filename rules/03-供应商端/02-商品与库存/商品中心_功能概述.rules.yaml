@@ -131,13 +131,13 @@ rules:
     expected_value: "三层价格差异化可见性"
     verifiable_pattern: '供应价格.{0,10}仅平台可见.{0,30}市场价（底价）.{0,10}企业用户可见.{0,30}平台建议零售价.{0,10}面向消费者'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.5 价格体系, quote: "供应价格 | `supply_price` | 仅平台可见 | 供应商给平台的供货价，不对外显示；供应商可发起变更（走审核）\n市场价（底价） | `market_price` | 企业用户可见 | 企业用户的销售价格不能低于此市场价\n平台建议零售价 | `suggest_price` | 面向消费者 | 仅供参考，实际售价由企业用户决定"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: medium, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "🛑 market_price/suggest_price 是否仍属供货项待裁决——二者面向企业用户/消费者，按新模型更像平台商品(SPU)属性；本次原样保留未动", cluster: 供货项价格体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-17 source.section 随文档改写更新（原 3.4）。规则内容未改，字段归属待裁决"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 lin 裁决·整体删除】供货项上的 market_price（市场价/底价）与 suggest_price（平台建议零售价）已从 PRD 删除——两者的前提「企业用户买了再转售、平台约束其售价下限」本身就错：企业采购后是**分配给自己的用户（发放）**，不转售就没有售价下限可约束（对齐订单体系建模基线 2.3 enterprise_ext：库存池入库/发放对象/发放工具）。供货项只留 supply_price；面向各买方的价格是平台 SKU 的 4 价档（成本/零售价/采购价格/渠道价），由平台定，供应商无权决定平台卖给企业客户多少钱。本条转 rejected 留档。原 note：2026-07-17 source.section 随文档改写更新（原 3.4）。规则内容未改，字段归属待裁决"}
 
   - id: R08
     rule_type: condition
@@ -146,13 +146,13 @@ rules:
     expected_value: "企业用户售价>=市场价"
     verifiable_pattern: '企业用户的销售价格不能低于此市场价|企业用户售价不能低于市场价'
     priority: critical
-    status: manual_required
+    status: rejected
     source: {file: 03-供应商端/02-商品与库存/商品中心_功能概述.md, section: 3.6 业务规则, quote: "市场价约束 | 企业用户售价不能低于市场价（底价）"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 供货项价格体系, suggested_action: accept}
     stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "【2026-07-22 lin 裁决·整体删除】供货项上的 market_price（市场价/底价）与 suggest_price（平台建议零售价）已从 PRD 删除——两者的前提「企业用户买了再转售、平台约束其售价下限」本身就错：企业采购后是**分配给自己的用户（发放）**，不转售就没有售价下限可约束（对齐订单体系建模基线 2.3 enterprise_ext：库存池入库/发放对象/发放工具）。供货项只留 supply_price；面向各买方的价格是平台 SKU 的 4 价档（成本/零售价/采购价格/渠道价），由平台定，供应商无权决定平台卖给企业客户多少钱。本条转 rejected 留档。原 note：critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
   - id: R09
     rule_type: threshold
