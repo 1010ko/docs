@@ -37,13 +37,13 @@ rules:
     expected_value: "0~9999999"
     verifiable_pattern: '9,?999,?999.*stock|库存.*9999999'
     priority: critical
-    status: manual_required
+    status: stale
     source: {file: 01-平台端/05-商城运营/商城商品管理_功能概述.md, section: 7.3 编辑商品弹窗 SKU信息, quote: "商城库存 | 数字输入 | 是 | ≥0，≤9,999,999 | 商城可用库存数量"}
     extracted_by: ai
     confidence: 0.85
     ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: SKU库存校验, suggested_action: accept}
-    stale_count: 0
-    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
+    stale_count: 1
+    verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: prd_edit, note: "2026-07-22 lin 裁决「平台 SKU 不自存库存，可售库存 = active 供货映射所指供货项可用库存汇总」→ 本页「商城库存：数字输入、必填」表述已废止，source 引句在 PRD 中消失。本规则所约束的录入校验不再存在；替代规则（库存派生只读）待本轮抽规则 workflow 重抽"}
 
   - id: R04
     rule_type: threshold
