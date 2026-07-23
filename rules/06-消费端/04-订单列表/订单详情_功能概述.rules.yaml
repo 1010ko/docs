@@ -17,16 +17,16 @@ rules:
 
   - id: R02
     rule_type: data_flow
-    description: 订单详情页8态生命周期——pending→paid→delivered→completed（delivered→completed 双触发：消费者确认到账/T+1 24h自动，无 pending_complete 中间态）；pending→cancelled；delivered→dispute→refunding→refunded
-    formal_spec: {key: order_detail.status.enum, allowed: [pending, paid, delivered, completed, cancelled, dispute, refunding, refunded]}
+    description: 订单详情页8态生命周期——pending_payment→paid→delivered→completed（delivered→completed 双触发：消费者确认到账/T+1 24h自动，无 pending_complete 中间态）；pending_payment→cancelled；delivered→dispute→refunding→refunded
+    formal_spec: {key: order_detail.status.enum, allowed: [pending_payment, paid, delivered, completed, cancelled, dispute, refunding, refunded]}
     expected_value: "见8态枚举"
     verifiable_pattern: null
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 8.1 订单生命周期状态机, quote: "待付款(pending) → 已付款(paid) → 已发货(delivered) → 已完成(completed)（确认到账/T+1 24h 自动）；待付款 → 已取消(cancelled)；已发货 → 争议中(dispute) → 退款中(refunding) → 已退款(refunded)"}
+    source: {file: 06-消费端/04-订单列表/订单详情_功能概述.md, section: 8.1 订单生命周期状态机, quote: "待付款(pending_payment) → 已付款(paid) → 已发货(delivered) → 已完成(completed)（确认到账/T+1 24h 自动）；待付款 → 已取消(cancelled)；已发货 → 争议中(dispute) → 退款中(refunding) → 已退款(refunded)"}
     extracted_by: ai
     confidence: 0.85
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "详情页内部状态码（如pending）与订单列表页状态码（如pending_payment）不同，文档3.5节已自述该差异，非文档缺陷，仅需跨端核验时注意码值映射", cluster: 订单详情-状态机, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 订单详情-状态机, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
