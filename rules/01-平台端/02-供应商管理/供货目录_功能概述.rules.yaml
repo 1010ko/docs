@@ -251,7 +251,7 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.6.2 认亲表的查看与修正入口, quote: "**初始录入**：无独立录入入口，**由归类动作产出**（含 3.6.1 批量归类）——「归类即认亲」。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/游戏管理_功能概述.rules.yaml#R16", conflict_with: [], preset_violation: null, quality_issue: "同一事实在《游戏管理》文档的认亲记录只读区（5.3）从展示侧重述，两条互为佐证非冲突", cluster: 认亲表, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/下拉字典_功能概述.rules.yaml#R16", conflict_with: [], preset_violation: null, quality_issue: "同一事实在《游戏管理》文档的认亲记录只读区（5.3）从展示侧重述，两条互为佐证非冲突", cluster: 认亲表, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 补：认亲表机制说明"}
 
@@ -266,7 +266,7 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 3.6.2 认亲表的查看与修正入口, quote: "**修正**：不设独立编辑页——认错了走**「改归类」**（3.7：已归类供货项改指向另一游戏条目），认亲表随之修正、并连带触发该 game_id 下已挂映射重校验。"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/游戏管理_功能概述.rules.yaml#R16", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 认亲表, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: "01-平台端/03-商品管理/下拉字典_功能概述.rules.yaml#R16", conflict_with: [], preset_violation: null, quality_issue: null, cluster: 认亲表, suggested_action: accept}
     stale_count: 0
     verification: {method: "grep_match", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 补"}
 
@@ -401,6 +401,6 @@ rules:
     source: {file: 01-平台端/02-供应商管理/供货目录_功能概述.md, section: 7.5.2 对码抽屉（供应商 × 游戏）, quote: "同码 | 他家码 == 服列表内部码 → **自动恒等**，零人工（Razer 原生码基本全自动）\n私有码 | **人工指认**（下拉逐个指定）\n未覆盖 | 该服**这家发不了** → 订单级路由跳过该家（《供货映射》判据⑧）；所有货源都未覆盖的服**消费端不展示**\n他家多出的码 | 可「**补录进列表**」→ 游戏条目服列表多一项 → **联动其他家覆盖率提醒**"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『未覆盖跳过』与 供货映射_功能概述#R18（判据⑧订单级对码覆盖）为同一约束的对码侧表述，非冲突；『补录进列表』与 游戏管理_功能概述#R11（新服覆盖率联动重算）为同一动作的两端效果", cluster: 对码, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "『未覆盖跳过』与 供货映射_功能概述#R18（判据⑧订单级对码覆盖）为同一约束的对码侧表述，非冲突；『补录进列表』与 下拉字典_功能概述#R11（新服覆盖率联动重算）为同一动作的两端效果", cluster: 对码, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 新增"}

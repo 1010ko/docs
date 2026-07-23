@@ -296,7 +296,7 @@ rules:
     source: {file: 01-平台端/03-商品管理/供货映射_功能概述.md, section: 7.4.1 挂载自动校验, quote: "| 2 | **游戏标签一致**：供货项的游戏条目与商品的游戏条目一致（双方均无游戏视为一致） | 拒绝（防跨游戏误绑） |"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 游戏管理_功能概述#R18（条目标签供挂载校验比对）为同一约束的两端表述（本条是消费端/校验执行端，游戏管理#R18 是标签数据来源端），非冲突", cluster: 挂载校验, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "与 下拉字典_功能概述#R18（条目标签供挂载校验比对）为同一约束的两端表述（本条是消费端/校验执行端，游戏管理#R18 是标签数据来源端），非冲突", cluster: 挂载校验, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "2026-07-22 下单要素定稿v2 新增：挂载校验三条之一"}
 
