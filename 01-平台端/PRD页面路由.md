@@ -71,8 +71,11 @@
 | 用户管理 | `admin/user-management.html` | `05-商城运营/用户管理_功能概述.md` | 平台账号管理 |
 | 优惠券 | `admin/payment-promotions.html` | `05-商城运营/优惠券_功能概述.md` | 如已有 mall-promotion.html 则沿用 |
 | 首页配置 | `admin/mall-decoration.html` | `05-商城运营/首页配置_功能概述.md` | 原型待独立页面 |
-| 商城装修 | `admin/mall-decoration.html` | `05-商城运营/商城装修_功能概述.md` | 可视化装修，含多模板弹窗 |
-| 装修方案管理 | `admin/material-library.html` | `05-商城运营/装修方案管理_功能概述.md` | 装修素材/方案管理 |
+
+> ⛔ **「商城装修」与「装修方案管理」两页已删除**（PRD 于 `00849c8` 删除两份文档共 926 行）：
+> 可视化装修能力由**首页配置**承接（两者原型页同为 `admin/mall-decoration.html`）。
+> 本表原第 74/75 行指向的 `商城装修_功能概述.md` / `装修方案管理_功能概述.md` 均不存在，属残留引用，2026-07-22 清理。
+> **后端 `mall_decoration` 的 11 个 Route 20 接口随之作废，应一并删除**（前端路由早已注释）。
 | 网站概览 | `admin/website-overview.html` | `05-商城运营/网站概览_功能概述.md` | 流量/转化数据 |
 
 ---
