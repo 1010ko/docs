@@ -77,16 +77,16 @@ rules:
 
   - id: R06
     rule_type: enum
-    description: 争议类型四项枚举（4选1）——card_invalid卡密无效未到账/wrong_product商品发错/amount_error金额不符/other其他；原9/10.2节"6种"无对应枚举定义系笔误已修正
+    description: 争议类型四项枚举（4选1）——card_invalid卡密无效未到账/wrong_product商品发错/amount_error金额不符/other其他；原9/10.2节"6种"无对应枚举定义系笔误已修正（9节流程图残留 2026-07-23 D5 一并修正为4选1）。注：D5 定此为消费端「发起售后申请」提交码，暂定契约、后续可动态增减，非最终锁定；消费端4项→平台端5项映射表随后续平台争议台落地
     formal_spec: {key: consumer.dispute.type.enum, allowed: [card_invalid, wrong_product, amount_error, other]}
     expected_value: "card_invalid/wrong_product/amount_error/other（4项）"
     verifiable_pattern: 'card_invalid.*wrong_product.*amount_error.*other'
     priority: critical
     status: manual_required
-    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（10.2节）争议类型选择：radio + chip样式，4种争议类型带emoji图标（与3.5节\"4选1\"一致——原\"6种\"无对应枚举定义系笔误，2026-07-16 修正），选中态 `.active` 金色高亮\n（9节，残留未修）选择争议类型（6选1）"}
+    source: {file: 06-消费端/04-订单列表/订单列表_功能概述.md, section: 3.5 争议申请逻辑 / 9. 业务流程图 / 10.2 特殊交互, quote: "选择争议类型（selectDisputeType, radio + chip 4选1）\n  card_invalid   🎴 卡密无效/未到账（默认选中）\n  wrong_product  ❌ 商品发错\n  amount_error   💰 金额不符\n  other          📝 其他问题\n（10.2节）争议类型选择：radio + chip样式，4种争议类型带emoji图标（与3.5节\"4选1\"一致——原\"6种\"无对应枚举定义系笔误，2026-07-16 修正），选中态 `.active` 金色高亮\n（9节）选择争议类型（4选1：card_invalid/wrong_product/amount_error/other）"}
     extracted_by: ai
     confidence: 0.9
-    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: "md 9 节业务流程图仍写「选择争议类型（6选1）」，2026-07-16 的『6→4 笔误修正』只落到 10.2 节未落到 9 节，属残留自相矛盾——本规则按 3.5/7/10.2 三处一致的 4 选 1 为准；9 节残留见异常项", cluster: 消费端订单列表争议, suggested_action: accept}
+    ai_review: {verifiability: high, duplicate_of: null, conflict_with: [], preset_violation: null, quality_issue: null, cluster: 消费端订单列表争议, suggested_action: accept}
     stale_count: 0
     verification: {method: "test_pass", command: null, test: null, code_hash: null, evidence: null, verified_at: null, stale_source: null, note: "critical 规则要求 test_pass，本次运行未接入测试映射机制，人工核验并补测试"}
 
