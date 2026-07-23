@@ -99,7 +99,7 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 10 | 财务管理      | 4       | 供应商结算对账、供应商结算、结算审核、结算规则                                            |
 | 11 | 统计        | 1       | 数字报表                                                               |
 | 12 | 权限管理      | 3       | 角色管理、操作员列表、权限配置                                                    |
-| 13 | 系统管理      | 4       | 通知管理、操作日志、系统参数、素材库管理（属性字典模块已删除，枚举汇总见第11章）                |
+| 13 | 系统管理      | 3       | 通知管理、操作日志、系统参数（属性字典、素材库管理模块已删除——图片统一走资源服务 file_id，枚举汇总见第11章） |
 
 ### 2.3 供应商 (supplier/)
 
@@ -1103,9 +1103,9 @@ FuloMax 是一个**全球化数字商品分发平台**，采用 **B2B2C** 商业
 | 商品图片 | JPG/PNG/WebP | 2MB | 建议 800×800px，最少1张最多9张 | `/product/{spu_id}/images/` |
 | 资质文件 | PDF/JPG/PNG | 5MB | 营业执照、ICP等，每种1-3份 | `/supplier/{supplier_id}/qualifications/` |
 | 导入文件 | XLSX/CSV | 10MB | 首行表头，UTF-8编码，≤10000行 | 临时文件，处理完成后删除 |
-| 素材库图片 | JPG/PNG/GIF/WebP | 3MB | 建议 1920×1080px，GIF≤500KB | `/assets/{type}/{filename}` |
-| 素材库视频 | MP4 | 50MB | 720p/1080p，≤60s | `/assets/video/{filename}` |
 | 富文本图片 | JPG/PNG/GIF | 2MB | 宽度≤750px | `/richtext/{module}/{filename}` |
+
+> 素材库（material）模块已删除，其图片/视频上传场景一并移除；各类上传统一走资源服务（resource）签发 file_id，场景上限权威见资源服务 UploadPolicy。
 
 ***
 
